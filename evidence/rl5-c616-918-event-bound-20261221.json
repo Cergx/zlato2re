@@ -1,0 +1,22 @@
+{
+  "title": "918's follow is event-bound to class-5 742's relocation (918 stays worn when 742 is pre-bagged, both stay at high attention); the port gains the measured header-8-on-header-5 follow",
+  "date": "2026-12-21",
+  "iteration": "Iteration2795",
+  "cycle": "RE-C616 r4/G3",
+  "base_commit": "d496a09fd5",
+  "prior": "evidence/rl5-c616-header4-ammo-negative-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2795-save-corpus.log",
+    "python -m unittest tests.test_skirmish_viewer_path -k saved_gate_exclusion",
+    "python -m unittest tests.test_hero_card"
+  ],
+  "behavior": {
+    "fact": "Two pre-registered native loads (runs/re-2795/preregistration.json) on the demonstrated slot2 route, RAW groups from menu-saves with world clocks verified. (a) 742 moved to the backpack, 918 worn, sheet attention 0: written save worn 6 [249,215,6,155,918,380] / backpack 80 - 918 STAYS worn (runs/re-2795-resave-a.sav 649b9a1f, clock 11:59 29.09.1124). (b) control, sheet attention 20: worn 7 with 742 and 918 (2045f721). So header 8 has no own rule at displayed attention 1; 918 follows 742's relocation event (2793c: 742 relocated, 918 moved). Port: _group_gated_worn_mods also moves worn header-8 records when a header-5 record is relocated - the measured pair only, mirroring the header-10-on-header-3 scope (2794 refuted a general companion rule).",
+    "confidence": "High for the event-bound interpretation on these two loads (a negative with 918 worn alone and a positive control at high attention). The pairing mechanism between companion and owner is not read from the save."
+  },
+  "limits": "Crafted artificial saves; one companion pair; classes 9/15/17 unmeasured; trigger time inside load stays a named boundary. PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2795
+  },
+  "port_only": true
+}

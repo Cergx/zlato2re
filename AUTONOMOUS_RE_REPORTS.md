@@ -157,3 +157,20 @@
 - No port change. test_save_corpus 25 OK (re-run for the record).
 - evidence/rl5-c616-header4-ammo-negative-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2795, "iteration_id": "Iteration2795", "cycle_id": "RE-C616", "started_utc": "2026-12-21T03:44:39.057266+00:00"} -->
+
+<!-- re-report {"iteration": 2795, "iteration_id": "Iteration2795", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "79aa8a45a1092e71706a535dc7e6e2c13dc1ce41bab8e9ebc30d0908d78e823c"} -->
+## Iteration2795 (RE-C616 r4/G3): 918 is event-bound; port gains the measured pair
+
+- (a) slot2 with 742 moved to the backpack, 918 worn, sheet attention 0: resave
+  worn 6 [249,215,6,155,918,380] / bag 80 (649b9a1f, clock 11:59 29.09.1124) -
+  918 stays worn. (b) control attention 20: 742 and 918 worn (2045f721).
+- So header 8 has no own rule at displayed attention 1; 918 follows class-5 742's
+  relocation event (2793c positive, 2795a negative, control keeps both).
+- Port: `_group_gated_worn_mods` also moves worn header-8 records when a header-5
+  record is relocated - the measured pair only (2794 refuted a general rule).
+- Fixture: d_918_event / e_control probes; test pins the pair at low and high
+  attention. test_save_corpus 25 OK, saved_gate OK, hero_card 17 OK.
+- evidence/rl5-c616-918-event-bound-20261221.json.
+<!-- /re-report -->

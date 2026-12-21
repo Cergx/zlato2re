@@ -254,6 +254,13 @@ def _group_gated_worn_mods(worn_mods, sheet_stats):
         # backpack, 919 stays worn). Scope is the measured header 3 only.
         dropped |= {reference for kind, reference, _rows in worn_mods
                     if kind == 10}
+    if any(kind == 5 and reference in dropped
+           for kind, reference, _rows in worn_mods):
+        # worn companion follows a relocated header-5 record
+        # (Iteration2793c: 742 relocated, 918 moved; Iteration2795a: 742
+        # already in the backpack, 918 stays worn). The measured pair only.
+        dropped |= {reference for kind, reference, _rows in worn_mods
+                    if kind == 8}
     return dropped
 
 

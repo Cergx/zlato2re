@@ -234,6 +234,17 @@ class TestSaveCorpus(unittest.TestCase):
                          [713, 919])
         high = (core['stats'][0], 7, 20) + tuple(core['stats'][3:])
         self.assertEqual(sorted(_group_gated_worn_mods(synthetic, high)), [])
+        # ... and a worn header-8 companion follows a relocated header-5
+        # record: event-bound (742 pre-bagged -> 918 stays worn, 2795)
+        pair58 = ((5, 742, ()), (8, 918, ()))
+        low_attention = (core['stats'][0], 7, 20, 0) + tuple(core['stats'][4:])
+        self.assertEqual(sorted(_group_gated_worn_mods(pair58,
+                                                       low_attention)),
+                         [742, 918])
+        high_attention = (core['stats'][0], 7, 20, 20) + tuple(
+            core['stats'][4:])
+        self.assertEqual(sorted(_group_gated_worn_mods(pair58,
+                                                       high_attention)), [])
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)

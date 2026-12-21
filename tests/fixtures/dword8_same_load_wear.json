@@ -69,6 +69,16 @@
       "input": {"file": "runs/re-2792/probe-c-attention.sav", "sha256": "04319cedc8caedb5e01975b5d95272c30e68d54253740cbed07986ef99390200", "crafted": "slot2, sheet attention 0"},
       "resave": {"file": "runs/re-2793-resave-c.sav", "sha256": "472071b1c591497981a31eb738c20e972088c7bc0a4e177f5d143c6ec06883e5", "world_clock": [1124, 9, 29, 0, 12, 15], "area": "L106", "worn": [249, 215, 6, 155, 380], "worn_count": 5, "backpack_count": 81, "candidate_groups": {"742": "backpack", "918": "backpack"}},
       "conclusion": "742 (header 5, template attention 10) is returned at displayed attention 1 while con/dex stay above their requirements: class 5 tests attention (297's class-12 attention remains ignored). The worn companion 918 (header 8, no requirement block) followed it - the same follow family, unmeasured for header 5."
+    },
+    "d_918_event": {
+      "input": {"file": "runs/re-2795/probe-a-918-alone.sav", "sha256": "7a4b8ed58c98a62b4f6c08429ffe35cea86cc13020e2a279cce74adff6f03741", "crafted": "slot2 with 742 moved to the backpack, 918 worn, sheet attention 0"},
+      "resave": {"file": "runs/re-2795-resave-a.sav", "sha256": "649b9a1fb5ebd3edd80508baf50d8bbe85fa86747bcf769baf39bc47b333d3da", "world_clock": [1124, 9, 29, 0, 11, 59], "area": "L106", "worn": [249, 215, 6, 155, 918, 380], "worn_count": 6, "backpack_count": 80, "candidate_groups": {"742": "backpack", "918": "worn"}},
+      "conclusion": "918 stays worn when 742 is already in the backpack: header 8 has no own rule at displayed attention 1 - the follow is bound to 742's relocation event."
+    },
+    "e_control": {
+      "input": {"file": "runs/re-2795/probe-b-attn-kept.sav", "sha256": "03d06219811e9fc549377195342c36f865bea32ea5dff46e9609de669b89f2b9", "crafted": "slot2, sheet attention 20"},
+      "resave": {"file": "runs/re-2795-resave-b.sav", "sha256": "2045f7211cbf50cfc532c7b3c767e16da15375fc7a9551cb66b33d06e73965e6", "world_clock": [1124, 9, 29, 0, 12, 10], "area": "L106", "worn_count": 7, "backpack_count": 79, "candidate_groups": {"742": "worn", "918": "worn"}},
+      "conclusion": "Control: with 742 kept, 918 stays worn."
     }
   },
   "dword8": {
