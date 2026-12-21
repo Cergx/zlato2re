@@ -36,3 +36,22 @@
 - No load, no port change.
 - evidence/rl5-c621-constitution-getter-anchor-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2813, "iteration_id": "Iteration2813", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:08:30.983310+00:00"} -->
+
+<!-- re-report {"iteration": 2813, "iteration_id": "Iteration2813", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "f807f012d2823f3669fa2c4dd894fb6b067f628bf93637cd8fbd8650ca17342f"} -->
+## Iteration2813 (RE-C621 r1/G3): the modifier predicate
+
+- CallersOf FUN_14007fb0: a large getter family (FUN_1400c0ac/304/3b0/458,
+  FUN_1400d3d8/458/4c0/540/5a8/610/678/6e0, FUN_1400a4f8/6b4/870,
+  FUN_1400ba54/bb04/bbf4/bde0, ...).
+- FUN_1400dec0 = per-record admission predicate: flag bits at record+8 (bits 2/4
+  compare ctx+0x3c to float constants; bit 8 enables a packed nibble window from
+  record+0xc evaluated against ctx+0x2c/+0x30; bit 0x200 rejects). It is a
+  flag-and-window check, not a con word or bare level compare.
+- Unbound: the operand semantics (the nibble fields are 4-bit while the inferred
+  thresholds are 19/20, so scaling or other quantities are involved), the ctx
+  identity, and the container that appends records.
+- No load, no port change.
+- evidence/rl5-c621-modifier-predicate-anchor-20261221.json.
+<!-- /re-report -->

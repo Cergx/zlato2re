@@ -1,0 +1,20 @@
+{
+  "title": "The modifier manager's per-record predicate is FUN_1400dec0: a packed nibble window in the record (+0xc) compared against ctx values at +0x2c/+0x30, plus flag-bit conditions (bits 2/4 compare ctx+0x3c to float constants, bit 8 enables the window, bit 0x200 rejects)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2813",
+  "cycle": "RE-C621 r1",
+  "base_commit": "0d0e8188ac",
+  "prior": "evidence/rl5-c621-constitution-getter-anchor-20261221.json",
+  "reproduction": [
+    "CallersOf 0x14007fb0: runs/re-2811/q-console-callers.log",
+    "CreateAndDump 0x1400dec0: runs/re-2811/q-console-dec0.log"
+  ],
+  "behavior": {
+    "fact": "FUN_14007fb0 has a large getter-family caller set (FUN_1400c0ac/304/3b0/458, FUN_1400d3d8/458/4c0/540/5a8/610/678/6e0, FUN_1400a4f8/6b4/870, FUN_1400ba54/bb04/bbf4/bde0, ...). For each id-matching record it calls FUN_1400dec0(ctx, record); that predicate reads record+8 flag bits: bits 2 and 4 require ctx+0x3c to equal two float constants; bit 8 enables a packed window in record+0xc evaluated as four 4-bit fields against ctx+0x2c and ctx+0x30 (reject if ctx+0x2c is above the high field, or equal with ctx+0x30 above the low field; accept only if ctx+0x2c is below the max field, or equal with ctx+0x30 at most the max pair field); bit 0x200 rejects. A record is therefore admitted by a flag-and-window predicate, not by a con word or a bare level compare.",
+    "confidence": "High for the structure (direct decompilation). The operand semantics are not bound: the nibble fields are 4-bit (0-15) while the inferred per-record thresholds are 19/20, so ctx+0x2c/+0x30 or the window fields must carry scaled or different quantities - which is exactly the unbound part."
+  },
+  "limits": "The container that appends records to the manager's list is still unlocated; the ctx object identity is unbound. No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2813
+  }
+}
