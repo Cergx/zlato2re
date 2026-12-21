@@ -1,0 +1,21 @@
+{
+  "title": "RE-C638 r2 runtime discriminator from the captured L4 record list (count 20): the row 15:50 (ref 76, header 15) IS present in the container at level 4, yet the native sheet excludes its effect - so for ref 76 the exclusion is applied DOWNSTREAM of list population (a predicate/consumer on the row), refuting the population rival that C622's L19 297-absence had suggested for a different ref. The list also holds 1:4, 7:2, 8:1, 11:2, 43:2, 44:25 (x2), 45:8, 47:25, 51:3, 29:5, 42:25, 18:6, 24:40, 27:3, 28:-10, 26:-30 and two large-id rows",
+  "date": "2026-12-21",
+  "iteration": "Iteration2907",
+  "cycle": "RE-C638 r2/G3",
+  "base_commit": "6206dd0957",
+  "prior": "evidence/rl5-c638-boundary-park-20261221.json",
+  "method": "first PUMP record of runs/re-2886/observer/hits.jsonl parsed (count 20, r0-r19)",
+  "result": {
+    "ref76_row_present_at_L4": true,
+    "population_rival_for_76": "REFUTED at L4",
+    "predicate_consumer_rival": "SURVIVES for ref 76",
+    "contrast": "C622 observed ref 297 absent from the L19 list - the population mechanism acts on some refs, not on 76 at L4"
+  },
+  "limits": [
+    "One save, one record list; the downstream predicate was not located.",
+    "The 30 -> 20 drop between L20 and L4/L19 remains unexplained (the count is 20 at both L4 and L19 with different compositions).",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2907}
+}

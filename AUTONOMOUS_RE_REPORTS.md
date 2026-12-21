@@ -55,3 +55,9 @@ Owner-vtable census: none of the first 40 dwords of 0x140928c0 is one of the 35 
 <!-- re-report {"iteration": 2906, "iteration_id": "Iteration2906", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "517d1a43c36e4b27ca7daa92776ccf35c9984a48425ac68d53b9018d9574244c"} -->
 Boundary: the plan's conditional legs are exhausted without binding the appender - the slot-0x10 decompile named no rival (FUN_14050dd0 never touches the container), the owner vtable holds no container writer, and the filler is a load-time direct writer catchable only by a writer-watch armed BEFORE a load, while the observer arms at the first PUMP hit (after the sheet opens) - a new session design beyond the named legs (e.g. F9 reload with the sheet open and the watch armed). The gate PARKS per the r2 review rule; reopen only on a writer named by other runtime evidence or a firing population writer-watch. Limits: no appender named; L4 divergence unbound; 30->20 drop unexplained. No port change. evidence/rl5-c638-boundary-park-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2907, "iteration_id": "Iteration2907", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:36:28.264627+00:00"} -->
+
+<!-- re-report {"iteration": 2907, "iteration_id": "Iteration2907", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "8a4fae032aa0b384b84fedbcb9b1e1f1b9d06a26d2312a7412221be248bda674"} -->
+Runtime discriminator from the captured L4 list (count 20): row 15:50 (ref 76) IS present in the container at level 4 yet the native sheet excludes its effect - for ref 76 the exclusion is applied DOWNSTREAM of population (predicate/consumer), refuting the population rival that C622's L19 297-absence had suggested for a different ref. Limits: one save, one list; the predicate not located; the 30->20 drop unexplained (count 20 at both L4 and L19 with different compositions). No port change. evidence/rl5-c638-ref76-row-present-20261221.json.
+<!-- /re-report -->
