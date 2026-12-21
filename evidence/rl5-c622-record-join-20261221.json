@@ -1,0 +1,19 @@
+{
+  "title": "Record join at L19 (signed amounts): of the 20 captured modifier records 13 are explained by worn items, 4 are ambiguous (the same id:amount row exists on worn and backpack items), 1 (15:50) is ref 76's template row that the port's flags filter drops, and 2 are stale entries - no captured record is uniquely explained by a backpack item",
+  "date": "2026-12-21",
+  "iteration": "Iteration2824",
+  "cycle": "RE-C622 r1",
+  "base_commit": "f041ac68d1",
+  "prior": "evidence/rl5-c622-l19-capture-population-20261221.json",
+  "reproduction": [
+    "python runs/re-2824/join.py (joins runs/re-2823/observer/hits.jsonl against runs/re-2808-crafted-L19.sav)"
+  ],
+  "behavior": {
+    "fact": "Joining the captured list against each owned item's sheet rows (saved rows; template rows for kinds 15/17) gives: 13 worn-explained, 4 both (e.g. 7:2 exists on worn 6 and on bag 215/265), 1 neither-but-real (15:50 = ref 76's template row with flags 68, which hero_card._template_rows drops by its (flags & 63) == 1 rule), and 2 stale entries beyond the live content. The first join run mis-compared unsigned captured amounts against signed item rows (26:-30 and 28:-10 read as 'neither'); the signed rerun corrects that. No captured record is uniquely explained by a backpack item at L19.",
+    "confidence": "High for the join classes after the sign fix. The 4 ambiguous records cannot be attributed to a container by value alone."
+  },
+  "limits": "The join cannot separate the ambiguous records; the exclusion mechanism and the appender stay unlocated. The 15:50 divergence does not change a sheet value (effect 15 maps to no sheet stat). No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2824
+  }
+}

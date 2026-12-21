@@ -92,3 +92,20 @@
 - The appender stays unlocated; no port change.
 - evidence/rl5-c622-l19-capture-population-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2824, "iteration_id": "Iteration2824", "cycle_id": "RE-C622", "started_utc": "2026-12-21T06:59:16.035505+00:00"} -->
+
+<!-- re-report {"iteration": 2824, "iteration_id": "Iteration2824", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "f0d45d513f2a4e0d7d476462f04f0c567fc7a4e0ce0bf4ffbab1153e63c2c07b"} -->
+## Iteration2824 (RE-C622 r1/G3): the record join
+
+- runs/re-2824/join.py joins the L19 captured list against the save's worn and
+  backpack item rows (saved rows; template rows for kinds 15/17).
+- Result after fixing a sign error (captured dwords are unsigned): 13
+  worn-explained, 4 both (same id:amount on worn and bag items), 1 real-but-
+  neither (15:50 = ref 76's template row dropped by the port's (flags & 63) == 1
+  filter), 2 stale entries. No captured record is uniquely explained by a
+  backpack item at L19.
+- The exclusion mechanism and the appender stay unlocated; the 15:50 divergence
+  changes no sheet value. No port change.
+- evidence/rl5-c622-record-join-20261221.json.
+<!-- /re-report -->
