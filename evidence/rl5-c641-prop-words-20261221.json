@@ -1,0 +1,32 @@
+{
+  "title": "RE-C641 r2: template requirement-word props[10..17] dumped for 10 worn/known items (233, 6, 155, 702, 922, 236, 76, 297, 381, 265) - props[10] is the con_requirement_word (76: 3) and props[14] carries the group-gate con requirement (297: 13, 381: 12, matching _group_requirement). A 'props[11] = required level' hypothesis does NOT explain the L4 zero-application: item 702 has props[11] = 1 yet its +4 strength row is absent from the native L4 sheet (native str 8 = base). So the L4 exclusion is not a per-item level-requirement word either; the remaining shape is a container-level refusal (any failing record drops the whole worn set) or another owner property",
+  "date": "2026-12-21",
+  "iteration": "Iteration2933",
+  "cycle": "RE-C641 r2/G3",
+  "base_commit": "905c2f8fa5",
+  "prior": "evidence/rl5-c641-l4-native-zero-worn-rows-20261221.json",
+  "method": "offline script: items.pak 76.itm style reads for each uid -> parse_tag4_item_record + _native_properties, printing props[10..17]",
+  "props": {
+    "233": [10, 15, 1, 1, 1, 1, 1, 1],
+    "6": [13, 7, 1, 1, 1, 1, 1, 1],
+    "155": [2, 10, 1, 1, 1, 1, 1, 1],
+    "702": [6, 1, 1, 1, 1, 1, 1, 13],
+    "922": [-1, 1, 1, 1, 1, 1, 1, 1],
+    "236": [9, 18, 1, 1, 1, 1, 1, 1],
+    "76": [3, 19, 1, 1, 1, 1, 1, 1],
+    "297": [7, 10, 1, 1, 13, 1, 1, 1],
+    "381": [8, 1, 1, 1, 12, 1, 1, 1],
+    "265": [7, 1, 1, 1, 9, 1, 1, 1]
+  },
+  "findings": {
+    "props10": "con_requirement_word",
+    "props14": "group-gate con requirement for headers 11-14",
+    "props11_required_level_hypothesis": "refuted for L4 (702: props[11] = 1 yet its str row is absent natively)"
+  },
+  "next": "test the container-level refusal shape: does the native drop the whole worn set when any record fails a requirement? Needs a native save with exactly one failing and one passing accessory (a crafted variant) or a retained equivalent",
+  "limits": [
+    "Only 10 templates dumped; no native probe of the container shape yet.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2933}
+}
