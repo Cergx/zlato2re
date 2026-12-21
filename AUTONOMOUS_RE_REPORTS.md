@@ -75,3 +75,20 @@
 - No port change.
 - evidence/rl5-c622-l4-capture-refutes-level-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2823, "iteration_id": "Iteration2823", "cycle_id": "RE-C622", "started_utc": "2026-12-21T06:51:53.245415+00:00"} -->
+
+<!-- re-report {"iteration": 2823, "iteration_id": "Iteration2823", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "887c687fa39e1326d67e976bfa00650cc29d7da9a915456f16bef8f42b92f761"} -->
+## Iteration2823 (RE-C622 r1/G3): L19 capture - the population reproduces the thresholds
+
+- Loaded runs/re-2808-crafted-L19.sav from slot8 (preview clock verified); fresh
+  observer dir (no reuse); 4621 PUMP hits.
+- L19 record list (count 20) contains 7:2, 8:1 (ref 6) and 11:2 (ref 76) but not
+  9:2 (297). With L4 (all four absent) and L20 (count 30, 9:2 present) the
+  inferred per-record thresholds are reproduced directly in the list population.
+- +0x2c/+0x30/+0x3c = 21/20/~0.9 at both L4 and L19 (same save clock) vs
+  20/57/1.0 at L20 - the operands follow the clock, not the level.
+- Entries beyond the live count read stale array data.
+- The appender stays unlocated; no port change.
+- evidence/rl5-c622-l19-capture-population-20261221.json.
+<!-- /re-report -->

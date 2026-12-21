@@ -1,0 +1,21 @@
+{
+  "title": "Third runtime capture (L19): the record list holds ref 6's and ref 76's rows but not 297's (count 20 vs 30 at L20), so the per-record level thresholds are reproduced inside the list POPULATION; +0x2c/+0x30/+0x3c read 21/20/~0.9 at both L4 and L19 (same save clock) versus 20/57/1.0 at L20 - the operands follow the clock, not the level",
+  "date": "2026-12-21",
+  "iteration": "Iteration2823",
+  "cycle": "RE-C622 r1",
+  "base_commit": "6d44d03576",
+  "prior": "evidence/rl5-c622-l4-capture-refutes-level-20261221.json",
+  "reproduction": [
+    "save: runs/re-2808-crafted-L19.sav installed as slot8 (picker page II row 2, preview clock 21:14 11.09.1125)",
+    "driver: runs/re-2823/capture.py with a fresh observer dir (no reuse)",
+    "hit log: runs/re-2823/observer/hits.jsonl (4621 PUMP); sheet frame runs/re-2823/sheet-L19.png"
+  ],
+  "behavior": {
+    "fact": "At L19 (level 19) the manager's record list has count 20 and contains 7:2 and 8:1 (ref 6's saved rows) and 11:2 (ref 76's template row) but not 9:2 (ref 297's row). Combined with the L4 capture (7:2, 8:1, 11:2 and 9:2 all absent) and L20 (count 30, 9:2 present), the per-record level thresholds already inferred from the sheets are reproduced directly in the list population: ref 6 on at 19 and off at 4, ref 76 on at 19 and off at 4/10/15/18, ref 297 on at 20 and off at 19. The operands +0x2c/+0x30/+0x3c are 21/20/~0.9 at both L4 and L19 (they share the 21:14 save clock) versus 20/57/1.0 at L20 (20:46), reinforcing that they are clock/phase state. Entries beyond the live count read stale array data (r18/r19 at L19). The container that appends these records stays unlocated.",
+    "confidence": "High for the record-set membership across the three levels (direct readouts). The appender and the exclusion check remain unidentified."
+  },
+  "limits": "Three captures now exist; the population mechanism is not bound. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2823
+  }
+}
