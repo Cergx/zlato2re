@@ -1,0 +1,23 @@
+{
+  "title": "RE-C629 product-level tick scope: the Training/demo-cast consumer ticks each record INDIVIDUALLY (skirmish_ui._tick_demo_effects: tick_timed_durations([record], elapsed) per record with its own round delta), so the native cross-record index dance (a 0x10 removal re-applying the 0x20 branch to the previous record) is structurally unobservable on that path; the whole-list tick exists only in the combat round end (combat_sim: records[name] = tick_timed_durations(records[name], 1))",
+  "date": "2026-12-21",
+  "iteration": "Iteration2857",
+  "cycle": "RE-C629 r1/G4",
+  "base_commit": "e97f62091b",
+  "prior": "evidence/rl5-c629-consumer-path-scope-20261221.json",
+  "sources": [
+    "replay/skirmish_ui.py:1386-1414 (_tick_demo_effects)",
+    "replay/combat_sim.py:1795-1799 (round-end tick over the whole list)"
+  ],
+  "finding": "In _tick_demo_effects each record is passed to tick_timed_durations as a one-element list with its own elapsed (round delta from its provenance), and the kept lists are rebuilt in order. A one-element list can never exercise the walk's cross-record re-application, so the C607 tail (older removed while the newer repacks in the same tick) cannot be observed through the demo-cast/Training consumer. The combat round end ticks the whole actor list, which is the only product path where the dance can occur.",
+  "port_consequence": "No port change. The plan's boundary branch applies to the demo path: the stage is structurally unobservable there, with the reason (per-record ticking). A combat-path assertion would need a fight carrying two timed records on one actor - a separate, heavier product setup.",
+  "controls": [
+    "The pre-registered pair remains valid at model level; the consumer simply never forms the two-record list at tick time.",
+    "The combined totals in the UI are still computed over all kept records (active_totals/combined_totals after the per-record ticks), so the total-equality assertion is possible but cannot witness the dance."
+  ],
+  "limits": [
+    "The combat-path two-record setup was not attempted.",
+    "The per-record design may itself be the intended product semantics (each record ages by its own provenance), in which case the tail is model-only by design."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2857}
+}
