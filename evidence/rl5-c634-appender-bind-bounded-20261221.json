@@ -1,0 +1,20 @@
+{
+  "title": "RE-C634 r2 static appender bind, bounded: the modifier manager FUN_14007fb0 only READS its container ([0x11]/[0x12]/[0x13] - no writes in the decompiled body); the first named candidate FUN_140017e0 does not write the container fields (its 0x44/0x48 occurrences are stack-buffer zeros and a few +0x48 stores, not the manager's base/count); the +0x48 displacement census returns 679 references (135 stores) - too noisy to bind the appender without the sheet object's identity, so the appender remains UNLOCATED",
+  "date": "2026-12-21",
+  "iteration": "Iteration2874",
+  "cycle": "RE-C634 r2/G3",
+  "base_commit": "c90efe1eeb",
+  "prior": "reviews/review-RE-C634-r1.md",
+  "method": "analyzeHeadless srv_p3 -process Server.dll -readOnly -noanalysis -postScript CreateAndDump.java 0x140017e0 (runs/re-2874-ghidra-17e0.log) and FindDispRefs.java 0x48 (runs/re-2874-disp48.log)",
+  "findings": {
+    "manager_container_access": "read-only in FUN_14007fb0 (no assignment to [0x11]/[0x12]/[0x13])",
+    "candidate_1_FUN_140017e0": "body [[140017e0, 14001fd2]]; no write of the manager container fields; the 0x44/0x48 mentions in its body are local stack buffer terminators",
+    "disp_census_0x48": {"references": 679, "stores": 135, "verdict": "not bindable without the sheet anchor"}
+  },
+  "limits": [
+    "Only the first named candidate was inspected; sheet-anchored load-time writers still need the sheet object's identity (address/field layout) to discriminate among 135 stores.",
+    "The 30 -> 20 record-count drop between L20 and L4 is still unexplained (population vs predicate).",
+    "Disclosed prior artifact: runs/re-2874-ghidra.log (FUN_1400dec0 body) was produced before this iteration's start was recorded."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2874}
+}
