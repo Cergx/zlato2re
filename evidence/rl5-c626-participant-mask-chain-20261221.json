@@ -1,0 +1,21 @@
+{
+  "title": "RE-C626 chain extension: the +0xf8 mask is OR'd into the FIRST ACTIVE PARTICIPANT (FUN_14027f7c: world+0x1cf4/0x1cf8 bitmask), the mask table is filled from an object's +0x18 item list via FUN_14038fa8 (type [item+0x3c]=0x16 -> mask [item+0x48]) called only by FUN_14039888, which then dispatches by id through DAT_14088ddc",
+  "date": "2026-12-21",
+  "iteration": "Iteration2847",
+  "cycle": "RE-C626 r1/G3",
+  "base_commit": "176416d81d",
+  "prior": "evidence/rl5-c626-setter-caller-mask-table-20261221.json",
+  "sources": [
+    "tools/ghidra CallersOf 0x14038fa8 -> 1 caller: 140398a1 in FUN_14039888",
+    "tools/ghidra CreateAndDump 0x14027f7c",
+    "tools/ghidra CreateAndDump 0x14039888"
+  ],
+  "finding": "FUN_14027f7c(world) walks the participant bitmask (bytes at *(world+0x1cf8), count world+0x1cfc, ids *(world+0x1cf4)+4*i) and returns the first id != -1. The setter caller ORs the mask into that person. FUN_14038fa8(double, object) fills the mask table from object+0x18 item pointers. FUN_14039888(id, object) calls it when object != 0 and then resolves id through the DAT_14088ddc registry and calls a vtable entry.",
+  "status": "chain documented one hop from the item list; NOT identified: which item list object is passed, whether a WORN item carries 0x2000, and any port-available input. No port change.",
+  "limits": [
+    "Item type 0x16 and its +0x48 meaning are unbound; the runtime mask value was never read (no native session this iteration).",
+    "Class identity of the person remains inferred from the cluster, not a vtable.",
+    "The town sheet capacity mismatch (native 44.0 / 37.8 vs port 40.0 / 38.4) stays open."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2847}
+}
