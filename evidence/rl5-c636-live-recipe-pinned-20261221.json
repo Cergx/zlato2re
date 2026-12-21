@@ -1,0 +1,23 @@
+{
+  "title": "RE-C636 r2 live recipe pinned from the project skill zlato2re-picker-navigation: main menu (760,240) Играть -> (175,720) Загрузить; picker page II rows pitch 88 at y = 142/230/318/406/494/582, rows 5-6 unclickable, load button (618,693); variant files go into runtime/disposable/work/game/Saves AFTER GAME_WINDOW_READY (a launch reset wipes them) and stale extra slot files must be deleted between loads; the sheet opens on ХАРАКТЕРИСТИКИ after a held I. The orchestration (file staging between launcher clicks) is the remaining gap",
+  "date": "2026-12-21",
+  "iteration": "Iteration2890",
+  "cycle": "RE-C636 r2/G3",
+  "base_commit": "463235f7d5",
+  "prior": "evidence/rl5-c636-live-leg-scoped-20261221.json",
+  "method": "reading skill://zlato2re-picker-navigation (managed skill, measured coordinates) plus the launcher CLI from the previous iteration",
+  "pinned": {
+    "main_menu": ["CLICK@760:240 -> Играть", "CLICK@175:720 -> Загрузить"],
+    "picker_page2_row_centers_y": [142, 230, 318, 406, 494, 582],
+    "picker_load_button": [618, 693],
+    "saves_dir": "runtime/disposable/work/game/Saves",
+    "sheet_open": "held I, opens on ХАРАКТЕРИСТИКИ",
+    "close": "WM_CLOSE (16) to the hwnd, then verify the work tree == base"
+  },
+  "remaining_gap": "a scripted orchestration that stages the variant save between the launcher's picker clicks (the --steps string has no inline sleep and no file copy) before the observer attach",
+  "limits": [
+    "No game was launched in this iteration.",
+    "v0/v40 remain uncaptured; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2890}
+}
