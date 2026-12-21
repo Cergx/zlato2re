@@ -1,0 +1,28 @@
+{
+  "title": "RE-C634 clock rival refuted for the level points: every retained level save (L1/L4/L10/L15/L18/L19 plus the multi-fail source) carries the identical BT_INFO clock 1125-09-11 21:14, so the phase operands (+0x2c/+0x30) cannot explain why ref 76/297 apply from level 19/20 - the exclusion depends on the level, not the clock",
+  "date": "2026-12-21",
+  "iteration": "Iteration2871",
+  "cycle": "RE-C634 r1/G3",
+  "base_commit": "6a059cda56",
+  "prior": "evidence/rl5-c634-rejoin-table-20261221.json",
+  "method": "replay.save_reader.load_world(buffer) then load_info_clock(world) over each retained save - all seven files return year 1125, month 9, day 11, hour 21, minute 14",
+  "saves": [
+    "runs/re-2788-resave-con1.sav",
+    "runs/re-2801-crafted-level4.sav",
+    "runs/re-2802-crafted-L1.sav",
+    "runs/re-2804-crafted-L10.sav",
+    "runs/re-2805-crafted-L15.sav",
+    "runs/re-2807-crafted-L18.sav",
+    "runs/re-2808-crafted-L19.sav"
+  ],
+  "result": {
+    "clock_rival": "REFUTED - constant clock across points where the applied set changes with level",
+    "worn_vs_backpack_split": "SURVIVES",
+    "level_dependence": "CONFIRMED as the remaining variable (thresholds 19 for ref 76, 20 for the backpack refs)"
+  },
+  "limits": [
+    "Refutes the clock reading for the sheet-effect gate only; the modifier-manager predicate FUN_1400dec0 still reads clock operands for runtime status records (C633).",
+    "Does not identify the gate function itself."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2871}
+}
