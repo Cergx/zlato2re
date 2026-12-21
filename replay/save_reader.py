@@ -315,22 +315,49 @@ def load_hero_worn(world):
     return worn
 
 
-def load_hero_worn_mods(world):
-    """Worn (kind, reference, ((effect, amount), ...)) in saved container order."""
+def _load_hero_group_mods(world, selected):
+    """(kind, reference, ((effect, amount), ...)) for one inline owner group."""
     try:
         _length, body = load_hero(world)
     except struct.error as exc:
         raise SavError('BT_HERO header is truncated') from exc
-    worn = []
+    records = []
     for group, _, off, extras, count in _owner_records(body):
-        if group != 2:
+        if group != selected:
             continue
-        worn.append((
+        records.append((
             struct.unpack_from('<I', body, off + 8)[0],
             struct.unpack_from('<I', body, off + 0xa8)[0],
             tuple(struct.unpack_from('<Ii', body, extras + row * 0x14)
                   for row in range(count))))
-    return tuple(worn)
+    return tuple(records)
+
+
+def load_hero_worn_mods(world):
+    """Worn (kind, reference, ((effect, amount), ...)) in saved container order."""
+    return _load_hero_group_mods(world, 2)
+
+
+def load_hero_effect_mods(world):
+    """The sheet-effect input: worn mods plus failing backpack records.
+
+    One set for every consumer (hero card, saved view, turn priorities).
+    Measured: a clothing record sitting in the backpack still contributes
+    its saved effects when it fails its group requirement (297 in the
+    backpack by file edit alone: sheet intelligence 11,
+    runs/re-2797-probe-sheetA.png), while aggregating the whole backpack is
+    refuted by the retained base frames - the narrow rule reproduces every
+    retained and new native point
+    (evidence/rl5-c618-effect-source-census-and-probe-20261221.json).
+    """
+    try:
+        from replay.hero_card import effect_source_mods
+        from replay.hero_core import parse_hero_core
+        stats = parse_hero_core(world)['stats']
+    except Exception:
+        return load_hero_worn_mods(world)
+    return effect_source_mods(load_hero_worn_mods(world),
+                              _load_hero_group_mods(world, 1), stats)
 
 
 def _relocate_wear_gate(world, wallet, worn):

@@ -1,0 +1,22 @@
+{
+  "title": "Port sheet-effect input corrected to one shared source: worn records plus backpack records failing their group requirement (save_reader.load_hero_effect_mods), consumed by the hero card, the saved view and the turn priorities - the saved view on the control resave now shows the native intelligence 11",
+  "date": "2026-12-21",
+  "iteration": "Iteration2798",
+  "cycle": "RE-C618 r1/G3",
+  "base_commit": "af886c2ad9",
+  "prior": "evidence/rl5-c618-effect-source-census-and-probe-20261221.json",
+  "reproduction": [
+    "PYTHONPATH=.:replay python tests/test_hero_card.py",
+    "PYTHONPATH=.:replay python tests/test_save_corpus.py",
+    "python tests/run_all.py hero_card save_corpus training_wear training_tryon --log runs/test-battery/targeted-c618b.log"
+  ],
+  "behavior": {
+    "fact": "One effect source for every consumer: save_reader._load_hero_group_mods(world, group) generalizes the group reader; load_hero_effect_mods(world) = worn mods plus backpack records failing their group requirement (hero_card.effect_source_mods). hero_card() and input_play.read_save_state use it; the saved view's saved_worn_mods, saved_effect_totals and the turn-priority input derive from that one set. Acceptance on a working copy of the control resave (runs/re-2798/control-copy.sav): effective sheet (8, 12, 20, 14, 11, 9, 11) - intelligence 11, constitution 12, matching the native frame; saved_effect_totals equals an independent hero_card totals call; the priority consumer reads that same stored value; the sheet gate drops 381 (con 13 above the displayed 12) as measured. Base slot1 effective (8, 15, 22, 14, 11, 9, 11) is unchanged, so the retained native base frames still match (save_corpus 25 OK). Both window sizes exercised: Wear at the default 1024x768, Try-on driving 1280x720 - 63 and 11 tests OK. Floor pins aligned to the verified counts (training_wear 63, training_tryon 11).",
+    "confidence": "High for the acceptance numbers (executed). Medium for the rule itself: it reproduces every retained and new native point, but the native data structure behind it is not identified - a PORT_ONLY inference recorded for a successor."
+  },
+  "limits": "The source rule is an inference, not an identified native structure; other inventory states (multiple failing records, crafted combinations) are not measured. No native session was spent in this iteration.",
+  "state_integrity": {
+    "recorded_at_iteration": 2798
+  },
+  "port_only": true
+}

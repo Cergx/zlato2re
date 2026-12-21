@@ -22,3 +22,22 @@
   read_save_state consumers, re-pin, consumer acceptance at both sizes.
 - evidence/rl5-c618-effect-source-census-and-probe-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2798, "iteration_id": "Iteration2798", "cycle_id": "RE-C618", "started_utc": "2026-12-21T04:15:44.429080+00:00"} -->
+
+<!-- re-report {"iteration": 2798, "iteration_id": "Iteration2798", "cycle_id": "RE-C618", "outcome": "completed", "body_sha256": "34225620671ae9a5bd881acadd3aa89a66beef6d7cd7ec3d07137c8c75dcf25d"} -->
+## Iteration2798 (RE-C618 r1/G3): scoped port correction and consumer acceptance
+
+- One effect source: `save_reader.load_hero_effect_mods` = worn mods plus
+  backpack records failing their group requirement (`hero_card.effect_source_mods`),
+  consumed by `hero_card()` and `input_play.read_save_state`, so the saved view,
+  its totals and the turn priorities share one set.
+- Acceptance on a working copy of the control resave: sheet intelligence 11,
+  constitution 12 (native frame values); saved totals == independent hero_card
+  totals; priority input == the same stored value; 381 dropped by the sheet gate.
+- Base slot1 effective stats unchanged (8, 15, 22, ...): retained native sheets
+  still match (save_corpus 25 OK).
+- Both sizes: Wear 1024x768 (63 OK), Try-on 1280x720 (11 OK); targeted battery
+  116 tests OK. Floor pins aligned to verified counts.
+- evidence/rl5-c618-effect-source-port-correction-20261221.json.
+<!-- /re-report -->

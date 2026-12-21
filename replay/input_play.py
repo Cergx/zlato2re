@@ -895,10 +895,10 @@ def read_save_state(path):
     profile can never leak onto another save. Raises OSError/SavError
     from the save reader.
     """
-    from save_reader import (load_hero_inventory, load_hero_root_attrs,
-                             load_hero_root_pools, load_hero_root_position,
-                             load_hero_root_state, load_hero_tail,
-                             load_hero_worn_mods, load_world)
+    from save_reader import (load_hero_effect_mods, load_hero_inventory,
+                             load_hero_root_attrs, load_hero_root_pools,
+                             load_hero_root_position, load_hero_root_state,
+                             load_hero_tail, load_world)
 
     data = path.read_bytes()
     _tag, world = load_world(data)
@@ -909,7 +909,8 @@ def read_save_state(path):
     # placed child's 71-dword block, plus the hero's worn id-24 total.
     root_attrs = load_hero_root_attrs(world)
     children = load_hero_tail(world).children
-    worn_mods = load_hero_worn_mods(world)
+    # one effect source for the view, the card and the priorities
+    worn_mods = load_hero_effect_mods(world)
     # the priority input is computed ONCE from the gated set with the save
     # clock (below); a failure leaves it None explicitly, never a silent
     # substitution of the raw or clockless totals

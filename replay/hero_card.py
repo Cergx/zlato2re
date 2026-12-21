@@ -33,8 +33,8 @@ from replay.save_info import current_date, is_combat_save, parse_bt_info, save_t
 from replay.item_stats import load_item_stats
 from replay.date_epoch import day_night
 from replay.effect_rows import ctx_effect_records, modifier_value
-from replay.save_reader import (load_hero_worn, load_hero_worn_mods,
-                                load_info_clock)
+from replay.save_reader import (load_hero_effect_mods, load_hero_worn,
+                                load_hero_worn_mods, load_info_clock)
 from replay.xp_level import xp_to_level
 
 
@@ -216,6 +216,32 @@ def _group_requirement(reference):
     if klass == 5:
         return 3, requirements.get('attention')
     return None
+
+
+def effect_source_mods(worn_mods, backpack_mods, sheet_stats):
+    """The sheet-effect input: worn mods plus failing backpack records.
+
+    Measured (runs/re-2797-probe-sheetA.png): 297 moved to the backpack by
+    file edit alone (never worn in that file) still contributes int+2 -
+    the sheet showed intelligence 11 at sheet con 8. Wholesale backpack
+    aggregation is refuted: on base slot1 it would change the totals far
+    beyond the retained native frames. Backpack records failing their own
+    group requirement reproduce every retained point and both new reads
+    (evidence/rl5-c618-effect-source-census-and-probe-20261221.json). The
+    packer's relocation does not remove a record's effect contribution.
+    """
+    extra = []
+    for kind, reference, saved in backpack_mods:
+        requirement = _group_requirement(reference)
+        if requirement is None:
+            continue
+        stat, need = requirement
+        if need is None or need <= 1:
+            continue
+        if _displayed_stat(sheet_stats, worn_mods,
+                           reference, stat) < need:
+            extra.append((kind, reference, saved))
+    return tuple(worn_mods) + tuple(extra)
 
 
 def _group_gated_worn_mods(worn_mods, sheet_stats):
@@ -628,7 +654,9 @@ def hero_card(world: bytes) -> dict:
     """Full hero card from decompressed world bytes."""
     name, info = parse_bt_info(world)
     core = parse_hero_core(world)
-    worn_mods = load_hero_worn_mods(world)
+    # one effect source for every consumer: worn plus the backpack records
+    # the packer returns (effect_source_mods), then the sheet-effect gate
+    worn_mods = load_hero_effect_mods(world)
     level = xp_to_level(core['xp'])
     worn_mods, dropped_refs = _gated_worn_mods(worn_mods, core['stats'],
                                                level)
