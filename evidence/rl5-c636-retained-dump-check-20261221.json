@@ -1,0 +1,17 @@
+{
+  "title": "RE-C636 r1 retained-dump check: the C622 hit log (runs/re-2821/observer/hits.jsonl, 4832 PUMP records) carries ecx (the sheet object), fields +0x2c/+0x30/+0x3c, count, array, mask and r0-r19 record entries - but NOT [this] or [this+0x40], so the sub-object vtable cannot be read from retained data; the plan's fallback (one bounded disposable session extending the C622 observer) is required",
+  "date": "2026-12-21",
+  "iteration": "Iteration2883",
+  "cycle": "RE-C636 r1/G3",
+  "base_commit": "3f4f40b9e1",
+  "prior": "reviews/review-RE-C635-r2.md",
+  "method": "reading the retained artifacts runs/re-2821/observer/hits.jsonl (one PUMP record inspected) and runs/re-2821/capture.py / points.txt",
+  "retained_fields": ["ecx (sheet object)", "f2c", "f30", "f3c", "count", "array", "mask", "r0..r19"],
+  "missing_for_the_vtable_read": ["[this] (owner vtable)", "[this+0x40] (sub-object vtable)"],
+  "positive_control_available": "count 30 at L20 vs 20 at L19 in the same log",
+  "limits": [
+    "No live session was run in this iteration; that is the named next step.",
+    "The vtable address, slot targets and the 30 -> 20 drop remain open."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2883}
+}
