@@ -1,0 +1,28 @@
+{
+  "title": "RE-C637 r1 live-run diagnosis from the launcher manifest (runs/20261221T144930.367345Z-input-f3928d60): the LOAD step never happened - the frames after the load-button click (index 3) are IDENTICAL to the row click (index 2), both distinct_colors 2018 / content_ratio 0.823893 - so the session never entered gameplay and the observer's zero PUMP hits are explained by the session state, not by the attach timing",
+  "date": "2026-12-21",
+  "iteration": "Iteration2893",
+  "cycle": "RE-C637 r1/G3",
+  "base_commit": "2888bbaf15",
+  "prior": "evidence/rl5-c637-live-retry-inconclusive-20261221.json",
+  "method": "reading the newest input run's manifest.json step records (index, distinct_colors, content_ratio) - no images opened",
+  "step_stats": [
+    {"index": 0, "action": "CLICK@760:240", "distinct_colors": 2750, "content_ratio": 1.0},
+    {"index": 1, "action": "CLICK@175:720", "distinct_colors": 2378, "content_ratio": 0.958333},
+    {"index": 2, "action": "CLICK@768:230", "distinct_colors": 2018, "content_ratio": 0.823893},
+    {"index": 3, "action": "CLICK@618:693", "distinct_colors": 2018, "content_ratio": 0.823893},
+    {"index": 4, "action": "I", "distinct_colors": 1010, "content_ratio": 0.771159},
+    {"index": 5, "action": "settle", "distinct_colors": 1531, "content_ratio": 0.775391}
+  ],
+  "diagnosis": "index 3 equals index 2 exactly => the load-button click produced no frame change; the picker never loaded the slot",
+  "fix_candidates": [
+    "verify the row highlight (green band) after the row click before clicking load",
+    "the picker may open on page I while the recipe's row centers are for page II - a page switch may be needed",
+    "the load button coordinate (618,693) may differ in this runtime"
+  ],
+  "limits": [
+    "No image was inspected - the conclusion rests on identical frame statistics.",
+    "v0/v40 not captured; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2893}
+}
