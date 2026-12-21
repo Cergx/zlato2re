@@ -1,0 +1,19 @@
+{
+  "title": "C620 r2 hunt is negative as well: the raw .itm template record and native property words at every byte/short/dword alignment, and every bounded two-feature formula, fail to bracket req(6) in [5,10], req(76)=19, req(297)=20",
+  "date": "2026-12-21",
+  "iteration": "Iteration2810",
+  "cycle": "RE-C620 r2",
+  "base_commit": "391660b28e",
+  "prior": "evidence/rl5-c620-hunt-negative-20261221.json",
+  "reproduction": [
+    "python runs/re-2810/hunt3.py"
+  ],
+  "behavior": {
+    "fact": "Raw template bytes: the whole items.pak .itm record (155-byte common length) and the extracted native property words (76-byte common length) of refs 6/76/297/265/381 scanned at byte, short and dword alignment produced zero positions bracketing req(6) in [5,10], req(76)=19, req(297)=20. Two-feature formulas: all feature pairs over eleven exposed features with forms f1+f2+b, f1-f2+b, f2-f1+b, |f1-f2|+b and (f1+f2+b)//k for k in 2/3/5/10, b in [-10, 10], produced zero survivors - no candidate predicts a fourth record and no load can separate anything.",
+    "confidence": "High that the hunt is negative in exactly this scope (raw record and property bytes at all alignments up to the common length; two-feature linear forms). It does not cover semantics outside that scope."
+  },
+  "limits": "Offline only. Per the r2 plan a negative completed hunt requests an early review to close the leg as a boundary.",
+  "state_integrity": {
+    "recorded_at_iteration": 2810
+  }
+}
