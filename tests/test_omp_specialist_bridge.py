@@ -26,18 +26,15 @@ class TestAutonomousProfile(unittest.TestCase):
             **{k: {"value": False} for k in omp_loop.DISABLED},
         }
 
-    def test_check_does_not_launch_a_session(self):
-        routes = omp_loop.verify_profile(self.settings())
-        with mock.patch.object(omp_loop, "checked_routes", return_value=routes) as check, \
-                mock.patch.object(sys, "argv", ["omp_loop.py", "--check"]), \
-                mock.patch.object(omp_loop.subprocess, "Popen") as call, \
-                mock.patch("builtins.print"):
-            self.assertEqual(omp_loop.main(), 0)
-            check.assert_called_once_with(["--config", omp_loop.PROFILE])
-            call.assert_not_called()
+    def test_check_reads_project_defaults_without_a_model(self):
+        result = mock.Mock(stdout=json.dumps(self.settings()))
+        with mock.patch.object(omp_loop.subprocess, "run", return_value=result) as check:
+            self.assertEqual(omp_loop.checked_routes([]), self.settings()["modelRoles"]["value"])
+            self.assertEqual(check.call_args.args[0], ["omp", "config", "list", "--json"])
+            self.assertEqual(check.call_args.kwargs["cwd"], omp_loop.ROOT)
 
     def test_profile_inherits_operator_roles_including_changes(self):
-        overlay = (Path(ROOT) / omp_loop.PROFILE).read_text(encoding="utf-8")
+        overlay = (Path(ROOT) / ".omp/config.yml").read_text(encoding="utf-8")
         self.assertNotIn("modelRoles:", overlay)
         self.assertNotIn("advisor:", overlay)
         self.assertNotIn("autolearn:", overlay)
@@ -56,46 +53,16 @@ class TestAutonomousProfile(unittest.TestCase):
                 settings[key]["value"] = 1
                 omp_loop.verify_profile(settings)
 
-    def test_launcher_opens_interactive_omp_without_starting_loop(self):
-        routes = omp_loop.verify_profile(self.settings())
-        with tempfile.TemporaryDirectory() as tmp, \
-                mock.patch.object(omp_loop, "ROOT", Path(tmp)), \
-                mock.patch.object(omp_loop, "checked_routes", return_value=routes), \
-                mock.patch.object(sys, "argv", ["omp_loop.py"]), \
-                mock.patch.object(omp_loop.subprocess, "Popen") as call:
-            control = Path(tmp) / omp_loop.CONTROL
-            child = call.return_value
-            child.pid = 654
-            def wait():
-                command = call.call_args.args[0]
-                sid = command[command.index("--session-id")+1]
-                self.assertEqual(call.call_args.kwargs["env"][omp_loop.SESSION_ENV], sid)
-                self.assertEqual(omp_loop.read_record(control / "primary.json"),
-                                 {"session_id": sid, "pid": 654})
-                for override in ("--no-tools", "--tools", "--offline", "--no-extensions"):
-                    self.assertNotIn(override, command)
-                instructions = command[command.index("--append-system-prompt")+1]
-                self.assertNotIn("No external searches", instructions)
-                self.assertIn("current task", instructions)
-                self.assertNotIn("--model", command)
-                with self.assertRaisesRegex(RuntimeError, "reservation"):
-                    omp_loop.main()
-                return 0
-            child.wait.side_effect = wait
-            self.assertEqual(omp_loop.main(), 0)
-            self.assertFalse((control / "primary.json").exists())
-            (control / "owner.json").write_text('{"status":"active"}')
-            with self.assertRaises(RuntimeError):
-                omp_loop.main()
-            call.assert_called_once()
+    def test_missing_reservation_blocks_cli_start(self):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError, "reservation"):
+            omp_loop.primary_turn(Path(tmp))
 
     def test_primary_identity_and_stop(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(
-                os.environ, {omp_loop.SESSION_ENV: "current"}):
+        with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             control = root / omp_loop.CONTROL
             control.mkdir(parents=True)
-            binding = dict(pid=42, session_id="current")
+            binding = dict(pid=42, session_id="current", session_file=str(root / "omp.jsonl"))
             (control / "primary.json").write_text(json.dumps(binding))
             owner = dict(binding, status="active", environment="OMP")
             for change in (dict(pid=43), dict(session_id="previous"), dict(status="released")):
@@ -103,7 +70,7 @@ class TestAutonomousProfile(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     omp_loop.primary_turn(root)
             (control / "owner.json").write_text(json.dumps(owner))
-            self.assertEqual(omp_loop.primary_turn(root).name, "current")
+            self.assertEqual(omp_loop.primary_turn(root).session_id, "current")
             (control / "STOP").touch()
             with self.assertRaises(RuntimeError):
                 omp_loop.primary_turn(root)
@@ -145,10 +112,9 @@ class TestAutonomousProfile(unittest.TestCase):
                 self.assertEqual("discriminating native measurement" in
                                  (root / command[-1][1:]).read_text(encoding="utf-8"),
                                  name == "re-strategist")
-                self.assertEqual(command.count("--config"), 2)
+                self.assertEqual(command.count("--config"), 1)
                 start = command.index("--config")
-                self.assertEqual(command[start:start+4], check.call_args.args[0])
-                self.assertEqual(command[start+3], omp_loop.PROFILE)
+                self.assertEqual(command[start:start+2], check.call_args.args[0])
                 receipt, = (root / "runs/opencode-migration").glob("*.json")
                 record = json.loads(receipt.read_text(encoding="utf-8"))
                 self.assertTrue(record["execution_verified"])

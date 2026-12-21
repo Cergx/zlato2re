@@ -1,26 +1,12 @@
-"""Check the autonomous profile or open OMP. The operator starts /loop."""
-import argparse
+"""Verify native OMP settings and check session-bound RE starts."""
 import json
-import os
 from pathlib import Path
 import subprocess
-import sys
-import uuid
+from typing import NamedTuple
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = "tools/omp_loop.yml"
 CONTROL = Path("runs/opencode-control")
-SESSION_ENV = "ZLATO2RE_OMP_PRIMARY"
-INSTRUCTIONS = (
-    "Follow docs/OMP_AUTONOMOUS.md. One /loop prompt = one milestone. "
-    "Verify the current owner against runs/opencode-control/primary.json. "
-    "After one finish or one recovery/review/reporting handoff, end this response "
-    "with a short result and next step. Never begin again in this response. "
-    "The native loop supplies the next prompt. Use AGENTS.md and the current STATE "
-    "for disposable game access. Scope any web research to the current task. "
-    "Never carry expired session restrictions into new plans."
-)
 COMPACTION = {"compaction.enabled": True, "compaction.midTurnEnabled": True,
               "compaction.thresholdTokens": 160000, "compaction.keepRecentTokens": 20000,
               "compaction.methodOrder": ["soft"]}
@@ -59,32 +45,39 @@ def read_record(path):
     return record
 
 
+class Primary(NamedTuple):
+    session_id: str
+    transcript: Path
+    markers: Path
+
+
 def primary_turn(root):
-    """Bind the workflow CLI to a launched primary and its native transcript."""
+    """Fail closed if the project extension or ownership check is missing."""
     control = root / CONTROL
-    binding = control / "primary.json"
-    sid = os.environ.get(SESSION_ENV)
     if (control / "STOP").exists():
         raise RuntimeError("STOP present")
-    if not sid and not binding.exists():
-        return None  # ordinary workflow maintenance outside the launcher
+    binding = control / "primary.json"
+    if not binding.exists():
+        raise RuntimeError("Missing OMP reservation. Check project extensions and /loop prompt.")
     primary = read_record(binding)
     owner = read_record(control / "owner.json")
-    if (not sid or sid != primary.get("session_id") or sid != owner.get("session_id")
-            or owner.get("environment") != "OMP" or owner.get("status") != "active"
-            or not primary.get("pid") or owner.get("pid") != primary["pid"]):
+    sid = primary.get("session_id")
+    if (not isinstance(sid, str) or not sid.replace("-", "").isalnum()
+            or sid != owner.get("session_id") or owner.get("environment") != "OMP"
+            or owner.get("status") != "active" or not primary.get("pid")
+            or owner.get("pid") != primary["pid"]):
         raise RuntimeError("Primary session or PID mismatch. Reconcile ownership first.")
-    return control / "primary-sessions" / sid
+    transcript = Path(primary["session_file"])
+    if not transcript.is_absolute() or transcript.suffix != ".jsonl":
+        raise RuntimeError("Expected an absolute native OMP transcript path")
+    return Primary(sid, transcript, control / "primary-sessions" / sid)
 
 
-def reserve_begin(directory, iteration):
+def reserve_begin(primary, iteration):
     """Only a completed native assistant response permits another start."""
-    files = list(directory.glob("*.jsonl"))
-    if len(files) != 1:
-        raise RuntimeError("Expected one native primary transcript")
     boundary = "initial"
     session = None
-    with files[0].open(encoding="utf-8-sig") as source:
+    with primary.transcript.open(encoding="utf-8-sig") as source:
         for line in source:
             event = json.loads(line)
             if event.get("type") == "session":
@@ -93,68 +86,11 @@ def reserve_begin(directory, iteration):
                 msg = event["message"]
                 if msg.get("role") == "assistant" and msg.get("stopReason") == "stop":
                     boundary = event["id"]
-    if session != directory.name or not boundary.isalnum():
+    if session != primary.session_id or not boundary.isalnum():
         raise RuntimeError("Invalid native session or turn boundary")
+    primary.markers.mkdir(parents=True, exist_ok=True)
     try:
-        with (directory / f"begin-{boundary}").open("x", encoding="ascii") as ticket:
+        with (primary.markers / f"begin-{boundary}").open("x", encoding="ascii") as ticket:
             ticket.write(str(iteration))
     except FileExistsError:
         raise RuntimeError("One start per response. Return a short handoff now.") from None
-
-
-def blocker(control):
-    if (control / "STOP").exists():
-        return "STOP present"
-    if (control / "primary.json").exists():
-        return "Existing primary.json reservation"
-    if (control / "owner.json").exists():
-        owner = read_record(control / "owner.json")
-        if owner.get("status") != "released":
-            return f"Unreleased owner PID {owner.get('pid')}, session {owner.get('session_id')}"
-    return None
-
-
-def launch(config):
-    control = ROOT / CONTROL
-    control.mkdir(parents=True, exist_ok=True)
-    reason = blocker(control)
-    if reason:
-        raise RuntimeError(f"{reason}. Follow docs/OMP_AUTONOMOUS.md before launch.")
-    sid = str(uuid.uuid4())
-    directory = control / "primary-sessions" / sid
-    binding = control / "primary.json"
-    command = ["omp", *config,
-               "--session-id", sid, "--session-dir", str(directory),
-               "--append-system-prompt", INSTRUCTIONS]
-    handle = binding.open("x", encoding="utf-8")
-    process = None
-    try:
-        with handle:
-            directory.mkdir(parents=True)
-            process = subprocess.Popen(command, cwd=ROOT, env={**os.environ, SESSION_ENV: sid})
-            json.dump({"session_id": sid, "pid": process.pid}, handle)
-        return process.wait()
-    finally:
-        if process is None or (process.poll() is not None and read_record(binding).get("session_id") == sid):
-            binding.unlink()
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="No model request")
-    args = parser.parse_args()
-    config = ["--config", PROFILE]
-    routes = checked_routes(config)
-    if args.check:
-        print(json.dumps(routes, indent=2))
-        if reason := blocker(ROOT / CONTROL):
-            print(f"Profile verified. Launch blocked: {reason}", file=sys.stderr)
-        return 0
-    return launch(config)
-
-
-if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except (RuntimeError, OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(str(exc)) from exc

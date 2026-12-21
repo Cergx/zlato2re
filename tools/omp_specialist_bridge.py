@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.host_paths import ROOT, assert_writable_target
-from tools.omp_loop import PROFILE, checked_routes
+from tools.omp_loop import checked_routes
 
 AGENTS = {
     "re-strategist": ("@slow", "read,grep,glob,find,edit,write,bash,eval"),
@@ -221,7 +221,7 @@ def main() -> int:
     overlay.write_text(
         "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
         "prewalk:\n  enabled: false\n  auto: 'off'\n", encoding="utf-8")
-    config = ["--config", overlay.relative_to(ROOT).as_posix(), "--config", PROFILE]
+    config = ["--config", overlay.relative_to(ROOT).as_posix()]
     role_route_snapshot = configured_role_route(checked_routes(config), role)
     lock = run_dir / f"{args.agent}.lock"
     assert_writable_target(lock, label="bridge lock")

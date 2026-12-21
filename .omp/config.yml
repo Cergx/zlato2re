@@ -1,4 +1,4 @@
-# Local OMP overlay for autonomous work. Do not write to user settings.
+# Project defaults for OMP, including sessions started through Orca.
 # Model and role choices belong to the operator's OMP settings.
 contextPromotion:
   enabled: false

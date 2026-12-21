@@ -9,6 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.host_paths import assert_writable_target, resolve_host_path
 from tools import re_workflow as w
+from tools.omp_loop import Primary
 
 
 class TestCycleWorkflow(unittest.TestCase):
@@ -50,13 +51,14 @@ class TestCycleWorkflow(unittest.TestCase):
         w.finish(self.root, n, outcome, 'body.md')
 
     def test_only_a_native_response_boundary_unlocks_next_start(self):
-        primary = self.root / 'session'
-        primary.mkdir()
-        transcript = primary / 'session.jsonl'
+        transcript = self.root / 'native-omp-session.jsonl'
+        primary = Primary('session', transcript, self.root / 'markers')
         def append(**row):
             with transcript.open('a', encoding='utf-8') as stream:
                 stream.write(json.dumps(row) + '\n')
         append(type='session', id='session')
+        with self.assertRaisesRegex(RuntimeError, 'Invalid native session'):
+            w.begin(self.root, 947, primary=primary._replace(session_id='wrong'))
         w.begin(self.root, 947, primary=primary)
         self.put(w.STATE, 'Iteration: 947\nCurrent NEXT: fixture only\n')
         w.finish(self.root, 947, 'completed', 'body.md')
