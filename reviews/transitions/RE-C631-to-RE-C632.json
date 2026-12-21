@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C631-to-RE-C632",
+  "closed_cycle": "RE-C631",
+  "next_cycle": "RE-C632",
+  "review_path": "reviews/review-RE-C631.md",
+  "review_sha256": "5f3331690c4cf6ae16ef072fcf687be8e732f7a94924ff68f6429f1d68074ba4",
+  "next_plan_sha256": "09e3c678054e14280651d2677145e27a8ca64555bf922a151164af50394c6153",
+  "global_plan_sha256": "a6f46cc2fbb373b03cb8c385cab3f55668d296e6b5ee488a9db3c8d19ab9bfc3",
+  "user_actions_sha256": "f21781b540efb33098a07143200637e82ae3309bb2a9510c215927a65009b1d2",
+  "reports_sha256": "b1f116bee3401318042c83240414ffe951faf399dfe038784008fe4876957be6",
+  "closure_path": "reviews/archive/RE-C631/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C631/task-plan-r1.md",
+      "sha256": "0d9ef4cd5531cb3aa0b78f073d8326826543e52a9ce58e5a75d06732a41ed199"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C631/iteration-reports.md",
+      "sha256": "7481e4ecd37abd8328f191341d6c837544d787c7f7c9888d2113a5957984a043"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C631/closure.json",
+      "sha256": "fb8d40a78be5384a8f851b467f0ceeed54fa8961d0951e260308ae8ca3070000"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2861-2863 as executed and recorded within their stated scopes. Decide close_completed: RE-C631 closes COMPLETED at revision 1 (3 unique starts: 2861 partial, 2862-2863 completed; no failed, interrupted or unfinished starts; the rest of the ceiling - seven starts - is surrendered with the cycle, not transferred). The plan's own close rule fires verbatim: older-expires-with-shifted-record-fully-processed observed at a round-end tick in the fight consumer (truncation stages tick-1/tick) with post-tick records equal to the hand-computed walk. 2862 witnessed in-fight expiry removal by a passive tick_timed_durations observer over all admitted entries at seeds 1-2 (12 fights; dark_imbecility seed 1 hand-checkable [(0x450,1 s),(0x450,2 s)] -> [(0x450,1 s)]); 2863 landed test_infight_expiry_removal_stage (max_rounds 3 both records, max_rounds 4 post-tick list, hand walk basis, model cross-check). No port change landed and none is implicated: no divergence shown, so the conditional defect-fix branch did not fire. G4 stays PARTIAL.",
+  "recommended_state_alignment": "- Iteration: 2863 (unchanged header; it already equals the new review baseline 2863 that verify-transition requires).\n- Current NEXT: RE-C631 closed COMPLETED at three starts (2861 partial, 2862-2863 completed); RE-C632 r1/G4 active (baseline 2863, review baseline 2863, N=3, first possible start 2864; review due after 2866 or earlier on acceptance/boundary): product-level clock-gated rows - producer census first over the sets feeding real consumers (admitted hero_spell cast appends through resolve_entry_cast/status_append with the exact step_attack inputs, worn/backpack rows over the admitted saves, Training demo-cast records traced to cast producers) for gate bits 0x02/0x04/0x08 (day-only phase 1.0 / night-only phase 0.0 / hour window in packed field3, FUN_1400dec0) with the model pin test_clock_gated_status_rows as positive control and ungated 0x450 rows as negative control, plus the consumer clock-forwarding bind (saved-view and Training totals forward saved_effect_clock; the loaded sheet passes empty status records), rivals pre-registered (a) produced gated row reaches a clock-forwarding consumer, (b) no producer with a real consumer appends a gated row, (c) gated rows produced but no carrying consumer forwards the clock; then counted-inside/zeroed-outside at named clock stages (inside, outside, boundary minutes for an hour window) equal to the hand-computed gate, hand walk basis and model cross-check only; defect fix only on shown divergence at the consumer surface. Offline PORT_ONLY, no game session planned or allowed by this plan; direct seeding is not acceptance, no invented entries or formula fits. The tick tail parks after C631: 0x20 branch PARKED per C630, Training cross-record stage unobservable per C629; trigger_11 edge PARKED per C628; capacity branch PARKED per C627; level-4 worn-effect divergence stays the C619/C623 boundary. G4 remains PARTIAL (connected progression and ending stay open); G2, G3 remain PARTIAL. Per-cast provenance in C631 was not individually computed and the other 11 removing entries are observer-witnessed only (limits, not blockers). Compact/remove the superseded RE-C631 NEXT detail when aligning; keep the C631 facts above in the iteration history.\n- No other STATE facts change on this review.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C631-to-RE-C632.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C631-to-RE-C632.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C631.md",
+    "reviews/archive/RE-C631/closure.json",
+    "reviews/archive/RE-C631/task-plan-r1.md",
+    "reviews/archive/RE-C631/iteration-reports.md",
+    "reviews/transitions/RE-C631-to-RE-C632.json",
+    "evidence/rl5-c631-whole-list-tick-observed-20261221.json",
+    "evidence/rl5-c631-infight-expiry-removal-20261221.json"
+  ],
+  "required_report_content": "RE-C631, старты 2861–2863, закрыт успешно (COMPLETED). Цель: в настоящем бое порта показать, как запись эффекта истекает в конце хода, а следующая запись при этом обрабатывается в том же ходу. Итог: наблюдатель в бою показал, что боевой обработчик конца хода действительно обрабатывает весь список записей; затем по всем допущенным заклинаниям нашлось 12 боёв с таким истечением, а один бой закреплён отдельным тестом на двух соседних стадиях — там старшая запись истекает и снимается, а младшая сразу обрабатывается дальше, ровно по ручному расчёту. Порт не менялся: расхождений не оказалось, тест и есть закрепление. Главная оговорка: происхождение каждой записи по отдельности не раскладывалось, а остальные 11 боёв подтверждены только наблюдателем, без отдельного теста на стадиях. Новых игровых возможностей не добавлено. Преемник RE-C632/G4 проверит записи эффектов, зависящие от игрового времени суток и часа. Подробности: reviews/review-RE-C631.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C632: (1) the 0x20 re-apply branch parks at product level per C630 (no admitted hero_spell producer can mint a 0x20 record; reopening only on a genuinely new producer with a real consumer); (2) the Training-consumer cross-record tick stage stays unobservable per C629 (per-record ticking by stated convention); (3) product-level clock-gated rows are model-only until RE-C632 scopes them; (4) trigger_11 pedestrian edge PARKED per C628; (5) capacity x1.1 branch PARKED per C627; (6) level-4 worn-effect divergence stays the C619/C623 boundary; (7) per-cast provenance in C631 not individually computed, other 11 removing entries observer-witnessed only. G4 remains PARTIAL (connected progression and ending stay open).",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2863, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C631 r1, AUTONOMOUS_RE_REPORTS.md (2861-2863), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json, reviews/review-RE-C629.md and review-RE-C630-r2.md, and both C631 evidence records; ran python tools/re_workflow.py status (RE-C631 r1, review pending at the N=3 budget after 2861-2863, no reporting pending). Independently checked the decisive claims against source: effect_rows.tick_timed_durations (0x10 removal, index-0 wrap resumes at the shifted record, shifted record processed fully) and tests/test_combat_sim.py::test_infight_expiry_removal_stage lines 395-414 (real simulate_battle max_rounds 3/4 stages, exact before/after lists, hand walk basis with model cross-check). For the successor, statically bound the gate (_row_gate FUN_1400dec0 bits 0x02/0x04/0x08, test_clock_gated_status_rows pin) and the clock-forwarding consumers (saved_effect_clock into effect_totals/combined_totals/active_totals in input_play and skirmish_ui; loaded sheet empty status records). Archives verified byte-identical to the pre-reset plan/reports by sha256 before REPORTS reset. No tests, game, debugger or builds run by the reviewer; the parent runs checks after the owners finish."
+}

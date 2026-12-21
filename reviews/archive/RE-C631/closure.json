@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C631",
+  "closed_cycle": "RE-C631",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G4",
+  "baseline_iteration": 2860,
+  "review_baseline": 2860,
+  "reviewed_range": [2861, 2863],
+  "iteration_range": [2861, 2863],
+  "revision_ranges": {
+    "1": [2861, 2863]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2862, 2863],
+  "research_only_iterations": [],
+  "partial_iterations": [2861],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C631 closes COMPLETED at revision 1 with three starts (2861 partial, 2862-2863 completed; seven ceiling starts surrendered with the cycle, not transferred). The plan's own close rule fires verbatim: COMPLETED if older-expires-with-shifted-record-fully-processed is observed at a round-end tick in the fight consumer (truncation stages tick-1/tick) with post-tick records equal to the hand-computed walk, product change only if a shown divergence required it. 2862 witnessed in-fight expiry removal by a passive tick_timed_durations observer over all admitted entries at seeds 1-2 (12 fights remove a timed record at a round-end whole-list tick; dark_imbecility seed 1 hand-checkable: [(73,5,0x450,1 s),(73,5,0x450,2 s)] at elapsed 1 -> [(73,5,0x450,1 s)]); 2863 landed the named-stage product assertion (tests/test_combat_sim.py::test_infight_expiry_removal_stage: max_rounds=3 both records live, max_rounds=4 post-tick list, hand walk basis, model cross-check only). No port change landed and none is implicated: no divergence from the hand walk was shown, so the conditional defect-fix branch did not fire and the acceptance is the pin. G4 stays PARTIAL (connected progression and ending stay open; the C607 Training-consumer stage stays unobservable per C629).",
+  "accepted": [
+    "2861 (partial, offline): in-fight observer on tick_timed_durations proves the combat consumer forms the whole-list tick in the gods_ice_blood fight (5 calls, elapsed 1 per round, every record decremented) - the structural observability the per-record demo path lacked per C629. No record expired before the round-6 defeat, so the removal+shift stage remained open. No port change. evidence/rl5-c631-whole-list-tick-observed-20261221.json.",
+    "2862 (completed, offline): the same passive observer over ALL admitted entries at seeds 1-2 finds 12 hero_spell fights that remove a timed record at a round-end whole-list tick. dark_imbecility (seed 1, 7 rounds, victory) is hand-checkable: [(73,5,0x450,1 s),(73,5,0x450,2 s)] at elapsed 1 -> [(73,5,0x450,1 s)] - index 0 expires and is removed, the shifted record is processed fully to 1 s (the model's pinned wrapped-path case). The gods_ice_blood non-removal is explained by its 3 s records and the round-6 end. No port change. evidence/rl5-c631-infight-expiry-removal-20261221.json.",
+    "2863 (completed, offline): named-stage product assertion landed - tests/test_combat_sim.py::test_infight_expiry_removal_stage isolates the dark_imbecility round-4 end tick by max_rounds truncation (round 3: [(73,5,0x450,256,-1),(73,5,0x450,512,-1)]; round 4: [(73,5,0x450,256,-1)]) and asserts the hand walk (index 0 expires+removed, shifted record processed fully to 1 s on the wrapped path), cross-checked via tick_timed_durations over the same list. Test OK (0.027 s). No port change."
+  ],
+  "remaining": [
+    "Per-cast provenance of the appended records was not individually computed (2862 limit stands); the named-stage assertion binds the before/after lists from the real fight consumer and the hand walk over that same list, so provenance is not load-bearing for the verdict, but the other 11 removing entries are witnessed only through the observer sweep, not at named truncation stages.",
+    "The 0x20 re-apply branch stays model-pinned and PARKED at product level per C630 (no admitted hero_spell producer can mint a 0x20 record; reopening only on a genuinely new producer with a real consumer). The C607 Training-consumer cross-record stage stays unobservable per C629. Product-level clock-gated rows stay model-only (2766) and are successor RE-C632/G4.",
+    "Carried parked boundaries unchanged: trigger_11/tg_exit_L1_2 pedestrian edge PARKED per C628 (exit-select remains the verified port route; reopening only on a bound actor-position reader proven for another consumer); capacity x1.1 branch PARKED per C627 (no third successor absent genuinely new positive evidence); level-4 worn-effect divergence stays the C619/C623 boundary; RL_24/P55/Diary (C8) and the C593 retaliation route stay parked. G4 remains PARTIAL (connected progression and ending stay open); G2 and G3 remain PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C631.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C631.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C631 only. Supported: the combat consumer's round-end whole-list tick is observed in-fight (2861, structural observability); 12 admitted hero_spell fights remove a timed record at a round-end tick (2862, passive observer sweep, seeds 1-2); the dark_imbecility round-4 expiry is pinned at named truncation stages in a product test against the hand walk (2863). Limits: no port change (no divergence shown); per-cast provenance not individually computed; the other 11 removing entries are observer-witnessed only, not named-stage pinned; the 0x20 branch stays parked per C630. G4 remains PARTIAL; successor RE-C632/G4 scopes product-level clock-gated rows.",
+  "next_cycle": "RE-C632"
+}

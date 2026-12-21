@@ -1,3 +1,51 @@
+# 2026-12-21 - RE-C631 closed completed at three starts; the combat round-end whole-list tick witnesses the reachable branch in real fights (12 observer removals over all admitted entries seeds 1-2; dark_imbecility round-4 expiry pinned at named truncation stages against the hand walk), no port change, tick tail parks, RE-C632/G4 takes product-level clock-gated rows
+
+G4, baseline 2860. [Review](../reviews/review-RE-C631.md) ·
+[Closure](../reviews/archive/RE-C631/closure.json) · [r1 final
+plan](../reviews/archive/RE-C631/task-plan-r1.md) · [reports](../reviews/archive/RE-C631/iteration-reports.md).
+Three starts (2861 partial, 2862-2863 completed); no
+failed, interrupted or unfinished iteration; the rest of
+the ceiling (seven starts) is surrendered with the cycle,
+not transferred.
+
+Whole-list structure (2861, partial): an in-fight observer
+proves the combat consumer forms the whole-list tick in the
+gods_ice_blood fight (5 calls, elapsed 1 per round, every
+record decremented); no record expires before the round-6
+defeat. Removal witnessed (2862, completed): the same
+passive observer over all admitted entries at seeds 1-2
+finds 12 fights removing a timed record at a round-end tick;
+dark_imbecility seed 1 is hand-checkable ([(73,5,0x450,1 s),
+(73,5,0x450,2 s)] at elapsed 1 -> [(73,5,0x450,1 s)] - index
+0 expires and is removed, the shifted record processed
+fully). Named-stage pin (2863, completed):
+test_infight_expiry_removal_stage asserts max_rounds 3 vs 4
+stages against the hand walk (model cross-check only); test
+OK 0.027 s. No port change landed and none is implicated:
+no divergence was shown, so the conditional defect-fix
+branch did not fire. Per-cast provenance was not
+individually computed; the other 11 removing entries are
+observer-witnessed only. The 0x20 re-apply branch stays
+model-pinned and PARKED per C630; the Training cross-record
+stage stays unobservable per C629; the tick tail parks
+after this cycle. G4 remains PARTIAL (connected progression
+and ending stay open).
+
+Remaining for RE-C632/G4 (baseline/review baseline 2863,
+N=3): product-level clock-gated rows - producer census over
+the sets feeding real consumers (admitted hero_spell cast
+appends, worn/backpack rows over the admitted saves,
+Training demo-cast records) for gate bits 0x02/0x04/0x08
+(day-only/night-only/hour window, FUN_1400dec0, model-pinned
+2766) with the model pin as positive control, consumer
+clock-forwarding bound, then counted-inside/zeroed-outside
+at named clock stages on a census candidate or close on the
+named producer/flag/consumer boundary. Offline PORT_ONLY;
+direct seeding is not acceptance. The trigger_11 edge stays
+parked per C628; the capacity branch stays parked per C627;
+the level-4 worn-effect divergence stays the C619/C623
+boundary. G2, G3 and G4 remain PARTIAL.
+
 # 2026-12-21 - RE-C630 closed partial at three starts; the analytic census over all admitted entries proves no admitted hero_spell producer can append a 0x20 record (zero BUFF-arm 0x20 specials, 93 carry 0x10, only the BUFF arm can mint 0x20), so the 0x10+0x20 pair cannot be built and the 0x20 re-apply branch parks at product level, RE-C631/G4 takes the reachable 0x10 removal+shift witness
 
 G4, baseline 2857. [r2 review](../reviews/review-RE-C630-r2.md) ·
