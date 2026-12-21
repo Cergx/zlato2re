@@ -1,0 +1,23 @@
+{
+  "title": "RE-C630 r2 analytic census (complete over all admitted entries): NO entry can append a 0x20 status record through the hero_spell consumer - zero BUFF-arm specials carry the 0x20 flag (93 carry 0x10), and only the IDSPEC_BUFF arm can mint a 0x20 record (flags = special flags | 0x400). The 0x10+0x20 acceptance pair cannot be built from admitted producers: the boundary is proven, not sampled",
+  "date": "2026-12-21",
+  "iteration": "Iteration2860",
+  "cycle": "RE-C630 r2/G4",
+  "base_commit": "4d6f90eebc",
+  "prior": "evidence/rl5-c630-producer-sample-extended-20261221.json",
+  "sources": [
+    "replay/magic_cost.py:121 IDSPEC_BUFF and the append arm; reviews/review-RE-C630-r1.md (only the BUFF arm can mint 0x20; flags = first-ported-special flags | 0x400)",
+    "python inline: load_magic_entries over every entry, counting BUFF-arm specials by 0x20/0x10 flags"
+  ],
+  "finding": "Across all admitted entries: BUFF specials with flag 0x20 = 0; with flag 0x10 = 93. Since the BUFF arm's record flags are the special's flags OR 0x400, no admitted entry can produce a 0x20 record, so no fight can carry a 0x10+0x20 pair from these producers. Combined with the fight samples (eight entries x two seeds, only 0x450 survivors), rival (b) 'producers accumulate only non-qualifying records' is proven for the admitted producer set.",
+  "port_consequence": "No port change and no acceptance test: the plan's boundary branch applies with the census as the reason (the second record type has no admitted producer).",
+  "controls": [
+    "The census is over the full base data (every entry), not a seed sample; the 93 0x10 BUFF rows show the arm is populated and the zero is specific to 0x20.",
+    "The reviewer's static arm restriction is cited, and the fight samples independently agree (no 0x20)."
+  ],
+  "limits": [
+    "Scope: the hero_spell consumer's admitted producers; an NPC-cast or item-effect 0x20 producer outside it is not excluded (the fight samples showed none either).",
+    "The 0x450 records' non-expiry in sampled fights remains unexplained."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2860}
+}

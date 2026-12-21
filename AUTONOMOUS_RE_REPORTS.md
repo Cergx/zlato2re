@@ -13,3 +13,9 @@ Producer enumeration: the generic resolve_entry_cast sweep over all admitted ent
 <!-- re-report {"iteration": 2859, "iteration_id": "Iteration2859", "cycle_id": "RE-C630", "outcome": "partial", "body_sha256": "6ef3dec6b833e0b7c4617a34f7d6768a0953a2fb460d9a83737eedc30d591510"} -->
 Producer sample extended: 98 duration-bearing specials exist across admitted entries (so a 0x20 producer is not excluded), but eight entries x two seeds in simulate_battle produce ZERO 0x20-flagged records - only 0x450 survivors. Rival (b) stays supported by sample with the census incomplete; (a) unobserved; (c) moot. No acceptance test written. No port change. evidence/rl5-c630-producer-sample-extended-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2860, "iteration_id": "Iteration2860", "cycle_id": "RE-C630", "started_utc": "2026-12-21T13:00:46.385050+00:00"} -->
+
+<!-- re-report {"iteration": 2860, "iteration_id": "Iteration2860", "cycle_id": "RE-C630", "outcome": "completed", "body_sha256": "29b1435b43048ba2c48b8bb83389349125209363034dcc97c88c2098a9ea5692"} -->
+Analytic census over all admitted entries (r2's first step): zero BUFF-arm specials carry the 0x20 flag (93 carry 0x10), and only the BUFF arm can mint a 0x20 record (flags = special flags | 0x400). No admitted entry can therefore append a 0x20 record, so the 0x10+0x20 acceptance pair cannot be built from admitted producers - rival (b) is proven for that producer set, not merely sampled. The fight samples agree (only 0x450 survivors). Scope limit: NPC-cast or item-effect producers outside the hero_spell consumer are not excluded. No port change, no acceptance test. evidence/rl5-c630-buff-census-zero-0x20-20261221.json.
+<!-- /re-report -->
