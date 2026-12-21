@@ -87,6 +87,8 @@
 - evidence/rl5-c619-gate-binding-offline-20261221.json.
 <!-- /re-report -->
 
+<!-- re-start {"iteration": 2803, "iteration_id": "Iteration2803", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:11:19.716579+00:00"} -->
+
 <!-- re-report {"iteration": 2803, "iteration_id": "Iteration2803", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "5018cf432c5e006407d9e3875ef9f2d587918cb50c185ca2ba1ddabce94ef509"} -->
 ## Iteration2803 (RE-C619 r2/G3): the L1 separating native load
 
