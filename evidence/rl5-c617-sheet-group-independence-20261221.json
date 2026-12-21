@@ -1,0 +1,21 @@
+{
+  "title": "The native sheet is independent of worn-group membership: the retained dword-8 resave (297 already in the backpack in the file) shows the same sheet numbers and a frame differing only in 7 corner pixels - the sheet fingerprint cannot discriminate load-time vs save-pack relocation, so trigger time closes as a named boundary",
+  "date": "2026-12-21",
+  "iteration": "Iteration2796",
+  "cycle": "RE-C617 r1/G3",
+  "base_commit": "4227db6863",
+  "prior": "evidence/rl5-c616-918-event-bound-20261221.json",
+  "reproduction": [
+    "pre-registration: runs/re-2796/preregistration.json",
+    "control frame: runs/re-2796-control-sheetA.png (e5a2e90e); original dword-8 frame runs/re-2783/clean-d8-sheetA.png (3c13d23a)"
+  ],
+  "behavior": {
+    "fact": "Native load of runs/re-2783/resave-dword8.sav (the game's own menu-save of the dword-8 crafted load; sha 68a0f74f, RAW groups 297 backpack / 381 worn, 9/125) placed as slot10 and confirmed by its preview, then the sheet captured immediately after load with no save. Sheet: intelligence 11, dexterity 20, constitution 12, AC 12, LIFE 67/67, AP 34/36, resists 22/19/17, weight 48.2/46.2. The frame differs from the original dword-8 frame (297 worn at sheet time) only in 7 pixels at the bottom-right corner (x>=960, y>=760); every sheet value is identical. So the worn-effect aggregation does not read the current worn group - 297's int+2 row is applied although 297 is in the backpack in the loaded file. The plan's decision rule anticipated this alternative: the fingerprint cannot discriminate load-time from save-pack relocation, and the stop rule closes trigger time as a named boundary in RE-C617. No port change; the port keeps its load-time relocation, which matches both measured end readouts.",
+    "confidence": "High for the frame-level non-discrimination (same pixels for two different group states of the same world). The effect list's source (all owned records, a pre-relocation snapshot, or another container) is not identified, so the sheet cannot be used as evidence about groups at all."
+  },
+  "limits": "One control load; the timing question stays unobserved. Consequence recorded for the successor, not fixed here per the stop rule: the port's sheet on group-relocated records under-reports effects (with the dword-8 resave the port would show intelligence 9 while native shows 11). PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2796
+  },
+  "port_only": true
+}
