@@ -1,0 +1,23 @@
+{
+  "title": "RE-C635 r2 owner-class enumeration, step 1 (structural): in FUN_14007e20 the dispatches are vtable+4(param_1) returning a record pointer, vtable+0xc(), and vtable+0x10(this + 0x40) - so the container triple [0x11]/[0x12]/[0x13] = this+0x44/+0x48/+0x4c is the body of a SUB-OBJECT at this+0x40 with its own vtable at this+0x40; the appender is a method of that sub-object's class, reached through vtable+0x10",
+  "date": "2026-12-21",
+  "iteration": "Iteration2880",
+  "cycle": "RE-C635 r2/G3",
+  "base_commit": "56680e899f",
+  "prior": "reviews/review-RE-C635-r1.md",
+  "method": "reading the retained decompile runs/re-2878-ghidra-7e20.log (FUN_14007e20 body [[14007e20, 14007faf]])",
+  "findings": {
+    "dispatches": [
+      "puVar1 = (**(code **)(*(int *)this + 4))(param_1)  -> record lookup returning a pointer",
+      "(**(code **)(*(int *)this + 0xc))()",
+      "(**(code **)(*(int *)this + 0x10))((int)this + 0x40)"
+    ],
+    "container_layout": "sub-object at this+0x40: vtable [this+0x40], base [this+0x44], count [this+0x48], byte table [this+0x4c]",
+    "named_step2_candidates": ["the +0x40 sub-object's vtable slot 0x10 target", "the same vtable's other slots (0x8, 0xc, 0x10, 0x14 ...) as append candidates"]
+  },
+  "limits": [
+    "The sub-object's vtable ADDRESS is not yet known, so no target function is named yet - step 2 needs it.",
+    "The 30 -> 20 record-count drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2880}
+}

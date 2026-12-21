@@ -19,3 +19,9 @@ Container-owner leg (bounded): the 42 callers of FUN_14007fb0 are one dense fami
 <!-- re-report {"iteration": 2879, "iteration_id": "Iteration2879", "cycle_id": "RE-C635", "outcome": "partial", "body_sha256": "f667588655138d16352ad7d790723ba2dd48a7bbddffdaa9b8587846bc54ba32"} -->
 Container-pointer provenance: FUN_14007fb0's prologue (capstone via pe_map) is a thiscall - push ecx; stack probe 0x2c8c; mov ecx,[esp+0x2c8c] restores this. The decompiler's in_stack_00002c78 sits at frame offset 0x2c78, below the saved slot at 0x2c8c, so it is a frame LOCAL derived from this, not an extra stack argument: the container belongs to the caller-class object. Limits: appender still unnamed; the 30->20 drop unexplained. No port change. evidence/rl5-c635-container-provenance-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2880, "iteration_id": "Iteration2880", "cycle_id": "RE-C635", "started_utc": "2026-12-21T14:17:31.040671+00:00"} -->
+
+<!-- re-report {"iteration": 2880, "iteration_id": "Iteration2880", "cycle_id": "RE-C635", "outcome": "partial", "body_sha256": "63ba110e1551b7deace22c3487b6ad1c39d69267577fab50a312067fe5825ccc"} -->
+Owner-class enumeration step 1 (structural, from the retained FUN_14007e20 decompile): the dispatches are vtable+4(param_1) returning a record pointer, vtable+0xc(), and vtable+0x10(this + 0x40). So the container triple [0x11]/[0x12]/[0x13] = this+0x44/+0x48/+0x4c is the body of a SUB-OBJECT at this+0x40 with its own vtable: [this+0x40] vtable, +0x44 base, +0x48 count, +0x4c byte table. The appender is a method of that sub-object's class, reached through vtable+0x10. Named step-2 candidates: the +0x40 vtable's slot 0x10 target and its other slots as append candidates. Limits: the vtable ADDRESS is unknown so no target is named yet; the 30->20 drop is unexplained. No port change. evidence/rl5-c635-owner-subobject-20261221.json.
+<!-- /re-report -->
