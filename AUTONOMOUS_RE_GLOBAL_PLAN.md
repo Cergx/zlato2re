@@ -1,6 +1,6 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2869
+# Autonomous RE global plan - 2026-12-21 - Iteration 2873
 
-**RE-C633 closed PARTIAL at three starts (2867-2869; seven ceiling starts surrendered): the full accessory template census finds 9 templates with 25 gate-bit-pattern rows, but the patterns lie inside flags&63, the activation subtype encoding - only subtype-1 rows apply (natively measured) and a subtype-1 row cannot carry any gate bit, so no counted worn row can be clock-gated and template 76's rows are already dropped by the port's subtype filter (retained immunity_sum native sheet corroborates). The clock predicate's single caller inside the modifier manager (2868) stands for runtime status records; its 'fix justified' conclusion was withdrawn by 2869. No port change; product-level clock-gated worn rows park on rival (b), gate model still pinned. Successor RE-C634/G3 takes the level-4 worn-effect divergence (N=4).**
+**RE-C634 r1 executed four starts (2870-2873, all partial) and stays open as r2: the rejoin refuted the level-scaled word and the single per-record threshold (worn 6 from [5,10], worn 76 from 19, backpack 297/381 from 20), the clock rival is refuted for the sheet-effect gate (all seven retained saves share clock 1125-09-11 21:14), the L4 port divergence is shown (base equals native (8,8,20,13,9,7,11), effective applies worn rows), and the modifier manager FUN_14007fb0 is excluded as the gate site (no level argument, four calls only) - so the gate acts at record-list POPULATION (C622: count 30 at L20 vs 20 at L4/L19), appender unlocated. No port change. RE-C633 closed PARTIAL at three starts (2867-2869; seven ceiling starts surrendered): gate-bit patterns lie only inside the subtype encoding, so no counted worn row can be clock-gated (template 76 already dropped; immunity_sum corroborates). Product-level clock-gated worn rows park on rival (b), gate model still pinned.**
 [Review C633](reviews/review-RE-C633.md) · [C633 closure](reviews/archive/RE-C633/closure.json) · [C633 r1 final plan](reviews/archive/RE-C633/task-plan-r1.md) · [C633 reports](reviews/archive/RE-C633/iteration-reports.md) · [Review C632](reviews/review-RE-C632.md) · [C632 closure](reviews/archive/RE-C632/closure.json) · [C632 r1 final plan](reviews/archive/RE-C632/task-plan-r1.md) · [C632 reports](reviews/archive/RE-C632/iteration-reports.md) · [Review C631](reviews/review-RE-C631.md) · [C631 closure](reviews/archive/RE-C631/closure.json) · [C631 r1 final plan](reviews/archive/RE-C631/task-plan-r1.md) · [C631 reports](reviews/archive/RE-C631/iteration-reports.md) · [Review C630 r2](reviews/review-RE-C630-r2.md) · [C630 closure](reviews/archive/RE-C630/closure.json) · [C630 r2 final plan](reviews/archive/RE-C630/task-plan-r2.md) · [C630 reports](reviews/archive/RE-C630/iteration-reports.md) · [Review C629](reviews/review-RE-C629.md) · [C629 closure](reviews/archive/RE-C629/closure.json) · [C629 r1 final plan](reviews/archive/RE-C629/task-plan-r1.md) · [C629 r1 reports](reviews/archive/RE-C629/iteration-reports.md) · [Review C628](reviews/review-RE-C628.md) · [C628 closure](reviews/archive/RE-C628/closure.json) · [C628 r1 final plan](reviews/archive/RE-C628/task-plan-r1.md) · [C628 r1 reports](reviews/archive/RE-C628/iteration-reports.md) · [Review C627](reviews/review-RE-C627.md) · [C627 closure](reviews/archive/RE-C627/closure.json) · [C627 r1 final plan](reviews/archive/RE-C627/task-plan-r1.md) · [C627 r1 reports](reviews/archive/RE-C627/iteration-reports.md) · [Review C626](reviews/review-RE-C626.md) · [C626 closure](reviews/archive/RE-C626/closure.json) · [C626 r1 final plan](reviews/archive/RE-C626/task-plan-r1.md) · [C626 r1 reports](reviews/archive/RE-C626/iteration-reports.md) · [Review C625 r1](reviews/review-RE-C625-r1.md) · [C625 closure](reviews/archive/RE-C625/closure.json) · [C625 r1 final plan](reviews/archive/RE-C625/task-plan-r1.md) · [C625 r1 reports](reviews/archive/RE-C625/iteration-reports.md) · [Review C624 r2](reviews/review-RE-C624-r2.md) · [C624 closure](reviews/archive/RE-C624/closure.json) · [C624 r2 final plan](reviews/archive/RE-C624/task-plan-r2.md) · [C624 r2 reports](reviews/archive/RE-C624/iteration-reports.md) · [Review C624 r1](reviews/review-RE-C624-r1.md) · [Review C621 r2](reviews/review-RE-C621-r2.md) · [C621 closure](reviews/archive/RE-C621/closure.json) · [C621 r2 final plan](reviews/archive/RE-C621/task-plan-r2.md) · [C621 r2 reports](reviews/archive/RE-C621/iteration-reports-r2.md) · [Review C621 r1](reviews/review-RE-C621-r1.md) · [C620 r2 review](reviews/review-RE-C620-r2.md) · [C620 closure](reviews/archive/RE-C620/closure.json) · [C620 r2 final plan](reviews/archive/RE-C620/task-plan-r2.md) · [C620 r2 reports](reviews/archive/RE-C620/iteration-reports-r2.md) · [Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
 2799's census over 24 saves: constitution failing 11
 (5 sheet-informative), passing 14 (4), dexterity failing
@@ -32,13 +32,15 @@ and header 8 beyond 918 unmeasured).
 ## Current strategy
 
 **RE-C634/G3 - [the level-4 worn-effect divergence: the port's sheet effect rule is correct at the measured level-20 points but contradicted below level 20 - at level 4 the native sheet excludes worn effect 8 (ref 6), effect 11 (ref 76) and both failing backpack records (2801-2803), the gate's inclusion narrowed to gate-passing records at level 20 (2800) and worn rows bracketed across L1/L4/L10/L15/L18/L19/L20 (2802-2808), but no current candidate explains the low-level points; bind the worn-row application rule across the retained level points, then fix the implicated consumer site only on a shown divergence over the same produced rows](AUTONOMOUS_RE_TASK_PLAN.md).**
-Baseline/review baseline 2869, N=4 (shortened from the
-workflow default 6 for the concrete risk that this rule
-already resisted C619-C623: one retained-points rejoin
-start, one static consumer-bind start, one native
-discriminant start only if the static legs leave rivals
-undiscriminated, one conditional defect-fix/acceptance
-start), first possible start 2870.
+Baseline 2869 preserved, review baseline 2873, r2 N=3
+(shortened from the workflow default min(6, 10-4)=6 for
+the concrete remaining shape: one static appender-bind
+start on two named candidates - FUN_140017e0 and
+sheet-anchored load-time writers of +0x44/+0x48 - one
+conditional native discriminant start only if the
+static leg leaves rivals undiscriminated, one
+conditional defect-fix/acceptance start), first
+possible start 2874; starts 2870-2873 preserved.
 RE-C633 closed PARTIAL at three starts (2867-2869;
 seven ceiling starts surrendered): the full accessory
 template census (153 templates, 149 rows) finds 9
@@ -53,12 +55,14 @@ night clock where a gate reading would count 76. The
 2868 'fix justified' statement is withdrawn (2869); the
 predicate's single caller inside the modifier manager
 stands for runtime status records. No port change.
-C634 takes the C619/C623 level-4 divergence: rejoin the
-seven retained level points against worn/backpack rule
-candidates, bind the worn-row entry into the manager
-predicate statically, and only then a native discriminant
-at a named level/clock point or a conditional consumer
-fix with acceptance at named level points. The 0x20
+C634 r1 completed the rejoin, clock and divergence legs
+and excluded the manager site (2870-2873); r2 binds the
+population appender statically on the two named
+candidates, then at most one pre-registered native
+discriminant at a named point, then the conditional
+consumer fix with acceptance at named level points -
+and closes honestly at the r2 review in every outcome.
+The 0x20
 branch stays PARKED per C630 and the Training cross-record
 stage stays unobservable per C629. The trigger_11
 pedestrian edge stays PARKED per C628; the capacity

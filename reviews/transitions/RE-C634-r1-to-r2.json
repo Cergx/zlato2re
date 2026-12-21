@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C634-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C634",
+  "next_cycle": "RE-C634",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2873,
+  "preserved_iterations": [2870, 2871, 2872, 2873],
+  "review_path": "reviews/review-RE-C634-r1.md",
+  "review_sha256": "9fba8fb77f9ce220b2d706b6c66ff9a82a13ba77781353937c86ec50c3fd1ad5",
+  "disposition_path": "reviews/archive/RE-C634/revision-r1-to-r2.json",
+  "disposition_sha256": "4c34c192213a868802b3aaa9488b225844255c7094e691c15d061c3facbf7cd3",
+  "next_plan_sha256": "940065eb467d87255a8c87d1348dc2e9d01d0a4959811c7db9810c728945a666",
+  "global_plan_sha256": "e18adfab8cd70af180520dac381049d62bb0988beb274f0da8c119978c887ce4",
+  "user_actions_sha256": "f57271c24cec597023147ad19bc0677ad05e302d2ccaa3956f9c4bd845c22c48",
+  "reports_sha256": "c79aa99b2ae8b5234cd4e450d94f8a5fac26d72b00e0d67489ea64b001d7a2b6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C634/task-plan-r1.md",
+      "sha256": "ad8808d35da74f371ae617606c06ccf27d87ba5449da4de70e89960fc5e0dce3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C634/iteration-reports-before-revision.md",
+      "sha256": "f88e28dddd591da47f82af57db68a6be4ff6742f93cc811ce0dfa085236d9eb2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C634/revision-r1-to-r2.json",
+      "sha256": "4c34c192213a868802b3aaa9488b225844255c7094e691c15d061c3facbf7cd3"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2870-2873 as executed and recorded within their stated scopes; r1 outcome NOT met (no bound application rule, no consumer fix or acceptance pin), and RE-C634 does not close at this review. Decide revise_approach: RE-C634 stays open as r2 with N=3 (shortened from the workflow default min(6,10-4)=6 for the concrete remaining shape: one static appender-bind start on two named candidates, one conditional native discriminant only if rivals survive undiscriminated, one conditional defect-fix/acceptance start), review baseline 2873, cycle baseline 2869 preserved, starts 2870-2873 preserved verbatim, no reporter, no close. Early review on acceptance or proven boundary; at the r2 review the cycle closes honestly in every outcome. G4 stays PARTIAL, G3 stays PARTIAL. Evidence: level-scaled word and single per-record threshold REFUTED (2870: worn 6 from [5,10], worn 76 from 19, backpack 297/381 from 20; split survives as description); clock rival REFUTED for the sheet-effect gate (2871: all seven retained saves share clock 1125-09-11 21:14); L4 port divergence SHOWN (2872: base equals native (8,8,20,13,9,7,11), effective_stats applies worn rows (8,10,22,14,11,9,11)); manager FUN_14007fb0 EXCLUDED as gate site (2873: container [0x11]/[0x12]/[0x13], FUN_1400dec0 per record with no level argument, only four calls), leaving list POPULATION (C622: count 30 at L20 vs 20 at L4/L19) as the only standing seat, appender unlocated. This supersedes the r1 plan line closing the cycle at this review: the outcome is neither achieved nor replaced, and renaming it into a successor would reset accounting for the same missing edge; consumed starts are preserved in-cycle instead, hard max caps the cycle at 7 of 10 if r2 spends all three starts, and no further gate hunt is authorized beyond the two named candidates and one discriminant.",
+  "recommended_state_alignment": "- Iteration: 2873 (unchanged header; equals the new review baseline 2873 that verify-revision requires).\n- Current NEXT: RE-C634 r2/G3 active (baseline 2869 preserved, review baseline 2873, N=3, starts 2870-2873 preserved, first possible start 2874; review due after 2876 or earlier on acceptance/boundary; at that review the cycle closes honestly in every outcome): bind the list-population appender on two named candidates only - FUN_140017e0 (C621 container candidate) and sheet-anchored load-time writers of +0x44/+0x48 - then at most one pre-registered native discriminant (fixed-level/clock group-move or level-fixed stat variation) only if named rivals survive, then conditional fix/acceptance at the implicated hero_card.py sheet-effect site (effect_source_mods, _gated_worn_mods only if implicated; group gate untouched) asserting L4 exclusion (8,8,20,13,9,7,11) and L20 inclusion with base sheet unchanged. r1 ACCEPTED as executed but outcome NOT met per reviews/review-RE-C634-r1.md: level-scaled and single-threshold rivals REFUTED (2870), clock rival REFUTED (2871), L4 divergence SHOWN (2872), manager site EXCLUDED (2873); gate acts at population, appender unbound; no port change. G4 stays PARTIAL (connected progression/ending open; untouched by this cycle); capacity branch PARKED per C627, clock-gated template rows PARKED per C633, trigger_11 PARKED per C628.\n- Keep mode/STOP/owner/roles unchanged. Do not use activate for this receipt and do not dispatch a reporter: apply verify-revision then revise only.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C634-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C634-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. The sheet-effect gate function/appender remains unidentified - that is the r2 work, bounded to FUN_140017e0 and sheet-anchored load-time writers of +0x44/+0x48, then at most one native discriminant; if r2 binds nothing the cycle closes PARTIAL at the r2 review and the gate reopens only on a genuinely new static lead. Runtime scope derives afresh from AGENTS.md/live STATE mode at begin (static leg offline; discriminant only in runtime/disposable/work under standing authorization if named rivals survive).",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2873, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C634 r1, AUTONOMOUS_RE_REPORTS.md (2870-2873), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (review pending, reporting null), reviews/review-RE-C633.md, reviews/review-RE-C630-r1.md and the C630 r1-to-r2 receipt/disposition as format precedent, and all four C634 evidence records; ran python tools/re_workflow.py status (review_pending on the four-start interval). Independently checked the decisive claims: evidence rl5-c634-rejoin-table (thresholds and rival verdicts), rl5-c634-clock-constant (seven saves, identical clock), rl5-c634-port-vs-native-l4 (L4 tuples and the effect_source_mods word+level//4 basis), rl5-c634-manager-static (container fields, predicate call, four calls, no level argument); replay/hero_card.py sites _gated_worn_mods (word+level//4, clothing headers 12/14), effect_source_mods (same check for failing backpack records) and _group_gated_worn_mods (separate measured group gate); C621 container evidence (sheet +0x44/+0x48/+0x4c stride 0x14 and the FUN_140017e0 candidate) and C622 population captures (count 30 vs 20, L19 membership). Cross-check: 2873 dword indices [0x11]/[0x12]/[0x13] equal C621 byte offsets 0x44/0x48/0x4c. Archives copied byte-verbatim before any live edit and hash-verified (task-plan ad8808d3..., pre-revision reports f88e28dd...); REPORTS body after the header line verified byte-identical to the archive; all receipt hashes computed after final edits. No tests, game, builds or Ghidra run by the reviewer; parent runs checks after owners finish."
+}

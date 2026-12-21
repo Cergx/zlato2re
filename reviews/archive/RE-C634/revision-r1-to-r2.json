@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C634",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G3",
+  "baseline_iteration": 2869,
+  "review_baseline": 2873,
+  "review_budget": 3,
+  "next_iteration": 2874,
+  "review_by_iteration": 2877,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2876,
+  "preserved_iterations": [2870, 2871, 2872, 2873],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2870": "partial",
+    "2871": "partial",
+    "2872": "partial",
+    "2873": "partial"
+  },
+  "iteration_range": [2870, 2873],
+  "cycle_started_iteration_ids": [2870, 2871, 2872, 2873],
+  "final_interval_iteration_ids": [2870, 2871, 2872, 2873],
+  "canonical_reports": [
+    {
+      "iteration": 2870,
+      "iteration_id": "Iteration2870",
+      "cycle_id": "RE-C634",
+      "outcome": "partial",
+      "body_sha256": "acb87887c2d21ad423b065f701e55b3165c1a7a280a7c3d20471462482046f78"
+    },
+    {
+      "iteration": 2871,
+      "iteration_id": "Iteration2871",
+      "cycle_id": "RE-C634",
+      "outcome": "partial",
+      "body_sha256": "64bfd43393c2a9324822342f12e5035bba1c8670973b83e584a249cb23ba7cbd"
+    },
+    {
+      "iteration": 2872,
+      "iteration_id": "Iteration2872",
+      "cycle_id": "RE-C634",
+      "outcome": "partial",
+      "body_sha256": "528affbee89ae649346485ae90ff9b156a0c874bd6157680ba7d58b013e4e65f"
+    },
+    {
+      "iteration": 2873,
+      "iteration_id": "Iteration2873",
+      "cycle_id": "RE-C634",
+      "outcome": "partial",
+      "body_sha256": "a40b40529a7fe042b3acf68bfc8c2a06ceac8414db789e220acd0a136b22772b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C634-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2869,
+  "superseded_review_budget": 4,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C634/task-plan-r1.md",
+      "sha256": "ad8808d35da74f371ae617606c06ccf27d87ba5449da4de70e89960fc5e0dce3"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C634/iteration-reports-before-revision.md",
+      "sha256": "f88e28dddd591da47f82af57db68a6be4ff6742f93cc811ce0dfa085236d9eb2"
+    }
+  },
+  "outcome": "r1 executed four starts, all partial: the retained-points rejoin refuted the level-scaled word (word+level//4) and the single per-record word threshold (2870; worn 6 from [5,10], worn 76 from 19, backpack 297/381 from 20, worn-vs-backpack split survives as description); the clock rival was refuted for the sheet-effect gate (all seven retained saves share BT_INFO clock 1125-09-11 21:14, 2871); the L4 port divergence was shown (port base equals native (8,8,20,13,9,7,11) while effective_stats applies worn rows (8,10,22,14,11,9,11), 2872); and the modifier manager FUN_14007fb0 was excluded as the gate site (iterates its container and calls FUN_1400dec0 per record with no level argument, only four calls, requirement comparison elsewhere, 2873). No bound rule, no port change, no acceptance pin. The C622 population evidence (record count 30 at L20 vs 20 at L4/L19, gated rows missing) stands: the thresholds act at list population, appender unlocated.",
+  "budget_reason": "Same cycle, revised approach: the remaining in-plan work changes target, not outcome - bind the population/appender step on two named candidates (FUN_140017e0, the C621 generic container candidate with three MOV [EDX+0x44],EAX writes; sheet-class-anchored load-time writers of +0x44/+0x48 per the C623 window negative), then at most one pre-registered native discriminant, then the conditional fix/acceptance at the implicated hero_card.py site. r2 N=3 is shortened from the workflow default min(6, 10-4)=6 for that concrete three-leg shape; unused starts surrendered on early review. This supersedes the r1 plan line that the cycle closes at the r1 review: closing would rename the same outcome into a successor with reset accounting, while the consumed starts and the specific missing edge are preserved here. At the r2 review the cycle closes honestly in every outcome."
+}
