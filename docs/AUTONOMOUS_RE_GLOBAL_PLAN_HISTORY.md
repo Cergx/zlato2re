@@ -1,3 +1,56 @@
+# 2026-12-21 - RE-C637 closed partial at six starts; the staging orchestration was delivered and self-cleans and the launcher gained the I key, but repeated live attempts never loaded the picker slot (load click and ENTER pixel-identical no-ops, row geometry verified within 1 px, x=768 outside the text band the prime suspect), so v0/v40 were never captured and no port change landed, successor RE-C638/G3 proves the picker select/load route (in-band click) and runs the live read through it
+
+G3, baseline 2890. [Review](../reviews/review-RE-C637.md) ·
+[Closure](../reviews/archive/RE-C637/closure.json) · [r1 final
+plan](../reviews/archive/RE-C637/task-plan-r1.md) · [reports](../reviews/archive/RE-C637/iteration-reports.md).
+Six starts (2891-2896, all partial); no completed,
+failed, interrupted or unfinished iteration; the rest of
+the ceiling (four starts) is surrendered with the cycle,
+not transferred.
+
+Orchestration delivered (2891-2892): `runs/re-2891/live_capture.py`
+launches, stages the save after GAME_WINDOW_READY, attaches the
+re-2885 observer via the re-2886 driver concurrently and
+self-cleans in a finally taskkill; the launcher step dialect
+initially rejected KEY:I and bare I (2891, no capture, no game left
+running), then I was added to the VK/SCANCODE tables (0x49/0x17,
+2892). The retry delivered every step and attached to the right
+pid but produced ZERO PUMP hits with no positive control -
+INCONCLUSIVE, not a negative. Delivery refuted (2893-2895): the
+frame after the load-button click (618,693) is identical to the
+row click (2018 colors, 0.823893; step-002/003 screenshots
+byte-identical) and ENTER on the clicked row is the same no-op,
+so the session never left the picker and the row selection itself
+is in doubt; the live picker frame is the same screen family as
+the retained C622 reference (mean abs diff 6.41). Geometry
+verified (2896): bright-text row centers 143/231/319/405/493/580
+vs expected 142/230/318/406/494/582, within 1 px - the failure is
+select/load mechanics with x=768 outside the measured text band
+the prime suspect; the in-band click (175,230) was never tried.
+No vtable RVA named, no decompile-bind, no fix; the L4 divergence
+stands shown but unbound and the 30->20 drop unexplained. The r1
+close rule's PARTIAL branch fires in every element. No port
+change (launcher tool change only); G3 and G4 remain PARTIAL
+(G4 untouched).
+
+Remaining for RE-C638/G3 (baseline/review baseline 2896,
+N=6, workflow default): prove the picker select/load route and
+run the live v0/v40 read through it in the same first start -
+in-band row click (175,230) with selection verified against the
+live frame before load relies on it, in-session fallbacks (ENTER,
+double-click) as recorded branches, observer attached only after
+a verified gameplay-entry frame, same-hit count-30 control,
+RVA normalisation, WM_CLOSE, verified reset; one materially
+changed live retry if the first binds nothing; decompile-bind
+the named slots against the C621 container; fix the implicated
+hero_card site with L4/L20/L19 consumer acceptance only on a
+bound rule. If picker mechanics remain unproven after the
+bounded fallbacks and retry or no slot appends, the gate parks
+(reopening only on a writer named by other runtime evidence or
+a population writer-watch with firing positive control); no
+further static setter-form census and no preparation-only or
+one-question-per-start diagnosis cycles.
+
 # 2026-12-21 - RE-C636 closed partial at eight starts; the offline vtable candidate 0x14092ed8 was bound then refuted by arity, the launcher CLI and picker recipe were pinned, but zero live sessions ran, so no vtable RVA or slot target was bound and no port change landed, successor RE-C637/G3 delivers the staging orchestration and runs the live read through it
 
 G3, baseline 2882. [Review r2](../reviews/review-RE-C636-r2.md) ·

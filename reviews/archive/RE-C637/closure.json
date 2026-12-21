@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C637",
+  "closed_cycle": "RE-C637",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2890,
+  "review_baseline": 2890,
+  "reviewed_range": [2891, 2896],
+  "iteration_range": [2891, 2896],
+  "revision_ranges": {
+    "1": [2891, 2896]
+  },
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2891, 2892, 2893, 2894, 2895, 2896],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C637 closes PARTIAL at revision 1 with six starts (2891-2896, all partial; four ceiling starts surrendered with the cycle, not transferred). The r1 plan pre-registered that this review closes the cycle in every outcome, and its PARTIAL branch fires in every element: the staging orchestration was delivered and runs self-cleaned (2891) and the launcher gained the I key (2892), but repeated live attempts never loaded the picker slot - the load-button click (618,693) and ENTER are pixel-identical no-ops on the clicked row (2893-2895), row geometry is verified within 1 px so the failure is select/load mechanics with x=768 outside the measured text band the prime suspect (2896) - so the observer produced zero PUMP hits without a positive control (inconclusive, not a negative), v0/v40 were never captured, no slot was named, no decompile-bind ran, and no port change landed. The in-band click at (175,230) was never tried and is not refuted; it is the successor's first discriminating attempt. The gate and the 30->20 population drop remain unbound; the L4 port divergence stands shown but unbound.",
+  "accepted": [
+    "2891 (partial, live attempt): the staging orchestration runs/re-2891/live_capture.py launches via tools/_native_menu_input.py, waits for GAME_WINDOW_READY, stages the save, attaches runs/re-2886/capture.py concurrently and self-cleans in a finally taskkill, but the launcher step dialect rejected KEY:I and a bare I (KeyError); no capture made, no game left running. evidence/rl5-c637-live-attempt-step-dialect-20261221.json.",
+    "2892 (partial, live retry): I added to the launcher tables (VK 0x49, SCANCODE 0x17; py_compile passes); all steps delivered (GAME_WINDOW_READY pid 17960, six actions, held-I included) and the observer attached to the right pid, but ObservePump exited 0 with ZERO PUMP hits - INCONCLUSIVE without the count-30 positive control (timing vs wrong assumption not separated). evidence/rl5-c637-live-retry-inconclusive-20261221.json.",
+    "2893 (partial, diagnosis): the launcher manifest shows the frame after the load-button click (index 3) IDENTICAL to the row click (index 2), distinct_colors 2018 / content_ratio 0.823893 both - the picker never loaded and the zero hits are a session-state effect; conclusion rests on identical frame statistics, no image inspected. evidence/rl5-c637-live-run-diagnosis-20261221.json.",
+    "2894 (partial, pixel confirmation): step-002 and step-003 screenshots are BYTE-IDENTICAL (md5 e817ae2cbdd87dda07f84df5b77fb438) - the load-button click (618,693) changed nothing on screen, while the row click did change the picker; recorded limit: does not say whether the row was selected. evidence/rl5-c637-load-click-noop-20261221.json.",
+    "2895 (partial, ENTER attempt): ENTER on the clicked row changed nothing - frames identical (2018 colors, 0.823893) through ENTER and I - so neither the load button nor ENTER acts on the clicked row and the row selection itself is in doubt; the live picker frame is the same screen family as the retained C622 reference (mean abs diff 6.41, 78% within 12) but not identical. evidence/rl5-c637-enter-attempt-20261221.json.",
+    "2896 (partial, geometry check): bright-text profile centers 143/231/319/405/493/580 vs expected 142/230/318/406/494/582 (within 1 px) - geometry is right, the y=230 click targeted row 2, and the select/load mechanics fail with click x=768 outside the text band (x 45..330) the prime suspect; clicking inside the band (175,230) is the next materially different attempt, untried. evidence/rl5-c637-row-geometry-check-20261221.json."
+  ],
+  "remaining": [
+    "The level-4 worn-effect divergence stands unbound: port effective_stats applies worn/backpack rows at L4 that the native sheet excludes (shown in C634; native points L1/L4/L10/L15/L18/L19/L20 retained). The population appender (sub-object at sheet +0x40: vtable, +0x44 base, +0x48 count, +0x4c mask, stride 0x14) and its requirement/level comparison are unlocated; the 30->20 population drop (C622) is unexplained. The live sheet-instance vtable read was attempted in 2891/2892/2895 and never reached a loaded session: the picker select/load mechanics in the interactive runtime are unproven (load click and ENTER no-ops on the x=768 row click; geometry verified; in-band click at (175,230) untried).",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633 rival (b); the 0x20 re-apply branch stays model-pinned and PARKED per C630 (no admitted hero_spell producer can mint a 0x20 record); the Training cross-record tick stage stays unobservable per C629; the tick tail stays parked after C631; trigger_11 pedestrian edge PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time stays a named boundary (C617 stop rule); RL_24/P55/Diary (C8) and the retaliation route stay parked. G3 remains PARTIAL; G4 remains PARTIAL unchanged (this cycle never touched calculator/combat scope); G2 remains PARTIAL.",
+    "Successor RE-C638/G3 (baseline/review baseline 2896, N=6, workflow default): prove picker select/load mechanics and run the live v0/v40 read through the proven route in the same first start - in-band row click (175,230) verified against the live picker frame before the load click relies on it, in-session fallbacks (ENTER, double-click/page) only as recorded branches, observer attached only after a verified gameplay-entry frame, same-hit count-30 positive control, pointers normalised to RVAs, slot dwords 0x0-0x14; one materially changed live retry; decompile-bind the named slots against the C621 container; fix the implicated hero_card site with L4/L20/L19 consumer acceptance only on a bound rule. If picker mechanics still fail after the bounded fallbacks and retry, or no named slot appends, the fix is surrendered, review is requested early on the proven boundary, and the gate parks (reopening only on a writer named by other runtime evidence or a population writer-watch with firing positive control); no further static setter-form census and no preparation-only starts."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C637.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C637.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C637 only (2891-2896, six starts, all partial). Supported: a self-cleaning staging orchestration exists and runs; the launcher gained I (VK 0x49 / SCANCODE 0x17); repeated live attempts proved the session never left the picker - load click and ENTER are pixel-identical no-ops on the x=768 row click - while row geometry is verified within 1 px and x=768 outside the text band is the prime suspect. Limits: zero PUMP hits without a positive control = inconclusive; v0/v40 uncaptured; appender and comparison unbound; 30->20 drop unexplained; no port change (launcher tool change only). G3 and G4 remain PARTIAL; successor RE-C638/G3 proves picker select/load mechanics (in-band click) and runs the live read through the proven route.",
+  "next_cycle": "RE-C638"
+}

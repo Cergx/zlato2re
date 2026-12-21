@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C637-to-RE-C638",
+  "closed_cycle": "RE-C637",
+  "next_cycle": "RE-C638",
+  "review_path": "reviews/review-RE-C637.md",
+  "review_sha256": "5635aa512266d4761c48a40b983b783f597cd69f4110d9c80e41442bea96baa9",
+  "next_plan_sha256": "c2c40d9ca32e9c65e211c6efec731245bbc59b35e212f23199c923e3de342856",
+  "global_plan_sha256": "56fa6b7a15f97621fa0e3ca91118476f3391d1fc14e4201d6d9e4800f4dea267",
+  "user_actions_sha256": "e3d0556ef8aaeecf43a9cffce7552577182239fbf362aac7bcd804287e34fe39",
+  "reports_sha256": "75f22eefcd78adbb773919b0b48fae0ab94526489f4a2fdf84ab85867d3a7b1a",
+  "closure_path": "reviews/archive/RE-C637/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C637/task-plan-r1.md",
+      "sha256": "f88a5056858b3a854bd2503d79e7a1d39fc0273ac59842f65a90a181724c9d82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C637/iteration-reports.md",
+      "sha256": "4c252672c3fa44cff56de93fd33a96cb48c4b08790fb4fb228256fe396a9aa04",
+      "kind_note": "verbatim pre-reset active reports (2891-2896)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C637/closure.json",
+      "sha256": "f844cab7afc4d63848cbe31f4a683a8b01703c7e106c8545ad09659859c15716"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2891-2896 as executed and recorded within their stated scopes. Decide close_partial: RE-C637 closes PARTIAL at revision 1 (6 unique starts 2891-2896, all partial; no completed, failed, interrupted or unfinished starts; the remaining four ceiling starts are surrendered with the cycle, not transferred). The r1 plan pre-registered this review as the cycle close in every outcome and its PARTIAL branch fires in every element: the staging orchestration was delivered and self-cleans (2891) and the launcher gained the I key (2892), but repeated live attempts never loaded the picker slot - load-button click (618,693) and ENTER are pixel-identical no-ops on the x=768 row click (2893-2895), row geometry is verified within 1 px with x=768 outside the text band the prime suspect (2896) - so zero PUMP hits without a positive control stayed inconclusive, v0/v40 were never captured, no slot was named and no port change landed. The in-band click (175,230) was never tried and is not refuted. G3 stays PARTIAL; G4 stays PARTIAL untouched. Successor RE-C638/G3 (N=6, baseline/review baseline 2896) proves the picker select/load route (in-band click, frame-verified selection, in-session fallbacks) and runs the live read through it in the same first start, then decompile-binds and conditionally fixes on a bound rule.",
+  "recommended_state_alignment": "- Iteration: 2896 (unchanged header; it already equals the new review baseline 2896 that verify-transition requires).\n- Current NEXT: RE-C637 closed PARTIAL at six starts (2891-2896, all partial, four ceiling starts surrendered); RE-C638 r1/G3 active (baseline 2896, review baseline 2896, N=6, first possible start 2897, review due after 2902 or earlier on acceptance/boundary): (1) picker select/load proof + live vtable read in one start - reuse runs/re-2891/live_capture.py, in-band row click (175,230) inside the measured text band, selection verified against the live picker frame before load relies on it, in-session fallbacks (ENTER on verified selection, then double-click; page-switch only as recorded break point), observer runs/re-2886/capture.py + runs/re-2885/ObservePump.exe attached only after a verified gameplay-entry frame, held-I sheet, same-hit count-30 control, v0/v40 normalised to RVAs + slot dwords, WM_CLOSE, verified reset; (2) one materially changed live retry if 2897 binds no vtable, else decompile-bind; (3) decompile-bind named slots (0x10 first) vs the C621 container; (4) conditional hero_card fix + L4/L20/L19 acceptance only on a bound rule; (5) contingency/surrender. RE-C637 delivered the orchestration and launcher I key but never loaded the picker slot (load click and ENTER pixel-identical no-ops; geometry verified; x=768 prime suspect): zero live reads bound. G3 and G4 PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C637-to-RE-C638.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C637-to-RE-C638.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C637 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C637",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C637.md",
+    "reviews/archive/RE-C637/closure.json",
+    "reviews/archive/RE-C637/task-plan-r1.md",
+    "reviews/archive/RE-C637/iteration-reports.md",
+    "reviews/transitions/RE-C637-to-RE-C638.json",
+    "evidence/rl5-c637-live-attempt-step-dialect-20261221.json",
+    "evidence/rl5-c637-live-retry-inconclusive-20261221.json",
+    "evidence/rl5-c637-live-run-diagnosis-20261221.json",
+    "evidence/rl5-c637-load-click-noop-20261221.json",
+    "evidence/rl5-c637-enter-attempt-20261221.json",
+    "evidence/rl5-c637-row-geometry-check-20261221.json"
+  ],
+  "required_report_content": "C637, старты 2891–2896, закрыт частично (PARTIAL). Цель: объяснить расхождение листа героя на низком уровне — на уровне 4 игра не применяет записи, которые порт применяет, хотя на уровне 20 оба совпадают. Итог: сценарий живой загрузки написан и работает, клавиша листа добавлена в загрузчик, но несколько живых попыток так и не открыли сохранение: клик по кнопке загрузки и Enter не действовали на выбранную строку, хотя геометрия строк верна с точностью до пикселя, — главный подозреваемый клик далеко справа, вне полосы текста. Поэтому адрес таблицы вызовов из живой игры так и не прочитан, порт не менялся. Следующий цикл кликнет строку внутри полосы текста, проверит выбор по кадру и проведёт живое чтение через доказанный путь загрузки.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C638: (1) the level-4 worn-effect divergence is unbound (successor RE-C638/G3) - picker select/load mechanics unproven in the interactive runtime (load click and ENTER no-ops on the x=768 row click; geometry verified; in-band click (175,230) untried), live vtable read never bound, appender and comparison unlocated, 30->20 population drop unexplained; reopening beyond C638 only on a writer named by other runtime evidence or a population writer-watch (C622-observer extension) with firing positive control; (2) product-level clock-gated worn rows parked per C633 rival (b); (3) the 0x20 re-apply branch parks per C630; (4) the Training cross-record tick stage stays unobservable per C629; (5) trigger_11 pedestrian edge PARKED per C628; (6) capacity x1.1 branch PARKED per C627 and not mixed into RE-C638.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2896 and its sole NEXT, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C637 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2891-2896), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C637 r1, review pending, reporting null) and python tools/re_workflow.py status (review_pending), reviews/review-RE-C636-r2.md and reviews/review-RE-C636-r1.md, the C636 closure/transition as format precedent, tools/re_workflow.py verify_transition requirements (lines 225-271), and all six r1 evidence records (2891 step dialect, 2892 inconclusive retry and I-key tables, 2893 manifest diagnosis, 2894 byte-identical screenshots, 2895 ENTER attempt and C622-frame similarity, 2896 row-geometry centers). Spot checks: runs/re-2891/live_capture.py read (launch/stage/attach flow, finally taskkill, STEPS still the 2895 ENTER variant); tools/_native_menu_input.py carries I=0x49 (VK, line 39) and I=0x17 (SCANCODE, line 134); replay/hero_card.py still carries word + level // 4 at lines 185 and 262 (port gameplay unchanged). Archives hashed before replacement and verified byte-identical to the pre-reset plan/reports (plan f88a5056..., reports 4c252672...). No tests, game or builds run by the reviewer; the parent runs checks after the owners finish."
+}
