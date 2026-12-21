@@ -1,0 +1,24 @@
+{
+  "title": "RE-C642 r1: the native discriminator leg was LAUNCHED but input was REFUSED by the owner-session gate - runs/opencode-control/owner.json records session 01a28f84-f674-74fc-9c10-387bf89ec7d6 while this session is 01a29631-a674-713f-b973-51fb33ade9af, so game_window run returned 'refused: owner session ... expected ...'. No input was delivered to the game. The disposable run (pid 16764, hwnd 5703060) was closed with WM_CLOSE and the process is gone; the initial reset reported baseline_hashes_match true. The native readout cannot be obtained until the operator transfers ownership",
+  "date": "2026-12-21",
+  "iteration": "Iteration2939",
+  "cycle": "RE-C642 r1/G3",
+  "base_commit": "0c240b5304",
+  "prior": "evidence/rl5-c642-native-leg-prep-20261221.json",
+  "method": "nohup python tools/_native_menu_input.py --interactive-seconds 300 --startup-center-clicks; game_window run --pid 16764 --hwnd 5703060 with click steps; WM_CLOSE via PostMessageW",
+  "findings": {
+    "launch": "GAME_WINDOW_READY pid 16764 hwnd 5703060",
+    "input": "refused by the owner-session gate",
+    "recorded_owner": "01a28f84-f674-74fc-9c10-387bf89ec7d6",
+    "this_session": "01a29631-a674-713f-b973-51fb33ade9af",
+    "game_after": "closed (WM_CLOSE; tasklist shows no such process)",
+    "disposable": "initial reset baseline_hashes_match true"
+  },
+  "next": "operator transfers ownership (update owner.json) or a ruling that the gate is bypassed for this session; then rerun the v3-702-76 load",
+  "limits": [
+    "No sheet readout this step.",
+    "The gate is correct fail-closed behavior - it was not bypassed.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2939}
+}
