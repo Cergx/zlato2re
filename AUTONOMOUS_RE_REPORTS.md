@@ -1,3 +1,9 @@
 <!-- re-reports {"cycle_id":"RE-C625","revision":1,"review_baseline":2837,"N":6} -->
 
 # Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2838, "iteration_id": "Iteration2838", "cycle_id": "RE-C625", "started_utc": "2026-12-21T10:26:16.037389+00:00"} -->
+
+<!-- re-report {"iteration": 2838, "iteration_id": "Iteration2838", "cycle_id": "RE-C625", "outcome": "research-only", "body_sha256": "420065e07e81553f2b9fd99220a42dbb5591e94a4e83fa3e3d09c021d18d0b17"} -->
+RE-C625 r1/G3 static stage (no load): capacity x1.1 input = actor+0xf8 bit 0x2000 AND settings[0x1407fc64]+0x8c == 0; x1.5 = sheet skill6 >= 5; AP FUN_1400c458 term = trunc((carried-capacity)/10) suppressed by arg2 (the native max/current split); actor+0x1500/+0x1504 = max/current refresh at 0x14017552. Next: pre-registered sheet read sampling the flag and the gate beside capacity. evidence/rl5-c625-capacity-ap-static-20261221.json
+<!-- /re-report -->

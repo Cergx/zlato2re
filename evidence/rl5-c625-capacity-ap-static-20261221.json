@@ -1,0 +1,26 @@
+{
+  "title": "RE-C625 static classification: the capacity x1.1 branch input is actor+0xf8 bit 0x2000 gated by settings[0x1407fc64]+0x8c, the x1.5 branch is sheet skill6>=5; FUN_1400c458 derives the AP overload term trunc((carried-capacity)/10) with an arg that suppresses it, and the runtime actor fields +0x1500/+0x1504 are written from the max/current paths",
+  "date": "2026-12-21",
+  "iteration": "Iteration2838",
+  "cycle": "RE-C625 r1/G3",
+  "base_commit": "51e0282e62",
+  "prior": "evidence/rl5-c624-ap-pool-split-20261221.json",
+  "reproduction": [
+    "awk over evidence/native-server-full-disassembly-20260916.txt at VAs 0x1400c0ac-0x1400c1f8 (capacity), 0x1400c3b0-0x1400c457, 0x1400c458-0x1400c57b (AP), 0x140093b1-0x140093e0 (sheet UI calls), 0x1401754d-0x14017573 (runtime AP refresh), 0x140182c1-0x140182da, 0x140250c8-0x140250e4",
+    "grep of the full disassembly for 0x2000 immediates and 0xf8 displacement writes (no immediate 0x2000 setter on a memory operand; the +0xf8 writes in the sheet cluster are bulk init/reset of 0xe0..0xfc)"
+  ],
+  "behavior": {
+    "fact": "Static read of Server.dll (32-bit, .text). FUN_1400c0ac capacity getter: base = 20*FUN_1400d678 + 20*FUN_1400d610 + FUN_1400cbc0 (leal/add sequences at 0x1400c13b-0x1400c149), through modifier manager FUN_14007fb0 (ecx=object), then at 0x1400c163: FUN_1400cb64(skill 6) >= 5 multiplies by the double 1.5 at 0x1408dbc0; then at 0x1400c180: settings global 0x1407fc64, value at +0x8c - if NONZERO the branch is skipped, else actor+0xf8 tested with 0x2000 (0x1400c18f-0x1400c19a) and when set multiplies by the float 1.1 at 0x1408dbd0; round via FUN_1400619c, clamp [1, 0x270f]. So the x1.1 branch input is exactly (actor flags +0xf8 & 0x2000) AND (settings entry 0x1407fc64 +0x8c == 0), not a save field of its own.",
+    "fact_ap": "FUN_1400c458 (AP): calls FUN_1400c0ac with two outs - out1 = vtable slot 0x3c of the object (carried weight proxy), out2 = the capacity bound; term = trunc((out1-out2)/10) when positive, else 0, and is forced to 0 when the second argument is nonzero (0x1400c4af-0x1400c4b7); then AP = round(FUN_14007fb0(id 0x1b) of (constA - term) + (FUN_1400d540 + (FUN_1400d5a8 >> 1)) + skill26*constB + (skill6 >= 15 ? constA : 0)), clamp [5, 0x3c]. constA = 0x1408dbe8, constB = 0x1408dbe4 (already carried in replay/alt_factor.py as AP_BASE/AP_SKILL_COEF). The displayed max/current split therefore exists natively as the same formula with the term suppressed or not.",
+    "fact_runtime": "The runtime AP refresh at 0x14017552-0x1401756d writes actor+0x1500 = FUN_1400c3b0(id)+0x3e7 and actor+0x1504 = FUN_1400c458(id, 0). So +0x1504 is the CURRENT AP with the overload term by construction, +0x1500 the max-side value; the 2837 constant 38 across three saves is a state reading of that refresh, not a refutation of the field's identity.",
+    "fact_consumers": "The sheet UI function calls FUN_1400c458 twice (0x140093b7, 0x140093c8) with arg2=0 both times, toggling object+0x18 between them; other callers: 0x140182d5 (writes object+0x614), 0x140250de (uses +0x1504 as ebx and the fresh value as eax), 0x14017568 (above)."
+  },
+  "checks": {
+    "no_immediate_setter": "No 'orl $0x2000' on a memory operand and no bts on an actor field in the full disassembly; the only 0x2000 test in the sheet cluster is the capacity branch itself. The bit's setter is not identifiable from the flat disassembly by immediate scan.",
+    "settings_global": "0x1407fc64 +0x8c is the same settings-entry gate replay/alt_factor.py already models for immunities (global_on); the capacity branch applies x1.1 only when it is OFF - the polarity is inverted relative to the immunity +20."
+  },
+  "limits": [
+    "The rival table for the next sheet read: R-flag (x1.1 iff actor+0xf8 bit 0x2000 set and gate 0) predicts capacity x1.1 exactly with the flag read from the same session; R-context (combat vs town) predicts it only by scene; R-save (a saved value) predicts it by save record. The pre-registered read must sample [actor+0xf8] and [0x1407fc64]+0x8c in the same session as capacity.",
+    "Who sets actor+0xf8 bit 0x2000, the object+0x18 semantics and the display max source are still unbound."
+  ]
+}
