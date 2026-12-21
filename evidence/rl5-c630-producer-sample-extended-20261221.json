@@ -1,0 +1,20 @@
+{
+  "title": "RE-C630 producer sample extended: 98 duration-bearing specials exist across admitted entries, but eight entries x two seeds (gods_ice_blood, dark_boiling_blood, elem_brick_wall, gods_deadlght, gods_tucha_moshki, lght_blindess, gods_svarog_help, gods_pop_wind) produce ZERO 0x20-flagged records in simulate_battle - a 0x20 producer is not excluded but remains unobserved",
+  "date": "2026-12-21",
+  "iteration": "Iteration2859",
+  "cycle": "RE-C630 r1/G4",
+  "base_commit": "b01a5ce896",
+  "prior": "evidence/rl5-c630-producer-enumeration-20261221.json",
+  "reproduction": [
+    "python inline: load_magic_entries; count specials with base_duration or k_duration (98 across entries; e.g. gods_ice_blood idspec 3-5 base 8 flags 80)",
+    "python inline: simulate_battle(seed, hero_spell) for five more entries at seeds 1-2, scanning final records for flags & 0x20 (0 hits)"
+  ],
+  "behavior": {
+    "duration_specials": "98 specials carry a duration (base or k), so timed records are a broad family.",
+    "fight_sample": "Eight entries x two seeds in total: only 0x450 (0x10-bearing) survivors; no 0x20 flag.",
+    "rivals": {"a": "not observed", "b": "supported in the sample, census incomplete", "c": "moot without 0x20"}
+  },
+  "controls": ["Two seeds per entry; flags identical across seeds.", "The gods_ice_blood rows reproduce the pinned test values."],
+  "limits": ["Eight of many entries sampled; the append conditions of the resolver remain unenumerated.", "No acceptance test written."],
+  "state_integrity": {"recorded_at_iteration": 2859}
+}
