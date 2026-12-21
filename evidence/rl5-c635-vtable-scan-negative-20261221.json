@@ -1,0 +1,16 @@
+{
+  "title": "RE-C635 r2 vtable-address scan, bounded negative: over Server.dll .text, no store of a .rdata pointer to [reg+0x40] exists in either the immediate form or a register-flow window, while the positive control (same scan, disp 0) finds 7 immediate stores - so the sub-object vtable at this+0x40 is not set by those forms in .text; the module also has a .text1 section that was NOT scanned",
+  "date": "2026-12-21",
+  "iteration": "Iteration2881",
+  "cycle": "RE-C635 r2/G3",
+  "base_commit": "10be7894d7",
+  "prior": "evidence/rl5-c635-owner-subobject-20261221.json",
+  "method": "capstone 32-bit full .text scan via pe_map (sections: .text .text1 .rdata .data .data1 .reloc); forms: MOV [reg+0x40], imm32 in .rdata (0 hits) and MOV [reg+0x40], reg with the register's last LEA/MOV imm32 in .rdata (0 hits)",
+  "positive_control": {"form": "MOV [reg+0], imm32", "hits": 7, "verdict": "decoder and operand logic work; the +0x40 zero is meaningful for .text"},
+  "limits": [
+    ".text1 was not scanned - the negative covers .text only.",
+    "Other ways of setting the vtable (memcpy/struct copy from .data, constructor writing through a computed pointer) are not excluded.",
+    "The vtable address is still unknown, so no slot target is named; the 30 -> 20 drop remains unexplained."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2881}
+}
