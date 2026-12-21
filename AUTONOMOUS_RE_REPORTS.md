@@ -13,3 +13,9 @@ Town sheet read on crafted-dword7 (the read C625 never took, held-I in the dispo
 <!-- re-report {"iteration": 2844, "iteration_id": "Iteration2844", "cycle_id": "RE-C626", "outcome": "partial", "body_sha256": "1ff60946e6891f2881152e1056b82eb64375de0418237d9bbe1c457867621237"} -->
 Static continuation on the x1.1 input: the sheet-cluster setter for person+0xf8 found (gate-aware, mask parameter, ORs the bit), but a join of all world-table person rows over 47 samples shows NO person carrying bit 0x2000 - the branch object is display-side. The setter's callers need the function entry, which the flat disassembly could not give (switch-case region); the next static step is a Ghidra CallersOf. No port change; the town sheet (44.0 vs port 40.0) stays the open discrepancy. evidence/rl5-c626-flags-setter-lead-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2845, "iteration_id": "Iteration2845", "cycle_id": "RE-C626", "started_utc": "2026-12-21T11:24:05.876915+00:00"} -->
+
+<!-- re-report {"iteration": 2845, "iteration_id": "Iteration2845", "cycle_id": "RE-C626", "outcome": "partial", "body_sha256": "378b09432ff4122f6a6a54d18938d8538f8d312996806212619db3b71c2fe722"} -->
+Ghidra follow-up on the person+0xf8 setter: FUN_14009b38 has one caller (0x14041298) that ORs the mask from the runtime table at 0x14089740 (element 0) into the person from the world; that table is filled per slot from item records (type 0x16 at [item+0x3c], mask at [item+0x48]) and is zero at load. The chain is documented but the x1.1 input is NOT identified (runtime mask, no proven join to the sheet object). No port change; the town sheet mismatch stays open. evidence/rl5-c626-setter-caller-mask-table-20261221.json.
+<!-- /re-report -->
