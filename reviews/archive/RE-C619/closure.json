@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C619",
+  "closed_cycle": "RE-C619",
+  "final_revision": 3,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2798,
+  "review_baseline": 2808,
+  "reviewed_range": [2805, 2808],
+  "iteration_range": [2799, 2808],
+  "revision_ranges": {
+    "1": [2799, 2801],
+    "2": [2802, 2804],
+    "3": [2805, 2808]
+  },
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "completed_iterations": [2799, 2800, 2801, 2802, 2803, 2804, 2805, 2806, 2807, 2808],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "C619 validates the boundaries of the sheet effect-source rule and narrows the low-level gate to a per-record level shape whose brackets are now exact for two references, but binds no mechanism and makes no port correction after 2800. Decided: passing backpack wearables do not contribute (2799 census over 24 saves; retained base sheet); a failing backpack record contributes only through the sheet-effect gate at level 20 (2800 multi-fail load refuted fitted and no-gate readings; port narrowed so a failing backpack record passes with its own con word). Refuted in sequence: word+level//4 as the bag gate (2801), need-level//4 (2803), word+5 and displayed>=12 as sole bag gates and every con-word worn gate (2802 binding, 2804 level-10 split: worn 6 applied, worn 76 and bag 297 not, at displayed con 12 where all three applied at level 20). The offline hunt (2805) found no dword-aligned field in the fixed part of the raw 0xc0 saved records bracketing the thresholds and no corpus record separating word+5 from displayed>=12; sub-dword and template-side fields were explicitly untested. Three pre-registered level loads (2806 L15, 2807 L18 both-not; 2808 L19 split 76 in / 297 out) close req(76)=19 and req(297)=20 under the per-record inference, req(6) still in [5,10]. The per-record level requirement remains an INFERENCE from behaviour: no field/formula is bound, the saved-vs-template source reading is not excluded, and the native structure behind the effect rule stays unidentified. Port unchanged since 2800 (effect_source_mods: word + level//4 with the class-scoped worn gate): matches every level-20 point, contradicted at levels 4/10/15/18/19; it stays interim because no candidate fits all points. Cycle closes PARTIAL at the hard maximum of 10 starts; RE-C620 selects the untested hunt scope (template-side and sub-dword fields, formula candidates against the exact values, discriminated on a fourth record) with no further level-only sweep on refs 6/76/297.",
+  "accepted": [
+    "r1 (2799-2801): population census over 24 saves decided the passing-backpack leg and named the sheet-vacuous dexterity/attention leg a boundary; the level-20 multi-fail load narrowed inclusion to gate-passing failing records and the port was corrected to match all three native points (2800, 116 tests OK); the level-4 additivity leg refuted additive/single-record readings and contradicted word+level//4 (2801).",
+    "r2 (2802-2804): offline binding refuted every con-word worn gate and narrowed the bag gate to word+5 vs displayed>=12; the level-4 load matched that tuple and refuted need-level//4; the level-10 split refuted every sole gate and indicated a per-record level requirement (review r2: ACCEPTED as executed, outcome NOT met, revise_approach).",
+    "r3 (2805-2808): raw-record field hunt negative in the tested dword scope and no corpus separator for the bag candidates (2805); level-15 and level-18 loads read the pre-registered both-not tuples (2806, 2807); the level-19 load read the pre-registered split tuple, closing req(76)=19 and req(297)=20 under the per-record inference, req(6) in [5,10] (2808).",
+    "All 10 starts completed and counted; no failed, interrupted, unfinished or late-recorded starts; no reporter was created for the superseded r1/r2 revisions."
+  ],
+  "remaining": [
+    "Per-record level requirement is an INFERENCE from behaviour with no bound field or formula: the 2805 hunt tested only dword-aligned small integers in the fixed part of the saved 0xc0 record; template-side data, sub-dword alignments and derived-formula candidates are untested (selected for RE-C620, to be discriminated on a fourth record, not by sweeping refs 6/76/297). The saved-rows vs template-rows source difference (ref 6 vs ref 76) is a named rival reading the readouts alone do not exclude.",
+    "Port sheet-effect rule stays interim and contradicted below level 20 (word + level//4 in effect_source_mods): correct at every measured level-20 point, wrong at levels 4/10/15/18/19. No candidate fitting all points exists to swap to. The clothing load-time relocation gate (word + level//4 against the ac_con frames) is a separate measured check, unchanged and not implicated by the sheet readouts.",
+    "Bag-side con conjunct unresolved: word+5 vs displayed>=12 remain indistinguishable from the corpus (2805 enumeration); a worn-side-only binding in a successor corrects the worn side only.",
+    "Native structure behind the effect rule stays unidentified (PORT_ONLY inference). Relocation trigger time inside load stays a named boundary by the RE-C617 stop rule (UI route bounded out 2786, static route negative 2790, sheet route non-discriminating 2796); not re-opened.",
+    "Exemplar-based class model: packer code not recovered in C616; classes 9/15/17 and header 8 beyond 918 stay unmeasured and out of scope; strength/wisdom/intellect classes never worn-observed; the two companion bindings are read from no field; equip/use beyond the measured transfer/swap remains open.",
+    "Leg (a) passing backpack wearables do not contribute (decided 2799) and leg (b) dexterity/attention failing backpack records sheet-vacuous in all 24 saves (unobservable boundary) are closed as in r1.",
+    "Crafted sheet constitution/xp, file-edited placements and moved records are artificial, not admitted game states. PORT_ONLY hidden-Tk sampling on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C619-r1.md",
+    "reviews/review-RE-C619-r2.md",
+    "reviews/review-RE-C619-r3.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C619-r1-to-r2.json",
+    "reviews/transitions/RE-C619-r2-to-r3.json"
+  ],
+  "review_path": "reviews/review-RE-C619-r3.md",
+  "task_plan_path": "reviews/archive/RE-C619/task-plan-r3.md",
+  "task_plan_sha256": "48fdc68caf5fbe79844549ebfb7d85532ad31f9cd9e8875e06d03ee7728a17fb",
+  "reports_path": "reviews/archive/RE-C619/iteration-reports.md",
+  "reports_sha256": "2f37fa2820d358b70ed30b54598775511f0c6789b3cb99bf093678f511f6e166",
+  "reporter_required": true,
+  "reporting_note": "RE-C619 only. Supported: at level 20 a failing backpack record contributes only when it passes the sheet-effect gate with its own con word (port corrected at 2800, matches all level-20 points); below level 20 the gate is per-record in shape - worn 6 applies at levels 10/15/18/19/20, worn 76 first at 19, bag 297 only at 20, all excluded at level 4 - with no sole gate fitting all points. Limits: per-record level requirement is an inference with no bound field/formula (dword saved-record hunt negative; template/sub-dword untested, RE-C620); port rule unchanged since 2800 and contradicted below level 20; bag con conjunct (word+5 vs displayed>=12) indistinguishable; native structure unidentified; trigger time a named boundary; class model exemplar-based; legs (a)/(b) as closed in r1. G3 PARTIAL. No gameplay added in r3; the only product change in the cycle is the 2800 gate narrowing.",
+  "next_cycle": "RE-C620"
+}

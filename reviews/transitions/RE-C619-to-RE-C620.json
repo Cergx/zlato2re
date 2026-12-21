@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C619-to-RE-C620",
+  "closed_cycle": "RE-C619",
+  "next_cycle": "RE-C620",
+  "review_path": "reviews/review-RE-C619-r3.md",
+  "review_sha256": "f7a4a4a3fec1398879d30f92052d724775284dcb893a6eb5e1e3db52e5f7185c",
+  "next_plan_sha256": "6c266ee7c03ad3097fc9f2120feaeb8c5840dcd42c4c2da6740ee0358bc371c2",
+  "global_plan_sha256": "72d86148b5d9a738f9c9c8fa2c1d9656b254f26de3ff8da7f40c55e7eb850e71",
+  "user_actions_sha256": "f72d0e301414b7d7152c2c4dd6389c0fa6c140b002760cf0aa08bb91b8694a17",
+  "reports_sha256": "6cc10b90dfc6196b75d0a5247695476ef7629f9c70dc0ea0413f517047eb687c",
+  "closure_path": "reviews/archive/RE-C619/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C619/task-plan-r3.md",
+      "sha256": "48fdc68caf5fbe79844549ebfb7d85532ad31f9cd9e8875e06d03ee7728a17fb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C619/iteration-reports.md",
+      "sha256": "2f37fa2820d358b70ed30b54598775511f0c6789b3cb99bf093678f511f6e166"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C619/closure.json",
+      "sha256": "fd50708340062455b2ba474e30b7f569113bab2f8991571c1acdd64a6650b5d2"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2805-2808 as executed; r3 outcome NOT met; close RE-C619 PARTIAL at the hard maximum (2799-2808, all completed) and select RE-C620 (N=4, baseline/review baseline 2808): 2805 found no dword field in the fixed part of the raw saved records and no separator for word+5 vs displayed>=12 (sub-dword/template untested); 2806 L15 and 2807 L18 read the pre-registered both-not tuples; 2808 L19 split worn 76 (applied) from bag 297 (not), closing req(76)=19 and req(297)=20 under the per-record inference, req(6) in [5,10]. No mechanism bound, no port change in r3: the shipped word+level//4 rule (unchanged since 2800) matches level-20 points only. C620 completes the hunt offline (template-side all alignments, saved sub-dword, formulas against the exact values), discriminates survivors on a fourth record with at most one pre-registered load, and corrects the port only to a bound mechanism; no further level sweep on refs 6/76/297. Boundaries staying: per-record level requirement is an inference with no bound field/formula; native effect-source structure unidentified; bag con conjunct indistinguishable; trigger time, exemplar class model and legs (a)/(b) as previously closed. G3 PARTIAL.",
+  "recommended_state_alignment": "- Iteration: 2808 (unchanged header; it already equals the new review baseline 2808 that verify-transition requires).\n- Current NEXT: RE-C620 r1/G3 active (baseline 2808, review baseline 2808, N=4, first possible start 2809; review due when the fourth start above 2808 is consumed, at the latest after 2812, or earlier on acceptance or the stop-rule blocker). RE-C619 closed PARTIAL at the hard maximum (2799-2808): 2805 hunt negative in the dword scope with no word+5/displayed>=12 separator; 2806 L15 and 2807 L18 both-not; 2808 L19 split closes req(76)=19, req(297)=20 under the per-record inference (req(6) in [5,10]); no mechanism bound and no port change in r3 - the shipped word+level//4 rule is unchanged since 2800, matches level-20 points and is contradicted below. C620: complete the offline hunt (template-side byte/short/dword, saved sub-dword, formula candidates against the exact values and all retained points), at most one pre-registered fourth-record load where survivors disagree, port correction only to a bound mechanism with saved-view acceptance at both sizes; no level-only sweep on refs 6/76/297, no debugger/static/UI reopening, trigger time stays a boundary. G3 remains PARTIAL.\n- After verify-transition and activate, dispatch one closed-cycle reporter for RE-C619 (inputs: reviews/review-RE-C619-r3.md, reviews/archive/RE-C619/closure.json, reviews/archive/RE-C619/task-plan-r3.md, reviews/archive/RE-C619/iteration-reports.md); no reporter for the superseded r1/r2 revisions."
+}

@@ -1,3 +1,42 @@
+# 2026-12-21 - RE-C619 closed partial at the hard maximum; RE-C620 binds the level mechanism in template/sub-dword data
+
+G3, baseline 2798. [r3 review](../reviews/review-RE-C619-r3.md) ·
+[Closure](../reviews/archive/RE-C619/closure.json) · [r3 final
+plan](../reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](../reviews/archive/RE-C619/iteration-reports.md).
+Ten completed starts (2799-2808); no failed, interrupted or
+unfinished iteration; the hard maximum is reached.
+
+2805's offline hunt over the raw 0xc0 saved records of refs
+6/76/265/297/381 found no dword-aligned field in the fixed
+record part bracketing the thresholds, and no informative
+level-20 record separating word+5 from displayed>=12; its
+negative is scoped (sub-dword and template-side fields
+untested). 2806 (L15) and 2807 (L18) read the pre-registered
+both-not tuples; 2808 (L19) read the pre-registered split
+(76 applied, 297 not), closing req(76)=19 and req(297)=20
+under the per-record inference, req(6) still in [5,10]. No
+mechanism was bound and no port change was made in r3: the
+rule shipped at 2800 (word + level//4 in effect_source_mods,
+class-scoped worn gate) matches every level-20 point and is
+contradicted at levels 4/10/15/18/19; it stays interim
+because no candidate fits all points. The r3 review names
+the three successive level-only loads a threshold sweep
+that spent the interval without binding a mechanism.
+
+Remaining for RE-C620 (baseline/review baseline 2808, N=4):
+hunt the untested scope offline first - template-side
+fields at byte/short/dword alignment, saved-side sub-dword
+alignments, and formula candidates fitted against the exact
+19/20 values and every retained point; at most one
+pre-registered discriminating load on a fourth record (or a
+source-cross staging) where surviving candidates disagree;
+correct the port only to a field/formula-bound mechanism
+fitting all points (no per-reference constants), with
+saved-view consumer acceptance at both sizes. No further
+level-only sweep on refs 6/76/297, no debugger/memory
+escalation, no wear-check static re-search, no UI hunt;
+trigger time stays a named boundary. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C618 closed partial at two starts; RE-C619 validates the effect-source rule's scope
 
 G3, baseline 2796. [r1 review](../reviews/review-RE-C618-r1.md) 2797-2798.
