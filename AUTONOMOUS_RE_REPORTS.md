@@ -13,3 +13,9 @@ Appender re-verified by my own re-read of runs/re-2904-ghidra.log: FUN_14050dd0 
 <!-- re-report {"iteration": 2909, "iteration_id": "Iteration2909", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "d070b45b02456bd9cd59ef87ad8241f8db4dda590ca85d9d897143aee0d91c1f"} -->
 Group-requirement rival tested: the port's displayed constitution (index 1) is CONSTANT 12 on the L10/L15/L18/L19 saves yet the native applies ref 76 only from level 19 - so a level-independent group requirement cannot explain the per-record level thresholds; the level itself must enter the rule. L4 reads 10, the L1 save 13 (its level field reads 4 - a different source save). Verdict: group-requirement rival REFUTED for ref 76; surviving rivals include a per-record minimum LEVEL (never refuted). Limits: displayed con approximated by effective index 1; 30->20 composition unexplained. No port change. evidence/rl5-c639-group-requirement-refuted-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2910, "iteration_id": "Iteration2910", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:47:09.159517+00:00"} -->
+
+<!-- re-report {"iteration": 2910, "iteration_id": "Iteration2910", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "3784bf150444c71e40d32ba0ed658a5a686426707d387535db1f1ccf4f65788e"} -->
+The whole "word + level // k" family is REFUTED by the retained points: ref 76 flips at level 19 and the backpack refs at 20, but level//k changes at 19 only for k=19 (prime) and at 20 only for k in {2,4,5,10,20} - no k >= 2 flips at both (k=1 is absurd). The surviving shape is a DIRECT per-record level threshold (the record's own required level). Limits: the per-record level source is not identified; 30->20 composition unexplained. No port change. evidence/rl5-c639-level-division-family-refuted-20261221.json.
+<!-- /re-report -->

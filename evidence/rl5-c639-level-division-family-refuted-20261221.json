@@ -1,0 +1,16 @@
+{
+  "title": "RE-C639 r1: the whole 'word + level // k' family is REFUTED by the retained points - ref 76 flips at level 19 and the backpack refs at 20, but level//k changes at 19 only for k=19 (19 is prime) and at 20 only for k in {2,4,5,10,20}; no k >= 2 flips at both (k=1 is absurd - word+level grows far too fast). The surviving shape is a DIRECT per-record level threshold (the record's own required level)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2910",
+  "cycle": "RE-C639 r1/G3",
+  "base_commit": "347e0c14a7",
+  "prior": "evidence/rl5-c639-group-requirement-refuted-20261221.json",
+  "method": "offline arithmetic: for k in 2..20 the levels where level//k changes were enumerated and intersected with the observed flip points 19 (ref 76) and 20 (backpack refs)",
+  "result": {"flip_at_19": [19], "flip_at_20": [2, 4, 5, 10, 20], "common": []},
+  "conclusion": "no level-division formula can produce both flips; a per-record level threshold (or a rule with the level compared directly) is the only surviving shape",
+  "limits": [
+    "The per-record level source (template field or computed) is not identified.",
+    "The 30 -> 20 composition remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2910}
+}
