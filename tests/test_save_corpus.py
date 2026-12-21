@@ -60,11 +60,12 @@ class TestSaveCorpus(unittest.TestCase):
         """The load-time wear gate returns failing clothing to the pack.
 
         On the admitted RL_5 fixture nothing fails (the control). At sheet
-        dword 1 = 7 and 9 the crafted frames reproduce the native re-save
-        counts and appended references; at 8 the port's measured gate moves
-        381 while the retained native re-save has 297 in the backpack and
-        381 worn - an open contradiction recorded in the evidence, not
-        silently re-pinned.
+        dword 1 = 7/8/9 the appended references and counts are the native
+        menu-save groups: the explicit template constitution requirement
+        (297: 13, 381: 12) against the displayed constitution 11/12/13.
+        This is the GROUP check; the sheet-effect check (tail[10] +
+        level//4) is a separate native gate pinned in
+        test_dword8_two_native_checks.
         """
         from pathlib import Path
         from save_editor import NativeSave
@@ -91,77 +92,87 @@ class TestSaveCorpus(unittest.TestCase):
             self.assertEqual(len(wallet2.items), bag_count, dword)
             moved = [item.item_reference for item
                      in wallet2.items[len(wallet.items):]]
-            if dword == 8:
-                # Pinned contradiction: the port's measured gate moves
-                # 381, while the retained native re-save (5516-slot16)
-                # moved 297. Both sides are named so either moving fails
-                # loudly; the gate is not re-pinned to hide this.
-                self.assertEqual(moved, [381], dword)
-                self.assertEqual(refs, [297], dword)
-            else:
-                self.assertEqual(moved, refs, dword)
+            self.assertEqual(moved, refs, dword)
             self.assertEqual(
                 [item.item_reference for item in worn2],
                 [item.item_reference for item in worn
                  if item.item_reference not in moved], dword)
 
-    def test_dword8_wear_gate_contradiction_bound(self):
-        """Bound the 297/381 contradiction from retained data only.
+    def test_dword8_two_native_checks(self):
+        """The dword-8 load carries two different native wear checks.
 
-        At the retained dword-8 save the port sees level 20, 10 worn
-        records and displayed constitution 12 for both candidates
-        (requirement words 7 and 8, offset level//4 = 5), so it moves 381.
-        The ac_con_remeasure con-12 point (visual paper doll; its frames
-        exist and hash to the fixture) records 297 worn and 381 dropped at
-        the same displayed 12, while the direct native re-save has the
-        opposite split. The retained data cannot say which experiment is
-        wrong: no gate change follows, and the deciding measurement is a
-        new native load/save at displayed 12 or a native read of both
-        requirement words, which this offline cycle cannot run.
+        Sheet effects follow tail[10] + level//4: at displayed
+        constitution 12 the frame applies 297's effect row (int 11) and
+        not 381's (dex 20), and it is pixel-identical to the retained
+        ac_con_remeasure con8 frame. The written save's groups follow the
+        explicit constitution requirement: 297 in the backpack, 381 worn
+        (9/125), reproduced on this input in Iteration2783 and in
+        5516-slot16. The sources do not contradict each other once each is
+        attributed to its own check; the trigger times inside load stay
+        open (tests/fixtures/dword8_same_load_wear.json).
         """
         import json
         from pathlib import Path
         from save_reader import load_hero_worn_mods, load_world
-        from hero_card import (_clothing_requirement, _displayed_con,
-                               _gated_worn_mods)
+        from hero_card import (_clothing_requirement,
+                               _constitution_requirement, _displayed_con,
+                               _gated_worn_mods, _group_gated_worn_mods)
         from hero_core import parse_hero_core
         from xp_level import xp_to_level
         root = Path(_ROOT)
+
+        def fixture(name):
+            return json.loads((root / 'tests' / 'fixtures' / name)
+                              .read_text(encoding='utf-8'))
+
         world = load_world((root / 'tests' / 'fixtures' / 'skirmish'
                             / 'rl5-viewer-slot1.sav').read_bytes())[1]
         core = parse_hero_core(world)
         level = xp_to_level(core['xp'])
         worn = load_hero_worn_mods(world)
         stats8 = (core['stats'][0], 8) + tuple(core['stats'][2:])
-        # the port's own inputs on the retained dword-8 save
         self.assertEqual(level, 20)
         self.assertEqual(len(worn), 10)
         self.assertEqual(_displayed_con(stats8, worn, 297), 12)
         self.assertEqual(_displayed_con(stats8, worn, 381), 12)
         self.assertEqual(_clothing_requirement(297), (True, 7))
         self.assertEqual(_clothing_requirement(381), (True, 8))
+        self.assertEqual(_constitution_requirement(297), 13)
+        self.assertEqual(_constitution_requirement(381), 12)
+        # sheet-effect check at displayed 12: 381 fails, 297 passes
         self.assertEqual(sorted(_gated_worn_mods(worn, stats8, level)[1]),
                          [381])
-        # ac_con_remeasure con-12 point (visual): 297 worn, 381 dropped
-        ac = json.loads((root / 'tests' / 'fixtures'
-                         / 'ac_con_remeasure.json').read_text(
-                             encoding='utf-8'))
+        # group check at displayed 12: 297 fails, 381 passes
+        self.assertEqual(sorted(_group_gated_worn_mods(worn, stats8)),
+                         [297])
+        # the retained con8 sheet frame is this exact load (pixel-equal)
+        ac = fixture('ac_con_remeasure.json')
         point = [p for p in ac['worn_gating_threshold_points']
                  if p['displayed_con'] == 12][0]
         self.assertEqual((point['worn_297'], point['worn_381']),
                          (True, False))
-        # direct native re-save 5516-slot16: 297 appended, 381 worn
-        dest = json.loads((root / 'tests' / 'fixtures'
-                           / 'slot1_equipment_destination.json').read_text(
-                               encoding='utf-8'))
+        same = fixture('dword8_same_load_wear.json')
+        self.assertEqual(point['frame_sha256'],
+                         same['dword8']['sheet']['frame_sha256'])
+        self.assertEqual(same['port_expectation']['effect_gate']
+                         ['dword8_dropped'], [381])
+        self.assertEqual(same['port_expectation']['group_gate']
+                         ['dword8_dropped'], [297])
+        self.assertEqual(same['dword8']['resave']['candidate_groups'],
+                         {'297': 'backpack', '381': 'worn'})
+        # the destination record is the group check, not a contradiction
+        dest = fixture('slot1_equipment_destination.json')
         obs = [o for o in dest['observations'] if o['sheet_dword_1'] == 8][0]
         self.assertEqual(obs['appended_refs'], [297])
         self.assertEqual((obs['constitution'], obs['worn_count'],
                           obs['backpack_count']), (12, 9, 125))
-        # the two native sources disagree at displayed 12; the port follows
-        # the visual frame, not the direct file read
-        self.assertNotEqual(sorted(_gated_worn_mods(worn, stats8, level)[1]),
-                            obs['appended_refs'])
+        self.assertEqual(sorted(_group_gated_worn_mods(worn, stats8)),
+                         obs['appended_refs'])
+        # dword 9: both checks keep everything
+        stats9 = (core['stats'][0], 9) + tuple(core['stats'][2:])
+        self.assertEqual(sorted(_gated_worn_mods(worn, stats9, level)[1]),
+                         [])
+        self.assertEqual(sorted(_group_gated_worn_mods(worn, stats9)), [])
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)

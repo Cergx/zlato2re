@@ -336,19 +336,19 @@ def load_hero_worn_mods(world):
 def _relocate_wear_gate(world, wallet, worn):
     """(wallet, worn) after the native load-time wear gate.
 
-    A clothing record failing the measured constitution gate is returned
-    to the backpack at load, appended in worn order
-    (tests/fixtures/slot1_equipment_destination.json: three native
-    re-saves). In memory only - the save file is never rewritten.
+    A clothing record failing its explicit constitution requirement is
+    returned to the backpack at load, appended in worn order
+    (native menu-saves: tests/fixtures/slot1_equipment_destination.json
+    plus runs/re-2783/resave-dword8.sav). This is the native GROUP check;
+    the sheet-effect check is separate (hero_card._gated_worn_mods). In
+    memory only - the save file is never rewritten.
     """
     try:
-        from replay.hero_card import _gated_worn_mods
+        from replay.hero_card import _group_gated_worn_mods
         from replay.hero_core import parse_hero_core
-        from replay.xp_level import xp_to_level
         core = parse_hero_core(world)
-        _kept, dropped = _gated_worn_mods(
-            load_hero_worn_mods(world), core['stats'],
-            xp_to_level(core['xp']))
+        dropped = _group_gated_worn_mods(
+            load_hero_worn_mods(world), core['stats'])
     except Exception:
         return wallet, worn
     if not dropped:

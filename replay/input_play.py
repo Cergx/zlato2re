@@ -3648,7 +3648,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 mods = ''
                 if section == 'worn' and ordinal < len(worn_mods):
                     if item.item_reference in dropped_refs:
-                        mods = ' | not worn at load: constitution gate'
+                        mods = ' | effect rows excluded at load: constitution gate'
                     else:
                         rows = list(_effective_rows([worn_mods[ordinal]],
                                                     _template_rows))

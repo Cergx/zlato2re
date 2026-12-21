@@ -1,0 +1,22 @@
+{
+  "title": "One native dword-8 load carries two different wear checks: sheet effects use tail[10] + level//4, the written save's groups use the explicit constitution requirement (297: 13, 381: 12)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2783",
+  "cycle": "RE-C614 r1/G3",
+  "base_commit": "6d86a9b75",
+  "prior": "evidence/rl5-dword8-gate-contradiction-bound-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2783-save-corpus.log",
+    "python -m unittest tests.test_skirmish_viewer_path -k saved_gate_exclusion",
+    "python -m unittest tests.test_hero_card"
+  ],
+  "behavior": {
+    "fact": "Same-load native observations in disposable GoldenLand on runs/re-2782/crafted-dword8.sav (sheet dword 1 = 8, displayed constitution 12) and crafted-dword9.sav (displayed 13). dword 8 sheet: con 12, dex 20, int 11, AC 12, LIFE 67, resists 22/19/17, weight 48.2/46.2 - pixel-identical to the retained ac_con_remeasure con8 frame (sha 3c13d23a...). dword 9 sheet: con 13, dex 22, int 11, AC 13, LIFE 71, resists 28/25/25 - identical to the con9 frame (f84d8753...). Menu-save of the same dword-8 load read back as RAW ordered groups: 297 in the backpack, 381 worn (9/125, runs/re-2783/resave-dword8.sav sha 68a0f74f...), reproduced in two loads and matching the retained 5516-slot16 record. dword 9 resave: none relocated (10/124, sha 02999343...). So the sheet-effect check drops 381 (tail[10] 8 + level//4 5 > 12) and keeps 297 (7 + 5 <= 12), while the group check drops 297 (explicit template constitution 13 > 12) and keeps 381 (12 <= 12). The explicit-requirement rule also fits the 5516 dword-7 readout (both dropped at displayed 11) and every other retained file readout. hero_card._group_gated_worn_mods now implements the group check; save_reader._relocate_wear_gate uses it; _gated_worn_mods (sheet effects) is unchanged and still drives effect totals, the exclusion count and priority inputs. The saved owner-item view marks a worn-group record with effect rows excluded as 'effect rows excluded at load: constitution gate' instead of the disproven 'not worn at load'.",
+    "confidence": "High for the constitution requirement of 297/381 on the sheet dword-8 load: one direct same-load file readout reproduced twice, joined with the independent 5516-slot16 capture and the exact requirement values parsed from the item templates (13/12). Medium for generalization: only 297/381 have group-side native observations; whether the group check also tests the other requirement stats is unmeasured."
+  },
+  "limits": "The sheet frame (effect side) and the written save (group side) are read at different times of one load; the exact trigger time of each check inside load is not established. At dword 8 the sheet applies 297's effect row while the save holds it in the backpack; the weight is over capacity only at dword 8 (48.2/46.2 vs 48.2/48.4) - an unproven correlation, not a cause. Two pre-existing red tests in tests/test_save_editor.py (test_sheet_energy_and_worn_controls, test_slot1_injured_pair_only_worn_amounts_differ) fail identically with the old relocation logic and are unrelated to this change. PORT_ONLY value-level Tk verification; crafted sheet values are artificial.",
+  "state_integrity": {
+    "recorded_at_iteration": 2783
+  },
+  "port_only": true
+}

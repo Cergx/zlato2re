@@ -185,6 +185,44 @@ def _gated_worn_mods(worn_mods, sheet_stats, level):
     return (tuple(m for m in worn_mods if m[1] not in dropped), dropped)
 
 
+def _constitution_requirement(reference):
+    """Explicit template constitution requirement for clothing, else None."""
+    try:
+        stats = load_item_stats(reference)
+    except Exception:
+        return None
+    if stats['header'][0] not in (12, 14):
+        return None
+    return (stats.get('requirements') or {}).get('constitution')
+
+
+def _group_gated_worn_mods(worn_mods, sheet_stats):
+    """Drop clothing the native group packer returns to the backpack.
+
+    Measured on native menu-saves read back by ordered groups (six
+    observations over two input saves at sheet dword 1 = 7/8/9): ref 297
+    (explicit constitution 13) is in the backpack at displayed 12 and
+    worn at 13; ref 381 (12) is in the backpack at 11 and worn at 12
+    (runs/re-2783/resave-dword8.sav, 5516-slot16). This is a DIFFERENT
+    native check from the sheet-effect gate above (tail[10] +
+    level//4): on one dword-8 load the sheet applies 297's effect row and
+    not 381's while the written save holds 297 in the backpack and 381
+    worn. The candidate's own con modifiers are excluded as above.
+    """
+    dropped = set()
+    checked = set()
+    for _kind, reference, _rows in worn_mods:
+        if reference in checked:
+            continue
+        checked.add(reference)
+        need = _constitution_requirement(reference)
+        if need is None or need <= 1:
+            continue
+        if _displayed_con(sheet_stats, worn_mods, reference) < need:
+            dropped.add(reference)
+    return dropped
+
+
 def _template_rows(reference):
     try:
         rows = load_item_stats(reference)['template_mods']

@@ -9877,13 +9877,15 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     self.assertEqual(
                         hashlib.sha256(working.read_bytes()).hexdigest(),
                         crafted_sha)
-                    # the native outcome: the gated record is relocated to
-                    # the backpack, so its detail is a backpack line, never
-                    # a worn "not worn at load" mark
-                    self.assertIn('backpack:', data['detail'])
+                    # two native checks: the group gate relocates by the
+                    # explicit constitution requirement (297), while this
+                    # record stays in the worn group with its effect rows
+                    # excluded by the sheet gate
+                    self.assertIn('worn:', data['detail'])
                     self.assertIn('reference=%d' % dropped_refs[0],
                                   data['detail'])
-                    self.assertNotIn('not worn at load', data['detail'])
+                    self.assertIn('effect rows excluded at load',
+                                  data['detail'])
                     totals = next(
                         label for label in data['labels']
                         if label.startswith('worn effect totals'))

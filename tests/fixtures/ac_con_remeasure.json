@@ -44,7 +44,7 @@
   ],
   "worn_gating_threshold_points": [
     {"sheet_con": 7, "displayed_con": 11, "displayed_dex": 20, "ac_total": 12, "life_max": 63, "worn_297": false, "worn_381": false, "frame": "runs/ac-remeasure/runs/con7-r1/afterI1-con7-r1.png", "frame_sha256": "d61beaf670cf490ea15b98c279f23c44275bd1fe58ff0e9f17157acada62a508"},
-    {"sheet_con": 8, "displayed_con": 12, "displayed_dex": 20, "ac_total": 12, "life_max": 67, "worn_297": true, "worn_381": false, "note": "int displayed 11 (greaves +2), resists 22/19/17", "frame": "runs/ac-remeasure/runs/con8-r1/afterI1-con8-r1.png", "frame_sha256": "3c13d23a1e4c5052ad2597398a1ca603bae6d6cf8853f740a913a173b5b7a8d5"},
+    {"sheet_con": 8, "displayed_con": 12, "displayed_dex": 20, "ac_total": 12, "life_max": 67, "worn_297": true, "worn_381": false, "note": "int displayed 11 (greaves +2), resists 22/19/17", "worn_field_correction": "2026-12-21 (Iteration2783): these two fields are sheet-EFFECT inferences, not group membership. On the same load the written save holds 297 in the backpack and 381 worn (runs/re-2783/resave-dword8.sav; the frame here is pixel-identical to this session's).", "frame": "runs/ac-remeasure/runs/con8-r1/afterI1-con8-r1.png", "frame_sha256": "3c13d23a1e4c5052ad2597398a1ca603bae6d6cf8853f740a913a173b5b7a8d5"},
     {"sheet_con": 9, "displayed_con": 13, "displayed_dex": 22, "ac_total": 13, "life_max": 71, "worn_297": true, "worn_381": true, "note": "resists 28/25/25", "frame": "runs/ac-remeasure/runs/con9-r1/afterI1-con9-r1.png", "frame_sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"}
   ],
   "offset_by_level_points": [

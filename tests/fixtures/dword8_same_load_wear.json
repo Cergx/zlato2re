@@ -1,0 +1,57 @@
+{
+  "scope": "Same-load native observations in disposable GoldenLand (2026-12-21, Iteration2783): on ONE load each of the crafted sheet-dword saves, the character-sheet frame (effect aggregation) and a menu-save read back as ordered groups (group 1 backpack / group 2 worn, raw groups before any port relocation).",
+  "input": {
+    "dword8": {"file": "runs/re-2782/crafted-dword8.sav", "sha256": "227dad800810e4d7852c9554b212a718eba5b5b53070a96292487bbb7f75fe4a"},
+    "dword9": {"file": "runs/re-2782/crafted-dword9.sav", "sha256": "1ab9f0e31d83fbc82f761554f106063fd8ce405add16a48e61547831cf5f22a2"},
+    "built_from": "tests/fixtures/skirmish/rl5-viewer-slot1.sav via replay.save_editor.NativeSave.set_sheet_dword(1, n)"
+  },
+  "dword8": {
+    "sheet": {
+      "displayed": {"strength": 8, "constitution": 12, "dexterity": 20, "attention": 14, "wisdom": 9, "intelligence": 11, "luck": 11},
+      "level": 20, "life_max": 67, "energy": "50/50", "action_points": "34/36",
+      "armor_class": 12, "resists": {"crushing": 22, "piercing": 19, "chopping": 17},
+      "weight": "48.2/46.2",
+      "effect_rows_applied": {"297": true, "381": false},
+      "frame": "runs/re-2783/clean-d8-sheetA.png",
+      "frame_sha256": "3c13d23a1e4c5052ad2597398a1ca603bae6d6cf8853f740a913a173b5b7a8d5"
+    },
+    "resave": {
+      "file": "runs/re-2783/resave-dword8.sav",
+      "sha256": "68a0f74f96b27477112e996fe65c6102fef0d3bd384f9c2824e93ecbd94be255",
+      "written_slot": 9,
+      "worn_count": 9, "backpack_count": 125,
+      "candidate_groups": {"297": "backpack", "381": "worn"},
+      "worn_refs": [265, 233, 6, 155, 702, 922, 381, 236, 76]
+    }
+  },
+  "dword9": {
+    "sheet": {
+      "displayed": {"strength": 8, "constitution": 13, "dexterity": 22, "attention": 14, "wisdom": 9, "intelligence": 11, "luck": 11},
+      "level": 20, "life_max": 71, "action_points": "38/38",
+      "armor_class": 13, "resists": {"crushing": 28, "piercing": 25, "chopping": 25},
+      "weight": "48.2/48.4",
+      "effect_rows_applied": {"297": true, "381": true},
+      "frame": "runs/re-2783/clean-d9-sheetA.png",
+      "frame_sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89"
+    },
+    "resave": {
+      "file": "runs/re-2783/resave-dword9.sav",
+      "sha256": "02999343d7e5da128d18425b12057d0bae13941026ad3e69b4cf0dd121bd173f",
+      "written_slot": 9,
+      "worn_count": 10, "backpack_count": 124,
+      "candidate_groups": {"297": "worn", "381": "worn"}
+    }
+  },
+  "port_expectation": {
+    "effect_gate": {"dword8_dropped": [381], "dword9_dropped": [], "source": "hero_card._gated_worn_mods: explicit constitution word tail[10] (297: 7, 381: 8) + level//4 against displayed constitution"},
+    "group_gate": {"dword8_dropped": [297], "dword9_dropped": [], "source": "hero_card._group_gated_worn_mods: explicit template constitution requirement (297: 13, 381: 12) against displayed constitution"}
+  },
+  "cross_checks": {
+    "ac_con_remeasure_con8_frame_sha256": "3c13d23a1e4c5052ad2597398a1ca603bae6d6cf8853f740a913a173b5b7a8d5",
+    "ac_con_remeasure_con9_frame_sha256": "f84d87532103f0c8a2394068ed526f7d6a6494436e30bdf81bf0bfc86f950a89",
+    "note": "The retained ac_con_remeasure con8/con9 frames are pixel-identical to this session's frames: same load, same sheet state, independently reproduced five days apart.",
+    "equipment_destination_5516_slot16_dword8": "appended [297], 381 worn, 9/125 - the same GROUP result on a different input save",
+    "ac_con_remeasure_con4_frame_371": "371 worn at displayed 5 while its explicit constitution requirement is 6 - the sheet check is not the requirement check"
+  },
+  "open": "At dword 8 the sheet applies 297's effect row while the same load's written save holds 297 in the backpack; at dword 9 both agree. The two native checks are separate; the exact trigger times inside load are not established. The weight is over capacity only at dword 8 (48.2/46.2 vs 48.2/48.4) - an unproven correlation, not a cause."
+}
