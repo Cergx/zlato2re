@@ -1,0 +1,24 @@
+{
+  "title": "RE-C641 r1: saved worn 0x14 rows dumped from four fixture saves - the level-range gate NEVER fires on worn rows. Every worn accessory row (kinds 15/17; refs 233, 6, 236, 76 in rl5-viewer-slot1.sav and ilon-turn-slot1.sav; none in door-l1_3-slot.sav and 2005-post-close.sav) has packed = 0 and no flags bit 0x08; row_applicable returns the same verdict at levels 1/4/10/15/18/19/20 for every row. The only refusals are ref 76 rows with flags 0x44, refused at EVERY level by the condition bit 0x04 (condition != 0.0), not by level. So the level-dependent worn-effect difference is NOT the level-range gate of FUN_1400dec0 - it must come from the group/requirement gate (_gated_worn_mods / _group_gated_worn_mods, where the port-only 'word + level // 4' at hero_card.py:185,262 lives)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2928",
+  "cycle": "RE-C641 r1/G3",
+  "base_commit": "480668e68b",
+  "prior": "evidence/rl5-c640-worn-model-drops-gate-fields-20261221.json",
+  "method": "script over the fixture saves: load_world -> load_hero -> _owner_records group 2, unpack '<5i' per 0x14 row at extras + row*0x14, evaluate replay.modifier_eval.row_applicable(flags, packed, level, 0, 1.0) for levels (1,4,10,15,18,19,20)",
+  "findings": {
+    "saves_with_worn_accessories": ["rl5-viewer-slot1.sav", "ilon-turn-slot1.sav"],
+    "rows_printed": 15,
+    "packed_nonzero": 0,
+    "rows_with_flag_0x08": 0,
+    "level_dependent_verdicts": 0,
+    "refused_rows": "ref 76 rows 0/1 (flags 0x44) - condition bit 0x04, refused at all levels"
+  },
+  "conclusion": "the level rule lives in the requirement/group gate, not the modifier level range",
+  "next": "read _gated_worn_mods/_group_gated_worn_mods and the requirement words props[11..17] check with 'word + level // 4'; hand-compute at L1/L4/L20 with exact _displayed_con",
+  "limits": [
+    "Four fixture saves only; the rl5 and ilon saves share the same worn set.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2928}
+}
