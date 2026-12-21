@@ -952,6 +952,7 @@ def read_save_state(path):
             'life_max': _derived['life_max'],
             'energy_max': _derived['energy_max'],
             'action_points_max': _derived['action_points_max'],
+            'action_points': _derived['action_points'],
             'armor_class': _derived['armor_class'],
             'capacity_max': _derived['capacity_max'],
             'immunities': dict(_derived['immunities']),
@@ -3777,11 +3778,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         tkinter.Label(
             window,
             text=('loaded hero sheet (one card read): '
-                  'LIFE %s ENERGY %s AP %s AC %s capacity %s | '
+                  'LIFE %s ENERGY %s AP %s cur %s AC %s capacity %s | '
                   'immunities %s | bonuses %s'
                   % (hero_sheet.get('life_max'),
                      hero_sheet.get('energy_max'),
                      hero_sheet.get('action_points_max'),
+                     hero_sheet.get('action_points'),
                      hero_sheet.get('armor_class'),
                      hero_sheet.get('capacity_max'),
                      ' '.join('%s %s' % (key, value) for key, value in

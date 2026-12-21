@@ -9721,6 +9721,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     for needle in ('LIFE %s' % derived['life_max'],
                                    'ENERGY %s' % derived['energy_max'],
                                    'AP %s' % derived['action_points_max'],
+                                   'cur %s' % derived['action_points'],
                                    'AC %s' % derived['armor_class'],
                                    'capacity %s' % derived['capacity_max']):
                         self.assertIn(needle, summary)
