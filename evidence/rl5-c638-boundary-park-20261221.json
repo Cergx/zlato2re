@@ -1,0 +1,20 @@
+{
+  "title": "RE-C638 r2 boundary: the plan's conditional legs are exhausted without binding the appender - (a) the slot-0x10 decompile named no rival (2904: FUN_14050dd0 never touches the container), (b) the owner vtable holds no container writer (2905), (c) the filler is a load-time direct writer, catchable only by a writer-watch armed BEFORE a load, while the current observer arms at the first PUMP hit (after the sheet opens) - a new session design beyond the plan's named legs. The gate PARKS per the r2 review rule (reopen only on a writer named by other runtime evidence or a firing population writer-watch)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2906",
+  "cycle": "RE-C638 r2/G3",
+  "base_commit": "92d3260a6d",
+  "prior": "evidence/rl5-c638-owner-vtable-census-20261221.json",
+  "basis": [
+    "2904: FUN_14050dd0 does not touch +0x40/+0x44/+0x48/+0x4c",
+    "2905: no vtable slot of 0x140928c0 is a triple-field writer",
+    "C622 writer-watch completed-negative while the sheet was open",
+    "count varies with the loaded save (30 at L20, 20 at L19/L4) => the filler runs per load"
+  ],
+  "reopen_condition": "a writer named by other runtime evidence, or a firing population writer-watch (which needs a watch armed before a load - e.g. F9 reload with the sheet already open and the watch armed)",
+  "limits": [
+    "No appender named; the L4 divergence stays shown but unbound; the 30 -> 20 drop remains unexplained.",
+    "No port change in this cycle so far."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2906}
+}
