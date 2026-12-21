@@ -80,12 +80,6 @@ case after the sixth start (2843). Unused starts surrendered.
   max 36/36/38 AND pool 32/34/38; run `test_hero_card`,
   `test_save_corpus`, and the saved-view sheet consumer on a
   crafted save showing the corrected pool and capacity.
-  The saved-view consumer is `replay/input_play.py`: its hero
-  summary (`_derived` dict, line ~954) carries only
-  `action_points_max` (read at line ~3784), so delivering the
-  new `action_points` field to that summary is part of the
-  acceptance - a landed pool that never reaches the consumer
-  does not count.
   Unbound: no port change, early review.
 - **Spare starts** only for consumer acceptance of a landed
   fix; otherwise surrendered.
@@ -117,12 +111,7 @@ skip is not coverage.
 Native sheet reads are captured observations for the staged
 saves/contexts only; crafted saves are artificial. AP pool
 claims stay sheet-scoped unless the runtime identity leg lands.
-Post-fix level-4 pair, recorded separately and never mixed:
-port current/max **27/38** against native **20/32** (operator
-verification after 2837; the port max is the unpenalized value
-and the native applies its own worn-effect gating) - this is the
-C619/C623 worn-effect boundary, not parity and not this
-cycle's fix. The level-4 worn-effect divergence, the G3 level leg (C623
+The level-4 worn-effect divergence, the G3 level leg (C623
 boundary and its reopening conditions), trigger time, class
 model and unmeasured classes stay unchanged. G3 remains
 PARTIAL after this cycle in every outcome; G2's native-
