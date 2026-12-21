@@ -1,0 +1,34 @@
+{
+  "title": "RE-C626 level-edit sheet read (second and final native sheet read of the cycle): crafted-dword7 with ONLY the XP dword lowered to 900 (level 20 -> 4) still shows the x1.1 capacity branch - Вес 48.2/37.8 where the native's own level-4 effective constitution 9 gives 34.4 x 1.1 = 37.84 - so the level rival is REFUTED and the branch input is a save/runtime value the XP edit did not change",
+  "date": "2026-12-21",
+  "iteration": "Iteration2846",
+  "cycle": "RE-C626 r1/G3",
+  "base_commit": "32b3bc2917",
+  "prior": "evidence/rl5-c626-town-sheet-x1_1-20261221.json",
+  "preregistration": "runs/re-2846/preregistration.json",
+  "reproduction": [
+    "runs/re-2846/crafted-xp900.sav = NativeSave.set_sheet_dword(8, 900) on runs/re-2782/crafted-dword7.sav (provenance runs/re-2846/crafted-xp900.experimental.json)",
+    "python runs/re-2846/load_and_sample.py runs/re-2846/crafted-xp900.sav (one load, slot10 route, held-I, frame runs/re-2846/sheet-crafted-xp900.png; reset verified baseline_hashes_match true)"
+  ],
+  "behavior": {
+    "fact": "Frame: Уровень 4, Опыт 900/1000, Жизнь 42/42, Энергия 34/34, Очки действия 22/32, Вес 48.2/37.8, AC 12, Сила 8, Телосложение 9, Ловкость 20, Внимание 13, Мудрость 7, Интеллект 9, Удача 11.",
+    "rival_result": {
+      "R_level": "REFUTED - the branch stays on at level 4: 37.8 = 34.4 x 1.1 with base (160+180+4)/10 from the native's own displayed constitution 9; a no-flag read would be 34.4",
+      "R_save_other": "SURVIVES - the input is a value in the save or runtime state unchanged by the XP edit",
+      "R_context": "already refuted by the 2843 town read"
+    },
+    "port_join": "Port on the same staged file: level 4, capacity 38.4, AP max 38, pool 29. The port's capacity 38.4 (base 384, constitution 11) against the native 37.8 (base 344, constitution 9): the 4.0 raw difference is the worn-effect gate (the port applies 4 worn constitution at level 4, the native 2) - the C619/C623 boundary, not a capacity-branch difference. The port's AP max 38 vs native 32 is the same boundary.",
+    "caveat": "The XP edit is not a pure level edit: the displayed constitution/wisdom/perception also changed (level-up allocations are clamped at the lower level). The branch conclusion is unaffected: the level dropped 20 -> 4 while the x1.1 branch stayed on."
+  },
+  "controls": [
+    "Same save, one dword edited - the strongest available control for the level rival.",
+    "The term closes on the frame: 32 - 22 = 10 = trunc((482-378)/10).",
+    "The native's effective constitution 9 is read from the frame itself, not from the port."
+  ],
+  "limits": [
+    "The XP edit changes more than the level (stats clamp), so 'level' is refuted as the sole input, not every level-derived value.",
+    "What in the save sets the flag is still unidentified; the only static lead is the setter chain (mask table 0x14089740 populated from item records of type 0x16, mask at [item+0x48]).",
+    "The level-4 control save (runs/re-2801-crafted-level4.sav) shows no x1.1 - so the input differs between these two saves, and the difference set (items, party, base save) is not narrowed."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2846}
+}
