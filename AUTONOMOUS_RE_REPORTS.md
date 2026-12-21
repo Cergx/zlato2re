@@ -37,3 +37,22 @@
 - No load, no attach, no port change.
 - evidence/rl5-c622-observer-built-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2821, "iteration_id": "Iteration2821", "cycle_id": "RE-C622", "started_utc": "2026-12-21T06:31:15.768306+00:00"} -->
+
+<!-- re-report {"iteration": 2821, "iteration_id": "Iteration2821", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "691e0ec518912a703350fce730a34b27a9afd73047150de659973876561bb2d7"} -->
+## Iteration2821 (RE-C622 r1/G3): first runtime capture at the manager entry
+
+- Built the point (runs/re-2821/points.txt) and attached runs/re-2820/ObservePump.exe
+  to base slot1 with the sheet open: 4832 PUMP hits, clean DETACHED/END.
+- Per hit: sheet object +0x2c = 20 (the hero level at L20 [direct read]),
+  +0x30 = 57 (uninterpreted), +0x3c = 1.0f, count 30 records, records shaped
+  id:amount:flags:window:extra (e.g. 7:2:65:0:0, 9:2:65:0:0, 28:-10:65:0:-1).
+- Base value = the requested stat's sheet dword (strength 8.0 for id 6,
+  constitution 11.0 for id 7).
+- First attach aborted on the stock calculator check (patched to skip for the
+  custom point); that guest died afterwards (single-use hazard). Second launch:
+  clean capture, guest died after detach as recorded.
+- Next: the L4 and L19 captures and the record join. No port change.
+- evidence/rl5-c622-first-runtime-capture-20261221.json.
+<!-- /re-report -->

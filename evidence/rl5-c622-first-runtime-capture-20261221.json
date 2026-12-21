@@ -1,0 +1,22 @@
+{
+  "title": "First runtime capture at the modifier-manager entry (L20 base slot1, sheet open): 4832 hits with full dumps, clean detach; the sheet object's +0x2c reads 20 (the hero level at L20), +0x3c is 1.0f, and the record list holds 30 entries of the form id:amount:flags:window:extra",
+  "date": "2026-12-21",
+  "iteration": "Iteration2821",
+  "cycle": "RE-C622 r1",
+  "base_commit": "02d903fadd",
+  "prior": "evidence/rl5-c622-observer-built-20261221.json",
+  "reproduction": [
+    "points: runs/re-2821/points.txt (14007fb0 558BEC6AFF68)",
+    "driver: runs/re-2821/capture.py (pid from runs/re-2821/launch2.log)",
+    "hit log: runs/re-2821/observer/hits.jsonl (19373 lines; 4832 PUMP, 4831 PUMP_RET, 1 DETACHED, 1 END)",
+    "sheet frame: runs/re-2821/sheet-L20b.png"
+  ],
+  "behavior": {
+    "fact": "The custom point at FUN_14007fb0 entry was armed and captured during the open sheet on base slot1 (level 20). Per hit the sheet object shows +0x2c = 20, +0x30 = 57, +0x3c = 1.0f (0x3f800000), record count 30, array 0x1098xxxx, mask 0x1080xxxx, and records shaped id:amount:flags:window:extra (examples: 7:2:65:0:0, 8:1:65:0:0, 9:2:65:0:0, 10:2:65:0:0, 52:18:129:0:0, 28:-10:65:0:-1, 24:40:65:0:-1). The base value matches the sheet dword of the requested stat (strength base 8.0 for id 6, constitution base 11.0 for id 7), so the manager aggregates per-stat base plus records. First attach attempt: the observer aborted on 'no selected calculator returned in bounded observation' (a stock-mode check; patched to be skipped for the custom point) and the guest died afterwards (recorded single-use hazard). Second launch: clean attach, clean detach (DETACHED/END), guest died after detach as the skill records.",
+    "confidence": "High that +0x2c equals the hero level at L20 (direct read); the identification across levels needs the L4 and L19 captures. +0x30 = 57 is not yet interpreted."
+  },
+  "limits": "One save captured (L20). The L4 and L19 captures, the join of records to worn/backpack/status, and the mask semantics follow. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2821
+  }
+}
