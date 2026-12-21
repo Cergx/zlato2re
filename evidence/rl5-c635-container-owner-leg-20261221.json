@@ -1,0 +1,21 @@
+{
+  "title": "RE-C635 r1 container-owner leg (bounded): the 42 callers of FUN_14007fb0 form one dense class family of small methods (0x14009598-0x1400d6e0); the sampled caller FUN_14009598 (body [[14009598, 1400967c]]) calls the manager with only (float expression, 0x19) visible - the container pointer arrives as a hidden this/stack value (in_stack_00002c78), whose provenance is not established by the decompilation",
+  "date": "2026-12-21",
+  "iteration": "Iteration2878",
+  "cycle": "RE-C635 r1/G3",
+  "base_commit": "554d3558c9",
+  "prior": "evidence/rl5-c635-caller-writer-intersection-20261221.json",
+  "method": "analyzeHeadless srv_p3 -process Server.dll -readOnly -noanalysis -postScript CreateAndDump.java 0x14009598 (runs/re-2878-ghidra-9598.log); caller list from runs/re-2876-callers.log",
+  "findings": {
+    "caller_family": "42 distinct functions, all within 0x14009598-0x1400d6e0, small bodies",
+    "sampled_caller": "void __thiscall FUN_14009598(void *this,int param_1): checks param_1 against *(this+0x14), calls FUN_14007e20(this,param_1), then FUN_14007fb0((float)(iVar1+iVar2)*k1+k2, 0x19)",
+    "container_pointer": "in_stack_00002c78 - reassigned to piVar9 only after the predicate call and to &DAT_140790b8 on exception paths; its entry value is not shown",
+    "non_caller_note": "FUN_14007e20 was decompiled first by mistake (it is NOT a caller of the manager): body [[14007e20, 14007faf]]"
+  },
+  "limits": [
+    "The appender/population site is still not named.",
+    "The manager pointer's provenance (this vs stack argument) is unresolved - the next step is the entry asm of FUN_14007fb0 to see what fills in_stack_00002c78.",
+    "The 30 -> 20 record-count drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2878}
+}
