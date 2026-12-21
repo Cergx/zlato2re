@@ -1,0 +1,26 @@
+{
+  "title": "RE-C627 offline join: evaluator tag 0x30 case (0x1403a153) passes a call node whose tag-22 children are PERSON PARAMETER references (+0x48 = parameter index, e.g. 13 = INTELLIGENCE), so the mask OR'd into person+0xf8 is a parameter-index bitset - with the settings gate OFF it cannot produce 0x2000 unless index 13 is set with the gate ON, and no packaged script passes 0x2000 through this path",
+  "date": "2026-12-21",
+  "iteration": "Iteration2850",
+  "cycle": "RE-C627 r1/G3",
+  "base_commit": "bd0a1e2ef7",
+  "prior": "evidence/rl5-c627-node-children-mask-20261221.json",
+  "sources": [
+    "tools/pe_map on Server.dll: jump table 0x14090580 tag 48 -> case 0x1403a153",
+    "evidence/native-server-full-disassembly-20260916.txt at 0x1403a153-0x1403a170",
+    "python scan of scripts.pak via cs_reader.read_cs (35356 tag-48 nodes; tag-22 child +0x48 value histogram; 0x2000 search)"
+  ],
+  "finding": "The case at 0x1403a153 is tag 48 (0x30): it pushes node+0x40 (the call id as a double) and the node, then calls FUN_14039888, which fills the per-child mask table from the children and dispatches the id. In the packaged corpus the tag-22 children of tag-48 calls carry [child+0x48] = small person-parameter indexes (histogram top: 5, 11, 10, 8, 9, 7, 6, 12, 4, 13, 23, 25, 22, 26, 32; index 13 resolves to INTELLIGENCE in l11.p522_desperados). The setter with the settings gate OFF ORs the raw index into person+0xf8; with the gate ON it ORs 1 << index. Bit 0x2000 = bit 13 would need the gate ON and index 13.",
+  "scans": {
+    "mask_0x2000_hits": 0,
+    "index_13_hits": 126,
+    "literal_8192_f64_nodes": "3 (tag 24 plain numbers in l10.p556_healers_colleague.d556, l3.p617_silkmanufacturer.d617)"
+  },
+  "port_consequence": "The port already models person parameters in its evaluator, but the capacity object is not proven to be the participant the script touches, and with the gate off this path cannot set 0x2000. No port change; the remaining join is the runtime read of mask table element 0 and the first participant's +0xf8 while the sheet is open.",
+  "limits": [
+    "Call-id -> callee registry (DAT_14088ddc) mapping is unresolved, so which call ids reach the +0xf8 setter is unknown.",
+    "Flag writes outside this path are not censused.",
+    "The capacity function's object identity (sheet object vs participant) is still inferred from the cluster."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2850}
+}
