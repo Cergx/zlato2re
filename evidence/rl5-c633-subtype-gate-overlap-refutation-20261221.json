@@ -1,0 +1,19 @@
+{
+  "title": "RE-C633 correction: the worn clock-gate candidate is REFUTED at the port level - template row flags share the low 6 bits between the activation SUBTYPE (measured natively: only subtype 1 applies on the sheet) and the clock-gate bits 0x02/0x04/0x08, so any row carrying a gate bit has subtype != 1 and is already dropped by hero_card._template_rows (e.g. template 76's rows have flags 68 = subtype 4, excluded per the bracelet_swap.json measurement); no worn row the port counts can be clock-gated, no fix is needed",
+  "date": "2026-12-21",
+  "iteration": "Iteration2869",
+  "cycle": "RE-C633 r1",
+  "base_commit": "60149555e0",
+  "prior": "evidence/rl5-c633-predicate-inside-manager-20261221.json",
+  "sources": [
+    "replay/hero_card.py:314-335 (_template_rows: subtype = flags & 63, only subtype 1 kept, with the native swap measurements cited)",
+    "replay/effect_rows.py:432 _row_gate (clock bits 0x02/0x04/0x08 read from record flags)"
+  ],
+  "finding": "For template rows the low six flag bits encode the activation subtype (65/129 -> 1, 66 -> 2, 68/132 -> 4), measured by native swap experiments. A subtype-1 row has low bits exactly 1, hence no 0x02/0x04/0x08 bit; a row with a gate bit has subtype 2/4/... and is excluded. The port therefore counts no clock-gated worn template row, and the ungated worn sum is consistent with that filter. FUN_1400dec0 being called inside the modifier manager remains true but applies to records whose flags are runtime status flags (the port's _row_gate path for status records), not to the kept template rows.",
+  "port_consequence": "No port change; the 2868 'fix justified' statement is WITHDRAWN - the candidate's rows are filtered by the measured subtype rule before any gate could apply.",
+  "limits": [
+    "The bit-semantics overlap is argued from the port's documented measurements (subtype) and the predicate's bits (clock); no native experiment separated the two meanings on template flags directly.",
+    "If a future template row had subtype 1 AND a gate bit (impossible under flags & 63 == 1) the question would reopen."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2869}
+}
