@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C639-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C639",
+  "next_cycle": "RE-C639",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2913,
+  "preserved_iterations": [2908, 2909, 2910, 2911, 2912, 2913],
+  "review_path": "reviews/review-RE-C639-r1.md",
+  "review_sha256": "f3d1da3f74c160d41a90a0c16f62e6660b93fbe34b38bafc16cb4531fcce0798",
+  "disposition_path": "reviews/archive/RE-C639/revision-r1-to-r2.json",
+  "disposition_sha256": "c4e5b6890146e7dc2e32f3bb5d9d8f083f110e4f2cb1b9f39545d557e4fd04b5",
+  "next_plan_sha256": "60f8a40ac917fc0521a876a0288a8da116bfd25de7bcdb96e1063d6f32fd6601",
+  "global_plan_sha256": "7b02f7576493f564c1c8748b169f13f630bc6f11eae9f7355029ffb6818af4a8",
+  "user_actions_sha256": "eaf52714ca6e0e0373c4c045f5a5b14b35a9d4fee8b8c76242cceb2bfd19e3a8",
+  "reports_sha256": "b1ea2c0b9d1ae8851619ce0d6f713428cfd49b47a0f075b92bb9dbd219ad5da7",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C639/task-plan-r1.md", "sha256": "69a26e126b4b1dd8ab20c65c4b54a481910e5bdbacf37e418474d5b82c7624be"},
+    {"kind": "reports", "path": "reviews/archive/RE-C639/iteration-reports-before-revision.md", "sha256": "b04d201a0fff5f78c7b1f75e3915e1fc9453aa844293304742a671e42ffa2521"},
+    {"kind": "closure", "path": "reviews/archive/RE-C639/revision-r1-to-r2.json", "sha256": "c4e5b6890146e7dc2e32f3bb5d9d8f083f110e4f2cb1b9f39545d557e4fd04b5"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2908-2913 as executed and recorded within their stated scopes, with qualifications (2909 displayed-con approximation, 2911 first-record scope, 2908 incomplete characterization, 2912-2913 withdrawal of the 30->20 premise). Decide revise_approach: RE-C639 does NOT close; it stays open as r2 with N=4 (min(6, 10-6), full remaining ceiling), review baseline 2913, cycle baseline 2907 preserved, starts 2908-2913 preserved verbatim (all partial, no port change), no reporter, no close. r1 re-verified the FUN_14050dd0 appender bind via param_1, refuted the level-independent group requirement for ref 76 and the whole word + level // k family, showed the 15:50 row level-invariant in captured first records, and withdrew the C622 30-at-L20 premise (205109 PUMP records, count always 20) - but the leg-2 decompiles, the per-record level source bind, the conditional discriminator and the fix never ran, so closing would park untried planned legs as refuted and rename the identical outcome. At the r2 review the cycle closes honestly in every outcome. G3 stays PARTIAL; G4 stays PARTIAL untouched.",
+  "recommended_state_alignment": "- Iteration: 2913 (unchanged header; equals the new review baseline 2913 that verify-revision requires).\n- Current NEXT: RE-C639 r2/G3 active (cycle baseline 2907 preserved, review baseline 2913, N=4, counted starts 2908-2913 preserved all partial, no port change; first possible start 2914; review due after 2917 or earlier on acceptance/boundary; cycle closes at the r2 review in every outcome): (1) one coherent static bind pass - fresh srv_p3 FUN_14050dd0 characterization (DAT_14088dc4 tables, this+0x14 index, source +0x14&2 gate, +0x110c/+0x14f4 source list, 0x20 skip polarity, count/mask semantics) plus FUN_14007fb0/FUN_1400dec0 operands/writers (FUN_14050a38 only if named), hand-computed at L1/L4/L10/L15/L18/L19/L20 with the exact _displayed_con recomputation closing 2909, present-vs-absent separation from retained rows only (no count-30 premise); (2) bind the per-record required-level source (template field, DAT_14088dc4 id table, or source-record field reading 19 for ref 76, 20 for 297/381, <=5 for worn 6 with positive controls); (3) conditional: fix the implicated hero_card site with consumer acceptance at L4/L19/L20 on a bound rule, or one bounded native discriminator if a named rival survives static; (4) contingency. The withdrawn 30->20 premise supports nothing; the 2910 level//k and 2909 group-requirement refutations stand for their scopes.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C639-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C639-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. The downstream comparison and per-record level source remain unbound - that is the r2 work, bounded to the named decompiles/sources plus one conditional discriminator-or-fix leg. If r2 binds nothing the cycle closes PARTIAL at the r2 review (hard maximum) and the gate parks, reopening only on a level source named by other static/runtime evidence. Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; carrying boundaries (withdrawn 30->20 premise, 2909 exact-displayed-con recomputation owed, capacity branch C627 parked, clock-gated template rows C633 parked, 0x20 branch C630 parked) block no r2 leg. No user action required; UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2913 and its sole NEXT, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C639 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2908-2913), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C639 r1, review pending), reviews/review-RE-C638-r2.md, the C638 r1-to-r2 receipt/disposition as format precedent, tools/re_workflow.py verify_revision requirements, all six r1 evidence records, runs/re-2904-ghidra.log in full (provenance lines 71-85, param_1 append block, skip branch), runs/re-2886/observer/hits.jsonl line 55, and replay/hero_card.py lines 160-268. Independent checks: 2910 flip arithmetic recomputed by hand (k|19 vs k|20 intersection empty for k>=2); 2908 param_1 lines confirmed in the retained log; archive copies hash-matched to the pre-revision originals (task-plan 69a26e12.. equals the C638 transition next_plan_sha256); all receipt hashes computed with sha256sum after the final edits and the receipt written last. Limits: no Ghidra or 205109-record audit re-run (broad re-grep timed out, not retried; audit accepted for its named population/method, spot-checked at two logs); no tests, game or builds run by the reviewer - the parent runs verify-revision/revise/status after receipt."
+}
