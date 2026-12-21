@@ -1,0 +1,13 @@
+{
+  "title": "RE-C632 lead: the port DOES model template effect flags for rings/bracelets (item_stats._accessory_template_mods returns (effect, amount, flags, zero) rows from the .itm tail), so a template-derived clock-gate bit (0x02/0x04/0x08) on a worn accessory row is possible in principle; a full scan of all .itm templates was not run in this step",
+  "date": "2026-12-21",
+  "iteration": "Iteration2866",
+  "cycle": "RE-C632 r1",
+  "base_commit": "c959ccc41c",
+  "prior": "evidence/rl5-c632-worn-flags-not-save-visible-20261221.json",
+  "sources": ["replay/item_stats.py:44-60 (_accessory_template_mods; verified against slot2_ring_template.json 236.itm rows (24,40,65,0),(27,3,65,0))"],
+  "finding": "Worn-row flags are not in the save, but the port's item model exposes template flags for accessory rows - the flag channel exists on the template side. Whether any admitted template carries a clock-gate bit is unmeasured.",
+  "status": "lead documented; not censused",
+  "limits": ["The scan over all .itm templates needs the load_item_stats pipeline per uid (not run).", "Even a positive would need a consumer stage for the clock to be asserted."],
+  "state_integrity": {"recorded_at_iteration": 2866}
+}
