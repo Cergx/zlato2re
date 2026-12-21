@@ -157,3 +157,18 @@
 - No port change; the mechanism stays unbound. The r3 review is due after 2808.
 - evidence/rl5-c619-l15-native-load-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2807, "iteration_id": "Iteration2807", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:34:14.313330+00:00"} -->
+
+<!-- re-report {"iteration": 2807, "iteration_id": "Iteration2807", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "66fae46817248d78419f78c45874f98cdcc56c0853bc65a7af6a48ea94d5108f"} -->
+## Iteration2807 (RE-C619 r3/G3): the level-18 load
+
+- Loaded runs/re-2807-crafted-L18.sav (con 10, level 18) from slot8 (page II
+  row 2, preview clock verified); sheet before any save: Сила 8, Телосложение 12,
+  Ловкость 20, Внимание 14, Мудрость 7, Интеллект 9, Удача 11.
+- Exactly the pre-registered "both thresholds > 18" tuple: 6 applied,
+  76 and 297 did not.
+- Brackets: req(6) in [5, 10]; req(76), req(297) in [19, 20].
+- No port change. The r3 review is due after 2808.
+- evidence/rl5-c619-l18-native-load-20261221.json.
+<!-- /re-report -->

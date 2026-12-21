@@ -1,0 +1,21 @@
+{
+  "title": "Level-18 load: refs 76 and 297 still do not apply - their per-record thresholds are bracketed to [19, 20], while ref 6 stays in [5, 10]",
+  "date": "2026-12-21",
+  "iteration": "Iteration2807",
+  "cycle": "RE-C619 r3",
+  "base_commit": "8774ff94d5",
+  "prior": "evidence/rl5-c619-l15-native-load-20261221.json",
+  "reproduction": [
+    "save: runs/re-2807-crafted-L18.sav (runs/re-2788-resave-con1.sav with sheet constitution 10 and xp 16000)",
+    "pre-registration: runs/re-2807/preregistration.json",
+    "load from slot8 (picker page II row 2, preview clock 21:14 11.09.1125); frame runs/re-2807/sheet.png before any save"
+  ],
+  "behavior": {
+    "fact": "Native sheet at level 18 (sheet constitution 10): Сила 8, Телосложение 12, Ловкость 20, Внимание 14, Мудрость 7, Интеллект 9, Удача 11 - exactly the pre-registered 'both thresholds > 18' tuple. Ref 6 applied; refs 76 and 297 did not. Brackets: req(6) in [5, 10]; req(76), req(297) in [19, 20].",
+    "confidence": "High for the readout. The per-record level requirement remains an inference; the level-19 load would close the bracket."
+  },
+  "limits": "One native load. No port change. The r3 review is due after 2808.",
+  "state_integrity": {
+    "recorded_at_iteration": 2807
+  }
+}
