@@ -16,5 +16,9 @@
     "The hour/minute reading follows the C622/C633 clock bindings; the packing is inferred from the nibble widths.",
     "No port change."
   ],
-  "state_integrity": {"recorded_at_iteration": 2922}
+  "state_integrity": {
+    "recorded_at_iteration": 2922
+  },
+  "status": "SUPERSEDED",
+  "superseded_by": "evidence/rl5-c640-predicate-is-level-range-20261221.json"
 }

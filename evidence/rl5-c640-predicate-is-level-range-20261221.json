@@ -1,0 +1,21 @@
+{
+  "title": "RE-C640 r2 CORRECTION of 2922: FUN_1400dec0 is the LEVEL-RANGE gate, not a time window. The port already decodes it: replay/modifier_eval.py row_applicable (docstring names FUN_1400dec0) reads flags bit 0x08 and compares packed nibbles min_level=(packed>>8)&0xf, min_sublevel=packed&0xf, max_level=(packed>>0x18)&0xf, max_sublevel=(packed>>0x10)&0xf against level/sublevel (same decode in replay/hero_effective.py). uVar3 is the hero level and this+0x30 the sublevel - my 2922 hour/minute reading was wrong and is superseded",
+  "date": "2026-12-21",
+  "iteration": "Iteration2925",
+  "cycle": "RE-C640 r2/G3",
+  "base_commit": "26204043ff",
+  "prior": "evidence/rl5-c640-predicate-time-window-20261221.json",
+  "method": "re-reading the retained predicate body (nibbles >>8, &0xf, >>0x18, >>0x10) against the port's existing decode replay/modifier_eval.py:29-50 and replay/hero_effective.py:90-104",
+  "correction": {
+    "2922_claim": "time window (hour/minute)",
+    "corrected": "level range (min/max level and sublevel), flags bit 0x08",
+    "why_wrong": "the nibble packing was matched to the port's range decode only now; the clock reading was an inference from this+0x30"
+  },
+  "port_consequence": "the level gate already exists for modifier rows (row_applicable) but worn template rows are summed in hero_card.effect_totals as flags 0x40 without it (hero_card._template_rows drops flags) - so worn rows bypass a gate the port itself models",
+  "next": "check whether worn template rows carry flag 0x08 with a packed range in the save data, and route them through row_applicable in the worn path; pin with test_hero_card and a save-corpus case",
+  "limits": [
+    "No new Ghidra query; the correction rests on the port's existing decode of the same function.",
+    "No port change yet."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2925}
+}

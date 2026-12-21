@@ -43,3 +43,9 @@ Sheet-summation census (bounded): 85 functions in Server.dll reference all three
 <!-- re-report {"iteration": 2924, "iteration_id": "Iteration2924", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "0257d077e8e36a8f2dcc24cef00701048a6d289162129d6be4aa22efc047e9e4"} -->
 Post-filter attempt (bounded): the retained 0x48 census log carries no store/read markers, so the 85 triple-reference functions cannot be split offline into writers and readers (128 reference 0x48 in total). Per the appender-split skill the next target is the BUILDER of the worn source list (item-side code creating a worn row from template data), with the template-level requirement hypothesis as the lead. Limits: no Ghidra query this step; no port change. evidence/rl5-c640-writer-split-attempt-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2925, "iteration_id": "Iteration2925", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:26:08.751498+00:00"} -->
+
+<!-- re-report {"iteration": 2925, "iteration_id": "Iteration2925", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "f35494264ced22e2bc3d652621d338779362d421767dd0b808ab0cc162e287b6"} -->
+CORRECTION of 2922: FUN_1400dec0 is the LEVEL-RANGE gate, not a time window - the port already decodes it (replay/modifier_eval.py row_applicable, docstring names FUN_1400dec0: flags bit 0x08, min/max level and sublevel from the packed nibbles; same in hero_effective.py). uVar3 is the hero level, this+0x30 the sublevel. Consequence: the level gate exists for modifier rows but worn template rows are summed as flags 0x40 without it (hero_card._template_rows drops flags). Next: check worn rows for flag 0x08 and route them through row_applicable, pinned by test_hero_card and a save-corpus case. Limits: no new Ghidra query; no port change yet. evidence/rl5-c640-predicate-is-level-range-20261221.json.
+<!-- /re-report -->
