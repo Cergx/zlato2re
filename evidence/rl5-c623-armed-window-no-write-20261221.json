@@ -18,5 +18,14 @@
   "limits": "The writer remains unidentified. The timing route has failed twice (2829 reload not delivered; 2830 reload delivered, no write) with a structural candidate explanation. No port change.",
   "state_integrity": {
     "recorded_at_iteration": 2830
-  }
+  },
+  "corrections": [
+    {
+      "field": "behavior.fact / object-recreation reading",
+      "claim": "if the load recreates the sheet object at a new address, the watch can never fire",
+      "superseded_by": "the retained 2830 log shows ONE ECX value (66703336) across every PUMP hit in the 150 s window: the sheet object is a singleton and did not change across the reload (Iteration2831 analysis)",
+      "source": "runs/re-2830/observer/hits.jsonl",
+      "effect": "the absence of a write means the reload did not rebuild the watched record list (or no load occurred); the timing route stays failed without a recreation explanation"
+    }
+  ]
 }

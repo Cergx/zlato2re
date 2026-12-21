@@ -1,0 +1,19 @@
+{
+  "title": "Retained-log analysis refutes the object-recreation reading: the sheet object's address (66703336) is a singleton across every PUMP hit of the 150 s window, so the absent count write means the in-process reload did not rebuild the watched record list (or no load occurred)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2831",
+  "cycle": "RE-C623 r1",
+  "base_commit": "1197737a57",
+  "prior": "evidence/rl5-c623-armed-window-no-write-20261221.json",
+  "reproduction": [
+    "parse runs/re-2830/observer/hits.jsonl: runs of ECX over all PUMP lines -> one run, address 66703336"
+  ],
+  "behavior": {
+    "fact": "Across every PUMP hit of the 2830 window ECX is the single value 66703336 - the sheet object is a singleton and did not change across the in-process reload. The recreation reading recorded at 2830 is therefore refuted (superseded in that evidence). Since the watch on obj+0x48 saw no write, either the reload did not rebuild the modifier list or no load actually occurred at that click. The timing route remains failed, now without the recreation explanation.",
+    "confidence": "High for the singleton (direct log analysis). Which of the two remaining explanations holds is unknown."
+  },
+  "limits": "No writer identified. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2831
+  }
+}

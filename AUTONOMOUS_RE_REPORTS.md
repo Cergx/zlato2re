@@ -40,3 +40,18 @@
 - No port change.
 - evidence/rl5-c623-armed-window-no-write-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2831, "iteration_id": "Iteration2831", "cycle_id": "RE-C623", "started_utc": "2026-12-21T07:51:58.182324+00:00"} -->
+
+<!-- re-report {"iteration": 2831, "iteration_id": "Iteration2831", "cycle_id": "RE-C623", "outcome": "completed", "body_sha256": "4ab491c41efc4eab3e72a43095eced16699a5890946927189a6eeeb8bce863c3"} -->
+## Iteration2831 (RE-C623 r1/G3): the object is a singleton
+
+- Retained-log analysis of the 2830 window: every PUMP hit carries the same
+  ECX (66703336) - the sheet object is a singleton and did not change across the
+  in-process reload. The recreation reading recorded at 2830 is superseded.
+- The absent write therefore means the reload did not rebuild the watched list
+  (or no load occurred at that click) - both unknown.
+- The timing route stays failed, now without the recreation explanation. No
+  writer identified; no port change.
+- evidence/rl5-c623-singleton-object-20261221.json.
+<!-- /re-report -->
