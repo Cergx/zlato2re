@@ -1,0 +1,20 @@
+{
+  "title": "Backpack population census across 24 corpus and retained resave saves: the passing-backpack leg is already decided by the retained base sheet, dexterity and attention families are sheet-vacuous so the non-constitution leg is not observable, and three failing constitution records in runs/re-2788-resave-con1.sav stage the additivity leg",
+  "date": "2026-12-21",
+  "iteration": "Iteration2799",
+  "cycle": "RE-C619 r1",
+  "base_commit": "940c0ac74e",
+  "prior": "evidence/rl5-c618-effect-source-port-correction-20261221.json",
+  "reproduction": [
+    "PYTHONPATH=. python runs/re-2799/census.py",
+    "pre-registration: runs/re-2799/preregistration.json"
+  ],
+  "behavior": {
+    "fact": "Census of 24 saves (10 base slots, 3 skirmish fixtures, 11 retained resaves; one truncated trade copy excluded with the verbatim error 'world overruns file'): backpack populations by family - constitution failing 11 records (5 sheet-informative), constitution passing 14 (4), dexterity failing 3 (0), dexterity passing 2 (0), attention failing 2 (0), other/no-requirement 1525 (165). Leg (a), a passing backpack wearable, is already decided by retained data: base slot1 carries 124 passing backpack records with 10 informative rows while its retained native sheet equals the worn-only prediction exactly. Leg (b), a failing non-constitution record, is not observable: every dexterity/attention record is sheet-vacuous and kinds 149/1073742085 have no template rows. Leg (c) is staged from runs/re-2788-resave-con1.sav, which holds three failing constitution records (265: 7:+2, 52:+18; 297: 9:+2; 381: 10:+2, 28:+7): the fitted reading predicts strength 8, constitution 5, dexterity 20, attention 14, intelligence 9, wisdom 9, luck 11 (297 and 381 dropped by the sheet gate at displayed 5, 265 kept), while a no-gate reading predicts intelligence 11 and dexterity 22.",
+    "confidence": "High for the census counts (executed, populations named); the leg-(c) predictions are pre-registered, not yet measured."
+  },
+  "limits": "Offline only; no native session in this iteration. The gryn trade save error is a truncated probe copy, not a hero save. One native load is planned for leg (c) in the next start.",
+  "state_integrity": {
+    "recorded_at_iteration": 2799
+  }
+}
