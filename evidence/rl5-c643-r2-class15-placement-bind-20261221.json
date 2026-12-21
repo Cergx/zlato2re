@@ -1,0 +1,169 @@
+{
+ "title": "RE-C643 r2 (2952): the class-15 placement rule binds as minimum hero level = props[11]; the fenced relocation fix landed with a red-then-green control and consumer acceptance",
+ "date": "2026-12-21",
+ "iteration": "Iteration2952",
+ "cycle": "RE-C643 r2",
+ "decision_table": {
+  "V1-A-L18": {
+   "worn": [
+    6
+   ],
+   "bag76": true,
+   "H_a": "6 worn, 76 bag",
+   "attention": "same (attn 14)"
+  },
+  "V2-A-L19": {
+   "worn": [
+    6,
+    76
+   ],
+   "bag76": false,
+   "H_a": "both worn",
+   "attention": "76 bag - REFUTED"
+  },
+  "V3-76only-L7": {
+   "worn": [],
+   "bag76": true,
+   "H_a": "76 bag",
+   "attention": "same"
+  },
+  "V4-76-6-order-L7": {
+   "worn": [
+    6
+   ],
+   "bag76": true,
+   "H_a": "76 bag, 6 worn",
+   "attention": "same"
+  },
+  "V5-A-again": {
+   "worn": [
+    6
+   ],
+   "bag76": true,
+   "H_a": "repeat of 2951",
+   "attention": "same"
+  },
+  "V6-A-L7-attn20": {
+   "worn": [
+    6
+   ],
+   "bag76": true,
+   "H_a": "76 bag",
+   "attention": "76 worn - REFUTED"
+  },
+  "V7-6only-L6": {
+   "worn": [],
+   "bag6": true,
+   "H_a": "6 bag",
+   "attention": "6 worn - REFUTED"
+  }
+ },
+ "bind": "minimum hero level = props[11] for class-15 records: 76 (word 19) is relocated at L18 and kept at L19; 6 (word 7) is relocated at L6 and kept at L7; attention 20 at L7 does not keep 76; alone/order/pair do not change it",
+ "provenance": "every cell: a fresh picker load (sheet LEVEL confirmed on the frame - sheet-V*.png), then F5; slot0.sav sha256 verified to CHANGE relative to its state immediately before that F5 (slot0-before-*/after-*), and each resave differs from its variant input (resave-V*.sav vs V*.sav)",
+ "resave_sha256": {
+  "V1": "c8dbe5f05f1139031a80895ee8d1820bc751ebc9d3202b372d8d41995a72904e",
+  "V2": "da3ba25aa1f0d18886c8d095bf6d877804c3f5e4b13019b122fa21934c30f8c3",
+  "V3": "e88622dc8e217a31a345cabedb5f462c4e1289fdea68b5f5f5c24b7e250361ee",
+  "V4": "1ff2b78c0dcee537bbaae4ec3375f21d178b8385d2ea329b13bfbfe7eed337df",
+  "V5": "cc9a3ec469b10e6d9b4b10253463368bb3c6ab81dbb45da01a78e447a0faf99e",
+  "V6": "71ed82f0405aaa1a26065bc881e983e545f9f38566ed270e44c06a0b9c9f434a",
+  "V7": "22b3e21299f0df15cd4a1cb9c5e25f2418fbd052e23ab946b0f08ce545000c32"
+ },
+ "sheet_attributes": {
+  "V1": [
+   8,
+   10,
+   20,
+   14,
+   7,
+   9,
+   11
+  ],
+  "V2": [
+   8,
+   10,
+   20,
+   14,
+   9,
+   9,
+   11
+  ],
+  "V3": [
+   8,
+   8,
+   20,
+   13,
+   7,
+   9,
+   11
+  ],
+  "V4": [
+   8,
+   10,
+   20,
+   14,
+   7,
+   9,
+   11
+  ],
+  "V5": [
+   8,
+   10,
+   20,
+   14,
+   7,
+   9,
+   11
+  ],
+  "V6": [
+   8,
+   10,
+   20,
+   20,
+   7,
+   9,
+   11
+  ],
+  "V7": [
+   8,
+   8,
+   20,
+   13,
+   7,
+   9,
+   11
+  ]
+ },
+ "port_fix": {
+  "replay/item_stats.py": "'min_level' exposed from the ONE parser for header 15 (props[11])",
+  "replay/hero_card.py": "_group_gated_worn_mods(worn_mods, sheet_stats, level=None) with the explicit class-15 branch via _class15_min_level; _group_requirement stays None for class 15",
+  "replay/save_reader.py": "_relocate_wear_gate supplies xp_to_level(core['xp'])"
+ },
+ "acceptance": {
+  "red_control": "with the branch disabled in-process (narrow reintroduction), test_load_time_class15_min_level_gate fails: AssertionError set() != {76}",
+  "green": "python tests/test_hero_card.py 18 OK; tests/test_item_stats.py 7 OK; tests/test_save_corpus.py 25 OK",
+  "consumers": "load_hero_inventory(A) worn [6], 76 in the bag (was [6,76]); hero_card(A) effective_stats unchanged (8,10,22,14,11,9,11); slot1 L20 worn count 10 with 6 and 76 kept"
+ },
+ "effect_layer_observations": {
+  "note": "recorded for the contingent leg (start 2953), not concluded here",
+  "bagged_class15_cells": "V1 L18, V3 L7, V4 L7, V6 L7, V7 L6 - no 76/6 row visible on the sheet in any of them",
+  "worn_cell": "V2 L19 (76 worn): wisdom 7 -> 9",
+  "retained_contradictions": [
+   "2797: failing backpack 297 contributes int+2 at con 12",
+   "2800: three failing records at con 3 contribute nothing",
+   "2951 L7: bagged 76 absent natively while the port applies its row"
+  ]
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 2952
+ },
+ "variant_sha256": {
+  "V1": "5ac146e877e75a4e41cbc4251a380c8d99cc067f024c5a428ed6de0b5d1559a5",
+  "V2": "eb7ee10921a4b8ee00e290752e4a375881a2ae4c643ea40bda7588032533b346",
+  "V3": "a6c648778928462b8b69eb6697182e8b1fcec610941da6728be00cfd4fb3b863",
+  "V4": "a141663a56637987eeffe67ee64dd8cfcffeb214909b8189cbdb176c1375d534",
+  "V5": "56098ff505716cb32517d39452396e7d1961c3c9f45b9c52ebd89f4826d4f232",
+  "V6": "93ebfb08dfb5e02619cb92917470f2dea0e73ba2d1d160c4c0ca6192c0cefb6e",
+  "V7": "55bb5e375f132c75a2c30c7998392950855719ed9c46fd4640e2bcf611f674fb"
+ }
+}

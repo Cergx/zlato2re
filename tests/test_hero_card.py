@@ -232,6 +232,29 @@ class CardTests(unittest.TestCase):
                         for row in _effective_rows([mod], _template_rows)]
         self.assertTrue(dropped_rows)
 
+    def test_load_time_class15_min_level_gate(self):
+        # RE-C643 r2 (Iteration2952): native F5 readouts - a class-15 record
+        # is relocated by the load-time group gate when the hero level is
+        # below the template's minimum-level word (76: 19, 6: 7). Direct
+        # calls, so _relocate_wear_gate's fail-open wrapper cannot mask a
+        # rule error.
+        from hero_card import _group_gated_worn_mods, _group_requirement
+        worn = ((15, 6, ()), (15, 76, ()))
+        stats = (8, 8, 20, 14, 9, 7, 11)
+        stats_attn = (8, 8, 20, 20, 9, 7, 11)  # V6: attention 20 at level 7
+        self.assertEqual(_group_gated_worn_mods(worn, stats, 7), {76})
+        self.assertEqual(_group_gated_worn_mods(worn, stats_attn, 7), {76})
+        self.assertEqual(_group_gated_worn_mods(worn, stats, 18), {76})
+        self.assertEqual(_group_gated_worn_mods(worn, stats, 19), set())
+        self.assertEqual(_group_gated_worn_mods(((15, 6, ()),), stats, 6), {6})
+        self.assertEqual(_group_gated_worn_mods(((15, 6, ()),), stats, 7), set())
+        # the L20 hero keeps both accessories worn (retained slot1 point)
+        self.assertEqual(_group_gated_worn_mods(worn, stats, 20), set())
+        # the class-15 word is never a sheet-stat requirement
+        self.assertIsNone(_group_requirement(76))
+        # default (no level) keeps the pre-fix behaviour for other callers
+        self.assertEqual(_group_gated_worn_mods(worn, stats), set())
+
     def test_crit_native_formula(self):
         # FUN_1201e384: gate skill24==0 -> 0; slot1/slot2/slot3 inputs
         # (luck 11, skill24 5) -> 4 (slot1 with e51 percent +3 also 4);

@@ -265,7 +265,23 @@ def effect_source_mods(worn_mods, backpack_mods, sheet_stats, level=0):
     return tuple(worn_mods) + tuple(extra)
 
 
-def _group_gated_worn_mods(worn_mods, sheet_stats):
+def _class15_min_level(reference):
+    """The class-15 placement word (minimum hero level) or None.
+
+    RE-C643 r2 (Iteration2952), bound natively through the proven F5
+    oracle: item 76 (word 19) is relocated to the backpack at level 18
+    and kept at level 19; item 6 (word 7) is relocated at level 6 and
+    kept at level 7; raising attention to 20 at level 7 does not keep 76
+    (runs/re-2952/resave-V*.sav). The word is never interpreted as a
+    sheet stat - _group_requirement stays None for class 15.
+    """
+    try:
+        return load_item_stats(reference).get('min_level')
+    except Exception:
+        return None
+
+
+def _group_gated_worn_mods(worn_mods, sheet_stats, level=None):
     """Drop records the native group packer returns to the backpack.
 
     Measured on native menu-saves read back by ordered groups (raw
@@ -286,6 +302,11 @@ def _group_gated_worn_mods(worn_mods, sheet_stats):
         if reference in checked:
             continue
         checked.add(reference)
+        if level is not None:
+            min_level = _class15_min_level(reference)
+            if min_level is not None and level < min_level:
+                dropped.add(reference)
+                continue
         requirement = _group_requirement(reference)
         if requirement is None:
             continue

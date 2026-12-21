@@ -96,8 +96,15 @@ def load_item_stats(uid: int) -> dict:
                         'strength': at(12), 'wisdom': at(13),
                         'constitution': at(14), 'intellect': at(15),
                         'dexterity': at(17)}
+    # Class-15 accessory placement word (RE-C643 r2, Iteration2952): the
+    # native load-time group gate compares this word against the hero
+    # LEVEL (V1 A L18: 76 dropped; V2 A L19: 76 kept; V6 L7 attention 20:
+    # 76 still dropped; V7 item 6 at L6: dropped). props[11] is the
+    # attention word for other classes - never reused for class 15.
+    min_level = at(11) if rec['unresolved_header'][0] == 15 else None
     return {'uid': uid, 'template_id': rec['template_id'],
             'weight_units': rec['weight_units'], 'price': at(2),
+            'min_level': min_level,
             # Clothing constitution-gate word (tail[10]); measured at
             # load in tests/fixtures/ac_con_remeasure.json.
             'con_requirement_word': at(10),

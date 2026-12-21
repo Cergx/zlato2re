@@ -168,3 +168,30 @@ Cleanup: WM_CLOSE, processes exited; disposable.reset baseline_hashes_match
 true (the launcher job was killed by its 120 s background deadline, so its own
 cleanup did not run - the reset was done manually). No port change, no push.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2952, "iteration_id": "Iteration2952", "cycle_id": "RE-C643", "started_utc": "2026-12-21T22:40:05.882506+00:00"} -->
+
+<!-- re-report {"iteration": 2952, "iteration_id": "Iteration2952", "cycle_id": "RE-C643", "outcome": "completed", "body_sha256": "b4bd26ddcb2b2cdd48de3bd32da78375098dee3d073df89ec29d36a2aca8770c"} -->
+RE-C643 r2, iteration 2952 (bundled placement leg).
+
+V1-V7 ran through the proven F5 oracle (fresh picker load per cell, sheet
+LEVEL confirmed on the frame, F5 only with the sheet closed, slot0 sha256
+checked to change relative to its state immediately before each press, every
+resave differing from its variant input). All seven cells are valid:
+V1 L18 -> 6 worn/76 bag; V2 L19 -> both worn; V3 76-only L7 -> 76 bag;
+V4 [76,6] L7 -> 76 bag, 6 worn; V5 A again -> [6], 76 bag (2951 repeated);
+V6 L7 attention 20 -> 76 bag; V7 6-only L6 -> 6 bag.
+
+The class-15 placement rule binds as MINIMUM HERO LEVEL = props[11]
+(76 threshold 19, 6 threshold 7); the attention rival is refuted by V2, V6
+and V7; alone/order/pair do not change it. The fenced relocation fix landed in
+the same start: item_stats exposes min_level from the ONE parser, hero_card's
+group gate has an explicit class-15 branch, save_reader supplies
+xp_to_level(core['xp']). Acceptance: the new control is RED under a narrow
+reintroduction (set() != {76}) and green after; test_hero_card 18 OK,
+test_item_stats 7 OK, test_save_corpus 25 OK; load_hero_inventory(A) now worn
+[6] with 76 bagged, hero_card(A) unchanged, slot1 L20 keeps both.
+
+The sheet observations (bagged rows absent, worn 76 gives wisdom 9) are
+recorded for the contingent effect leg (start 2953). The game session is held.
+<!-- /re-report -->
