@@ -1,0 +1,27 @@
+{
+  "title": "RE-C625 AP-debit native session (942 samples at ~0.1 s on crafted-dword7): actor+0x1504 is the spendable AP pool - 38 -> 32 at the turn start, then 32 -> 21 in ten movement debits (steps of 1, one step of 2) exactly during one ground click, and a reset to 32 at the turn transition; the actor's 0x2000 flag never flips across two sessions",
+  "date": "2026-12-21",
+  "iteration": "Iteration2842",
+  "cycle": "RE-C625 r1/G3",
+  "base_commit": "1a06de02dd",
+  "prior": "evidence/rl5-c625-fast-flag-no-flip-20261221.json",
+  "reproduction": [
+    "python runs/re-2842/load_and_sample.py runs/re-2782/crafted-dword7.sav (one load, slot10 route; SPACE at ~40 s, one settled ground click at 800:400 at ~58 s via runs/re-2842/click_at.py, SPACE at ~78 s; sampler runs/re-2841/sample_fast.py; work-tree reset verified baseline_hashes_match true)"
+  ],
+  "behavior": {
+    "fact": "942 samples. +0x1504: 38 -> 32 at t=40.45 (turn start), 32 -> 21 between t=58.73 and t=59.74 in ten drops (1,1,1,1,1,2,1,1,1 - total 11) immediately after the single ground click, and 21 -> 32 at t=86.08 (turn transition after the second SPACE). +0x1500 stayed the ENERGY max (47). actor+0xf8 bit 0x2000 = 0 in every sample (zero flips, second session).",
+    "port_join": "The turn-start value 32 equals the x1.1 capacity current prediction and the retained native sheet current for dword7; the movement debits then spend that same pool.",
+    "identity": "actor+0x1504 is the current AP pool: it is recomputed at the turn start (to the term-included value) and debited by movement. The debit is a measured movement cost, not an a-priori known cast cost."
+  },
+  "controls": [
+    "The debit drops happen only during the click's one-second window (ten consecutive samples), not before or after - the click is the only input at that time.",
+    "The turn-start recompute (38 -> 32) is a recompute, not a debit, and is separated from the debit by its time and by the reset back to 32 at the next turn transition.",
+    "LIFE 63 chain control as before."
+  ],
+  "limits": [
+    "Movement cost per step is measured (mostly 1 AP), not derived from a cost rule; one step cost 2.",
+    "A cast debit was not attempted; the cast-time binding is not exercised here.",
+    "The 0x2000 sheet-object flag remains unlocated (its object is not the sampled actor)."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2842}
+}

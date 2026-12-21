@@ -25,3 +25,9 @@ One native load of crafted-dword7 with read-only sampling (47 samples): the hero
 <!-- re-report {"iteration": 2841, "iteration_id": "Iteration2841", "cycle_id": "RE-C625", "outcome": "partial", "body_sha256": "6b9c2effd205a3fd13b2f1bb48281376154dca29a69b69f858e0e5b40a8994f6"} -->
 Fast native sampling (728 samples at ~0.1 s, crafted-dword7, one SPACE press): actor+0xf8 bit 0x2000 never flips, AP current 38 -> 32 exactly at the press (x1.1 value), AP max 36 absent from the actor window. So the capacity x1.1 input is the sheet object's combat-context state, not a save field of the actor; the port's out-of-combat sheet surfaces match the no-flag rule exactly (Vertas 20.1, slot2 41.4) and combat_sim does not consume action_points. The x1.1 branch is recorded as a named context boundary, no port fit. Reset verified; evidence/rl5-c625-fast-flag-no-flip-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2842, "iteration_id": "Iteration2842", "cycle_id": "RE-C625", "started_utc": "2026-12-21T10:58:49.117922+00:00"} -->
+
+<!-- re-report {"iteration": 2842, "iteration_id": "Iteration2842", "cycle_id": "RE-C625", "outcome": "partial", "body_sha256": "ea336b469ab3da17e989a6e90b3a9c23eaaca6fcc36d189ca3a787e7d9a7ccb8"} -->
+Native AP-debit session (942 samples at 0.1 s, crafted-dword7): actor+0x1504 is the spendable current AP - turn start 38 -> 32 (the x1.1 term-included value), then one ground click spent 11 AP in ten movement debits (steps of 1, one of 2), and the next turn transition reset it to 32. The actor's 0x2000 flag never flips (two sessions). The runtime identity leg is met with a measured movement debit (no cast was attempted); the debit is not an a-priori known cost. Reset verified; evidence/rl5-c625-runtime-ap-debit-20261221.json.
+<!-- /re-report -->
