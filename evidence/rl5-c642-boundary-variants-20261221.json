@@ -1,0 +1,24 @@
+{
+  "title": "RE-C642 r2: two more pre-registered variants complete the H_a/H_b table - v8-76-L15 (level 15, worn [76], port (8,8,20,13,9,9,11)) and v10-6-L6 (level 6, worn [6], port (8,10,20,14,9,7,11)). H_a (props[11] min level) predicts native v8 = base (76: 19 > 15) and v10 = base (6: 7 > 6); with v7-6-L15 (6 applied) these pin the threshold at level 7 for item 6. A native v8 with luck 9 would REFUTE H_a at L15. H_b (container refusal) makes no level-threshold prediction for single items, so the v7/v10 pair tests H_a specifically",
+  "date": "2026-12-21",
+  "iteration": "Iteration2945",
+  "cycle": "RE-C642 r2/G3",
+  "base_commit": "04ae4d62fd",
+  "prior": "evidence/rl5-c642-l15-discriminator-variants-20261221.json",
+  "method": "NativeSave from the crafted L4 save: move_item(2, index, ref), set_sheet_dword(8, xp_for(level)), rebuild, re-read",
+  "variants": {
+    "v8-76-L15": {"sha256_prefix": "read runs/re-2945-readback.json", "level": 15, "worn": [76], "port_prediction": [8, 8, 20, 13, 9, 9, 11]},
+    "v10-6-L6": {"sha256_prefix": "read runs/re-2945-readback.json", "level": 6, "worn": [6], "port_prediction": [8, 10, 20, 14, 9, 7, 11]}
+  },
+  "expected_readouts": {
+    "v8": "H_a: (8,8,20,13,9,7,11). If luck 9 -> H_a refuted at L15",
+    "v10": "H_a: (8,8,20,13,9,7,11) (6 excluded at L6, applied at L7+ per v7)"
+  },
+  "full_table": ["v6-6-76-L15 (2944)", "v7-6-L15 (2944)", "v8-76-L15", "v10-6-L6"],
+  "next": "all four native loads need the owner session (owner.json 01a28f84 vs this session 01a29631); the readback is runs/re-2945-readback.json",
+  "limits": [
+    "No native readout; variants only.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2945}
+}
