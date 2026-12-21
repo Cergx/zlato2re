@@ -37,3 +37,9 @@ Bounded appender bind (r2 leg 1): the modifier manager FUN_14007fb0 only READS i
 <!-- re-report {"iteration": 2875, "iteration_id": "Iteration2875", "cycle_id": "RE-C634", "outcome": "partial", "body_sha256": "3aad843f7752cde4f442846ad8042611aa9c171100963ce213acb6a09fb4e081"} -->
 Container-writer shortlist: intersecting the store-filtered +0x48 census with functions referencing +0x44 and +0x4c (the manager's base/count/table triple) narrows 135 raw stores to 43 store-functions and then 35 triple-field functions, including the item-generation family FUN_14047284/FUN_14047784. Correction: FUN_140017e0 does store to [EDX + 0x48] three times, but the decompilation shows stack-buffer targets (local_13c), so the 2874 exclusion stands qualified. Limits: no sheet anchor applied, the generation family is a hypothesis, the 30->20 drop is unexplained. No port change. evidence/rl5-c634-container-writer-shortlist-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2876, "iteration_id": "Iteration2876", "cycle_id": "RE-C634", "started_utc": "2026-12-21T14:01:53.425730+00:00"} -->
+
+<!-- re-report {"iteration": 2876, "iteration_id": "Iteration2876", "cycle_id": "RE-C634", "outcome": "partial", "body_sha256": "5e70f856282019a491459e14da1062109ef9138823d47b0465450936928abaf6"} -->
+Sheet anchor attempt: FUN_14007fb0 has 51 callers, so the caller set alone cannot anchor the sheet object - the appender bind needs a discriminator (a caller that also reads the hero stat array), and none was identified in this bounded step. Limits: no anchor derived; the intersection of the 51 callers with the 35-function writer shortlist was not run (context budget) and is the named next step; the 30->20 record-count drop remains unexplained. No port change. evidence/rl5-c634-sheet-anchor-attempt-20261221.json.
+<!-- /re-report -->

@@ -1,0 +1,16 @@
+{
+  "title": "RE-C634 r2 sheet anchor attempt: FUN_14007fb0 has 51 callers in Server.dll, so the caller set cannot anchor the sheet object by itself - the appender bind needs another discriminator (a caller that also reads the hero stat array), and no such caller was identified in this bounded step",
+  "date": "2026-12-21",
+  "iteration": "Iteration2876",
+  "cycle": "RE-C634 r2/G3",
+  "base_commit": "c1171400ad",
+  "prior": "evidence/rl5-c634-container-writer-shortlist-20261221.json",
+  "method": "analyzeHeadless srv_p3 -process Server.dll -readOnly -noanalysis -postScript CallersOf.java 0x14007fb0 (runs/re-2876-callers.log)",
+  "counts": {"callers": 51},
+  "limits": [
+    "No sheet anchor derived: 51 callers is not discriminating.",
+    "The 35-function writer shortlist and this caller set were not intersected (context budget); that intersection is the named next step.",
+    "The 30 -> 20 record-count drop remains unexplained."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2876}
+}
