@@ -1,3 +1,45 @@
+# 2026-12-21 - RE-C617 closed partial at one start; RE-C618 identifies the sheet effect source
+
+G3, baseline 2795. [r1 review](../reviews/review-RE-C617-r1.md) 2796.
+[Reports](../reviews/archive/RE-C617/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C617/closure.json).
+One completed report (2796); no failed, interrupted or
+unfinished iteration. The other two r1 starts were contingent
+on the sheet fingerprint discriminating and are deliberately
+unspent at the stop-rule outcome.
+
+2796 pre-registered the membership control before any load:
+the retained native menu-save of the dword-8 load (297
+already in the backpack in the file, 381 worn, 9/125) loaded
+as slot10 and the sheet captured after load before any save
+showed intelligence 11, dexterity 20, constitution 12, AC
+12, LIFE 67, resists 22/19/17 - every value identical to the
+original dword-8 load, the frame differing only in 7 corner
+pixels. So the sheet effect list does not read the current
+worn group, the fingerprint cannot discriminate load-time
+vs save-pack relocation, trigger time closed as a named
+boundary per the plan's stop rule, and no port change was
+made for timing (the load-time list relocation still matches
+both measured end readouts). Recorded successor consequence,
+confirmed from the port code at review: `hero_card`
+aggregates sheet effects over group-2 records only and
+`read_save_state` totals the same set, so on group-relocated
+records the port's loaded sheet/totals under-report effects
+(the control would show intelligence 9 where native shows
+11; code-derived, consumer execution still pending).
+
+Remaining for RE-C618 (baseline/review baseline 2796, N=3):
+identify the sheet effect list's source (all owned records,
+a per-record field/flag, or another container) by an offline
+record-field census and retained-native-sheet check first,
+one pre-registered native pair only if the census leaves a
+live ambiguity, then correct the port's sheet/totals input
+scoped to the discriminated source with saved-view consumer
+acceptance in the same pass. Trigger time is not re-opened.
+The class model stays exemplar-based (packer code not
+recovered) and classes 9/15/17 plus header-8 beyond 918 stay
+unmeasured. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C616 closed partial at nine starts; RE-C617 decides relocation timing
 
 G3, baseline 2786. [r4 review](../reviews/review-RE-C616-r4.md) 2795;

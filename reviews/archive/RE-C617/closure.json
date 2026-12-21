@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C617",
+  "closed_cycle": "RE-C617",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2795,
+  "review_baseline": 2795,
+  "reviewed_range": [2796, 2796],
+  "iteration_range": [2796, 2796],
+  "revision_ranges": {
+    "1": [2796, 2796]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "completed_iterations": [2796],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "The r1 stop rule fired on its pre-registered control: the native sheet's effect aggregation does not read the current worn group (loading the native dword-8 resave with 297 already in the backpack shows the identical sheet, intelligence 11, frame differing only in 7 corner pixels), so the sheet-effect fingerprint cannot discriminate load-time vs save-pack relocation. Trigger time closes as a named boundary in RE-C617 exactly as the plan prescribed; no port change was indicated for timing and none was made. Recorded successor consequence: the port's sheet/totals aggregate only the worn group, so on group-relocated records the port under-reports effects relative to the native sheet (would show intelligence 9 on the control where native shows 11) - selected for RE-C618 to identify the effect list's source and correct the port's sheet input. The remaining two r1 starts were contingent on discrimination and are deliberately unspent.",
+  "accepted": [
+    "2796: pre-registered membership control decided non-discrimination (native resave 297 backpack / 381 worn loaded as slot10, sheet int 11/dex 20/con 12/AC 12/LIFE 67/resists 22/19/17 captured before any save, frame e5a2e90e vs original 3c13d23a differing in 7 corner pixels); trigger time closed as a named boundary per the plan stop rule, no port change. evidence/rl5-c617-sheet-group-independence-20261221.json.",
+    "r1 acceptance met at 1 of 3 starts via the plan's pre-declared stop-rule branch; the contingent second/third starts (second discriminating setting or separated correction) are unspent by decision, not failure."
+  ],
+  "remaining": [
+    "Sheet effect source unidentified: the aggregation ignores the current worn group (2796), but all owned records, a per-record field/flag and another container all remain live readings; the port aggregates the worn group only and under-reports on group-relocated records (control: port intelligence 9 vs native 11, code-derived in review r1, not yet executed as consumer acceptance). Selected for RE-C618: offline record-field census and corpus sheet check first, one pre-registered native pair only if needed, port sheet/totals correction scoped to the discriminated source, saved-view consumer acceptance in the same pass.",
+    "Relocation trigger time inside load remains a named boundary by stop rule: in-memory worn membership between load and save stays unobserved (UI route bounded out 2786, static route negative 2790, sheet route non-discriminating 2796). Not re-opened in RE-C618.",
+    "Exemplar-based class model: packer code not recovered; classes 11/12/13/14 -> constitution, 3/4 -> dexterity and 5 -> attention rest on measured exemplars, class 16's attention reading on its sentinel word plus the class-5 measurement. Classes 9/15/17 and header 8 beyond the single 918 exemplar stay unmeasured; the two companion bindings are read from no save field.",
+    "Crafted sheet values are artificial, not admitted game states. PORT_ONLY hidden Tk on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C617-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C617-r1.md",
+  "task_plan_path": "reviews/archive/RE-C617/task-plan-r1.md",
+  "task_plan_sha256": "5f9b15b5a8d56ac6d765bd23c54a7719ba4b048d9c8fcd5dcec09cb0fa1b709c",
+  "reports_path": "reviews/archive/RE-C617/iteration-reports.md",
+  "reports_sha256": "7f3d70f6690ae99851c818ca880b1ec79e51663e1bcb61091675bb053666153e",
+  "reporter_required": true,
+  "reporting_note": "RE-C617 only. Supported: the native sheet effect list is independent of worn-group membership (one pre-registered control load, 297; identical sheet values, frame differing in 7 corner pixels), so the sheet fingerprint cannot discriminate load-time vs save-pack relocation and trigger time closes as a named boundary per the plan stop rule; no port change for timing. Limits: effect list source unidentified (all owned / record field / another container); port sheet under-reports effects on group-relocated records by code inspection (control intelligence 9 predicted vs native 11, consumer acceptance pending in RE-C618); trigger time unobserved; class model exemplar-based with packer code unrecovered; classes 9/15/17 and header 8 beyond 918 unmeasured; crafted artificial sheet values; PORT_ONLY hidden Tk. G3 remains PARTIAL. No gameplay change in this cycle.",
+  "next_cycle": "RE-C618"
+}

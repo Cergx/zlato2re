@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C617-to-RE-C618",
+  "closed_cycle": "RE-C617",
+  "next_cycle": "RE-C618",
+  "review_path": "reviews/review-RE-C617-r1.md",
+  "review_sha256": "6764e0494496fc8efd8b66b311dce8604029de03cf6e58610e72e43c5498d1a1",
+  "next_plan_sha256": "14f25cd000a88fbb03a5e260ff7d22b3614b27dd87ed5a214cd0c87eaf83bde4",
+  "global_plan_sha256": "39d7dbc757b073003c9e945516a315dfdf6d9313e8292326e716f932d5efe02c",
+  "user_actions_sha256": "70832ec1c9a30bbc9875239e485560bed218c6c88e85a7d58def02e196d01482",
+  "reports_sha256": "cb0cb634d05f0b580dbba93359618790f40f2fbdce2b3065245969161a3c6d20",
+  "closure_path": "reviews/archive/RE-C617/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C617/task-plan-r1.md",
+      "sha256": "5f9b15b5a8d56ac6d765bd23c54a7719ba4b048d9c8fcd5dcec09cb0fa1b709c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C617/iteration-reports.md",
+      "sha256": "7f3d70f6690ae99851c818ca880b1ec79e51663e1bcb61091675bb053666153e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C617/closure.json",
+      "sha256": "a54807273db12f9d4e5f967524c77fff2fcc76bc8f46f0a6614abea40e2f706c"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2796 (unchanged header; it already equals the new review baseline 2796 that verify-transition requires).\n- Current NEXT: RE-C618 r1/G3 active (baseline 2796, review baseline 2796, N=3, first possible start 2797; review due when the third start above 2796 is consumed, at the latest after 2799, or earlier on acceptance or the stop-rule blocker). RE-C617 closed PARTIAL at one start (2796): the pre-registered control proved the native sheet effect list ignores worn-group membership (intelligence 11 with 297 in the backpack, frame differing only in 7 corner pixels), so trigger time closed as a named boundary by the plan stop rule and no port timing change was made; the recorded consequence - the port aggregates sheet effects over the worn group only and under-reports group-relocated records (control would show intelligence 9 vs native 11) - is selected for RE-C618 (offline record-field census and retained-sheet check first, one pre-registered native pair only if needed, scoped port correction with saved-view consumer acceptance; trigger time not re-opened). G3 remains PARTIAL. C8 stays parked.\n- After verify-transition/activate, dispatch one re-results-reporter for RE-C617 only (inputs: reviews/archive/RE-C617/task-plan-r1.md, reviews/archive/RE-C617/iteration-reports.md, reviews/archive/RE-C617/closure.json, reviews/review-RE-C617-r1.md), then begin 2797 under RE-C618. No reporter for any in-cycle revision (none occurred)."
+}
