@@ -157,3 +157,20 @@
 - No port change.
 - evidence/rl5-c622-writer-watch-completed-negative-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2828, "iteration_id": "Iteration2828", "cycle_id": "RE-C622", "started_utc": "2026-12-21T07:20:05.651942+00:00"} -->
+
+<!-- re-report {"iteration": 2828, "iteration_id": "Iteration2828", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "36aad16e5bfefda5b91abe66b09443819c3e4bd26dc117a27c1bdfd405f9c2cb"} -->
+## Iteration2828 (RE-C622 r2/G3): in-process mutation attempt - inconclusive
+
+- Attached the observer in the background with PUMP_WATCH_FIELD=72 (watch bound at
+  67162160), then performed the documented held drag onto the empty lower worn
+  cell on the L4 load.
+- The drag was accepted by the input path but the inventory frame is unchanged
+  (no equip, attributes identical) and no PUMPWRITE followed - the count never
+  changed, so nothing new is known about the writer (paired/cursed items refuse
+  removal per the drag skill).
+- The writer stays unidentified; the r2 review is due after this start. No port
+  change.
+- evidence/rl5-c622-writer-watch-drag-inconclusive-20261221.json.
+<!-- /re-report -->

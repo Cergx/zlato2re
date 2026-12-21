@@ -1,0 +1,22 @@
+{
+  "title": "In-process mutation attempt for the writer watch: a held drag onto the empty lower worn cell left the inventory and attributes unchanged, and no write to the record count followed (watch armed at 67162160) - inconclusive rather than a strong negative, because the drag itself did not equip anything",
+  "date": "2026-12-21",
+  "iteration": "Iteration2828",
+  "cycle": "RE-C622 r2",
+  "base_commit": "b62e33e5b7",
+  "prior": "evidence/rl5-c622-writer-watch-completed-negative-20261221.json",
+  "reproduction": [
+    "L4 loaded, inventory open with the clothing filter, observer attached in the background with PUMP_WATCH_FIELD=72 for a 60 s window",
+    "drag 287,729 -> 242,574 via automation.game_command",
+    "frames: runs/re-2828/inventory-filtered.png, runs/re-2828/after-drag.png",
+    "hit log: runs/re-2828/observer/hits.jsonl (1 PUMPWATCH_BOUND at 67162160, 0 PUMPWRITE)"
+  ],
+  "behavior": {
+    "fact": "The watch bound (PUMPWATCH_BOUND, addr 67162160, field 72) and the drag was accepted by the input path (status ok), but the inventory frame after it is unchanged (no item moved to the worn cell, attributes identical), and no PUMPWRITE line exists. The drag did not equip anything - consistent with the skill's note that paired or cursed items refuse removal and that backpack positions shift - so the count simply never changed and this attempt says nothing new about the writer.",
+    "confidence": "High that no write occurred in the window. The drag's no-op is observed from the frame."
+  },
+  "limits": "The in-process mutation did not happen; the writer stays unidentified. The r2 review is due after this start. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2828
+  }
+}
