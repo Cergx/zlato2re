@@ -193,11 +193,12 @@ def _gated_worn_mods(worn_mods, sheet_stats, level):
 def _group_requirement(reference):
     """(sheet stat index, requirement) the native group packer tests.
 
-    Measured classes only: clothing (header 12/14) tests explicit
-    constitution (297: 13, 381: 12), a header-4 weapon tests explicit
-    dexterity (702: 13, relocated at displayed 2 in
-    runs/re-2785/resave-dex0.sav). Other classes are unmeasured and not
-    gated.
+    Measured classes only: clothing-family headers 11/12/14 test
+    explicit constitution (297: 13, 381: 12; 265 header 11: 9, relocated
+    at displayed 3 in runs/re-2788-resave-con1.sav), a header-4 weapon
+    tests explicit dexterity (702: 13, relocated at displayed 2 in
+    runs/re-2785/resave-dex0.sav). Header 13 and other classes are
+    unmeasured and not gated.
     """
     try:
         stats = load_item_stats(reference)
@@ -205,7 +206,7 @@ def _group_requirement(reference):
         return None
     klass = stats['header'][0]
     requirements = stats.get('requirements') or {}
-    if klass in (12, 14):
+    if klass in (11, 12, 14):
         return 1, requirements.get('constitution')
     if klass == 4:
         return 2, requirements.get('dexterity')

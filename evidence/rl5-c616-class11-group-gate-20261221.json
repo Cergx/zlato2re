@@ -1,0 +1,22 @@
+{
+  "title": "The native group packer also returns header-11 records: 265 (template constitution 9) is in the backpack at displayed constitution 3; the port gate now covers 11/12/14",
+  "date": "2026-12-21",
+  "iteration": "Iteration2788",
+  "cycle": "RE-C616 r1/G3",
+  "base_commit": "7819ad9e79",
+  "prior": "evidence/rl5-c616-wearable-class-enumeration-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2788-save-corpus.log",
+    "python -m unittest tests.test_skirmish_viewer_path -k saved_gate_exclusion",
+    "python -m unittest tests.test_hero_card"
+  ],
+  "behavior": {
+    "fact": "Native load of runs/re-2788-crafted-con1.sav (set_sheet_dword(1, 1) on tests/fixtures/skirmish/rl5-viewer-slot1.sav, sha 93b6b22f...), sheet frame (displayed constitution 3, dexterity 20, attention 14, AC 12, LIFE 29), then menu-save and RAW group read: worn 7 [233, 6, 155, 702, 922, 236, 76], backpack 127, with 265 in the backpack (runs/re-2788-resave-con1.sav sha 648421c9...). 265 is header class 11 with template constitution requirement 9, and displayed constitution excluding its own modifiers was 3. 297 and 381 were also returned (requirements 13/12 > 3); 702 stayed worn at displayed dexterity 20. So the group check is not limited to headers 12/14: header 11 obeys the same constitution rule. hero_card._group_requirement now returns constitution for headers 11/12/14 (header 13 remains unmeasured and ungated).",
+    "confidence": "High for header 11 being gated by constitution on this exemplar (265, direct same-load file readout). Header 13 and other classes remain unmeasured."
+  },
+  "limits": "One crafted artificial save; class 3 (dexterity) is enumerated but not probed, class 13 not probed. Trigger time inside load remains unobserved. PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2788
+  },
+  "port_only": true
+}

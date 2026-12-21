@@ -36,6 +36,12 @@
     "resave": {"file": "runs/re-2785/resave-dex0.sav", "sha256": "71638c72e0abf22114ee68c075f9438729fd12ace3e34467b81198fbd5f74c89", "written_slot": 9, "worn_count": 8, "backpack_count": 126, "candidate_groups": {"297": "worn", "381": "worn", "702": "backpack", "265": "worn"}},
     "conclusion": "Displayed dexterity 2 is below weapon 702's template dexterity requirement (13) and 702 is returned to the backpack while every clothing record stays worn: the group check applies the explicit requirement of the class-bound stat (clothing -> constitution, header-4 weapon -> dexterity)."
   },
+  "class11_probe": {
+    "input": {"file": "runs/re-2788-crafted-con1.sav", "sha256": "93b6b22f8e7e72da09867c05dd267765e4b18d33d4eb897641cf1ef49a34d921", "crafted": "set_sheet_dword(1, 1) on the same fixture"},
+    "sheet": {"constitution": 3, "dexterity": 20, "attention": 14, "armor_class": 12, "life_max": 29, "frame": "runs/re-2788-sheetA.png"},
+    "resave": {"file": "runs/re-2788-resave-con1.sav", "sha256": "648421c99bdc2b7eab09abeb506b0056463e58f805f68e2a927bbd94a634fc2c", "written_slot": 9, "worn_count": 7, "backpack_count": 127, "candidate_groups": {"265": "backpack", "297": "backpack", "381": "backpack", "702": "worn"}, "worn_refs": [233, 6, 155, 702, 922, 236, 76]},
+    "conclusion": "265 (header 11, template constitution 9) is returned to the backpack at displayed constitution 3: the group check covers header 11 as well, not only 12/14. 702 stays worn at displayed dexterity 20."
+  },
   "dword8": {
     "sheet": {
       "displayed": {"strength": 8, "constitution": 12, "dexterity": 20, "attention": 14, "wisdom": 9, "intelligence": 11, "luck": 11},

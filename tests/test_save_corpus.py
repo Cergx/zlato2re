@@ -202,6 +202,16 @@ class TestSaveCorpus(unittest.TestCase):
         stats_dex = (core['stats'][0], 9, 0) + tuple(core['stats'][3:])
         self.assertEqual(sorted(_group_gated_worn_mods(worn, stats_dex)),
                          [702])
+        # class 11 is gated too: 265 (constitution 9) is in the native
+        # backpack at displayed constitution 3
+        self.assertEqual(_group_requirement(265), (1, 9))
+        con1 = same['class11_probe']
+        self.assertEqual(con1['resave']['candidate_groups'],
+                         {'265': 'backpack', '297': 'backpack',
+                          '381': 'backpack', '702': 'worn'})
+        stats_con1 = (core['stats'][0], 1) + tuple(core['stats'][2:])
+        self.assertEqual(sorted(_group_gated_worn_mods(worn, stats_con1)),
+                         [265, 297, 381])
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)
