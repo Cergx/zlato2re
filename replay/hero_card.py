@@ -196,12 +196,12 @@ def _group_requirement(reference):
     Measured classes only: headers 11/12/13/14 test explicit
     constitution (297: 13, 381: 12; 265 header 11: 9 relocated at
     displayed 3 in runs/re-2788-resave-con1.sav; 330 header 13: 9
-    relocated at displayed 5 in runs/re-2791-resave-class13.sav), and
+    relocated at displayed 5 in runs/re-2791-resave-class13.sav),
     headers 3/4 test explicit dexterity (702: 13 at displayed 2,
     runs/re-2785/resave-dex0.sav; 713 header 3: 5 relocated at displayed
-    1 in runs/re-2791-resave-class3.sav). Other classes are unmeasured
-    and not gated; a header-10 ammo record without a requirement block
-    followed its unequipped weapon (unproven dependency, not gated).
+    1 in runs/re-2791-resave-class3.sav), and header 5 tests explicit
+    attention (742: 10 relocated at displayed 1 in runs/re-2793-resave-c.sav).
+    Other classes are unmeasured and not gated.
     """
     try:
         stats = load_item_stats(reference)
@@ -213,6 +213,8 @@ def _group_requirement(reference):
         return 1, requirements.get('constitution')
     if klass in (3, 4):
         return 2, requirements.get('dexterity')
+    if klass == 5:
+        return 3, requirements.get('attention')
     return None
 
 
@@ -245,6 +247,13 @@ def _group_gated_worn_mods(worn_mods, sheet_stats):
             continue
         if _displayed_stat(sheet_stats, worn_mods, reference, stat) < need:
             dropped.add(reference)
+    if any(kind == 3 and reference in dropped
+           for kind, reference, _rows in worn_mods):
+        # worn ammo follows a relocated header-3 weapon (Iteration2793:
+        # 713 relocated, 919 went with it; probe a: 713 already in the
+        # backpack, 919 stays worn). Scope is the measured header 3 only.
+        dropped |= {reference for kind, reference, _rows in worn_mods
+                    if kind == 10}
     return dropped
 
 

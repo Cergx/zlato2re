@@ -119,3 +119,25 @@
   rl5-c616-r3-offline-scan-preregistration-20261221.json,
   runs/re-2792/preregistration.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2793, "iteration_id": "Iteration2793", "cycle_id": "RE-C616", "started_utc": "2026-12-21T03:23:10.831100+00:00"} -->
+
+<!-- re-report {"iteration": 2793, "iteration_id": "Iteration2793", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "8206bd53a647628bcd9032623e94df182d3f3ab753551f4f0c1d49281c597423"} -->
+## Iteration2793 (RE-C616 r3/G3): the three pre-registered loads; port extended again
+
+- (c) base slot2, sheet attention 0: resave worn 5 / bag 81 with class-5 742
+  (attention 10) returned at displayed attention 1 - attention DOES gate class 5
+  (the worn companion 918 followed). resave-c 472071b1, world clock verified.
+- (b) control slot5, dex 20: 713 and 919 stay worn (8193f448).
+- (a) slot4, 713 already in the backpack, 919 worn, dex 0: 919 stays worn
+  (717474b1) - header 10 has no own rule at these stats; the ammo follows the
+  weapon's relocation event (2791), and worn ammo needs no worn weapon.
+- Port: `_group_requirement` adds header 5 -> attention; `_group_gated_worn_mods`
+  moves worn header-10 records when a header-3 weapon is relocated (header-3
+  scope only: the class-4 resaves carry no worn ammo).
+- Fixture ammo_and_attention_probes; test pins class-5, the (a) negative and the
+  synthetic follow. test_save_corpus 25 OK, saved_gate OK, hero_card 17 OK.
+- Method note: the in-game save needs a second confirmation click; the first
+  (b) copy was stale and discarded.
+- evidence/rl5-c616-ammo-follow-and-class5-attention-20261221.json.
+<!-- /re-report -->

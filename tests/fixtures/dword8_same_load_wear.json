@@ -54,6 +54,23 @@
     "resave": {"file": "runs/re-2791-resave-class13.sav", "sha256": "4c66ce2d85deee3cb050a576b06d695e2a2d405dc643e7c2c4cd6e6927751a3b", "written_slot": 8, "worn_count": 6, "backpack_count": 80, "candidate_groups": {"330": "backpack", "380": "backpack"}},
     "conclusion": "330 (header 13, template constitution 9) is returned at displayed constitution 5, together with 380 (header 14, constitution 12); class 13 tests constitution like 11/12/14."
   },
+  "ammo_and_attention_probes": {
+    "a_919_alone": {
+      "input": {"file": "runs/re-2792/probe-a-919-alone.sav", "sha256": "71ff06e0d744658ec567de1321c1e5358fed06f1ace20268dca56914820a93dc", "crafted": "slot4 with 713 moved to the backpack, 919 worn, sheet dexterity 0"},
+      "resave": {"file": "runs/re-2793-resave-a.sav", "sha256": "717474b1443a2d324871d1d93e973e39c304728729392acd7ad630e55ec2292e", "world_clock": [1124, 5, 12, 1, 22, 36], "area": "L1_2_10", "worn": [919], "worn_count": 1, "backpack_count": 24, "candidate_groups": {"713": "backpack", "919": "worn"}},
+      "conclusion": "919 stays worn when 713 is already in the backpack: header 10 has no own rule at displayed dexterity 1 - the follow needs the weapon's relocation event, and worn ammo does not require a worn weapon."
+    },
+    "b_control": {
+      "input": {"file": "runs/re-2792/probe-b-dex-kept.sav", "sha256": "2371ace37375c173440c24a0f3f79b6730d48d686e483c7e6293bc9bc7a1e7af", "crafted": "slot5, sheet dexterity 20 - displayed dexterity >= 5"},
+      "resave": {"file": "runs/re-2793-resave-b.sav", "sha256": "8193f448d956845d0238092724111e3d3a273bd8febacd04c5e250f8e01089eb", "world_clock": [1124, 5, 13, 2, 1, 37], "area": "L1_1", "worn": [713, 919, 249, 371], "worn_count": 4, "backpack_count": 21, "candidate_groups": {"713": "worn", "919": "worn"}},
+      "conclusion": "Control: with 713 kept, 919 stays worn."
+    },
+    "c_attention": {
+      "input": {"file": "runs/re-2792/probe-c-attention.sav", "sha256": "04319cedc8caedb5e01975b5d95272c30e68d54253740cbed07986ef99390200", "crafted": "slot2, sheet attention 0"},
+      "resave": {"file": "runs/re-2793-resave-c.sav", "sha256": "472071b1c591497981a31eb738c20e972088c7bc0a4e177f5d143c6ec06883e5", "world_clock": [1124, 9, 29, 0, 12, 15], "area": "L106", "worn": [249, 215, 6, 155, 380], "worn_count": 5, "backpack_count": 81, "candidate_groups": {"742": "backpack", "918": "backpack"}},
+      "conclusion": "742 (header 5, template attention 10) is returned at displayed attention 1 while con/dex stay above their requirements: class 5 tests attention (297's class-12 attention remains ignored). The worn companion 918 (header 8, no requirement block) followed it - the same follow family, unmeasured for header 5."
+    }
+  },
   "dword8": {
     "sheet": {
       "displayed": {"strength": 8, "constitution": 12, "dexterity": 20, "attention": 14, "wisdom": 9, "intelligence": 11, "luck": 11},

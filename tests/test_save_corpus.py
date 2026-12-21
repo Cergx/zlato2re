@@ -220,6 +220,20 @@ class TestSaveCorpus(unittest.TestCase):
                          {'713': 'backpack', '919': 'backpack'})
         self.assertEqual(same['class13_probe']['resave']['candidate_groups'],
                          {'330': 'backpack', '380': 'backpack'})
+        # class 5 tests attention; the worn ammo follows a relocated
+        # header-3 weapon only (native totals, not only gated records)
+        self.assertEqual(_group_requirement(742), (3, 10))
+        probes = same['ammo_and_attention_probes']
+        self.assertEqual(probes['c_attention']['resave']['candidate_groups'],
+                         {'742': 'backpack', '918': 'backpack'})
+        self.assertEqual(probes['a_919_alone']['resave']['candidate_groups'],
+                         {'713': 'backpack', '919': 'worn'})
+        synthetic = ((3, 713, ()), (10, 919, ()))
+        low = (core['stats'][0], 7, 0) + tuple(core['stats'][3:])
+        self.assertEqual(sorted(_group_gated_worn_mods(synthetic, low)),
+                         [713, 919])
+        high = (core['stats'][0], 7, 20) + tuple(core['stats'][3:])
+        self.assertEqual(sorted(_group_gated_worn_mods(synthetic, high)), [])
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)

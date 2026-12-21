@@ -1,0 +1,22 @@
+{
+  "title": "The worn ammo follows a header-3 weapon's relocation event (919 stays worn when 713 is already in the backpack) and attention gates class 5 (742 returned at displayed attention 1); the port gains class-5 attention and a header-3 ammo follow",
+  "date": "2026-12-21",
+  "iteration": "Iteration2793",
+  "cycle": "RE-C616 r3/G3",
+  "base_commit": "953ff91ed5",
+  "prior": "evidence/rl5-c616-r3-offline-scan-preregistration-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2793-save-corpus.log",
+    "python -m unittest tests.test_skirmish_viewer_path -k saved_gate_exclusion",
+    "python -m unittest tests.test_hero_card"
+  ],
+  "behavior": {
+    "fact": "Three pre-registered native loads (runs/re-2792/preregistration.json) in the disposable runtime, each read back from a menu-save as RAW groups. (c) base slot2, sheet attention 0: written save worn 5 [249,215,6,155,380] / backpack 81 with 742 (header 5, template attention 10) and its worn companion 918 (header 8, no requirement block) returned (runs/re-2793-resave-c.sav 472071b1, world clock 12:15 29.09.1124). (b) control, slot5, sheet dexterity 20: worn 4 [713,919,249,371] (8193f448). (a) slot4 with 713 already in the backpack and 919 worn, sheet dexterity 0: 919 STAYS worn (717474b1, worn 1 [919]). So header 10 has no own rule at displayed dexterity 1; the ammo moves only with a weapon relocation (Iteration2791: 713 relocated at load, 919 followed), and worn ammo does not require a worn weapon. Port: _group_requirement adds header 5 -> attention; _group_gated_worn_mods moves worn header-10 records when a header-3 weapon is relocated (scope: the one measured header 3; class-4/702 retained resaves carry no worn ammo, so no generalisation beyond header 3).",
+    "confidence": "High for class-5 attention (con/dex above their requirements, only attention below) and for the (a) negative of a header-10 own rule at displayed dexterity 1. Medium for the ammo-follow mechanism: one positive event (2791) and one negative (a) plus the control; the association between ammo and weapon is not read from any binding field."
+  },
+  "limits": "Crafted artificial saves; 918's follow of class-5 742 is recorded but the port only implements the header-3 case; classes 8/9/15/17 unmeasured; trigger time inside load stays a named boundary. Method note: the in-game save needs a second confirmation click in the 'save into this slot?' dialog; the first (b) copy was stale and discarded, and (c) was validated against its world clock before use. PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2793
+  },
+  "port_only": true
+}
