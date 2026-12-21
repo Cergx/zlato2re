@@ -1,0 +1,20 @@
+{
+  "title": "The displacement census for the predicate operands is not class-anchored: its dominant hit FUN_1400ffd4 belongs to another class (it dereferences +0x48 as a pointer while the sheet object's +0x48 is the record count), so no writer of sheet-object +0x2c/+0x30 is identified; the nibble window cannot reject at values above 15 either",
+  "date": "2026-12-21",
+  "iteration": "Iteration2817",
+  "cycle": "RE-C621 r2",
+  "base_commit": "39cf9b2e83",
+  "prior": "evidence/rl5-c621-record-container-bound-20261221.json",
+  "reproduction": [
+    "FindDispRefs 0x2c and 0x30: runs/re-2817-console-0x2c.log, runs/re-2817-console-0x30.log",
+    "CreateAndDump 0x1400ffd4: runs/re-2817-console-ffd4.log"
+  ],
+  "behavior": {
+    "fact": "FindDispRefs 0x2c and 0x30 both peak at FUN_1400ffd4 (28 hits each) and FUN_14008b78 (18 each). Decompiling FUN_1400ffd4 shows `iVar10 = **(int **)((int)this + 0x48); *(int *)((int)this + 0x2c) = iVar10;` - its +0x48 is a pointer that is dereferenced twice, whereas the sheet object's +0x48 is the record count read as a plain integer by FUN_14007fb0. The census hit therefore belongs to a different class and proves nothing about the sheet object. Separately, analysing FUN_1400dec0's window check: with the ctx value above 15 every 4-bit nibble comparison accepts, so the window cannot be what rejects refs 76 and 297 at levels 15/18/19 - [INFERENCE] the exclusion must come from another condition (flags against +0x3c, the mask bit, or the record's presence).",
+    "confidence": "High that the census is not class-anchored (direct evidence from the decompile); the window analysis is a structural inference from the decompiled comparisons."
+  },
+  "limits": "No writer of the sheet object's +0x2c/+0x30 is bound. A class-anchored route is needed (e.g. locating the vtable by a dword run of getter addresses and then the constructor). No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2817
+  }
+}

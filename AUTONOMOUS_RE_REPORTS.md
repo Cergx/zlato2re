@@ -109,3 +109,21 @@
 - No load, no port change.
 - evidence/rl5-c621-record-container-bound-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2817, "iteration_id": "Iteration2817", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:19:07.135015+00:00"} -->
+
+<!-- re-report {"iteration": 2817, "iteration_id": "Iteration2817", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "b2448a984211d215234710fba1def73fc80656e6575ceab4558fa7697fb339cb"} -->
+## Iteration2817 (RE-C621 r2/G3): operand census not class-anchored
+
+- FindDispRefs 0x2c/0x30 peak at FUN_1400ffd4 (28 each) and FUN_14008b78 (18).
+- FUN_1400ffd4 dereferences +0x48 as a pointer twice, while the sheet object's
+  +0x48 is a plain record count read by FUN_14007fb0 - the hit belongs to a
+  different class and proves nothing about the sheet object.
+- Window analysis: with the ctx value above 15 every 4-bit nibble comparison
+  accepts, so the window cannot be what rejects 76/297 at levels 15/18/19
+  [INFERENCE]; another condition must be responsible.
+- No writer of sheet +0x2c/+0x30 is bound; next route: locate the class vtable by
+  a dword run of getter addresses, then its constructor.
+- No load, no port change.
+- evidence/rl5-c621-operand-census-not-anchored-20261221.json.
+<!-- /re-report -->
