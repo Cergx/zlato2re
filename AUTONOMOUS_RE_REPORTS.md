@@ -127,3 +127,19 @@
 - No load, no port change.
 - evidence/rl5-c621-operand-census-not-anchored-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2818, "iteration_id": "Iteration2818", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:20:30.385723+00:00"} -->
+
+<!-- re-report {"iteration": 2818, "iteration_id": "Iteration2818", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "fe2e4caab6e3373a8ffb4885a5185bc56bc0af1c471fb572338d1926488d5f82"} -->
+## Iteration2818 (RE-C621 r2/G3): the vtable route is negative
+
+- The nineteen getters calling FUN_14007fb0 occur zero times as dwords in
+  Server.dll, Client.dll and GoldenLand.exe; the positive control 0x1408dc68
+  fires in Server.dll, so the scan works.
+- No static vtable stores them; combined with the non-anchored 0x2c/0x30 census,
+  neither the appender nor the operand writers are identified.
+- Anchored census negative so far in its executed scope; no classified path
+  reproduces the retained readouts. The r2 review is due after this start.
+- No load, no port change.
+- evidence/rl5-c621-vtable-route-negative-20261221.json.
+<!-- /re-report -->

@@ -1,0 +1,19 @@
+{
+  "title": "The vtable-by-dword-run route is negative: the getter addresses occur zero times as dwords in Server.dll, Client.dll or GoldenLand.exe (with a firing positive control), so the sheet class's static vtable is not located that way",
+  "date": "2026-12-21",
+  "iteration": "Iteration2818",
+  "cycle": "RE-C621 r2",
+  "base_commit": "23dc6a69c6",
+  "prior": "evidence/rl5-c621-operand-census-not-anchored-20261221.json",
+  "reproduction": [
+    "inline scan with tools.pe_map: count of struct.pack('<I', getter) dwords in the three modules; positive control 0x1408dc68 fires in Server.dll"
+  ],
+  "behavior": {
+    "fact": "The nineteen getters that call FUN_14007fb0 occur zero times as 32-bit dwords in Server.dll, Client.dll and GoldenLand.exe, while the positive control address 0x1408dc68 is found in Server.dll, so the scan itself works. No static vtable stores these functions, and the class's construction site is not reachable by the vtable route. Combined with the earlier negative of the displacement census (not class-anchored), no writer of sheet-object +0x2c/+0x30 or the record appender has been identified.",
+    "confidence": "High for the negative (firing control). It does not prove the vtable does not exist - it may be built at runtime or stored in a form other than a plain dword run."
+  },
+  "limits": "The anchored census is negative so far in its executed scope: no classified path reproduces the retained sheet readouts. No offline replay. No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2818
+  }
+}
