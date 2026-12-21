@@ -86,3 +86,20 @@
   gate and the worn level question in one load.
 - evidence/rl5-c619-gate-binding-offline-20261221.json.
 <!-- /re-report -->
+
+<!-- re-report {"iteration": 2803, "iteration_id": "Iteration2803", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "5018cf432c5e006407d9e3875ef9f2d587918cb50c185ca2ba1ddabce94ef509"} -->
+## Iteration2803 (RE-C619 r2/G3): the L1 separating native load
+
+- Loaded runs/re-2802-crafted-L1.sav from slot8 (page II row 2, preview clock
+  21:14 11.09.1125); sheet before any save: Сила 8, Телосложение 11, Ловкость 20,
+  Внимание 13, Мудрость 7, Интеллект 9, Удача 11.
+- Exactly the pre-registered "worn excluded, word+5 or displayed>=12" tuple.
+  need-level//4 REFUTED (381: dex 22 predicted, 20 read); worn-applied readings
+  REFUTED (con 13, att 14, wis 9 predicted).
+- Worn 6/76 excluded again at level 4 (second level-4 point): the level-scoped
+  mechanism repeats; its threshold remains between 5 and 20.
+- Bag gate narrowed to word+5 vs displayed>=12 (indistinguishable so far).
+- Port unchanged: no bag candidate is discriminated and the worn mechanism is
+  unbound (as the r1 review directed).
+- evidence/rl5-c619-l1-native-load-20261221.json.
+<!-- /re-report -->

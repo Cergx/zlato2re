@@ -1,0 +1,21 @@
+{
+  "title": "L1 native load: at level 4 displayed 11 the sheet shows constitution 11, dexterity 20, attention 13, wisdom 7, intelligence 9 - the need-based bag gate is refuted and the worn 6/76 exclusions repeat at a second level-4 point",
+  "date": "2026-12-21",
+  "iteration": "Iteration2803",
+  "cycle": "RE-C619 r2",
+  "base_commit": "c89d2af3e0",
+  "prior": "evidence/rl5-c619-gate-binding-offline-20261221.json",
+  "reproduction": [
+    "save: runs/re-2802-crafted-L1.sav (runs/re-2788-resave-con1.sav with sheet constitution 11 and xp 900)",
+    "pre-registration: runs/re-2802/preregistration.json",
+    "load from slot8 (picker page II row 2, preview clock 21:14 11.09.1125); frame runs/re-2803/sheet.png before any save"
+  ],
+  "behavior": {
+    "fact": "Native sheet of L1 (level 4, sheet constitution 11): Сила 8, Телосложение 11, Ловкость 20, Внимание 13, Мудрость 7, Интеллект 9, Удача 11. This equals the pre-registered 'worn excluded, word+5 or displayed>=12' tuple exactly. Refuted: 'worn excluded, need-level//4' (dexterity 22 predicted, 20 read); 'worn applied, word+5' and 'worn applied, word+level//4' (constitution 13, attention 14, wisdom 9 predicted). Two consequences: the bag gate is not need-based (381, need 12, word 8, displayed 11: need-level//4 predicts inclusion, observed exclusion), leaving word+5 and displayed>=12 as the surviving bag candidates; and the worn refs 6/76 are excluded again at level 4 (constitution 11 = sheet, attention 13 and wisdom 7 = base), repeating the level-scoped exclusion at a second level-4 point.",
+    "confidence": "High for the readout and the refutations. The bag gate is narrowed to two indistinguishable candidates; the worn level mechanism remains unidentified (threshold between 5 and 20)."
+  },
+  "limits": "One native load. The port keeps its interim rule (no candidate is discriminated on the bag side; the worn level mechanism is unbound), as the r1 review directed. No save was made in the runtime.",
+  "state_integrity": {
+    "recorded_at_iteration": 2803
+  }
+}
