@@ -706,14 +706,15 @@ def hero_card(world: bytes) -> dict:
     # mirrors fresh-load semantics; explicit runtime status lists
     # still flow through effect_totals/effective_stats params.
     _status = ()
-    # The gate's level range reads the sheet level; the sub-level is not
-    # stored in a save, so it is the explicit unknown 0 (FUN_1400dec0
-    # edge compares only).
+    # The container words read by the 0x08 gate (record +0x2C/+0x30)
+    # have no bound producer yet: their meaning as hero level/sub-level
+    # is unproven, so the save view passes the explicit unknown 0,0
+    # (FUN_1400dec0 edge arithmetic only).
     totals = effect_totals(worn_mods, status_records=_status,
-                           phase=_phase, level=level, sublevel=0)
+                           phase=_phase, level=0, sublevel=0)
     effective = effective_stats(core['stats'], worn_mods,
                                 status_records=_status, phase=_phase,
-                                level=level, sublevel=0)
+                                level=0, sublevel=0)
     worn = load_hero_worn(world)
     weapon = weapon_damage(worn, totals, core['skills'], effective, level)
     # Crit: native Client FUN_1201e384 formula (see _crit_value);

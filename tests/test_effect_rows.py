@@ -469,8 +469,9 @@ class EffectClockTest(TestCase):
         self.assertEqual(effect_totals(
             [], status_records=[night], phase=1.0), {19: 0})
         # level range 10..12 (min_level 10, min_sub 0, max_level 12,
-        # max_sub 0); at the min edge the sub-level must not exceed the
-        # minimum, at the max edge it must reach the maximum
+        # max_sub 0); the check is the lexicographic range
+        # (min_level, min_sub) <= (level, sub) <= (max_level, max_sub)
+        # (0x1400df1e..0x1400df48, AT&T operand order)
         window = (19, 5, 0x48, 0x0C000A00, 0)
         self.assertEqual(effect_totals(
             [], status_records=[window], level=11), {19: 5})
@@ -481,11 +482,11 @@ class EffectClockTest(TestCase):
         self.assertEqual(effect_totals(
             [], status_records=[window], level=10, sublevel=0), {19: 5})
         self.assertEqual(effect_totals(
-            [], status_records=[window], level=10, sublevel=1), {19: 0})
+            [], status_records=[window], level=10, sublevel=1), {19: 5})
         self.assertEqual(effect_totals(
             [], status_records=[window], level=12, sublevel=0), {19: 5})
         self.assertEqual(effect_totals(
-            [], status_records=[window], level=12, sublevel=1), {19: 5})
+            [], status_records=[window], level=12, sublevel=1), {19: 0})
         # an ungated row is identical at every level
         plain = (19, 5, 0x40, 0, 0)
         self.assertEqual(effect_totals(
@@ -546,15 +547,15 @@ class ModifierValueTest(TestCase):
         rows = [(7, 5, 0x48, packed, 0)]
         self.assertEqual(modifier_value(10.0, rows, 7, level=7), 10.0)
         self.assertEqual(modifier_value(10.0, rows, 7, level=8,
-                                         sublevel=13), 15.0)
+                                         sublevel=13), 10.0)
         self.assertEqual(modifier_value(10.0, rows, 7, level=8,
-                                         sublevel=15), 10.0)
+                                         sublevel=15), 15.0)
         self.assertEqual(modifier_value(10.0, rows, 7, level=15,
-                                         sublevel=14), 10.0)
+                                         sublevel=14), 15.0)
         self.assertEqual(modifier_value(10.0, rows, 7, level=15,
                                          sublevel=15), 15.0)
         self.assertEqual(modifier_value(10.0, rows, 7, level=15,
-                                         sublevel=16), 15.0)
+                                         sublevel=16), 10.0)
         self.assertEqual(modifier_value(10.0, rows, 7, level=16), 10.0)
 
 

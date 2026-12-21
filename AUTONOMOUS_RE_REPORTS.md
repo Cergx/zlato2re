@@ -87,3 +87,29 @@ data - a reproducible character-window draw, the sheet class vtable, the contain
 value, and a discriminating native readout of LIFE/ENERGY/AP/capacity. The delivered port
 change is the 0x08 gate fix (6252a1a9d4). No new port change in this iteration.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2949, "iteration_id": "Iteration2949", "cycle_id": "RE-C643", "started_utc": "2026-12-21T19:53:40.497496+00:00"} -->
+
+<!-- re-report {"iteration": 2949, "iteration_id": "Iteration2949", "cycle_id": "RE-C643", "outcome": "completed", "body_sha256": "63c407fd8143d190a73f40f6d412ab1a79ff8e513df0023f8d64d1400bd8aa0f"} -->
+RE-C643 r1 corrective pass, iteration 2949.
+
+Independent finding reproduced: reading 0x1400df06..0x1400df4a with AT&T operand
+order, the 0x08 edges were inverted in the port (at level == min it denied when
+sublevel > min_sub; at level == max when sublevel < max_sub). An exact emulation
+of the native snippet gives 7680 mismatches of 20480 for min_sub/max_sub/sublevel
+0..15 and level 9..13 at min_level 10 / max_level 12; native allows (10,1) and
+refuses (12,1), the port the opposite.
+
+Product: effect_rows._row_gate edges corrected to the lexicographic range
+(n1,n0) <= (A,B) <= (n3,n2); the edge tests now pin the native direction (they
+failed on the old code). After the fix: 0 mismatches over the full 16^6 domain
+and exact equivalence to the lexicographic check. hero_effective.py already had
+the correct edges. The save view's sheet-level passing was reverted to the
+explicit unknown 0,0: container +0x2C/+0x30 are person-sheet record fields
+(copied by FUN_14007e20); one constructor writes +0x2C from a parameter, and no
+producer binds them to the hero level.
+
+Real data: all 1848 packaged item templates and the fixture saves carry no 0x08
+row, so the fix changes no real-data outcome; it corrects a proven-wrong
+predicate. Evidence: evidence/rl5-c643-corrective-0x08-20261222.json.
+<!-- /re-report -->

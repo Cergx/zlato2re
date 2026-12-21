@@ -1,0 +1,61 @@
+{
+ "title": "RE-C643 corrective: the 0x08 gate edge comparisons were inverted; exact native emulation, corrected port, and the unproven container-field boundary",
+ "date": "2026-12-22",
+ "iteration": "Iteration2949",
+ "cycle": "RE-C643 r1/G3",
+ "corrected_commit": "6252a1a9d4",
+ "independent_finding_reproduced": true,
+ "exact_native_listing_1400df06_1400df4a": [
+  "1400df06: f6 c1 08      testb $0x8,%cl",
+  "1400df09: 74 47         je 0x1400df52",
+  "1400df0b: 8b 52 0c      movl 0xc(%edx),%edx      # packed row dword",
+  "1400df0e: 8b 43 2c      movl 0x2c(%ebx),%eax     # A = container+0x2C",
+  "1400df11: 8b ea         movl %edx,%ebp",
+  "1400df13: c1 ed 08      shrl $0x8,%ebp",
+  "1400df16: 83 e5 0f      andl $0xf,%ebp           # n1",
+  "1400df19: 8b fa         movl %edx,%edi",
+  "1400df1b: 83 e7 0f      andl $0xf,%edi           # n0",
+  "1400df1e: 3b c5         cmpl %ebp,%eax           # eax - n1",
+  "1400df20: 7c 28         jl 0x1400df4a            # A < n1 -> refuse",
+  "1400df22: 75 0d         jne 0x1400df31",
+  "1400df24: 3b 7b 30      cmpl 0x30(%ebx),%edi     # n0 - B",
+  "1400df27: 7e 08         jle 0x1400df31           # n0 <= B -> continue",
+  "1400df29: refuse",
+  "1400df31: 8b ea / c1 ed 18 / 83 e5 0f   # ebp = n3",
+  "1400df39: c1 ea 10 / 83 e2 0f            # edx = n2",
+  "1400df3f: 3b c5         cmpl %ebp,%eax           # eax - n3",
+  "1400df41: 7f 07         jg 0x1400df4a            # A > n3 -> refuse",
+  "1400df43: 75 0d         jne 0x1400df52",
+  "1400df45: 3b 53 30      cmpl 0x30(%ebx),%edx     # n2 - B",
+  "1400df48: 7d 08         jge 0x1400df52           # n2 >= B -> pass",
+  "1400df4a: refuse"
+ ],
+ "semantics": "allowed iff (n1,n0) <= (A,B) <= (n3,n2) lexicographically: at A == n1 require B >= n0; at A == n3 require B <= n2",
+ "port_before": "at level == min denied when sublevel > min_sub; at level == max denied when sublevel < max_sub (both inverted)",
+ "enumeration": {
+  "scope": "min_sub, max_sub, sublevel 0..15, level 9..13, min_level 10, max_level 12",
+  "cases": 20480,
+  "mismatches_before": 7680,
+  "mismatches_after": 0,
+  "witness": "native allows (10,1), refuses (12,1); the port did the opposite",
+  "full_domain": "16^6 inputs: 0 mismatches after the fix; identical to the lexicographic range check"
+ },
+ "second_port_implementation": "replay/hero_effective.py _row_is_applicable already used the correct edges (sublevel < min_sublevel at min), corroborating the intended direction",
+ "product_change": {
+  "fixed": "replay/effect_rows.py _row_gate 0x08 edges (sublevel < min_sub denies at min; sublevel > max_sub denies at max)",
+  "tests": "tests/test_effect_rows.py edge expectations corrected (they pinned the inverted behavior; the corrected pins failed on the old code)",
+  "reverted_unproven": "replay/hero_card.py save view now passes level=0, sublevel=0 (the sheet-level passing was not provable)"
+ },
+ "container_fields_provenance": {
+  "origin": "person sheet record fields +0x2C/+0x30 copied into the modifier container by FUN_14007e20 (rep movsl 0x47 dwords from the vtable+0x4 record to this+0x50)",
+  "producers": "0x140025bc movl %edx,0x2c(%ecx) (constructor parameter); all other 0x2c/0x30 stores in the module are zero-fills (xorl %eax,%eax chains)",
+  "proven": "they are the two words of the native edge comparison",
+  "not_proven": "that they are the hero's level and sub-level; no producer chain binds them to the hero record's level field"
+ },
+ "real_data_effect": {
+  "templates": "all 1848 packaged .itm templates: 0 rows with flags & 0x08",
+  "fixture_saves": "3 fixture saves: 0 status rows with flags & 0x08",
+  "conclusion": "the arithmetic fix changes no real-data outcome today; it corrects a predicate that was inverted and read the wrong nibbles for the packed layout"
+ },
+ "state_integrity": {"recorded_at_iteration": 2949}
+}

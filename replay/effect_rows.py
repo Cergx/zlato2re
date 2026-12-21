@@ -438,9 +438,14 @@ def _row_gate(flags, packed, phase, level, sublevel):
     (FUN_1400dec0 0x1400df06..0x1400df4a: 0x2c(%ebx) and
     0x30(%ebx)); bit 0x200 always invalidates. Packed layout:
     min_level=(f3>>8)&0xf, min_sub=f3&0xf, max_level=(f3>>24)&0xf,
-    max_sub=(f3>>16)&0xf. At the edges the sub-level must exceed
-    the minimum (level == min and sub > min_sub denies) and reach
-    the maximum (level == max and sub < max_sub denies).
+    max_sub=(f3>>16)&0xf. The check is the lexicographic range
+    (min_level, min_sub) <= (level, sub) <= (max_level, max_sub):
+    at level == min the sub-level must not fall below min_sub, at
+    level == max it must not exceed max_sub (AT&T operand order:
+    0x1400df1e cmpl %ebp,%eax = eax - min_level; 0x1400df27
+    jle after cmpl 0x30(%ebx),%edi = min_sub - point; 0x1400df41
+    cmpl %ebp,%eax = eax - max_level; 0x1400df48 jge after
+    cmpl 0x30(%ebx),%edx = max_sub - point).
     """
     if flags & 0x02 and phase != 1.0:
         return False
@@ -453,11 +458,11 @@ def _row_gate(flags, packed, phase, level, sublevel):
         max_sub = (packed >> 16) & 0xF
         if level < min_level:
             return False
-        if level == min_level and sublevel > min_sub:
+        if level == min_level and sublevel < min_sub:
             return False
         if level > max_level:
             return False
-        if level == max_level and sublevel < max_sub:
+        if level == max_level and sublevel > max_sub:
             return False
     if flags & 0x200:
         return False
