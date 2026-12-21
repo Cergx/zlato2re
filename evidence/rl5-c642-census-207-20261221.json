@@ -1,0 +1,21 @@
+{
+  "title": "RE-C642 r2 census branch (the plan's named branch): over all 1199 item templates in items.pak (46 accessories with template rows) EXACTLY ONE accessory has props[11] <= 4 AND a row with a displayed-stat effect: uid 207 (props[11] = 1, row (effect 11, amount 1) - effect 11 is the luck effect, cf. ref 76's luck +2 from its (11, 2) row). The census is NOT empty, so the H_a-vs-H_b discriminator is buildable: a crafted save wearing 207 alone (H_a predicts luck +1 at any level; if the container rule poisons it, base), and 207 + 76 together (H_a predicts luck +1 from 207 only if 76 is excluded, or +3 if both; H_b predicts base)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2943",
+  "cycle": "RE-C642 r2/G3",
+  "base_commit": "4c89f2ef3d",
+  "prior": "evidence/rl5-c642-rival-table-20261221.json",
+  "method": "script: Pak over items.pak for uids 1..1199, parse_tag4_item_record, header class 15/17, _native_properties, rows at props[19+4i..], effect ids joined with replay.hero_card._EFFECT_STAT",
+  "findings": {
+    "items_present": 1199,
+    "accessories_with_rows": 46,
+    "census": [{"uid": 207, "props11": 1, "observable_rows": [[11, 1]]}],
+    "empty": false
+  },
+  "next": "craft 207-alone and 207+76 variants (the same NativeSave.move_item route) and pre-register their readouts; the native load still needs the owner session",
+  "limits": [
+    "Census only - no native readout; the owner-session gate still blocks the load.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2943}
+}
