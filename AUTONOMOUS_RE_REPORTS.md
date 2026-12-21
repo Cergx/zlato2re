@@ -49,3 +49,9 @@ Post-filter attempt (bounded): the retained 0x48 census log carries no store/rea
 <!-- re-report {"iteration": 2925, "iteration_id": "Iteration2925", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "f35494264ced22e2bc3d652621d338779362d421767dd0b808ab0cc162e287b6"} -->
 CORRECTION of 2922: FUN_1400dec0 is the LEVEL-RANGE gate, not a time window - the port already decodes it (replay/modifier_eval.py row_applicable, docstring names FUN_1400dec0: flags bit 0x08, min/max level and sublevel from the packed nibbles; same in hero_effective.py). uVar3 is the hero level, this+0x30 the sublevel. Consequence: the level gate exists for modifier rows but worn template rows are summed as flags 0x40 without it (hero_card._template_rows drops flags). Next: check worn rows for flag 0x08 and route them through row_applicable, pinned by test_hero_card and a save-corpus case. Limits: no new Ghidra query; no port change yet. evidence/rl5-c640-predicate-is-level-range-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2926, "iteration_id": "Iteration2926", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:26:56.972133+00:00"} -->
+
+<!-- re-report {"iteration": 2926, "iteration_id": "Iteration2926", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "8820ba20bdf80e9dac33f0a38abfa573161ec84b350aa2eb30d2be64d2fba510"} -->
+Template-level-range hypothesis REFUTED for worn accessories: all 9 gated accessory templates (5,16,35,76,89,213,216,225,239) have flags with ZERO level nibbles (flags 0x41/0x42/0x44/0x81/0x84 = subtype in the low bits plus 0x80). So worn template rows never trigger the level-range gate of FUN_1400dec0 via their flags word - the level-dependent worn-effect rule is not a template flag. Next: the saved worn row fields or the requirement words props[11..17]. Limits: only the 9 known gated uids scanned; no port change. evidence/rl5-c640-template-range-refuted-20261221.json.
+<!-- /re-report -->

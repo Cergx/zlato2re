@@ -1,0 +1,21 @@
+{
+  "title": "RE-C640 r2: the template-level-range hypothesis is REFUTED for worn accessories - all 9 gated accessory templates (uids 5,16,35,76,89,213,216,225,239) carry flags whose level nibbles are ZERO ((flags>>8)&0xf, flags&0xf, (flags>>0x18)&0xf, (flags>>0x10)&0xf all 0; observed flags 0x41/0x42/0x44/0x81/0x84 = subtype in the low bits plus 0x80). So worn template rows never trigger the level-range gate of FUN_1400dec0 via their flags word, and the level-dependent worn-effect rule is not a template flag",
+  "date": "2026-12-21",
+  "iteration": "Iteration2926",
+  "cycle": "RE-C640 r2/G3",
+  "base_commit": "0a44181d92",
+  "prior": "evidence/rl5-c640-predicate-is-level-range-20261221.json",
+  "method": "offline scan: replay.item_stats.load_item_stats for the 9 gated accessory uids, printing (effect, amount, flags, zero) and the four level nibbles of flags",
+  "results": {
+    "uids_scanned": [5, 16, 35, 76, 89, 213, 216, 225, 239],
+    "nonzero_level_nibbles": 0,
+    "flags_observed": ["0x41", "0x42", "0x44", "0x81", "0x84"]
+  },
+  "conclusion": "template flags carry only the activation subtype (+0x80), no level range; the level rule must come from instance/saved row data or requirement words",
+  "next": "inspect the saved worn row fields for a level/requirement word, or the requirement words props[11..17] of the worn item",
+  "limits": [
+    "Only the 9 known gated accessory uids were scanned; other accessory templates could carry a range (the census in C633 covered gated ones).",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2926}
+}
