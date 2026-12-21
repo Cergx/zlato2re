@@ -1,0 +1,20 @@
+{
+  "title": "First anchored static pass on the aggregation machinery: the sheet cache reload and the status-record merge are classified, and no compare against hero level or a constitution word appears in the three anchor decompilations",
+  "date": "2026-12-21",
+  "iteration": "Iteration2811",
+  "cycle": "RE-C621 r1",
+  "base_commit": "c11c1af14d",
+  "prior": "evidence/rl5-c620-r2-hunt-negative-20261221.json",
+  "reproduction": [
+    "analyzeHeadless on runs/pctdec-20261214/disposable-srv_p3-project with CreateAndDump.java per address",
+    "logs: runs/re-2811/q-console-0x14007e20.log, q-console-0x14007fb0.log, q-console-0x14050dd0.log"
+  ],
+  "behavior": {
+    "fact": "Three anchored functions decompiled from Server.dll. FUN_14007e20 (sheet cache reload): copies 0x47 dwords from a provider obtained through vtable slot +4 into this+0x50, then calls slots +0xc and +0x10 on this+0x40; the provider is not resolved yet, no compares. FUN_14050dd0 (status-record merge): walks actor+0x110c records with count actor+0x14f4, filters by a bitmask (DAT_14088dc4+0x2568/+0x256c), and merges into a list - container source the status/ctx list, not the worn or backpack containers, row source ctx/status. FUN_14007fb0 (modifier manager, float10): filters by id (param_2) over bitmask sets, calls FUN_1400dec0 and FUN_1404c048 and DAT_14088e24 vtable slots; no direct compare against a level or constitution word is visible in the decompiled C (struct offsets are reached through pointers). No classified path can reproduce the retained sheet readouts yet, and no further aggregation reader was identified in this pass.",
+    "confidence": "High for the three classifications (direct decompilation). The census is incomplete: the sheet getter family (FUN_1400d610 and peers), the BT_HERO loader FUN_1403210c and the worn serializer FUN_1401ec40 are not yet classified."
+  },
+  "limits": "Anchored census in progress; the stop rule is not reached. No load, no port change. Decompiler-hidden offsets mean 'no compare visible' is not yet a negative.",
+  "state_integrity": {
+    "recorded_at_iteration": 2811
+  }
+}
