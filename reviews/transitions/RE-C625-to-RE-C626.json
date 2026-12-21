@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C625-to-RE-C626",
+  "closed_cycle": "RE-C625",
+  "next_cycle": "RE-C626",
+  "review_path": "reviews/review-RE-C625-r1.md",
+  "review_sha256": "368c6c9e4d7eaa660ce7db47452cb91b1fdfbe7522fec577d7878dd4aac70c32",
+  "next_plan_sha256": "510eadb0469b630b795290286f49001b69b87da991922dc6d2bc1f1354d27028",
+  "global_plan_sha256": "e9c7b6fb8ab820a4652ba209b5c707c337accf211b9a153d780a919ec42adebd",
+  "user_actions_sha256": "e081a623ee615d6562047226a290096ad65dc6c16a8ae2fd4bb4fa5522d1a7a6",
+  "reports_sha256": "7aeae20d48e499ca9b931428ccd8d96d06b8dd30c4c9edb75dc609a39b3909e8",
+  "closure_path": "reviews/archive/RE-C625/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C625/task-plan-r1.md",
+      "sha256": "7bbb425316c936e7390dff649bff1604d9083b501860d1102dff2e52204c132e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C625/iteration-reports.md",
+      "sha256": "6267cb9e3be9cfe4f5bc35b72d1472addb47066d7ceb58d22cb3e4dfafa1ef72"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C625/closure.json",
+      "sha256": "a4468ce8449b3a1fd837fe33491b43543ba27c7e747cb49486b2fce544569ab7"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2838-2842 as executed and recorded within their stated scopes, corrections included (2838's +0x1500 class reading corrected at 2840). The capacity leg reaches the plan's named-boundary outcome: x1.1 bound statically to a sheet-object flags input (2838), proven combat-context sheet state by two native sessions in which the sampled actor's bit never flips while the pool recomputes 38 -> 32 at combat entry (2840-2841); the port's out-of-combat surfaces match the no-flag rule exactly and combat_sim does not consume action_points, so no port formula change landed. The runtime leg is met beyond the plan (2842: actor+0x1504 spendable pool, movement debits 32 -> 21, reset to 32). The operator-required consumer wiring landed (2839: saved hero summary carries action_points, owner view 'AP <max> cur <pool>'). Close RE-C625 PARTIAL at revision 1 (5 unique starts 2838-2842: 2838 research-only, 2839 completed, 2840-2842 partial; no failed/interrupted/unfinished; the sixth planned start 2843 and remaining ceiling starts surrendered) - NOT completed, because the close rule reserves COMPLETED for a bound rule fixed at the implicated site with crafted pool/max pinned: the sheet-object flag was never located, no town-vs-combat sheet read on the same crafted save was taken, and the port pool in the combat context remains 28/30/34 vs native current 32/34/38; the level-4 pair (port 27/38 vs native 20/32) remains the C619/C623 boundary. Successor RE-C626/G3 (N=6, baseline/review baseline 2842) pre-registers rivals and reads the town sheet on crafted-dword7 against the bound combat value, fixing the sheet surface only on a rule with a port-available input reproducing every retained point per context. G3 stays PARTIAL. No user action required (UA-C023-ATTACH deferred, optional).",
+  "recommended_state_alignment": "- Iteration: 2842 (unchanged header; it already equals the new review baseline 2842 that verify-transition requires).\n- Current NEXT: RE-C626 r1/G3 active (baseline 2842, review baseline 2842, N=6, first possible start 2843; review due after 2848 or earlier on acceptance/boundary). RE-C625 closed PARTIAL at five starts (2838-2842, sixth planned start surrendered): capacity x1.1 bound statically to sheet-object combat-context state (actor flag never flips in two sessions; port town surfaces match no-flag exactly, combat_sim does not consume action_points, no formula change), runtime AP identity actor+0x1504 proven by movement debits and turn reset (2842), action_points delivered to the saved-view consumer (2839); town-vs-combat sheet read on the same crafted save still open (RE-C626), sheet-object flag unlocated, movement cost measured not derived, no cast debit, level-4 pair stays the C619/C623 boundary (port 27/38 vs native 20/32, never mixed).\n- The C625 operator-requirements block in STATE: requirement (1) (action_points to the real consumer) is satisfied by 2839 and can be dropped; requirement (2) (never mix current/max; level-4 pair is the C619/C623 boundary, not parity) carries forward verbatim into RE-C626.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C625-to-RE-C626.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C625-to-RE-C626.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C625-r1.md",
+    "reviews/archive/RE-C625/closure.json",
+    "reviews/archive/RE-C625/task-plan-r1.md",
+    "reviews/archive/RE-C625/iteration-reports.md",
+    "reviews/transitions/RE-C625-to-RE-C626.json",
+    "evidence/rl5-c625-capacity-ap-static-20261221.json",
+    "evidence/rl5-c625-fast-flag-no-flip-20261221.json",
+    "evidence/rl5-c625-runtime-ap-debit-20261221.json"
+  ],
+  "required_report_content": "RE-C625, starts 2838-2842, closed PARTIAL. Goal: bind the capacity branch behind the AP overload term and the runtime AP field. Concrete result: statically the x1.1 capacity input is a sheet-object flag in combat context (bit 0x2000 AND settings gate; x1.5 = skill6 >= 5), so the port town sheet already matches the game there and no formula was changed; actor+0x1504 is proven the spendable AP pool by a native session (turn start 32, one ground click spent 11 AP, reset to 32 next turn); the saved hero summary now shows 'AP <max> cur <pool>'. Main limitation: the sheet flag itself was not located and the town-vs-combat sheet read on the same crafted save is still open (port pool 28/30/34 vs native combat current 32/34/38), movement cost is measured not derived and no cast debit was attempted, and the level-4 pair remains the recorded worn-effect divergence, not parity. Say explicitly that no new gameplay route was added (one consumer display wiring plus native measurements; no port formula change). Reference reviews/review-RE-C625-r1.md. 60-120 Russian words.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C626: (1) sheet-object 0x2000 flag unlocated and the same-save town-vs-combat sheet read untaken - level and context remain confounded for sheet display; no level fit allowed; port pool on crafted saves in combat context 28/30/34 vs native current 32/34/38. (2) Movement cost measured (mostly 1 AP/step, one step of 2), not derived from a rule; no cast debit attempted. (3) Level-4 worn-effect divergence (operator pair port 27/38 vs native 20/32, never mixed) remains the C619/C623 boundary with its reopening conditions unchanged. Also for default: the pending review for RE-C625 is already recorded in reviews/workflow-status.json (early review on acceptance/boundary after five starts); dispatch the RE-C625 reporter only after successful activate, with a recorded_utc sampled immediately before the bridge dispatch.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2842, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C625 r1, AUTONOMOUS_RE_REPORTS.md (2838-2842), AUTONOMOUS_RE_USER_ACTIONS.md and reviews/workflow-status.json; ran python tools/re_workflow.py status (RE-C625, review pending early on acceptance/boundary after five starts, no reporting pending, agent_id null - this dispatch is that review). Re-read evidence rl5-c625-fast-flag-no-flip-20261221.json and rl5-c625-runtime-ap-debit-20261221.json whole; 2838/2840 via their reports/STATE entries. Statically verified the port sites: replay/hero_card.py lines 492-510 (action_points_max unpenalized, action_points with term, capacity_max flag argument False), replay/input_play.py lines 954-955 and 3785-3786 (both fields carried and displayed), replay/combat_sim.py (no action_points consumption). Archives copied verbatim before any live-file replacement and hash-verified identical to the pre-reset live files (task-plan 7bbb4253..., reports 6267cb9e...); REPORTS reset to the RE-C626 header only after archive verification; receipt written last. No tests, builds, game or git operations run by the reviewer; the parent runs checks after the owners finish. STATE was not edited (alignment returned above)."
+}

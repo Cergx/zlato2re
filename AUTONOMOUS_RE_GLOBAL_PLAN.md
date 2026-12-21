@@ -1,7 +1,7 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2837
+# Autonomous RE global plan - 2026-12-21 - Iteration 2842
 
-**RE-C624 closed PARTIAL at six starts (2832-2837; four ceiling starts surrendered): the Journey leg is accepted - diary continuity across travel, the direct-click Go counter after its proof defect was fixed, and in 2836 one uninterrupted refused-click walk per window size with no second Go and every step exactly once. The AP leg reproduced the native table (2835) and fixed the maximum/pool split (2837): action_points_max now equals the native 36/36/38 on the crafted saves and the overload term sits in a new action_points pool. The cycle does not close completed: the capacity x1.1 branch behind the term is unbound (port pool 28/30/34 vs native current 32/34/38 on those saves), the runtime AP field reads a constant 38 in the load context, and the level-4 worn-effect divergence stays the C619/C623 boundary. RE-C625/G3 takes the capacity-branch discrimination; the G3 level leg stays closed absent a genuinely new evidence type named in the C623 review.**
-[Review C624 r2](reviews/review-RE-C624-r2.md) · [C624 closure](reviews/archive/RE-C624/closure.json) · [C624 r2 final plan](reviews/archive/RE-C624/task-plan-r2.md) · [C624 r2 reports](reviews/archive/RE-C624/iteration-reports.md) · [Review C624 r1](reviews/review-RE-C624-r1.md) · [Review C621 r2](reviews/review-RE-C621-r2.md) · [C621 closure](reviews/archive/RE-C621/closure.json) · [C621 r2 final plan](reviews/archive/RE-C621/task-plan-r2.md) · [C621 r2 reports](reviews/archive/RE-C621/iteration-reports-r2.md) · [Review C621 r1](reviews/review-RE-C621-r1.md) · [C620 r2 review](reviews/review-RE-C620-r2.md) · [C620 closure](reviews/archive/RE-C620/closure.json) · [C620 r2 final plan](reviews/archive/RE-C620/task-plan-r2.md) · [C620 r2 reports](reviews/archive/RE-C620/iteration-reports-r2.md) · [Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
+**RE-C625 closed PARTIAL at five starts (2838-2842; the sixth planned start and the remaining ceiling starts surrendered): the capacity x1.1 branch was bound statically to a sheet-object combat-context flag input (2838: bit 0x2000 AND the settings gate, x1.5 = skill6 >= 5, FUN_1400c458 term with max/current suppression), native sampling showed the AP current recomputing 38 -> 32 at combat entry while the sampled actor's flag never flips (2840-2841), so the port's out-of-combat surfaces already match the no-flag rule and no formula change landed; actor+0x1504 is now proven the spendable AP pool by measured movement debits and a turn reset (2842), superseding 2837's constant-38 load read; and the saved hero summary now carries action_points to the owner view ('AP <max> cur <pool>', 2839). The cycle does not close completed: the sheet-object flag was never located and no town-vs-combat sheet read on the same crafted save was taken (port pool 28/30/34 vs native combat current 32/34/38), and the level-4 worn-effect divergence stays the C619/C623 boundary. RE-C626/G3 takes the sheet-context separation; the G3 level leg stays closed absent a genuinely new evidence type named in the C623 review.**
+[Review C625 r1](reviews/review-RE-C625-r1.md) · [C625 closure](reviews/archive/RE-C625/closure.json) · [C625 r1 final plan](reviews/archive/RE-C625/task-plan-r1.md) · [C625 r1 reports](reviews/archive/RE-C625/iteration-reports.md) · [Review C624 r2](reviews/review-RE-C624-r2.md) · [C624 closure](reviews/archive/RE-C624/closure.json) · [C624 r2 final plan](reviews/archive/RE-C624/task-plan-r2.md) · [C624 r2 reports](reviews/archive/RE-C624/iteration-reports.md) · [Review C624 r1](reviews/review-RE-C624-r1.md) · [Review C621 r2](reviews/review-RE-C621-r2.md) · [C621 closure](reviews/archive/RE-C621/closure.json) · [C621 r2 final plan](reviews/archive/RE-C621/task-plan-r2.md) · [C621 r2 reports](reviews/archive/RE-C621/iteration-reports-r2.md) · [Review C621 r1](reviews/review-RE-C621-r1.md) · [C620 r2 review](reviews/review-RE-C620-r2.md) · [C620 closure](reviews/archive/RE-C620/closure.json) · [C620 r2 final plan](reviews/archive/RE-C620/task-plan-r2.md) · [C620 r2 reports](reviews/archive/RE-C620/iteration-reports-r2.md) · [Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
 2799's census over 24 saves: constitution failing 11
 (5 sheet-informative), passing 14 (4), dexterity failing
 3 (0), passing 2 (0), attention failing 2 (0), other 1525
@@ -31,26 +31,30 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C625/G3 - [bind the capacity x1.1 branch behind the AP overload term and the runtime AP identity, then fix the term only on a bound rule](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2837, review baseline 2837, N=6 (workflow
-default), first possible start 2838. RE-C624 closed PARTIAL
-at six starts (2832-2837, four surrendered): Journey accepted
-PORT_ONLY (2836 one uninterrupted refused-click walk, no
-second Go, exactly-once at both sizes); AP max/pool split
-landed (2837: native max 36/36/38, term in the new pool).
-Remaining: the capacity branch condition (x1.1 at level 20 /
-combat reads, off at level 4 / town reads; level and context
-confounded), a runtime AP field with proven identity
-(+0x1504 reads a constant 38 at load), and the level-4
-worn-effect divergence (C623 boundary, not re-opened). C625
-classifies the flag source statically first (`FUN_1400c0ac`
-callers, `FUN_1400c458` AP storage/recompute), then at most
-one pre-registered context-separating sheet read and a
-debit-moving runtime-field proof; a fix lands only if one
-rule reproduces every retained sheet point at native inputs.
-Early review on acceptance/boundary; unused starts
-surrendered. Runtime scope derives afresh from AGENTS.md
-and the live STATE mode at begin. C8 stays parked.
+**RE-C626/G3 - [separate the sheet capacity context on the same saves (town sheet vs combat), then fix the sheet surface only on a bound rule](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2842, review baseline 2842, N=6 (workflow
+default), first possible start 2843. RE-C625 closed PARTIAL
+at five starts (2838-2842, sixth planned start surrendered):
+capacity x1.1 bound statically to a sheet-object flag input
+(bit 0x2000 AND settings gate == 0; x1.5 = skill6 >= 5);
+native sampling shows the input is combat-context sheet
+state - the actor flag never flips while the pool recomputes
+38 -> 32 at combat entry - so the port's town surfaces match
+the no-flag rule and no formula changed; actor+0x1504 proven
+the spendable pool by movement debits (2842); action_points
+wired to the saved-view consumer (2839). Remaining: the
+town-vs-combat sheet read on the same crafted save (never
+taken; level and context still confounded for sheet
+display), the unlocated sheet-object flag, and the level-4
+worn-effect divergence (C623 boundary, not re-opened). C626
+pre-registers rival predictions, reads the town sheet on
+crafted-dword7 against the bound combat value, and fixes
+the sheet surface only if one rule with a port-available
+input reproduces every retained point per context; a
+level-correlated read alone does not bind. Early review on
+acceptance/boundary; unused starts surrendered. Runtime
+scope derives afresh from AGENTS.md and the live STATE mode
+at begin. C8 stays parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,

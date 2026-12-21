@@ -1,3 +1,66 @@
+# 2026-12-21 - RE-C625 closed partial at five starts; capacity branch bound to sheet-context state, runtime AP identity met, RE-C626 separates town vs combat sheet
+
+G3, baseline 2837. [r1 review](../reviews/review-RE-C625-r1.md) ·
+[Closure](../reviews/archive/RE-C625/closure.json) · [r1 final
+plan](../reviews/archive/RE-C625/task-plan-r1.md) · [r1 reports](../reviews/archive/RE-C625/iteration-reports.md).
+Five starts (2838-2842: one research-only, one completed,
+three partial); no failed, interrupted or unfinished
+iteration; the sixth planned start (2843) and the remaining
+ceiling starts are surrendered with the cycle, not
+transferred.
+
+Static classification (2838, no load): the capacity x1.1
+input in FUN_1400c0ac is the object's flags bit 0x2000 at
++0xf8 AND settings[0x1407fc64]+0x8c == 0 (the immunities
+settings entry, polarity inverted); x1.5 is sheet skill6
+>= 5; FUN_1400c458 computes the overload term
+trunc((carried-capacity)/10) suppressed by its second
+argument (the max/current split), clamp [5, 60]; refresh
+0x14017552 writes the pair. No immediate 0x2000 setter; the
++0x1500 class reading was corrected at 2840 (ENERGY max).
+
+Consumer wiring (2839): replay/input_play.py's saved hero
+summary carries action_points beside action_points_max and
+the owner view shows 'AP <max> cur <pool>'; the saved-view
+sheet test passes at both sizes with a pool needle.
+
+Native sampling (2840-2842, crafted-dword7): AP current
+recomputes 38 -> 32 exactly at the SPACE press (the x1.1
+value) while the sampled world-table actor's 0x2000 bit
+never flips at 0.1 s resolution across two sessions (728 +
+942 samples) and AP max 36 is absent from the actor window -
+the x1.1 input is the sheet object's combat-context state,
+not an actor save field. The port's out-of-combat surfaces
+match the no-flag rule exactly (Vertas 20.1, slot2 41.4) and
+combat_sim does not consume action_points, so no port
+formula change landed. 2842 proves actor+0x1504 is the
+spendable pool: turn-start recompute to 32, one ground click
+spent 11 AP in ten movement debits, reset to 32 at the next
+turn - superseding 2837's constant-38 load read (pre-combat
+state). No cast debit attempted; movement cost measured
+(mostly 1, one step of 2), not derived from a rule.
+
+The cycle closes PARTIAL, not completed: the sheet-object
+flag was never located, no town-vs-combat sheet read on the
+same crafted save was taken (level and context remain
+confounded for sheet display; port pool 28/30/34 vs native
+combat current 32/34/38 on the crafted saves), and the
+level-4 pair (port 27/38 vs native 20/32) remains the
+C619/C623 worn-effect divergence. No new gameplay route was
+added; the only port change is the 2839 consumer display
+wiring.
+
+Remaining for RE-C626/G3 (baseline/review baseline 2842,
+N=6): pre-register rival predictions, read the town sheet
+on crafted-dword7 against the bound combat value (at most
+two discriminating native starts), and fix the sheet
+surface only if one rule with a port-available input
+reproduces every retained point per context - a
+level-correlated read alone does not bind, and wiring
+combat_sim turn pools to the sheet pool is a separate G4
+outcome. The G3 level leg stays closed as a boundary per
+C623; trigger time stands. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C624 closed partial at six starts; Journey walk accepted, AP max/pool split landed, RE-C625 binds the capacity branch
 
 G2+G3, baseline 2831. [r2 review](../reviews/review-RE-C624-r2.md) ·

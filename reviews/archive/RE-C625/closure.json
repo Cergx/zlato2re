@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C625",
+  "closed_cycle": "RE-C625",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2837,
+  "review_baseline": 2837,
+  "reviewed_range": [2838, 2842],
+  "iteration_range": [2838, 2842],
+  "revision_ranges": {
+    "1": [2838, 2842]
+  },
+  "counted_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "completed_iterations": [2839],
+  "research_only_iterations": [2838],
+  "partial_iterations": [2840, 2841, 2842],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C625 closes PARTIAL at revision 1 with five starts (2838-2842; the sixth planned start 2843 and the remaining ceiling starts surrendered). Static classification (2838) bound the capacity x1.1 input to the sheet object's flags bit 0x2000 AND settings gate == 0, x1.5 to skill6 >= 5, and the FUN_1400c458 overload term with its max/current suppression. Native sampling (2840-2841) showed the AP current recomputing 38 -> 32 exactly at combat entry while the sampled actor's 0x2000 bit never flips in two sessions: the branch is sheet-object combat-context state, the port's out-of-combat surfaces match the no-flag rule exactly (Vertas 20.1, slot2 41.4), and combat_sim does not consume action_points, so no port formula change was made. The runtime AP identity leg was met beyond the plan (2842): actor+0x1504 is the spendable pool (turn start 32, one ground click spent 11 AP in ten movement debits, reset to 32 next turn). The operator-required consumer wiring landed (2839): the saved hero summary carries action_points and the owner view shows 'AP <max> cur <pool>'. It does not close completed because the capacity rule was not bound to a port fix with the crafted pool/max pinned: the sheet-object flag was never located, no town-vs-combat sheet read on the same crafted save was taken, and the port pool in the combat context remains the no-flag 28/30/34 against native current 32/34/38; the level-4 worn-effect divergence (port 27/38 vs native 20/32) remains the C619/C623 boundary.",
+  "accepted": [
+    "2838: static classification (no load) - capacity x1.1 input = flags bit 0x2000 AND settings[0x1407fc64]+0x8c == 0; x1.5 = sheet skill6 >= 5; FUN_1400c458 term = trunc((carried-capacity)/10) suppressed by its second argument, clamp [5,60]; refresh 0x14017552 writes the max/current pair (class reading corrected by 2840).",
+    "2839: consumer wiring - replay/input_play.py saved hero summary carries action_points beside action_points_max, owner view shows 'AP <max> cur <pool>'; test_saved_sheet_summary_in_the_owner_view OK at both sizes with a pool needle.",
+    "2840: native flag sample (47 samples, crafted-dword7) - AP current 38 -> 32 exactly at the SPACE press (x1.1 value, native sheet current 32) while actor bit 0x2000 and the settings gate stay 0; 2837 constant-38 superseded as pre-combat state.",
+    "2841: fast sampling (728 samples) - actor 0x2000 bit never flips, AP max 36 absent from actor window; x1.1 input is sheet-object combat-context state, not an actor save field; port out-of-combat surfaces match no-flag exactly and combat_sim does not consume action_points; named context boundary, no port fit.",
+    "2842: runtime AP debit session (942 samples) - actor+0x1504 is the spendable current AP: turn start 38 -> 32, one ground click spent 11 AP in ten movement debits, reset to 32 at the turn transition; flag never flips (two sessions); runtime identity met with a measured movement debit, no cast attempted."
+  ],
+  "remaining": [
+    "Capacity x1.1 branch not bound to a port fix: the input is sheet-object combat-context state (statically bit 0x2000 + settings gate), but the sheet object was never located/sampled and the same-save town-vs-combat sheet read was not taken; level and context stay confounded for sheet display (crafted level-20 sheets x1.1, town Vertas/slot2 no-flag). Port pool on crafted saves in the combat context is still 28/30/34 vs native current 32/34/38. Successor RE-C626/G3 takes the town-vs-combat sheet separation; fitting by level remains forbidden, and wiring combat_sim turn pools to the sheet pool is a separate G4 outcome, not folded in.",
+    "Runtime AP identity met at movement scope only: the debit is measured (mostly 1 AP/step, one step of 2), not derived from a cost rule, and no cast debit exercised the cast-time binding. Port combat pools unchanged (combat_sim does not consume action_points).",
+    "Level-4 worn-effect divergence stands as the C619/C623 boundary (operator pair: port current/max 27/38 vs native 20/32, never mixed): not parity, not re-opened; usable in a successor only as a capacity point at native effective inputs. The G3 level leg, trigger time, class model and unmeasured classes are unchanged.",
+    "Crafted dword7/8/9 are artificial saves, not admitted game states. G3 stays PARTIAL; G2 native-comparison walking, integrated fresh start and occupancy stay open. RL_24/P55/Diary (C8) and the retaliation route stay parked."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C625-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C625-r1.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C625 only. Supported: capacity x1.1 statically bound to a sheet-object combat-context flag input (no port fit; port town surfaces match no-flag exactly); runtime AP identity actor+0x1504 proven by measured movement debits and turn reset; action_points delivered to the saved-view consumer ('AP <max> cur <pool>'). Limits: sheet flag unlocated, town-vs-combat sheet read on the same save still open (port pool 28/30/34 vs native combat current 32/34/38 on crafted saves), movement cost measured not derived, no cast debit, level-4 pair remains the C619/C623 divergence. No new gameplay route and no port formula change. G3 stays PARTIAL; successor RE-C626/G3 takes the sheet-context separation.",
+  "next_cycle": "RE-C626"
+}
