@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C628",
+  "closed_cycle": "RE-C628",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G2",
+  "baseline_iteration": 2851,
+  "review_baseline": 2851,
+  "reviewed_range": [2852, 2854],
+  "iteration_range": [2852, 2854],
+  "revision_ranges": {
+    "1": [2852, 2854]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2852],
+  "research_only_iterations": [],
+  "partial_iterations": [2853, 2854],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C628 closes PARTIAL at revision 1 with three starts (2852 completed, 2853-2854 partial; the remaining three interval starts and the rest of the ceiling - seven starts in all - surrendered with the cycle, not transferred). This is the r1 plan's own park branch: the offline geometry is reproduced exactly and the three rivals are pre-registered, but the native session is a delivery failure (fresh-start route verified end to end, yet no actor-position reader exists, so the west drive cannot be verified, the mask cannot be mapped to screen coordinates, no rival is discriminated and no activation is attempted) and the plan's one allowed retry is spent on a recorded method failure (differential sampling while holding LEFT bound a small counter at offset 32, values 6/0, dx 5, because the bounds filter admitted a counter). No rival was discriminated, no activation was attempted, and no port change landed. Per the r1 close rule the trigger_11/tg_exit_L1_2 pedestrian edge is PARKED as a named boundary: exit-select remains the verified port route to L1_2_e_L1_3, the exit is not connected as an active anchor, and the activation radius is not widened. G2 stays PARTIAL; the G3 capacity branch stays PARKED per C627. Successor RE-C629/G4 (N=6, baseline/review baseline 2854) selects a different gap: product-level live status-record aging (older record removed while the newer repacks), the tail C607 named unobserved.",
+  "accepted": [
+    "2852 (completed, offline): an independent script over the packaged L1_3 scene (8-dir BFS at 12 px under Player.blocked from the fresh entrance (3354,643)) reproduces the retained decisive geometry exactly - 2652 reachable positions, none inside the trigger_11 mask frame (rectangle -1,2933 72x96; active bbox 0,2935..69,3027) or its 480 px neighbourhood, nearest reachable (2670,1195) at 3145 px, 0 active points passing the sprite-frame footprint (x-73 < 0 at the west edge). Two auxiliary counts differ from the retained text (34 vs 33 lattice active points; 1751 vs 891 free positions) without changing the decisive facts; both are recorded in evidence. Three rivals pre-registered before any load in runs/re-2852/preregistration.json: (a) feet walkability, (b) sprite-frame stop, (c) cursor-only domain, each predicting furthest native actor position and activation outcome. Port facts recorded: the activation domain is a client-map-pixel point test independent of the Player anchor, and the port walk uses the void-mask contract, not the native collision bitfield.",
+    "2853 (partial, native session 1, DELIVERY FAILURE): the fresh-start route works end to end in the disposable work runtime (Играть -> new character Вертас level 1/10 points -> checkmark accepts -> Kotar intro in the L1_3 office answered by digit keys -> free movement; ground clicks visibly move the hero, camera static, minimap tracks; one click at (620,260) opened an office container, money 68 and 1000, recorded as a real side effect). But no actor-position reader exists, so the west drive cannot be verified and the mask cannot be mapped to screen coordinates without the actor projection: no rival discriminated, no activation attempted, no LoadArea positive control. Recorded retry method: bind position fields at load by scanning the actor record for the known spawn pair (3354,643). Runner reset verified (baseline_hashes_match true). No port change.",
+    "2854 (partial, the plan's one retry, spent): the 2853 game (PID 12224) was still open after the runner hold, so it was driven directly with no relaunch - person row via the world table, 0x800-byte window sampled (217 samples), LEFT held 0.8 s, windows diffed. The chosen pair (offset 32) changed by 5 per LEFT hold with values around 6/0: a counter or timer, not a map coordinate; no candidate pair matched a plausible hero position trajectory. Recorded as a method failure (the bounds filter admitted a counter); a future binding would need map-scale deltas in two directions. No drive with feedback, no activation attempt. WM_CLOSE closed the one GX-Class window, a leftover owned runtime process (19612) expired, final reset baseline_hashes_match true, external_writes false. Trap recorded: tasklist //FI through bash showed nothing while the Python subprocess listed the process. No port change."
+  ],
+  "remaining": [
+    "trigger_11/tg_exit_L1_2 pedestrian edge PARKED as a named boundary per the r1 close rule: delivery failed after the one retry because no actor-position reader exists (2853) and the retry's differential method bound a counter instead of a map position (2854); no rival among feet walkability / sprite-frame stop / cursor-only domain was discriminated and no activation was attempted. The port keeps reaching L1_2 by the verified exit-select route (active point (28,2935) through trigger_11.csx to L1_2_e_L1_3); the exit is not connected as an active anchor and the activation radius is not widened. Reopening condition: genuinely new positive evidence - a bound actor-position reader proven for another consumer (spawn-pair scan at (3354,643) validated by map-scale deltas in two directions) or an equivalent native projection read obtained independently of this edge. No third native session on this edge, no further differential retry, no radius expansion.",
+    "Capacity x1.1 branch stays PARKED per C627 (no third successor absent genuinely new positive evidence); port capacity on crafted-dword7 stays 40.0 vs native town 44.0. The level-4 worn-effect divergence stays the C619/C623 boundary (port rule correct at measured level-20 points, contradicted below level 20), never mixed with the capacity branch. G3 stays PARTIAL with the level leg closed, trigger time a named boundary, and classes 9/15/17 and header 8 beyond 918 unmeasured.",
+    "G2 stays PARTIAL: native-comparison walking on other edges, the integrated fresh start beyond the verified startup route, and occupancy remain open. The 2853 native read is one staged fresh-L1_3 context (new character, office, static camera); the earlier Gryn first-entry west-arch clicks remain unconfirmed attempts, not evidence for or against any rival. RL_24/P55/Diary (C8) and the retaliation route stay parked."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C628.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C628.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C628 only. Supported: the retained offline geometry is reproduced exactly by an independent script (2652 reachable positions from (3354,643), none inside the trigger_11 mask frame or its 480 px neighbourhood, nearest (2670,1195) at 3145 px, 0 footprint-passing active points) with three rivals pre-registered before any load; natively, the fresh-start route works (new character, Kotar intro by digit keys, free movement by ground clicks). Limits: no actor-position reader exists, the session was a delivery failure for the west-drive read, and the one allowed retry mistook a small counter (offset 32, 6/0) for a position, so no rival was discriminated, no activation was attempted and no port change landed; a salvage click opened an office container and is recorded. The edge is parked with exit-select remaining the verified port route; neither a native feet rule nor a cursor activation rule is claimed. G2 stays PARTIAL; successor RE-C629/G4 takes live status-record aging. Details: reviews/review-RE-C628.md.",
+  "next_cycle": "RE-C629"
+}

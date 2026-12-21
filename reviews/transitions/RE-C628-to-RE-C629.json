@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C628-to-RE-C629",
+  "closed_cycle": "RE-C628",
+  "next_cycle": "RE-C629",
+  "review_path": "reviews/review-RE-C628.md",
+  "review_sha256": "dba121f70b16344ab2228529dd58e8c5af7045024765c548b59ccb1407b04f86",
+  "next_plan_sha256": "ea9421cca8c270d7529c699d70e59a4a0b7d7c2ff2c1dc3acae23f7811843042",
+  "global_plan_sha256": "c28c9f0adb37e65a314ff1e8b3fcf0773dc0b16e3c424e528b9ceb6e47b18bb3",
+  "user_actions_sha256": "ee486a739ad6f0be725cc7abd6c0ef3416eacbe7d97c165a8013bed8ab20edc5",
+  "reports_sha256": "1fdd2afc0e5d3429eb6438a0fc4f81d42281ea8f3ab1baa66284778ca56e1c5f",
+  "closure_path": "reviews/archive/RE-C628/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C628/task-plan-r1.md",
+      "sha256": "75fbbb484ec3de0dc8f3e11a9fb220332c9ec71252960803c456e4bbc962aceb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C628/iteration-reports.md",
+      "sha256": "c7cf1f38ac5fd09555bad50411c4110c579c5205753fec0f09d7a75eb394f44d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C628/closure.json",
+      "sha256": "dbcce7c495a50e0320c1308d3500fdedbc45fc7561883527b8198521dc5f71e9"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2852-2854 as executed and recorded within their stated scopes. Decide close_partial: RE-C628 closes PARTIAL at revision 1 (3 unique starts: 2852 completed, 2853-2854 partial; no failed, interrupted or unfinished starts; the three remaining interval starts and the rest of the ceiling, seven starts in all, surrendered, not transferred). The r1 close rule fires verbatim (PARTIAL if delivery fails after the one retry): offline geometry reproduced exactly with rivals pre-registered, but the native session was a delivery failure (fresh-start route verified end to end, no actor-position reader, no rival discriminated, no activation attempted) and the one allowed retry bound a small counter (offset 32, 6/0) instead of a map position. No port change landed. The trigger_11/tg_exit_L1_2 pedestrian edge is PARKED per the close rule: exit-select remains the verified port route, no active-anchor connection, no radius expansion, no third native session; reopening only on a bound actor-position reader proven for another consumer. Extending or revising on the same edge was rejected (plan allows one retry only; spare starts were reserved for a landed fix). Successor RE-C629/G4 (N=6, baseline/review baseline 2854) selects a different gap: product-level live status-record aging (older record removed while newer repacks), the C607-named unobserved tail. G2 stays PARTIAL; the G3 capacity branch stays PARKED per C627. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2854 (unchanged header; it already equals the new review baseline 2854 that verify-transition requires).\n- Current NEXT: RE-C629 r1/G4 active (baseline 2854, review baseline 2854, N=6, first possible start 2855; review due after 2860 or earlier on acceptance/boundary): product-level live status-record aging in the Training consumer - older record removed while the newer repacks, older via the product Training snapshot lifecycle, newer via a real cast append, combined total equal to the direct one-call at every stage, offline PORT_ONLY, no retreat-search reruns. RE-C628 closed PARTIAL at three starts (2852 completed, 2853-2854 partial; seven ceiling starts surrendered): offline geometry reproduced exactly (2652 reachable, none inside the trigger_11 mask frame or its 480 px neighbourhood, nearest (2670,1195) at 3145 px) with three rivals pre-registered, but the native session was a delivery failure (no actor-position reader; fresh-start route verified) and the one retry bound a counter (offset 32, 6/0) instead of a map position, so no rival was discriminated and no port change landed. The trigger_11 edge is PARKED with exit-select remaining the verified port route; the capacity branch stays PARKED per C627. Compact the NEXT line to that effect in the usual one-line form, preserving the existing iteration entries.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C628-to-RE-C629.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C628-to-RE-C629.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C628.md",
+    "reviews/archive/RE-C628/closure.json",
+    "reviews/archive/RE-C628/task-plan-r1.md",
+    "reviews/archive/RE-C628/iteration-reports.md",
+    "reviews/transitions/RE-C628-to-RE-C629.json",
+    "evidence/rl5-c628-offline-geometry-20261221.json",
+    "evidence/rl5-c628-native-session-delivery-failure-20261221.json",
+    "evidence/rl5-c628-retry-position-unbound-20261221.json"
+  ],
+  "required_report_content": "RE-C628, starts 2852-2854, closed PARTIAL. Goal: bind the native pedestrian transition from L1_3 to L1_2 at the west exit (feet walkability and cursor activation) and fix the ordinary exit walk only on the bound rule. Concrete result: offline, an independent recomputation reproduces the retained geometry exactly - from the fresh entrance the port walk reaches 2652 positions, none inside the exit mask frame or its neighbourhood, the nearest 3145 px away - and three rival predictions were written down before any native load. In the native game the fresh-start route works (new character, Kotar introduction answered with digit keys, then free movement), but the actor position could not be read: the first session had no position reader, and the one allowed retry mistook a small counter for a position, so no rival was decided and no transition was attempted. Main limitation: the ordinary on-foot exit stays unproven natively and is parked; the port keeps reaching L1_2 by the verified exit-select route, and the edge reopens only if an actor-position reader is proven for another purpose. No new gameplay was added. G2 stays PARTIAL; successor RE-C629/G4 takes live status-record aging in the Training consumer. Details: reviews/review-RE-C628.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C629: (1) the trigger_11/tg_exit_L1_2 pedestrian edge is PARKED - delivery failed after the one retry (no actor-position reader in 2853; the retry bound a counter at offset 32, values 6/0, because the bounds filter admitted it, in 2854), no rival among feet walkability / sprite-frame stop / cursor-only domain was discriminated and no activation was attempted; exit-select remains the verified port route to L1_2_e_L1_3, the exit is not an active anchor and the radius is not widened. Reopening only on genuinely new positive evidence: a bound actor-position reader proven for another consumer (spawn-pair scan at (3354,643) validated by map-scale deltas in two directions) or an equivalent native projection read obtained independently of this edge; no third native session on this edge. (2) The capacity x1.1 branch stays PARKED per C627 (mask table zero over 618 sheet-open samples while the sheet showed 44.0; no port-available input in any examined route; no third successor absent genuinely new positive evidence); the level-4 worn-effect divergence stays the C619/C623 boundary. (3) G2 native-comparison walking on other edges, integrated fresh start beyond the verified startup route, and occupancy remain open; RL_24/P55/Diary (C8) and the retaliation route stay parked.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2854, AUTONOMOUS_RE_LOOP.md charter opening, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C628 r1, AUTONOMOUS_RE_REPORTS.md (2852-2854), AUTONOMOUS_RE_USER_ACTIONS.md and reviews/workflow-status.json; ran python tools/re_workflow.py status (RE-C628, review pending early on the plan park boundary after three starts, no reporting pending). Independently re-read all three evidence files whole (offline-geometry with decisive counts 2652/0/0/(2670,1195) at 3145 px/0 footprint-passing, native-session-delivery-failure, retry-position-unbound) and checked them against the report bodies. For the successor, read the C607 history tail (older-record removal unobserved; retreat searches exhausted at 149 + 816 attempts) and the tick_timed_durations/combined_totals sites in replay/effect_rows.py statically. Archives copied verbatim before any replacement and hash-verified against the pre-reset sources (task-plan 75fbbb48, reports c7cf1f38); closure JSON parses; REPORTS reset to the RE-C629 header only after archive verification; this receipt written last with final sha256 hashes of review, next plan, global plan, user actions, reset reports and all three archives. No tests, game, debugger or builds run by the reviewer; parent runs checks after owners finish."
+}

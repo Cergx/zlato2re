@@ -1,3 +1,55 @@
+# 2026-12-21 - RE-C628 closed partial at three starts; offline geometry reproduced exactly with rivals pre-registered, but the native session and its one retry could not bind the actor position (delivery failure, then a counter mistaken for a position), the trigger_11 edge is parked with exit-select remaining the verified route, RE-C629/G4 takes live status-record aging at product level
+
+G2, baseline 2851. [r1 review](../reviews/review-RE-C628.md) ·
+[Closure](../reviews/archive/RE-C628/closure.json) · [r1 final
+plan](../reviews/archive/RE-C628/task-plan-r1.md) · [r1 reports](../reviews/archive/RE-C628/iteration-reports.md).
+Three starts (2852 completed, 2853-2854 partial); no failed,
+interrupted or unfinished iteration; the remaining three
+interval starts and the rest of the ceiling (seven starts) are
+surrendered with the cycle, not transferred.
+
+Offline geometry (2852, completed): an independent script
+over the packaged L1_3 scene reproduces the retained decisive
+geometry exactly - from the fresh entrance (3354,643) the
+port's void-mask walk reaches 2652 positions, none inside the
+trigger_11 mask frame (rectangle -1,2933 72x96; active bbox
+0,2935..69,3027) or its 480 px neighbourhood, nearest
+(2670,1195) at 3145 px, 0 active points passing the
+sprite-frame footprint (x-73 < 0). Two auxiliary counts differ
+from the retained text (34 vs 33 lattice points; 1751 vs 891
+free positions) without changing the decisive facts. Three
+rivals pre-registered before any load: (a) feet walkability,
+(b) sprite-frame stop, (c) cursor-only domain. Native session
+(2853, partial, delivery failure): the fresh-start route works
+end to end (Играть -> character creation -> Kotar intro
+answered by digit keys -> free movement by ground clicks; one
+click opened an office container, recorded), but no
+actor-position reader exists, so the west drive cannot be
+verified and the mask cannot be mapped to screen coordinates:
+no rival discriminated, no activation attempted, reset
+verified. Retry (2854, partial, spent): differential sampling
+while holding LEFT bound a small counter (offset 32, values
+6/0, dx 5), not a map position - the bounds filter admitted a
+counter, recorded as a method failure. WM_CLOSE closed the
+game, a leftover runtime process expired, final reset
+baseline_hashes_match true. No port change. Per the r1 close
+rule (PARTIAL if delivery fails after the one retry) the
+trigger_11 edge is PARKED: exit-select remains the verified
+port route, no active-anchor connection, no radius expansion,
+no third native session. Reopening only on a bound
+actor-position reader proven for another consumer.
+
+Remaining for RE-C629/G4 (baseline/review baseline 2854,
+N=6): product-level live status-record aging - the older
+record removed while the newer repacks in the Training
+consumer (the C607-named unobserved tail), older record via
+the product Training snapshot lifecycle and newer via a real
+cast append, combined total equal to the direct one-call at
+every stage, no retreat-search reruns. Offline PORT_ONLY.
+The trigger_11 edge stays parked; the capacity branch stays
+parked per C627; the G3 level leg stays closed per C623.
+G2 remains PARTIAL; G4 remains PARTIAL.
+
 # 2026-12-21 - RE-C627 closed partial at three starts; the runtime mask join refutes the traced script path (mask zero while the sheet shows x1.1), the capacity branch is parked, RE-C628/G2 takes native-comparison walking at the L1_3 west exit
 
 G3, baseline 2848. [r1 review](../reviews/review-RE-C627.md) ·
