@@ -37,3 +37,9 @@ Correction of my own 2907 control: grouping the retained hit logs by sheet objec
 <!-- re-report {"iteration": 2913, "iteration_id": "Iteration2913", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "d5ba9089cdd68917307f47a199c863b6e66771a7cd8d16948e69d25f7bce1905"} -->
 Count audit over EVERY retained hit log: 205109 PUMP records, the count field is ALWAYS 20 - no retained log shows 30, including the L20 capture re-2821. The "30 at L20" figure in the C622 evidence has no support in any retained artifact, so the 30->20 composition question is not reproducible from the tree and stays unverified until a retained log shows it. Limits: does not prove the L20 log never had 30 (that log may not be retained). No port change. evidence/rl5-c639-count-audit-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2914, "iteration_id": "Iteration2914", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:56:21.600650+00:00"} -->
+
+<!-- re-report {"iteration": 2914, "iteration_id": "Iteration2914", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "11f837a5b61fc56bb3b4ce79288f5359826dad7b0700279a5352011e930d4140"} -->
+Appender characterized (runs/re-2904-ghidra.log): FUN_14050dd0 is a COPY/MERGE - source object iVar12 (needs flags bit 2 at +0x14), records at iVar12+0x110c with count +0x14f4 (stride 0x14), SKIPS records with flag 0x20 (line 92), and writes each kept record into a free destination slot (bitmap param_1+0xc, grow FUN_14058654, base param_1+4). NO level comparison in the appender - the level gate must live in the SOURCE-list builder (iVar12+0x110c/+0x14f4). Limits: the source object's identity is not proven. No port change. evidence/rl5-c639-appender-characterized-20261221.json.
+<!-- /re-report -->

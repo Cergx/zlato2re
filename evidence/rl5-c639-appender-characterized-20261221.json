@@ -1,0 +1,22 @@
+{
+  "title": "RE-C639 r2 appender characterized (runs/re-2904-ghidra.log): FUN_14050dd0 is a COPY/MERGE - it takes a source object iVar12 (non-zero and flags bit 2 at +0x14 required), iterates its records at iVar12+0x110c with count iVar12+0x14f4 (stride 0x14: +8 flags, +0xc value, +0x10), SKIPS records whose flag 0x20 is set (line 92), and for each kept record finds a free destination slot via the bitmap (param_1+0xc), grows (FUN_14058654) when full, sets the bit and writes the record fields at slot*0x14 into param_1+4. There is NO level comparison in the appender - the level gate must live in the SOURCE-list builder that fills iVar12+0x110c / +0x14f4",
+  "date": "2026-12-21",
+  "iteration": "Iteration2914",
+  "cycle": "RE-C639 r2/G3",
+  "base_commit": "db298d43ce",
+  "prior": "reviews/review-RE-C639-r1.md",
+  "method": "reading the retained decompile runs/re-2904-ghidra.log (lines 78-126)",
+  "findings": {
+    "source_gate": "(iVar12 == 0) || ((*(uint *)(iVar12 + 0x14) & 2) == 0) -> return",
+    "source_list": "iVar12 + 0x110c, count iVar12 + 0x14f4, stride 0x14",
+    "skip_branch": "if ((uVar5 & 0x20) == 0) append - flag 0x20 records are skipped",
+    "destination": "param_1: count +8, bitmap +0xc, base +4 (slot stride 0x14)",
+    "level_comparison": "absent in the appender"
+  },
+  "next": "identify the builder of iVar12+0x110c/+0x14f4 (the source list) - that is where requirement/level filtering happens",
+  "limits": [
+    "The source object's identity (hero?) is not yet proven.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2914}
+}
