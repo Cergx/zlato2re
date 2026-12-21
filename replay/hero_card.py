@@ -218,17 +218,32 @@ def _group_requirement(reference):
     return None
 
 
-def effect_source_mods(worn_mods, backpack_mods, sheet_stats):
+def _con_word(reference):
+    """The record's con_requirement_word (the sheet-effect gate word)."""
+    try:
+        return load_item_stats(reference).get('con_requirement_word')
+    except Exception:
+        return None
+
+
+def effect_source_mods(worn_mods, backpack_mods, sheet_stats, level=0):
     """The sheet-effect input: worn mods plus failing backpack records.
 
-    Measured (runs/re-2797-probe-sheetA.png): 297 moved to the backpack by
-    file edit alone (never worn in that file) still contributes int+2 -
-    the sheet showed intelligence 11 at sheet con 8. Wholesale backpack
-    aggregation is refuted: on base slot1 it would change the totals far
-    beyond the retained native frames. Backpack records failing their own
-    group requirement reproduce every retained point and both new reads
-    (evidence/rl5-c618-effect-source-census-and-probe-20261221.json). The
-    packer's relocation does not remove a record's effect contribution.
+    Measured: 297 moved to the backpack by file edit alone (never worn in
+    that file) still contributes int+2 at displayed con 12
+    (runs/re-2797-probe-sheetA.png, intelligence 11 at sheet con 8).
+    Wholesale backpack aggregation is refuted: on base slot1 it would
+    change the totals far beyond the retained native frames. Backpack
+    records failing their own group requirement reproduce those points
+    (evidence/rl5-c618-effect-source-census-and-probe-20261221.json).
+    A further native read (runs/re-2800/sheet.png, save
+    runs/re-2788-resave-con1.sav with 265, 297, 381 failing at displayed
+    con 3) showed the worn-only values: none contributed, 265 included
+    (class 11, con word 7, group requirement 9). So a failing backpack
+    record contributes only when it also passes the sheet-effect gate
+    (word + level // 4 against the displayed con) - the same check the
+    worn gate applies, with the record's own word whatever its class.
+    Records without a word keep contributing (unmeasured).
     """
     extra = []
     for kind, reference, saved in backpack_mods:
@@ -239,8 +254,14 @@ def effect_source_mods(worn_mods, backpack_mods, sheet_stats):
         if need is None or need <= 1:
             continue
         if _displayed_stat(sheet_stats, worn_mods,
-                           reference, stat) < need:
-            extra.append((kind, reference, saved))
+                           reference, stat) >= need:
+            continue
+        word = _con_word(reference)
+        if word is not None and _displayed_con(
+                sheet_stats, worn_mods,
+                reference) < word + level // 4:
+            continue
+        extra.append((kind, reference, saved))
     return tuple(worn_mods) + tuple(extra)
 
 

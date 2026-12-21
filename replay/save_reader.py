@@ -353,11 +353,13 @@ def load_hero_effect_mods(world):
     try:
         from replay.hero_card import effect_source_mods
         from replay.hero_core import parse_hero_core
-        stats = parse_hero_core(world)['stats']
+        from replay.xp_level import xp_to_level
+        core = parse_hero_core(world)
     except Exception:
         return load_hero_worn_mods(world)
     return effect_source_mods(load_hero_worn_mods(world),
-                              _load_hero_group_mods(world, 1), stats)
+                              _load_hero_group_mods(world, 1), core['stats'],
+                              xp_to_level(core['xp']))
 
 
 def _relocate_wear_gate(world, wallet, worn):

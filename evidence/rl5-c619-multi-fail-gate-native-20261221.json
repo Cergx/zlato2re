@@ -1,0 +1,22 @@
+{
+  "title": "Native sheet on the multi-fail save reads the worn-only values: a failing backpack record contributes only when it passes the sheet-effect gate, with its own con word whatever its class - the port's effect source is narrowed accordingly and now reproduces all three native points",
+  "date": "2026-12-21",
+  "iteration": "Iteration2800",
+  "cycle": "RE-C619 r1",
+  "base_commit": "43b01f8d7a",
+  "prior": "evidence/rl5-c619-backpack-population-census-20261221.json",
+  "reproduction": [
+    "save: runs/re-2788-resave-con1.sav installed as slot8, loaded from picker page II row 2 (preview clock 21:14 11.09.1125, area RL_5)",
+    "frame: runs/re-2800/sheet.png (sheet captured before any save)",
+    "port check: hero_card on the same save, runs/re-2798/control-copy.sav and base slot1"
+  ],
+  "behavior": {
+    "fact": "Native sheet of runs/re-2788-resave-con1.sav at world clock 21:14 11.09.1125 (three failing backpack records: 265 con-word 7 / group requirement 9, 297 word 7 / 13, 381 word 8 / 12; displayed con 3): strength 8, constitution 3, dexterity 20, attention 14, wisdom 9, intelligence 9, luck 11. The pre-registered fitted reading predicted constitution 5 (265 kept, it is class 11 and the port's worn gate only covers classes 12/14); the no-gate reading predicted intelligence 11 and dexterity 22; both refuted. The worn-only values match, but worn-only alone is refuted by the 2797 probe (297 contributes at displayed 12, exactly its word 7 + level 20 // 4). The one reading fitting every native point: a failing backpack record is included only when it also passes the sheet-effect gate (record con word + level // 4 against the displayed con), the word read regardless of class. Correction in replay/hero_card.py effect_source_mods (level parameter, _con_word) and save_reader.load_hero_effect_mods: the port now gives the multi-fail save (8, 3, 20, 14, 9, 9, 11) equal to the native sheet, the control resave still intelligence 11 / constitution 12, and base slot1 unchanged (8, 15, 22, 14, 11, 9, 11). Targeted battery 116 tests OK (hero_card 17, save_corpus 25, training_wear 63 at 1024x768, training_tryon 11 at 1280x720). Runtime reset verified (baseline_hashes_match true, runner exit 0).",
+    "confidence": "High for the native readout and the three port values (executed). Medium for the gate-on-bag reading: it fits all three native points but only three records are measured across two loads; additivity of two failing records that BOTH pass the gate is still unmeasured, and records without a con word keep contributing by the port (unmeasured either way)."
+  },
+  "limits": "One native load (of the two planned). The native structure behind the effect source is still unidentified; the rule remains PORT_ONLY. No save was made in the runtime.",
+  "state_integrity": {
+    "recorded_at_iteration": 2800
+  },
+  "port_only": true
+}
