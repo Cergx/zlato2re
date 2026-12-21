@@ -31,3 +31,9 @@ Record-identity check: the 15:50 row (ref 76) is the same string '15:50:68:0:429
 <!-- re-report {"iteration": 2912, "iteration_id": "Iteration2912", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "37978051ac7a851372911ace33b7e532a62faf4de102c50f1455d3fbeb58d4b0"} -->
 Correction of my own 2907 control: grouping the retained hit logs by sheet object gives exactly ONE object per log with count 20 THROUGHOUT in both runs/re-2821 (the C622 L20 capture) and runs/re-2886 (L4) - so "count 20 matches the staged L4 save" was NOT a valid same-hit control, and the recorded "count 30 at L20" is not reproduced by the retained re-2821 log. The 30->20 composition question rests on the C622 evidence text, not on the retained log - resolve that discrepancy before any composition claim. Limits: does not say which log/save the count-30 came from. No port change. evidence/rl5-c639-count-control-corrected-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2913, "iteration_id": "Iteration2913", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:50:40.681684+00:00"} -->
+
+<!-- re-report {"iteration": 2913, "iteration_id": "Iteration2913", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "d5ba9089cdd68917307f47a199c863b6e66771a7cd8d16948e69d25f7bce1905"} -->
+Count audit over EVERY retained hit log: 205109 PUMP records, the count field is ALWAYS 20 - no retained log shows 30, including the L20 capture re-2821. The "30 at L20" figure in the C622 evidence has no support in any retained artifact, so the 30->20 composition question is not reproducible from the tree and stays unverified until a retained log shows it. Limits: does not prove the L20 log never had 30 (that log may not be retained). No port change. evidence/rl5-c639-count-audit-20261221.json.
+<!-- /re-report -->

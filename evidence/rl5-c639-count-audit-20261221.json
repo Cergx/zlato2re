@@ -1,0 +1,16 @@
+{
+  "title": "RE-C639 r1 count audit over EVERY retained hit log: 205109 PUMP records and the count field is ALWAYS 20 - no retained log shows 30, including the L20 capture runs/re-2821. The '30 at L20' figure in the C622 evidence has no support in any retained artifact, so the 30->20 composition question is not reproducible from the tree; it must be treated as unverified until a retained log shows it",
+  "date": "2026-12-21",
+  "iteration": "Iteration2913",
+  "cycle": "RE-C639 r1/G3",
+  "base_commit": "52767b64f1",
+  "prior": "evidence/rl5-c639-count-control-corrected-20261221.json",
+  "method": "every runs/*/observer/hits.jsonl parsed; Counter of the PUMP count field",
+  "result": {"20": 205109},
+  "implication": "the record-count history (30 at L20) rests on the C622 evidence text alone; nothing retained demonstrates it",
+  "limits": [
+    "Does not prove the L20 log never had 30 - the log analyzed in C622 may not be retained.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2913}
+}
