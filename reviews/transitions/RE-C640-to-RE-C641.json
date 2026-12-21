@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C640-to-RE-C641",
+  "closed_cycle": "RE-C640",
+  "next_cycle": "RE-C641",
+  "review_path": "reviews/review-RE-C640-r2.md",
+  "review_sha256": "7ff9964840b9e7fdb2d539860cf594a1f46b4737cb95be31d9ab5037e1ea5c71",
+  "next_plan_sha256": "804d9ad97a81ddbd0ee2600c0572806f79e8d0d0b9b6c8f9dcb614a17c29353a",
+  "global_plan_sha256": "5cff916f45257ec9467b7d2656bf38eb2c142963a499c73bfaf2bd2db82d862e",
+  "user_actions_sha256": "a0aebaa97fe741c68670fa7d6553c8d40387f0d65fe522e0125ee91de24716bd",
+  "reports_sha256": "2a8c27120fd86158f81004f98a15f1014cc0503c7660ac644a18879753c4948b",
+  "closure_path": "reviews/archive/RE-C640/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C640/task-plan-r2.md",
+      "sha256": "a32b411ebb7317febd255878668572a36e1c295368d9ee61c248a63a71c9086c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C640/iteration-reports.md",
+      "sha256": "946d891584679e34cae15055405dd20fac98416ac421ddcfec797a68eb162d9e",
+      "kind_note": "verbatim pre-reset active reports (2918-2927 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C640/closure.json",
+      "sha256": "d04f447ba84b8af323b698c59b5930f471eb9aa585e7ab30bcabe79e17ba51af"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2924-2927 as executed and recorded within their stated scopes, with qualifications (2924 bounded offline negative with no Ghidra query; 2925 correction rests on the port's two pre-existing FUN_1400dec0 decodes, not a fresh decompile; 2926 covers the 9 known gated accessory templates only; 2927 native gate on saved worn records inferred, not observed). Decide close_partial: RE-C640 closes PARTIAL at revision 2 (10 unique counted starts 2918-2923 r1 + 2924-2927 r2, all partial; hard maximum reached). The r2 plan pre-registered this review as the close in every outcome and its PARTIAL branch fires: the sheet stat summation was not identified, no level rule was bound, and no port change landed. r2's established result is structural: FUN_1400dec0 is the level-range gate the port already decodes (2922 time-window reading superseded), template flags carry no level range, and _load_hero_group_mods drops flags/packed so the gate is unrepresentable on worn records in the port. The named fix leg is established as a model defect, not as the explanation of the 19/20 brackets (saved packed values never dumped; 4-bit nibbles cap at 15) - successor RE-C641/G3 (baseline/review baseline 2927, N=6, first start 2928) dumps the saved fields and hand-computes row_applicable first, then implements only the implicated site with consumer acceptance, with the props[11..17] pivot only on a refuted dump. G3 PARTIAL; G4 PARTIAL untouched. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2927 (unchanged header; it already equals the new review baseline 2927 that verify-transition requires).\n- Current NEXT: RE-C640 closed PARTIAL at ten starts (2918-2923 r1 + 2924-2927 r2, all partial, hard maximum reached; 2922 corrected to the level-range gate, template flags refuted, worn model drops flags/packed; no port change); RE-C641/G3 active (baseline 2927, review baseline 2927, N=6, first possible start 2928, review due after 2933 or earlier on acceptance/boundary): (1) dump the full saved 0x14 fields (flags/packed/fifth word) for refs 6/76/297/381 from retained level saves and hand-compute row_applicable at L1/L4/L10/L15/L18/L19/L20 with the exact _displayed_con before any implementation (4-bit nibbles cap at 15 vs the 19/20 brackets - encoding is the discriminator); (2) implement only the implicated site on a bound rule (retain flags/packed in _load_hero_group_mods, split template vs saved rows, route through row_applicable, update every caller) with failing-then-passing test_hero_card + save-corpus acceptance at L4 (8,8,20,13,9,7,11), L19/L20 inclusion where the rule speaks, base slot1 unchanged; in-plan pivot to requirement words props[11..17] only if the dump refutes the level-range reading; (3) one bounded native discriminator only if a material rival survives the offline legs. Parked neighbours unchanged (C633 clock-gated template rows, C630 0x20 branch, C629 Training stage, C631 tick tail, C628 trigger_11, C627 capacity).\n- Replace the four 2924-2927 done lines (and the C640 r2 Current NEXT line) with one compact closed-cycle line for RE-C640 plus the RE-C641 NEXT above; earlier done lines stay as history.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C640-to-RE-C641.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C640-to-RE-C641.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C640 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C640",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C640-r2.md",
+    "reviews/archive/RE-C640/closure.json",
+    "reviews/archive/RE-C640/task-plan-r2.md",
+    "reviews/archive/RE-C640/iteration-reports.md",
+    "reviews/transitions/RE-C640-to-RE-C641.json",
+    "evidence/rl5-c640-idspec-skeleton-20261221.json",
+    "evidence/rl5-c640-second-switch-negative-20261221.json",
+    "evidence/rl5-c640-record-generation-20261221.json",
+    "evidence/rl5-c640-top-guards-20261221.json",
+    "evidence/rl5-c640-predicate-time-window-20261221.json",
+    "evidence/rl5-c640-summation-census-20261221.json",
+    "evidence/rl5-c640-writer-split-attempt-20261221.json",
+    "evidence/rl5-c640-predicate-is-level-range-20261221.json",
+    "evidence/rl5-c640-template-range-refuted-20261221.json",
+    "evidence/rl5-c640-worn-model-drops-gate-fields-20261221.json"
+  ],
+  "required_report_content": "C640, старты 2918–2927, закрыт частично (PARTIAL) на установленном максимуме в десять стартов. Цель та же: объяснить, почему на уровне 4 игра не применяет часть носимых записей, а порт применяет. Достигнуто: прежняя трактовка проверки как временной исправлена — это проверка диапазона уровней, и порт её уже описывает для временных эффектов; у шаблонных предметов диапазона нет; главное — при чтении сохранённой игры поля этой проверки у носимых записей теряются, поэтому в порте она для них вообще не может сработать. Осталось: прочитать полные поля из сохранённых игр, сверить с уровнями 4, 19 и 20 и исправить порт по доказанному правилу; пока порт не менялся. Следующий цикл берёт именно это исправление.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C641: (1) the sheet stat summation site and the per-record required-level source are unbound, and the saved worn records' flags/packed values were never dumped - whether row_applicable on saved rows reproduces the 19/20 brackets is UNKNOWN (4-bit nibbles cap at 15), so the successor checks the encoding before presupposing the fix, with props[11..17] as the named pivot; (2) product-level clock-gated worn rows parked per C633; (3) the 0x20 status-record branch parks per C630 (the source-record 0x20 skip in FUN_14050dd0 and the 0x400 flag OR in FUN_140549a0 are different sites); (4) Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627, not mixed into this divergence; relocation trigger-time named boundary (C617); RL_24/P55/Diary (C8) and retaliation route parked. Runtime scope for RE-C641 derives afresh from AGENTS.md/live STATE mode at begin. No user action required; UA-C023-ATTACH deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. verify_transition requirements in tools/re_workflow.py:225-271), AUTONOMOUS_RE_STATE.md header through Iteration 2927 and its sole NEXT (2924-2927 done lines), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C640 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2918-2927, archived verbatim to reviews/archive/RE-C640/iteration-reports.md, sha256 946d8915..., byte-identical to pre-reset active file), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C640 r2, review pending, N=4 spent), reviews/review-RE-C640-r1.md, the RE-C639-to-RE-C640 transition receipt and RE-C639 closure as format precedent, and all four r2 evidence records. Independent spot checks: replay/modifier_eval.py:30-50 and replay/hero_effective.py:71,89-110 (both FUN_1400dec0 level-range nibble decodes; 4-bit fields cap at 15); replay/save_reader.py:318-338 (_load_hero_group_mods '<Ii' read discarding flags/packed); replay/item_stats.py:43-61 (template fourth word asserted 0); replay/hero_card.py lines 185/262 (word + level // 4 unchanged), 314-335 (_template_rows subtype-1 (effect, amount) only), 341-385 (effect_totals re-entering worn rows as flags 0x40). Archive copies of the r2 plan and REPORTS verified byte-identical to the live files at archive time (sha256 a32b411e... and 946d8915...); REPORTS reset only after those verified archives and the closure were written; this receipt written last. Limits: reviewer did not re-run Ghidra, the 2926 template scan or any save dump; no tests, game or builds run by the reviewer; parent runs checks after all owners finish."
+}

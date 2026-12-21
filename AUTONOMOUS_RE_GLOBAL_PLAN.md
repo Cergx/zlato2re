@@ -1,4 +1,24 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2923
+# Autonomous RE global plan - 2026-12-21 - Iteration 2927
+
+**RE-C640 closed PARTIAL at ten starts (2918-2923 r1 + 2924-2927 r2, all
+partial; hard maximum reached): r1 read FUN_1404f980's arms with no
+hero-level comparison found and censused 85 triple-field functions
+without discriminating the sheet stat summation; r2 lost the summation
+filter (the retained 0x48 census log has no store markers), corrected
+2922 (FUN_1400dec0 is the LEVEL-RANGE gate - flags 0x08, packed
+min/max level+sublevel nibbles - already decoded in the port as
+`row_applicable`), refuted the template-level-range source (all 9 gated
+accessory templates have zero level nibbles and no 0x08 bit), and
+consolidated the structural port defect: `_load_hero_group_mods` reads
+only (effect, amount) from each 0x14 saved record, discarding
+flags/packed, so the level gate is unrepresentable on worn records in
+the port. No port change landed; the summation site and the
+required-level source stay unbound, and the saved packed values were
+never dumped (4-bit nibbles cap at 15 vs the 19/20 thresholds).
+RE-C641/G3 (baseline/review baseline 2927, N=6, first start 2928) dumps
+the saved fields and hand-computes `row_applicable` first, then
+implements only the implicated site with consumer acceptance. G3
+PARTIAL; G4 PARTIAL untouched. [Review C640 r2](reviews/review-RE-C640-r2.md) · [C640 closure](reviews/archive/RE-C640/closure.json) · [C640 r2 final plan](reviews/archive/RE-C640/task-plan-r2.md) · [C640 reports](reviews/archive/RE-C640/iteration-reports.md) · [Review C640 r1](reviews/review-RE-C640-r1.md)
 
 **RE-C640 r1 executed six starts (2918-2923, all partial; no port
 change): the FUN_1404f980 requirement/level arm was not found in the
@@ -44,24 +64,15 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C640/G3 - [the level-4 worn-effect divergence, IDSPEC-arm half: C639 closed PARTIAL at ten starts (2908-2917, all partial; hard maximum reached) - r1 re-verified the FUN_14050dd0 appender bind via param_1, refuted the level-independent group requirement for ref 76 and the whole word + level // k family, showed the 15:50 row level-invariant in captured first records, and withdrew the C622 30-at-L20 premise (205109 retained PUMP records, count always 20); r2 characterized FUN_14050dd0 as a gate-less copy/merge from a registry object's +0x110c list (source table[index] via this+0x14 / DAT_14088dc4), censused the +0x14f4 writers, showed FUN_1401792c is a gate-less bounded appender, and located the accept/reject gate for the FUN_140549a0 chain in FUN_1404f980's return - the specific requirement/level arm and the per-record required-level source stay unbound; C640 isolates that arm in a fresh srv_p3 FUN_1404f980 decompile (hero-level and required-level operands named, other FUN_1401792c callers separated by scope), binds the required-level source against the 19/20/<=5 controls hand-computed at the retained points with the exact _displayed_con, and fixes the implicated hero_card site only on a bound rule](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2917 (preserved), review baseline 2923,
-N=4 (min(6, 10-6 counted starts 2918-2923) - the full
-remaining ceiling), first possible start 2924. RE-C640 r1
-revision: the FUN_1404f980 arms read contain no hero-level
-comparison and FUN_1400dec0 is a time-window check, so r2
-targets the sheet stat summation (filter the 85
-triple-field functions by a stride-0x14 loop). No
-preparation-only or scoping-only starts, no re-tracing of
-the 2914-2923 chains, no new rival families, no formula
-fits, no use of the withdrawn 30->20 premise. One bounded
-native discriminator only if the static legs leave a
-material rival. Runtime scope derives afresh from
-AGENTS.md and the live STATE mode at begin; no launch cap
-is inherited as policy. Review due after 2927 or earlier
-on acceptance/boundary; the r2 review closes the cycle in
-every outcome. G4 remains PARTIAL untouched by
-C637-C640 (no calculator/combat scope).
+**RE-C641/G3 - [the level-4 worn-effect divergence, worn-model fix half: C640 closed PARTIAL at ten starts (2918-2923 r1 + 2924-2927 r2, all partial; hard maximum reached) - r1 found no hero-level comparison in the FUN_1404f980 arms read and censused 85 triple-field functions; r2 corrected 2922 (FUN_1400dec0 is the level-range gate already decoded in the port as row_applicable), refuted the template flags as its source (9 gated templates, zero level nibbles), and showed the port drops flags/packed at _load_hero_group_mods so the gate is unrepresentable on worn records; the summation site and required-level source stay unbound and no port change landed. C641 dumps the full saved 0x14 fields for refs 6/76/297/381 and hand-computes row_applicable at the retained points (4-bit nibbles cap at 15 vs the 19/20 thresholds - encoding checked before any fix is presupposed), then implements only the implicated site - retain flags/packed, split template vs saved rows, route through row_applicable, update every caller - with test_hero_card + save-corpus consumer acceptance; pivot in-plan to requirement words props[11..17] only on a refuted dump; one bounded native discriminator only if a material rival survives](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2927, review baseline 2927, N=6 (workflow default for a
+new ordinary interval), first possible start 2928. No re-tracing of the
+2918-2927 resolver/predicate/model chains, no new rival families beyond
+the named pivot, no formula fits, no use of the withdrawn 30->20
+premise. Runtime scope derives afresh from AGENTS.md and the live STATE
+mode at begin; no launch cap is inherited as policy. Review due after
+2933 or earlier on acceptance/boundary. G4 remains PARTIAL untouched by
+C637-C641 (no calculator/combat scope).
 RE-C638 closed PARTIAL at ten counted starts (2897-2902
 r1 + 2904-2907 r2, all partial; disclosed outside-ledger
 2903 not counted; hard maximum reached): r1 proved the

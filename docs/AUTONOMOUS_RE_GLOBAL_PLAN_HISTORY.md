@@ -1,3 +1,49 @@
+# 2026-12-21 - RE-C640 closed partial at ten starts; FUN_1400dec0 corrected to the level-range gate the port already decodes, template flags refuted as its source, and the port's worn model shown to drop flags/packed so the gate is unrepresentable on worn records - summation and required-level source stay unbound, no port change landed, successor RE-C641/G3 dumps the saved fields and implements the implicated fix
+
+G3, baseline 2917. [Review r2](../reviews/review-RE-C640-r2.md) ·
+[Review r1](../reviews/review-RE-C640-r1.md) ·
+[Closure](../reviews/archive/RE-C640/closure.json) · [r2 final
+plan](../reviews/archive/RE-C640/task-plan-r2.md) · [reports](../reviews/archive/RE-C640/iteration-reports.md).
+Ten counted starts (2918-2923 r1 + 2924-2927 r2, all
+partial); the hard maximum is reached, no ceiling starts
+surrendered.
+
+Proven this cycle: the FUN_1404f980 arms read contain no
+hero-level comparison - skeleton/first switch, second-switch
+value scaling, caseD_0 record generation, top flag-bit getter
+guards (2918-2921, bounded scopes); 2922's time-window reading
+of FUN_1400dec0 is superseded - it is the level-range gate
+(flags 0x08, packed min/max level+sublevel nibbles), already
+decoded in the port as modifier_eval.row_applicable and
+hero_effective._row_is_applicable (2925, resting on those
+decodes, no fresh decompile); all 9 gated accessory templates
+carry zero level nibbles and no 0x08 bit, and their fourth word
+is asserted 0, so template rows cannot trigger the gate (2926);
+the port's worn model drops flags/packed at
+_load_hero_group_mods ('<Ii' read of each 0x14 saved record)
+and _template_rows keeps only (effect, amount), so the gate is
+structurally unrepresentable on worn records (2927). Unbound:
+the sheet stat summation site (the retained census log has no
+store markers, 2924), the per-record required-level source,
+and whether saved packed values reproduce the 19/20 brackets
+(4-bit nibbles cap at 15). No port change (hero_card
+word + level // 4 sites unchanged at lines 185, 262); G3 and
+G4 remain PARTIAL (G4 untouched).
+
+Remaining for RE-C641/G3 (baseline/review baseline 2927,
+N=6, workflow default): dump the full saved 0x14 fields
+(flags/packed/fifth word) for refs 6/76/297/381 from retained
+level saves and hand-compute row_applicable at
+L1/L4/L10/L15/L18/L19/L20 before any implementation; implement
+only the implicated site (retain flags/packed, split template
+vs saved rows, route through row_applicable, update every
+caller) with failing-then-passing test_hero_card + save-corpus
+acceptance at L4/L19/L20 and base slot1 unchanged; in-plan
+pivot to requirement words props[11..17] only if the dump
+refutes the level-range reading; one bounded native
+discriminator only if a material rival survives. No
+re-tracing of the 2918-2927 chains.
+
 # 2026-12-21 - RE-C639 closed partial at ten starts; the appender chain was traced to the FUN_1404f980 accept/reject gate (gate-less copy/merge and gate-less bounded appender proven), but the specific IDSPEC requirement/level arm and the per-record required-level source stay unbound, no port change landed, successor RE-C640/G3 isolates that arm
 
 G3, baseline 2907. [Review r2](../reviews/review-RE-C639-r2.md) ·
