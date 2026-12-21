@@ -91,3 +91,21 @@
 - No load, no port change.
 - evidence/rl5-c621-operand-constants-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2816, "iteration_id": "Iteration2816", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:17:17.327388+00:00"} -->
+
+<!-- re-report {"iteration": 2816, "iteration_id": "Iteration2816", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "da76a96854dc66793b30fd5bd081b97822319f766f04a84d3a21ecfde3c951d3"} -->
+## Iteration2816 (RE-C621 r2/G3): the record container is bound (A2 in progress)
+
+- FUN_14007fb0 reads the sheet object as: array base +0x44, count +0x48, active
+  bitmask +0x4c; records stride 0x14, record[0] = modifier id, admitted via
+  FUN_1400dec0.
+- 0x44 has 371 references in Server.dll; write-shaped hits in FUN_140017e0 look
+  like a generic container helper, not the sheet appender.
+- XrefDump of the getter yields only code calls (no analysed vtable), so the
+  class constructor is not reached that way.
+- Still unbound: the appender, +0x2c/+0x30, the cache provider; no offline
+  replay yet.
+- No load, no port change.
+- evidence/rl5-c621-record-container-bound-20261221.json.
+<!-- /re-report -->

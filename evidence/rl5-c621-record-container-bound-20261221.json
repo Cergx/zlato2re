@@ -1,0 +1,21 @@
+{
+  "title": "The modifier record container is bound: on the sheet object, +0x44 is the record array base, +0x48 the count and +0x4c the active bitmask, records are stride 0x14 and their first dword is the modifier id; the appender itself is not yet identified",
+  "date": "2026-12-21",
+  "iteration": "Iteration2816",
+  "cycle": "RE-C621 r2",
+  "base_commit": "1d5a0c7d73",
+  "prior": "evidence/rl5-c621-operand-constants-20261221.json",
+  "reproduction": [
+    "XrefDump 0x1400d5a8: runs/re-2816-console.log (all code refs, no data ref)",
+    "FindDispRefs 0x44: runs/re-2816-console44.log",
+    "FUN_14007fb0 decompile: runs/re-2811/q-console-0x14007fb0.log"
+  ],
+  "behavior": {
+    "fact": "In FUN_14007fb0 the loop reads the context object (the sheet object) as: record count at +0x48, active bitmask pointer at +0x4c, record array base at +0x44; it walks count entries of stride 0x14 (iVar13 = uVar14 * 0x14; piVar9 = base + iVar13), matches record[0] against the requested modifier id, checks the mask bit, and admits each match through FUN_1400dec0. The 0x44 displacement has 371 references in Server.dll; the write-shaped hits in FUN_140017e0 (MOV [EDX+0x44],EAX three times) are a generic container helper candidate, not the sheet appender. XrefDump of the willpower getter returns only code calls, no data reference (no analysed vtable), so the class constructor is not located this way.",
+    "confidence": "High for the container layout (direct decompilation). The appender, the +0x2c/+0x30 operands and the cache provider remain unbound."
+  },
+  "limits": "A2 is in progress: the container is known, the population path is not. No offline replay yet. No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2816
+  }
+}
