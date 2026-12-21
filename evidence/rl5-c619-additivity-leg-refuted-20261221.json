@@ -1,0 +1,22 @@
+{
+  "title": "Additivity leg refuted: with 297 and 381 both failing and both passing the level-4 gate arithmetic, the native sheet shows neither - and it also shows attention and wisdom lower than the port's worn-only values",
+  "date": "2026-12-21",
+  "iteration": "Iteration2801",
+  "cycle": "RE-C619 r1",
+  "base_commit": "00cfa92e62",
+  "prior": "evidence/rl5-c619-multi-fail-gate-native-20261221.json",
+  "reproduction": [
+    "save: runs/re-2801-crafted-level4.sav = runs/re-2788-resave-con1.sav with sheet constitution 8 and xp 900 (level 4), file edit only",
+    "pre-registration: runs/re-2801/preregistration.json",
+    "load from slot8 (picker page II row 2, preview clock 21:14 11.09.1125); frame runs/re-2801/sheet.png before any save"
+  ],
+  "behavior": {
+    "fact": "Native sheet of the crafted save (displayed con 10, level 4): Сила 8, Телосложение 8, Ловкость 20, Внимание 13, Мудрость 7, Интеллект 9, Удача 11. Additive reading (both 297 and 381 contribute) refuted - it predicted constitution 10, dexterity 22, intelligence 11. Single-record readings refuted (intelligence stayed 9, dexterity stayed 20). The worn-only values match for constitution/dexterity/intelligence, but worn-only is refuted by the 2797 probe (297 contributed at displayed 12). The gate reading with level // 4 is contradicted: 297's word 7 + level 4 // 4 = 8 <= displayed 10 predicted inclusion, observed exclusion. A level-independent threshold of 12 (word + 5, i.e. the level-20 arithmetic) fits all three native points but is itself an inference. Separately, attention 13 and wisdom 7 are below the port's worn-only values (14 and 9) - worn records' effects 8 and 11 did not apply natively at this level, which no current rule explains.",
+    "confidence": "High for the readout. The gate model is now contradicted rather than confirmed: no single rule is validated across all three native points."
+  },
+  "limits": "One crafted save differing from the previous leg in level and constitution; the world clock was unchanged and verified. The attention/wisdom divergence and the gate's level dependence need a separating load (displayed 11 at level 4) or an offline binding of the native check.",
+  "state_integrity": {
+    "recorded_at_iteration": 2801
+  },
+  "port_only": true
+}

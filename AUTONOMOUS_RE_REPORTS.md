@@ -46,3 +46,23 @@
 - Open: additivity of two failing records that both pass the gate is unmeasured.
 - evidence/rl5-c619-multi-fail-gate-native-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2801, "iteration_id": "Iteration2801", "cycle_id": "RE-C619", "started_utc": "2026-12-21T04:56:34.337276+00:00"} -->
+
+<!-- re-report {"iteration": 2801, "iteration_id": "Iteration2801", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "bf194db5b6afe56dcede616e193fcf58256e512abe0bf496189688c7a303273e"} -->
+## Iteration2801 (RE-C619 r1/G3): additivity leg - refuted, gate model contradicted
+
+- Crafted runs/re-2801-crafted-level4.sav (con 8, xp 900 = level 4) so 297 and 381
+  both fail their group requirement and pass the gate arithmetic; pre-registered
+  four readings (runs/re-2801/preregistration.json), loaded from slot8 after
+  verifying the preview clock, sheet captured before any save.
+- Native sheet: Сила 8, Телосложение 8, Ловкость 20, Внимание 13, Мудрость 7,
+  Интеллект 9, Удача 11. Additive reading REFUTED; single-record readings
+  REFUTED; worn-only matches for con/dex/int but is refuted by the 2797 probe.
+- Gate with level//4 CONTRADICTED: 297's 7 + 1 <= displayed 10 yet excluded. A
+  level-independent 12 fits all three native points but is an inference.
+- New open signal: attention 13 / wisdom 7 below the port's worn-only 14 / 9 -
+  worn effects 8 and 11 did not apply at this level; no current rule explains it.
+- No port change in this iteration: no rule is validated across the points.
+- evidence/rl5-c619-additivity-leg-refuted-20261221.json.
+<!-- /re-report -->
