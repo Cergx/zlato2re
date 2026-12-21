@@ -31,3 +31,9 @@ Owner-class enumeration step 1 (structural, from the retained FUN_14007e20 decom
 <!-- re-report {"iteration": 2881, "iteration_id": "Iteration2881", "cycle_id": "RE-C635", "outcome": "partial", "body_sha256": "350e34bc9295a1af18e7f4e90381c28c8320e236bf230c31c49ed5dc6cfed6c6"} -->
 Vtable-address scan (bounded negative): over Server.dll .text, no store of a .rdata pointer to [reg+0x40] exists in either the immediate form or a register-flow window (0 hits each), while the positive control - the same scan at disp 0 - finds 7 immediate stores, so the decoder works and the +0x40 zero is meaningful. The sub-object vtable is thus not set by those forms in .text; the module also has a .text1 section that was NOT scanned (named next step). Other forms (memcpy/struct copy, computed-pointer ctor) are not excluded. Limits: vtable address unknown, no slot target named, 30->20 drop unexplained. No port change. evidence/rl5-c635-vtable-scan-negative-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2882, "iteration_id": "Iteration2882", "cycle_id": "RE-C635", "started_utc": "2026-12-21T14:20:04.870032+00:00"} -->
+
+<!-- re-report {"iteration": 2882, "iteration_id": "Iteration2882", "cycle_id": "RE-C635", "outcome": "partial", "body_sha256": "ecc07d4b30e7ce74b362f0fe1ef9288915ce0c232e2aa14e9550e84da5453d69"} -->
+Corrected vtable scan (supersedes 2881): pe_map sections are (name, vsize, sva, rsize, raw) with sva an RVA - the 2881 scan had sliced the wrong bytes at the wrong address, so its negative and control are invalid. Re-scanning BOTH code sections (.text, .text1): positive control 686 disp-0 immediate stores; 9 stores of a data pointer to [reg+0x40]; NONE of those tables has a code pointer at slot 0x10 - no sub-object vtable among them. Limits: struct-copy/computed-pointer forms not excluded; vtable address still unknown; 30->20 drop unexplained. No port change. evidence/rl5-c635-vtable-scan-corrected-20261221.json.
+<!-- /re-report -->

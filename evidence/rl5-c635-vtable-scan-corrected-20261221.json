@@ -1,0 +1,17 @@
+{
+  "title": "RE-C635 r2 vtable scan, corrected and superseding 2881: pe_map sections are (name, vsize, sva, rsize, raw) with sva an RVA - re-scanning BOTH code sections (.text, .text1) with that layout finds 9 stores of a data-section pointer to [reg+0x40] but NONE whose table has a code pointer at slot 0x10, so no sub-object vtable exists among them; the positive control finds 686 immediate stores at disp 0. The 2881 negative is SUPERSEDED (it sliced the wrong bytes at the wrong address)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2882",
+  "cycle": "RE-C635 r2/G3",
+  "base_commit": "74e9fefbc5",
+  "prior": "evidence/rl5-c635-vtable-scan-negative-20261221.json",
+  "method": "capstone 32-bit over .text and .text1 (Server.dll via pe_map), forms: MOV [reg+0x40], imm32 in a data section; MOV [reg+0x40], reg with the register's last LEA/MOV imm32 in a data section; candidate tables checked for a code pointer at slot 0x10",
+  "counts": {"positive_control_disp0_imm_stores": 686, "raw_candidates": 9, "candidates_with_code_slot0x10": 0},
+  "supersedes": "evidence/rl5-c635-vtable-scan-negative-20261221.json - its scan used the wrong section tuple order (it disassembled data[rsize:rsize+raw] at address vsize), so neither its 0-hit result nor its 7-hit control is valid",
+  "limits": [
+    "A further form (struct copy / memcpy of the sub-object, or a constructor writing through a computed pointer) is not excluded.",
+    "The vtable address remains unknown, no slot target is named; the 30 -> 20 drop remains unexplained.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2882}
+}
