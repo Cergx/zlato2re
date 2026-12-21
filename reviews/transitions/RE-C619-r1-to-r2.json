@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C619-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C619",
+  "next_cycle": "RE-C619",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2801,
+  "preserved_iterations": [2799, 2800, 2801],
+  "review_path": "reviews/review-RE-C619-r1.md",
+  "review_sha256": "eff3c1d0fb58bd33cd05b9d340b86e088ebcd89d35eded737ac1b5ab3fe19370",
+  "disposition_path": "reviews/archive/RE-C619/revision-r1-to-r2.json",
+  "disposition_sha256": "e8085b578774798021f69a840bd30d4b8fd229e8454c851500f014a413673c94",
+  "next_plan_sha256": "8fc5b6ee0482493ce97ed988320c7c2c59b34eda4338dba201058151ea2153ce",
+  "global_plan_sha256": "bcdb8fffc55cb03462c3734de6d9b6a58c52f3cb1900fc4a7423ec70416b136e",
+  "user_actions_sha256": "cdfdb7e043f7df23eaaad9a48571a9670801f64830cc8c4d04ab81e294890a2b",
+  "reports_sha256": "3c04de80a2dbc49f07b71c574fafb5b9b658919aafa99a3b3d9d1c033e2bd2fb",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C619/task-plan-r1.md",
+      "sha256": "d30c3a6b8824cb9b670fb35fad6c49f0219a1fd2d88e56f8bf65fdfbe0335f20"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C619/iteration-reports-r1.md",
+      "sha256": "a313d280906d4c59e27001f43cb9b476bae8dab9162e57d80a819e194a998374"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C619/revision-r1-to-r2.json",
+      "sha256": "e8085b578774798021f69a840bd30d4b8fd229e8454c851500f014a413673c94"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2799-2801 as executed; r1 outcome NOT met; revise_approach to RE-C619 r2 (N=3, review baseline 2801, starts 2799-2801 preserved). Census decided passing-backpack leg and closed non-constitution leg as unobservable; 2800 narrowed backpack inclusion to gate-passing records at level 20; 2801 at level 4 contradicted word+level//4 and showed worn effects 8/11 absent. Current port rule matches all level-20 points, fails the only level-4 point, stays interim labelled contradicted at low level (no revert: worn-only refuted by 2797, word+5 unmeasured). r2: offline gate binding across all retained points, then one-variable separating loads (displayed con 11 at level 4 first), conditional correction with consumer acceptance. G3 PARTIAL.",
+  "recommended_state_alignment": "- Iteration: 2801 (unchanged header; it already equals the new review baseline 2801 that verify-revision requires).\n- Current NEXT: RE-C619 r2/G3 active (baseline 2798 preserved, review baseline 2801, N=3, starts 2799-2801 preserved, first possible start 2802; review due after 2804 or earlier on acceptance or the stop-rule blocker). r1 ACCEPTED as executed but outcome NOT met per reviews/review-RE-C619-r1.md: 2799 census decided passing-backpack leg from retained data and closed the dexterity/attention leg as unobservable (sheet-vacuous); 2800 multi-fail load refuted both pre-registered readings and the port was narrowed to gate-passing failing backpack records; 2801 level-4 load contradicted word+level//4 (297 excluded at 7+1 <= displayed 10) and worn effects 8/11 on header-15 refs 6/76 did not apply. Current rule matches level-20 points only; keep interim, no port change until the discriminating load. r2 first: offline binding of candidate gates across 2796/2797/2800/2801/base/ac_con, then displayed con 11 at level 4 separating load pre-registered. G3 remains PARTIAL. C8 stays parked."
+}
