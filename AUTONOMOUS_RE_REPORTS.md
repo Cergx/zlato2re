@@ -43,3 +43,9 @@ Count audit over EVERY retained hit log: 205109 PUMP records, the count field is
 <!-- re-report {"iteration": 2914, "iteration_id": "Iteration2914", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "11f837a5b61fc56bb3b4ce79288f5359826dad7b0700279a5352011e930d4140"} -->
 Appender characterized (runs/re-2904-ghidra.log): FUN_14050dd0 is a COPY/MERGE - source object iVar12 (needs flags bit 2 at +0x14), records at iVar12+0x110c with count +0x14f4 (stride 0x14), SKIPS records with flag 0x20 (line 92), and writes each kept record into a free destination slot (bitmap param_1+0xc, grow FUN_14058654, base param_1+4). NO level comparison in the appender - the level gate must live in the SOURCE-list builder (iVar12+0x110c/+0x14f4). Limits: the source object's identity is not proven. No port change. evidence/rl5-c639-appender-characterized-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2915, "iteration_id": "Iteration2915", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:57:32.923988+00:00"} -->
+
+<!-- re-report {"iteration": 2915, "iteration_id": "Iteration2915", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "8e051b7d712e5316b40a9472760dea5f6afa8006972da47bab0a12bded926790"} -->
+Source object identified: in FUN_14050dd0(this, param_1, ...) the CONTAINER is param_1 and this only supplies a registry index - this+0x14 is validated against DAT_14088dc4 (count +0x256c, bitmap +0x2568, table +0x2564) and iVar12 = table[index] is the source. So the appender merges one registry object's modifier list (+0x110c, count +0x14f4, flags +0x14 bit 2) into the sheet container; the level filter lives in that object's list builder. Next: census writers of source+0x14f4. Limits: the object's type is inferred from the registry's known role; no port change. evidence/rl5-c639-source-object-20261221.json.
+<!-- /re-report -->

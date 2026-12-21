@@ -1,0 +1,22 @@
+{
+  "title": "RE-C639 r2 source object identified: in FUN_14050dd0(this, param_1, ...) the CONTAINER is param_1 (second argument) and `this` is only a registry index source - uVar4 = this+0x14 is validated against the registry global DAT_14088dc4 (count +0x256c, bitmap +0x2568, table +0x2564) and iVar12 = table[uVar4] is the SOURCE object. So the appender merges one registry object's modifier list (+0x110c records, count +0x14f4, flags +0x14 bit 2) into the sheet container; the level filter must live in that registry object's list builder",
+  "date": "2026-12-21",
+  "iteration": "Iteration2915",
+  "cycle": "RE-C639 r2/G3",
+  "base_commit": "7be9e66030",
+  "prior": "evidence/rl5-c639-appender-characterized-20261221.json",
+  "method": "reading runs/re-2904-ghidra.log lines 55-78 (registry validation and lookup) together with lines 78-126 (the copy loop)",
+  "findings": {
+    "index": "this + 0x14",
+    "registry": "DAT_14088dc4: count +0x256c, bitmap +0x2568, table +0x2564",
+    "source_object": "*(table + index*4)",
+    "source_list": "source + 0x110c (records, stride 0x14), source + 0x14f4 (count), source + 0x14 (flags, bit 2)",
+    "destination": "param_1 (the sheet container): count +8, bitmap +0xc, base +4"
+  },
+  "next": "census writers of source+0x14f4 (the per-object modifier count) - the list builder that applies requirement/level",
+  "limits": [
+    "The registry object's type (person/actor) is inferred from the registry's known role, not re-proven here.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2915}
+}
