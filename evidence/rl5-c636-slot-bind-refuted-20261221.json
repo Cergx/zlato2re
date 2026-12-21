@@ -1,0 +1,20 @@
+{
+  "title": "RE-C636 r2 slot-0x10 bind check REFUTES the 0x14092ed8 candidate as the sub-object vtable: FUN_140358d4 (body [[140358d4, 14036255]]) is __thiscall with FOUR arguments (this, param_1, param_2, param_3) while FUN_14007e20's dispatch passes exactly ONE (this+0x40), and the function's only 0x44 access is a local (local_20 + 0x44 = 0), not a container write on this. The earlier intersection was coincidental; the real vtable still needs the live read",
+  "date": "2026-12-21",
+  "iteration": "Iteration2888",
+  "cycle": "RE-C636 r2/G3",
+  "base_commit": "09bbc88c5c",
+  "prior": "evidence/rl5-c636-vtable-slot-bind-20261221.json",
+  "method": "analyzeHeadless srv_p3 -process Server.dll -readOnly -noanalysis -postScript CreateAndDump.java 0x140358d4 (runs/re-2888-ghidra.log)",
+  "findings": {
+    "signature": "undefined4 __thiscall FUN_140358d4(void *this, uint param_1, char *param_2, char *param_3)",
+    "dispatch_shape": "FUN_14007e20 calls slot 0x10 with one argument (this+0x40)",
+    "field_access": "the single 0x44 mention is a stack local (local_20 + 0x44 = 0)"
+  },
+  "verdict": "candidate REFUTED by arity and by the absence of container writes on this",
+  "limits": [
+    "The live sheet instance's vtable is still unread - the only remaining route to it is the bounded disposable session.",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2888}
+}

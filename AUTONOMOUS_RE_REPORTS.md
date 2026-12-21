@@ -31,3 +31,9 @@ Capture driver prepared: runs/re-2886/capture.py = the C622 driver with exactly 
 <!-- re-report {"iteration": 2887, "iteration_id": "Iteration2887", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "b8dcdfbdeef76795355c1072a97575e6a65410334d9a509ddfd24cf3f02ca576"} -->
 Offline bind (r2 first leg, static half): of the 35 triple-field container writers exactly one (FUN_140358d4) is table-referenced - at 0x14092ee8 inside the .data1 table 0x14092ed8, whose twelve dwords are ALL code pointers - so slot 0x10 = FUN_140358d4, exactly the slot FUN_14007e20 dispatches with this+0x40. The sub-object vtable is a strong CANDIDATE 0x14092ed8 (no other writer is table-referenced in .rdata/.data/.data1). Limits: the live instance was not read, so the table is not proven to be the sub-object's; FUN_140358d4's body is not yet decompiled; the 30->20 drop remains unexplained. No port change. evidence/rl5-c636-vtable-slot-bind-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2888, "iteration_id": "Iteration2888", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:36:11.211328+00:00"} -->
+
+<!-- re-report {"iteration": 2888, "iteration_id": "Iteration2888", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "7c211d7729ed52e1f82d753962a50b2b46e969defd980c3c175e975796560896"} -->
+Slot-0x10 bind check REFUTES the 0x14092ed8 candidate: FUN_140358d4 (body [140358d4, 14036255]) is __thiscall with FOUR arguments (this, param_1, param_2, param_3) while FUN_14007e20's dispatch passes exactly ONE (this+0x40); its only 0x44 access is a stack local (local_20 + 0x44 = 0), not a container write on this. The 2887 intersection was coincidental. Limits: the live sheet instance's vtable is still unread - the bounded disposable session is the only remaining route; the 30->20 drop remains unexplained. No port change. evidence/rl5-c636-slot-bind-refuted-20261221.json.
+<!-- /re-report -->
