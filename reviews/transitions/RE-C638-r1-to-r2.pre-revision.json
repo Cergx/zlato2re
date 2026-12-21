@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "transition_id": "RE-C638-r1-to-r2",
+  "cycle_id": "RE-C638",
+  "decision_intended": "revise_approach",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "review_baseline_before": 2896,
+  "review_baseline_after": 2903,
+  "preserved_iterations": [2897, 2898, 2899, 2900, 2901, 2902],
+  "outside_ledger_disclosed": [2903],
+  "pre_revision_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c2c40d9ca32e9c65e211c6efec731245bbc59b35e212f23199c923e3de342856",
+    "AUTONOMOUS_RE_REPORTS.md": "bf54a7774520d3bdea4e76242733249ecc7ad352271f099ab62c152692a5437c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "56fa6b7a15f97621fa0e3ca91118476f3391d1fc14e4201d6d9e4800f4dea267",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "e3d0556ef8aaeecf43a9cffce7552577182239fbf362aac7bcd804287e34fe39"
+  },
+  "archives_written_before_replacement": [
+    "reviews/archive/RE-C638/task-plan-r1.md",
+    "reviews/archive/RE-C638/iteration-reports-before-revision.md"
+  ],
+  "note": "Recovery record only, written before any live owner file was replaced. Archive hashes above are the pre-revision byte hashes; the ready revision receipt (written last) binds the successor bytes. Iteration 2903 ran outside the ledger (review_due refused its start; disclosed in STATE and evidence/rl5-c638-vtable-captured-20261221.json) and is not a counted start; review baseline 2903 is the factual STATE high-water covering it."
+}

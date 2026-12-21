@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C638-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C638",
+  "next_cycle": "RE-C638",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2903,
+  "preserved_iterations": [2897, 2898, 2899, 2900, 2901, 2902],
+  "review_path": "reviews/review-RE-C638-r1.md",
+  "review_sha256": "2166c34f477f3397817d9b532af08fc61997974bb8869203fcc991f0bc609551",
+  "disposition_path": "reviews/archive/RE-C638/revision-r1-to-r2.json",
+  "disposition_sha256": "1fc7f8e639631193416442bf270402a770bb7fbbbbe8438ee6e98bd75e582c53",
+  "next_plan_sha256": "9f29bc508045ca3de30ac2443c3b911c99d872c4b6bcfe6f7cf8bd43effd5fe8",
+  "global_plan_sha256": "8223b58078fa99da57448c02f9b9b1c243ad180b9d64f029c12a41c42fb7c179",
+  "user_actions_sha256": "201836b9019639ea4b74594e4972fe975750dbbeb50a4452ab7df28316c7e33c",
+  "reports_sha256": "b670aba6574b7d0548e1503d6bf52722fce68cb9c521ecbdd177a02291de07f7",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C638/task-plan-r1.md", "sha256": "c2c40d9ca32e9c65e211c6efec731245bbc59b35e212f23199c923e3de342856"},
+    {"kind": "reports", "path": "reviews/archive/RE-C638/iteration-reports-before-revision.md", "sha256": "bf54a7774520d3bdea4e76242733249ecc7ad352271f099ab62c152692a5437c"},
+    {"kind": "closure", "path": "reviews/archive/RE-C638/revision-r1-to-r2.json", "sha256": "1fc7f8e639631193416442bf270402a770bb7fbbbbe8438ee6e98bd75e582c53"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2897-2902 as executed and recorded within their stated scopes, and the disclosed outside-ledger capture 2903 as recorded (not a counted start). Decide revise_approach: RE-C638 does NOT close; it stays open as r2 with N=4 (full remaining ceiling), review baseline 2903, cycle baseline 2896 preserved, starts 2897-2902 preserved verbatim (all partial, no port change), no reporter, no close. The in-band click proved the picker route (2897); 2903 captured owner vtable 0x140928c0, slot 0x10 = 0x14050dd0, and corrected 2880 (no sub-object, container inline), but the decompile-bind was never attempted, so closing would mislabel untried as refuted and rename the identical outcome. At the r2 review the cycle closes honestly in every outcome. G4 stays PARTIAL untouched; no user action required.",
+  "recommended_state_alignment": "- Iteration: 2903 (unchanged header; equals the new review baseline 2903 that verify-revision requires).\n- Current NEXT: RE-C638 r2/G3 active (cycle baseline 2896 preserved, review baseline 2903, N=4, counted starts 2897-2902 preserved all partial, disclosed outside-ledger 2903 not counted; first possible start 2904; review due after 2907 or earlier on acceptance/boundary; cycle closes at the r2 review in every outcome): (1) decompile-bind owner vtable slot 0x10 = 0x14050dd0 (owner vtable 0x140928c0, FUN_14007e20 calls it with this+0x40 as a plain argument) against the corrected inline-container control (owner +0x44 base/+0x48 count/+0x4c mask, stride 0x14) - appends or not, comparison operands/writers, level source; (2) conditional: remaining named owner slots if 0x14050dd0 is excluded in decompiled scope, OR one bounded native L20 discriminator through the proven recipe (pid from process list, SPACE,SPACE + I x4 settle 15 s, count-30 same-hit control, same vtable RVA) only if the decompile names a material rival; (3) conditional hero_card fix + L4 (8,8,20,13,9,7,11)/L20/L19 consumer acceptance only on a bound rule; (4) contingency/surrender. Picker route proven (in-band 175,230); 2903 vtable/slot captured outside the ledger; no port change in r1. Apply ONLY via verify-revision + revise (never activate).",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C638-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C638-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. The sheet-effect gate appender and its comparison remain unidentified - that is the r2 work, bounded to decompiling the named owner slot (and, conditionally, the remaining named slots or one native discriminator). If r2 binds nothing the cycle closes PARTIAL at the r2 review and the gate parks (reopening only on a writer named by other runtime evidence or a population writer-watch whose positive control fires during population). Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; no user action blocks r2.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2903 and its sole NEXT, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C638 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2897-2902), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C638 r1, review pending, reporting null), reviews/review-RE-C637.md, reviews/review-RE-C636-r1.md and the C636 r1-to-r2 receipt/disposition/pre-revision record as format precedent, tools/re_workflow.py verify_revision requirements, all six r1 evidence records and the disclosed 2903 record, the first PUMP record in runs/re-2886/observer/hits.jsonl (line 55, fields match the 2903 evidence exactly), runs/re-2900/live_capture.py and runs/re-2885/ObservePump.exe existence, and replay/hero_card.py word+level//4 sites (lines 185, 262; port unchanged). No Ghidra re-run, tests, game or builds by the reviewer; the parent runs checks after the owners finish. Archives written before replacement and hash-verified verbatim; REPORTS diff vs archive is header-only; receipt written last."
+}
