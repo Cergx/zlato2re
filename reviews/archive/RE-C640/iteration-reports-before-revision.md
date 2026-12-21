@@ -1,0 +1,39 @@
+<!-- re-reports {"cycle_id":"RE-C640","revision":1,"review_baseline":2917,"N":6} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2918, "iteration_id": "Iteration2918", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:07:33.671883+00:00"} -->
+
+<!-- re-report {"iteration": 2918, "iteration_id": "Iteration2918", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "5300061f7aa2532a9db66ec58317f65b4e7a50e27efb7c8a30130199acf55bf1"} -->
+FUN_1404f980 skeleton (body [1404f980, 1405063f]): the first switch is on the IDSPEC id (param_3) - 0/1/2 and 0x24-0x29 to the common D_0 path; 0x1f clamps via +0x14fc; 0x47 CLEARS the modifier count (param_2+0x14f4 = 0) and calls FUN_1400e020; 0x48 sets DAT_1407fb70+0x8c = 1; 0x4a-0x4d are summons. After the switch a param_3[2]&0x80 early-out leads to a SECOND switch on local_c4 - the next target for the requirement/level arm. Limits: no requirement/level arm bound yet. No port change. evidence/rl5-c640-idspec-skeleton-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2919, "iteration_id": "Iteration2919", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:09:12.193749+00:00"} -->
+
+<!-- re-report {"iteration": 2919, "iteration_id": "Iteration2919", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "17fcdfcb9e31c3ee3a5da91fa4c5ca5f4cd9f9c3a495e41dd885f4487e4f1447"} -->
+Second-switch leg, bounded negative: local_c4 = *param_3 (the same IDSPEC id), and the stat-reading comparisons (id 0x27 with FUN_1400cb64 slot 3 > 0xe, id 0x26 with slot 2 > 0xe, gated by DAT_1407fc64+0x8c) are DAMAGE-scaling adjustments, not requirement checks. The requirement/level arm remains unisolated. Next: the caseD_0 path (local_bc & 0x400 branch, another switch on local_c4) and the record-generation callers. Limits: no requirement arm bound. No port change. evidence/rl5-c640-second-switch-negative-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2920, "iteration_id": "Iteration2920", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:10:18.246390+00:00"} -->
+
+<!-- re-report {"iteration": 2920, "iteration_id": "Iteration2920", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "ecba3dd67b7f79492a6f5374f7b2cf2a4d1c417f4303b089a93811b82c13a57e"} -->
+caseD_0 path read: FUN_1404f980 also GENERATES modifier records - local_c4 == 0 appends id 0x50 via FUN_1401792c(param_2, ...), local_c4 == 1 appends 0x50 with amount 0x1b - so the resolver both decides the entry's own append (caller appends on return 0) and adds derived status records. No requirement/level comparison in these arms; the remaining unread region is the top guards (local_bc bits 2/4 reading a DAT_14088e14 vtable+0xc getter vs two float constants). Limits: no requirement arm bound. No port change. evidence/rl5-c640-record-generation-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2921, "iteration_id": "Iteration2921", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:11:26.019058+00:00"} -->
+
+<!-- re-report {"iteration": 2921, "iteration_id": "Iteration2921", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "410a94a8a4627d2da51696a19230ecaed3cb8faf58e448791182726d9054abb5"} -->
+Top guards read: the IDSPEC entry is param_3 = (id, value, flags, x, y); flags bits 2 and 4 gate on a getter at (*DAT_14088e14)+0xc compared with float constants (return 0 on mismatch) - a CLOCK/PHASE gate inside the spec, not a level gate. DAT_14088e14 is the interface also used as this_00 in the arms. Next: the level/requirement gate is still not found in FUN_1404f980 - consider that the sheet-effect gate may not live in this resolver at all. Limits: the getter's clock semantics are inferred from C622/C623, not re-proven. No port change. evidence/rl5-c640-top-guards-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2922, "iteration_id": "Iteration2922", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:12:26.192257+00:00"} -->
+
+<!-- re-report {"iteration": 2922, "iteration_id": "Iteration2922", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "a62d97df58108fcdb038cb6997496737d90427ede54c449e09a506cbeb022d00"} -->
+Predicate body read (runs/re-2874-ghidra.log): FUN_1400dec0 compares packed nibbles of a record dword (>>8 & 0xf, & 0xf, >>0x18 & 0xf, >>0x10 & 0xf) against an hour value and this+0x30 (minute) - a per-record TIME-WINDOW check, not a level/requirement gate. So the modifier manager filters by time only; the level-dependent worn-effect exclusion must live in the sheet's stat summation. Next: that summation. Limits: hour/minute reading follows the C622/C633 bindings; packing inferred from nibble widths. No port change. evidence/rl5-c640-predicate-time-window-20261221.json.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 2923, "iteration_id": "Iteration2923", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:13:30.444783+00:00"} -->
+
+<!-- re-report {"iteration": 2923, "iteration_id": "Iteration2923", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "a7b19c81e2bcb30ae383567edc7c42f9dd990ff84e38f6ffa5e9d89307d2b15c"} -->
+Sheet-summation census (bounded): 85 functions in Server.dll reference all three container fields (+0x44, +0x48, +0x4c), so the triple reference alone does not identify the sheet stat summation - the next filter is a stride-0x14 record loop adding amounts into a stat array. No function was decompiled in this step. Limits: summation not identified; no port change. evidence/rl5-c640-summation-census-20261221.json.
+<!-- /re-report -->

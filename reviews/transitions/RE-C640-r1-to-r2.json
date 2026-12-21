@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C640-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C640",
+  "next_cycle": "RE-C640",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2923,
+  "preserved_iterations": [2918, 2919, 2920, 2921, 2922, 2923],
+  "review_path": "reviews/review-RE-C640-r1.md",
+  "review_sha256": "a3f519290657f0220f412e7511f5480ddfbbc8f144db8129ca393b32db5f5b23",
+  "disposition_path": "reviews/archive/RE-C640/revision-r1-to-r2.json",
+  "disposition_sha256": "6b7248e28594130b7bad0b5632c474203914e29ddf277627ac97071588ce7489",
+  "next_plan_sha256": "a32b411ebb7317febd255878668572a36e1c295368d9ee61c248a63a71c9086c",
+  "global_plan_sha256": "dd82997357ae1cd464b89f30c6701f33110b629db566c6a45a70c00f11daabe3",
+  "user_actions_sha256": "806c4087897f3768af2366c5914d0df6d1f79d1f8d09ae49499c40ca96c6645b",
+  "reports_sha256": "f25dd3cd274d60486662f23ca5b239a5ddb304d7f40d62e9106dbc6a9dbcf8b4",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C640/task-plan-r1.md", "sha256": "ea8055a4d9b7f1247aa078a178ca2427c255899caeded515c80ddc97c03ca372"},
+    {"kind": "reports", "path": "reviews/archive/RE-C640/iteration-reports-before-revision.md", "sha256": "ea8440d1dada2c053e1f8681e5511c504e254a81e87f58207086f09b9a961b1d"},
+    {"kind": "closure", "path": "reviews/archive/RE-C640/revision-r1-to-r2.json", "sha256": "6b7248e28594130b7bad0b5632c474203914e29ddf277627ac97071588ce7489"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2918-2923 as executed and recorded within their stated scopes, with qualifications (2918-2921 read specific regions of the 434-line FUN_1404f980 log, not a proof that no unread arm compares a level; 2921 clock/phase getter reading inferred from C622/C623; 2922 hour/minute packing inferred from nibble widths; 2923 offline census intersection with no function decompiled). Decide revise_approach: RE-C640 does NOT close; it stays open as r2 with N=4 (min(6, 10-6), full remaining ceiling), review baseline 2923, cycle baseline 2917 preserved, starts 2918-2923 preserved verbatim (all partial, no port change), no reporter, no close. Outcome unchanged (bind the level-dependent exclusion, fix the implicated consumer only on a bound rule); target corrected by r1: the gate is neither in the FUN_1404f980 arms read (skeleton, value scaling, record generation, flag-bit getter guards) nor in FUN_1400dec0 (per-record time window), so r2 takes the sheet stat summation (85 triple-field functions filtered by a stride-0x14 loop). The r2 review closes the cycle in every outcome (hard maximum 10 then reached). G3 PARTIAL; G4 PARTIAL untouched (no calculator/combat scope). No user action required.",
+  "recommended_state_alignment": "- Iteration: 2923 (unchanged header; it already equals the new review baseline 2923 that verify-revision requires).\n- Current NEXT: RE-C640 r2/G3 active (cycle baseline 2917 preserved, review baseline 2923, N=4, counted starts 2918-2923 preserved all partial, no port change; first possible start 2924; review due after 2927 or earlier on acceptance/boundary; cycle closes at the r2 review in every outcome): (1) identify the sheet stat summation - filter the 85 triple-field functions by a stride-0x14 record loop writing a stat array, decompile the plausible sheet cluster, name the summation site, its hero-level operand (field/writer) and any per-record required-level operand, hand-computed at L1/L4/L10/L15/L18/L19/L20 with the exact _displayed_con owed since 2909; (2) bind the required-level source the summation reads (template field, IDSPEC/table field, or record field) only if it reproduces every retained point over the same produced rows (worn 6 from [5,10], worn 76 from 19, backpack 297/381 from 20); FUN_1404f980/FUN_14007fb0 legs only if the summation names them; (3) CONDITIONAL: only on a bound rule, fix the implicated hero_card.py site (effect_source_mods, and only if the worn path is implicated _gated_worn_mods; _group_gated_worn_mods untouched unless proven identical) with failing-then-passing consumer acceptance at L4 (8,8,20,13,9,7,11), L19 (8,12,20,14,9,9,11) where the rule speaks, L20 inclusion control, base slot1 unchanged; only if a material rival survives, one bounded native discriminator under standing authorization derived afresh at begin; (4) contingency only. No re-tracing of the 2914-2923 chains, no new rival families, no formula fits, no 30->20 premise. Standing parked boundaries carry (capacity C627, clock-gated template rows C633, 0x20 branch C630, Training cross-record C629, tick tail C631, trigger_11 C628).",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C640-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C640-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. The sheet stat summation site and the per-record required-level source remain unbound - that is the r2 work, bounded to the stride-0x14 summation filter/decompiles plus one conditional discriminator-or-fix leg. If r2 binds nothing the cycle closes PARTIAL at the r2 review (hard maximum) and the gate parks, reopening only on a summation site or level source named by other static/runtime evidence. Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; carrying boundaries (withdrawn 30->20 premise, 2909 exact-displayed-con recomputation owed, capacity branch C627 parked, clock-gated template rows C633 parked, 0x20 branch C630 parked) block no r2 leg. No user action required; UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2923 and its sole NEXT, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C640 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2918-2923), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C640 r1, review pending), reviews/review-RE-C639-r2.md, the C639 r1-to-r2 receipt/disposition as format precedent, tools/re_workflow.py verify_revision requirements, all six r1 evidence records, runs/re-2918-ghidra-4f980.log lines 89-111 and 355-410, runs/re-2874-ghidra.log lines 73-84, and replay/hero_card.py lines 185/262. Independent checks: FUN_1404f980 top guards and value-scaling/record-generation arms confirmed in the retained log; FUN_1400dec0 nibble-vs-this+0x2c/0x30 time-window shape confirmed; both word + level // 4 sites confirmed at hero_card.py:185,262 (port unchanged); r1 plan/reports archives verified byte-identical to the live pre-revision files (sha256 ea8055a4... / ea8440d1...); active REPORTS diff against its archive is the header line only (revision 2, review_baseline 2923, N 4), every report body preserved. Limits: reviewer did not re-run Ghidra or the 2923 census (retained logs re-read; census accepted for its named retained-log intersection scope); no tests/game/builds run by the reviewer - parent runs checks after owners finish. Receipt written last; default applies verify-revision/revise, never activate, for this in-cycle revision."
+}

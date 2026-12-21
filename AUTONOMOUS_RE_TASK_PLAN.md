@@ -1,37 +1,34 @@
-<!-- re-plan {"cycle_id":"RE-C640","revision":1,"status":"active","type":"product integration: the level-4 worn-effect divergence, IDSPEC-arm half - C639 closed PARTIAL at ten counted starts (2908-2917, all partial; hard maximum reached): r1 re-verified the FUN_14050dd0 appender bind, refuted the level-independent group requirement and the whole word + level // k family, and withdrew the C622 30-at-L20 premise; r2 traced the chain to FUN_1404f980, the IDSPEC resolver whose return gates FUN_140549a0 appends into the source-object list, but the specific requirement/level arm and the per-record required-level source stay unbound and no port change landed; C640 isolates that arm, binds its operands and source, then fixes the implicated consumer only on a bound rule","global_milestone":"G3","baseline_iteration":2917,"review_baseline":2917,"N":6,"latest_review":"reviews/review-RE-C639-r2.md"} -->
-# RE-C640/G3 - The level-4 worn-effect divergence, IDSPEC-arm half: isolate the FUN_1404f980 requirement/level arm, bind its operands and the per-record required-level source, then the fix only on a bound rule
+<!-- re-plan {"cycle_id":"RE-C640","revision":2,"status":"active","type":"product integration: the level-4 worn-effect divergence, sheet-summation half - C639 closed PARTIAL at ten counted starts (2908-2917, all partial; hard maximum reached): r1 re-verified the FUN_14050dd0 appender bind, refuted the level-independent group requirement and the whole word + level // k family, and withdrew the C622 30-at-L20 premise; r2 traced the chain to FUN_1404f980, the IDSPEC resolver whose return gates FUN_140549a0 appends into the source-object list, but the specific requirement/level arm and the per-record required-level source stayed unbound and no port change landed; C640 r1 (2918-2923, all partial) then read FUN_1404f980's arms and found no hero-level comparison in the regions read (skeleton/first switch, second-switch value scaling, caseD_0 record generation, top flag-bit getter guards) and read FUN_1400dec0 as a per-record time-window check, so the level-dependent exclusion moved downstream to the sheet stat summation - 85 triple-field functions censused, not discriminating; C640 r2 filters that census by a stride-0x14 summation loop, binds any required-level source it reads, then fixes the implicated consumer only on a bound rule with L4/L19/L20/base acceptance","global_milestone":"G3","baseline_iteration":2917,"review_baseline":2923,"N":4,"latest_review":"reviews/review-RE-C640-r1.md"} -->
+# RE-C640/G3 r2 - The level-4 worn-effect divergence, sheet-summation half: identify the sheet stat summation (stride-0x14 loop over the 85 triple-field functions), bind its operands and the per-record required-level source, then the fix only on a bound rule
 
-[Review C639 r2](reviews/review-RE-C639-r2.md) · [Review C639 r1](reviews/review-RE-C639-r1.md) · [C639 closure](reviews/archive/RE-C639/closure.json) · [C639 r2 final plan](reviews/archive/RE-C639/task-plan-r2.md) · [C639 reports](reviews/archive/RE-C639/iteration-reports.md) · [Item stats](replay/item_stats.py) · [Hero card](replay/hero_card.py) · [Effect rows](replay/effect_rows.py) · [Hero card tests](tests/test_hero_card.py)
+[Review C640 r1](reviews/review-RE-C640-r1.md) · [Review C639 r2](reviews/review-RE-C639-r2.md) · [C639 closure](reviews/archive/RE-C639/closure.json) · [C639 r2 final plan](reviews/archive/RE-C639/task-plan-r2.md) · [C639 reports](reviews/archive/RE-C639/iteration-reports.md) · [C640 r1 final plan](reviews/archive/RE-C640/task-plan-r1.md) · [C640 r1 preserved reports](reviews/archive/RE-C640/iteration-reports-before-revision.md) · [Item stats](replay/item_stats.py) · [Hero card](replay/hero_card.py) · [Effect rows](replay/effect_rows.py) · [Hero card tests](tests/test_hero_card.py)
 
-**RE-C639 closed PARTIAL at the hard maximum of ten
-counted starts (2908-2913 r1 + 2914-2917 r2, all partial;
-no port change).** r1 re-verified FUN_14050dd0 as the
-population appender through param_1 (= owner this+0x40),
-refuted the level-independent group requirement for ref 76
-(exact `_displayed_con` recomputation still owed since
-2909) and the whole `word + level // k` family for k>=2,
-showed the 15:50 row level-invariant in captured first
-records, and withdrew the C622 30-at-L20 premise (205109
-retained PUMP records, count always 20). r2 executed the
-decompile legs r1 never ran - but along the source-list
-builder, not the downstream manager: FUN_14050dd0 is a
-gate-less copy/merge from a registry object's modifier
-list at +0x110c (count +0x14f4, stride 0x14, skip flag
-0x20; source = table[this+0x14] of DAT_14088dc4); the
-+0x14f4 stores sit in 7 functions and FUN_1401792c is a
-plain bounded appender (cap 0x32, capacity +0x14f8) with
-no comparison; and FUN_140549a0's table loop
-(param_1+0x4cc4, stride 0x18) appends through
-FUN_1401792c only when FUN_1404f980 returns 0. So the
-accept/reject gate for that chain is the IDSPEC resolver
-FUN_1404f980 - but its specific requirement/level arm is
-not isolated, its operands are unnamed, and the
-per-record required-level source (19 for ref 76, 20 for
-297/381, <=5 for worn 6) has no named field. The
-FUN_14007fb0/FUN_1400dec0 operand leg never ran. The L4
-port divergence stands shown and unbound (C634: base =
-native (8, 8, 20, 13, 9, 7, 11), `effective_stats` applies
-worn rows (8, 10, 22, 14, 11, 9, 11); `hero_card.py` still
+**RE-C640 r1 executed six counted starts (2918-2923, all
+partial; no port change).** 2918 mapped the FUN_1404f980
+skeleton (first switch on the IDSPEC id: 0x47 clears the
+modifier count, 0x48 sets a flag, 0x4a-0x4d summons; then a
+param_3[2]&0x80 early-out and a second switch). 2919 showed
+local_c4 is the same id and the stat comparisons
+(0x27/slot3>0xe, 0x26/slot2>0xe, gated by
+DAT_1407fc64+0x8c) are value scaling, not requirement
+checks. 2920 showed FUN_1404f980 also generates records
+(appends id 0x50 via FUN_1401792c) with no
+requirement/level comparison in the caseD_0 arms. 2921 read
+the top guards: the entry is (id, value, flags, x, y) and
+flags bits 2/4 gate on a (*DAT_14088e14)+0xc getter against
+float constants - a clock/phase gate (inferred from
+C622/C633), not a level gate. 2922 read FUN_1400dec0 as a
+per-record TIME-WINDOW check (packed hour/minute nibbles
+vs this+0x2c/this+0x30), so the modifier manager filters by
+time only. 2923 censused 85 functions referencing all three
+container fields (+0x44/+0x48/+0x4c) - not discriminating.
+So the level-dependent worn-effect exclusion is in neither
+the FUN_1404f980 arms read nor the manager predicate; the
+named remaining site is the sheet's stat summation that
+consumes the container records. The L4 port divergence
+stands shown and unbound (C634: base = native
+(8, 8, 20, 13, 9, 7, 11), `effective_stats` applies worn
+rows (8, 10, 22, 14, 11, 9, 11); `hero_card.py` still
 carries `word + level // 4` at lines 185/262). The 0x20
 status-record branch stays PARKED per C630 (the
 source-record 0x20 skip in FUN_14050dd0 and the `| 0x400`
@@ -44,65 +41,61 @@ template rows PARKED per C633. G3 and G4 remain PARTIAL
 
 ## Outcome
 
-Isolate the FUN_1404f980 arm that rejects on
-requirement/level, bind both operands and the per-record
-required-level source, then - only on a bound rule - fix
-the implicated port consumer at the named level points.
-N=6 (workflow default min(6, 10-0); baseline and review
-baseline 2917). One coherent outcome; no
-preparation-only, scoping-only or one-question-per-start
-starts; no re-tracing of the 2914-2917 caller chain; no
-new offline rival families (the group-requirement and
-`level // k` refutations stand for their scopes); no
-formula fits against unrefuted rivals; no invented
-records; no use of the withdrawn 30->20 premise; the
-measured relocation gate (`_group_gated_worn_mods`) is not
-conflated with effect application.
+Identify the sheet stat summation that consumes the
+stride-0x14 container records, bind any level/requirement
+comparison it (or a helper it calls) makes with both
+operands named, bind the per-record required-level source,
+then - only on a bound rule - fix the implicated port
+consumer at the named level points. N=4 (workflow default
+min(6, 10-6 counted starts) = the full remaining ceiling;
+cycle baseline 2917 preserved, review baseline 2923). One
+coherent outcome; no preparation-only, scoping-only or
+one-question-per-start starts; no re-tracing of the
+2914-2923 caller/resolver/predicate chains (the
+FUN_1404f980 and FUN_14007fb0/FUN_1400dec0 legs run only if
+the summation decompiles name them); no new offline rival
+families (the group-requirement and `level // k`
+refutations stand for their scopes); no formula fits
+against unrefuted rivals; no invented records; no use of
+the withdrawn 30->20 premise; the measured relocation gate
+(`_group_gated_worn_mods`) is not conflated with effect
+application.
 
-- **Arm isolation (first leg, fresh srv_p3).** Decompile
-  FUN_1404f980 whole and map its arms by the entry shape
-  the FUN_140549a0 loop passes (stack record built from
-  the stride-0x18 table entry: entry dword 0, flags at
-  +0x14 ORed with 0x400, the rounded base + per-unit value
-  at +4, the computed argument for ids 0x4a-0x4d, and the
-  `&local_1c` out-slot). Find the arm(s) that return
-  non-zero on a requirement/level mismatch for the entries
-  resolving the worn/backpack records, and name: the
-  hero-level operand (its field and writer), the
-  per-record required-level operand (its field and
-  writer), and every early-return the arm can take.
-  Separate by scope the other FUN_1401792c callers
-  (FUN_1404f980's own internal append sites x3,
-  FUN_14055c58 x2, FUN_14057cf0 x1): a claim binds only
-  the FUN_140549a0 chain unless its arm is shown shared.
-  Hand-compute predictions at the retained points (L1, L4,
-  L10, L15, L18, L19, L20 native sheets; worn 6 from
-  [5,10], worn 76 from 19, backpack 297/381 from 20 per
-  C634 rejoin) BEFORE any fit, using the exact
-  `_displayed_con` (candidate excluded) - this closes
-  2909's approximation. Separate present-but-excluded rows
-  (76 at L4) from absent rows (e.g. 297 at L19) using
-  retained rows with the population named, never the
-  count-30 figure. Exclusions claim only their decompiled
-  scope with the positive control named.
+- **Summation identification (first leg, fresh srv_p3).**
+  Filter the 85 triple-field functions (2923 census:
+  functions referencing +0x44, +0x48 and +0x4c) by a
+  stride-0x14 record loop that adds record amounts into a
+  stat array (or writes per-stat totals), decompile the
+  plausible sheet cluster first, and name the summation
+  site the sheet actually consumes. For that site (and any
+  predicate helper it calls): name every comparison on the
+  record fields, the hero-level operand (its field and
+  writer, if any), and the per-record required-level
+  operand (its field and writer, if any). Hand-compute
+  predictions at the retained points (L1, L4, L10, L15,
+  L18, L19, L20 native sheets; worn 6 from [5,10], worn 76
+  from 19, backpack 297/381 from 20 per C634 rejoin) BEFORE
+  any fit, using the exact `_displayed_con` (candidate
+  excluded) - this closes 2909's approximation. Separate
+  present-but-excluded rows (76 at L4, proven present by
+  2907) from absent rows (e.g. 297 at L19) using retained
+  rows with the population named, never the count-30
+  figure. Exclusions claim only their decompiled scope
+  with the positive control named (the known field values
+  / retained sheet tuples).
 - **Required-level source bind (second leg, static).**
-  Bind where the arm's required-level operand lives,
-  against named positive controls: candidate sources are
-  a template field for refs 6/76/297/381 (via the
-  `load_item_stats` / .itm fields), an IDSPEC entry field
-  in the FUN_140549a0 table (the stride-0x18 entry
-  dwords), or a field of the resolved record the arm
-  reads. A source binds only if it reads 19 for ref 76,
-  20 for 297/381 and <=5 for worn 6 (or the exact bracket
-  the retained points prove) AND, with the hero level
-  compared directly, reproduces every retained native
-  point over the same produced rows. No fit against a
-  source that fails any control; a negative binds only
-  its searched scope with its positive control (the known
-  field values) named. The FUN_14007fb0/FUN_1400dec0
-  operand/writer leg runs only if the decompiles name
-  that manager/predicate as the consumer the arm feeds;
-  otherwise it is recorded as not implicated, not chased.
+  Bind where any required-level operand the summation
+  reads lives, against named positive controls: candidate
+  sources are a template field for refs 6/76/297/381 (via
+  the `load_item_stats` / .itm fields), an IDSPEC/table
+  entry field, or a field of the consumed record. A source
+  binds only if, compared directly against the hero level,
+  it reproduces every retained native point over the same
+  produced rows (brackets: worn 6 applies from [5,10],
+  worn 76 from 19, backpack 297/381 from 20). No fit
+  against a source that fails any control; a negative
+  binds only its searched scope with its positive control
+  (the known field values) named.
 - **Conditional leg (exactly one of).**
   (i) If the rule is bound above: hand-compute its
   predictions first; if it shows the port mispredicting
@@ -123,8 +116,8 @@ conflated with effect application.
   result.
   (ii) Only if the static legs leave a named material
   rival they cannot separate (e.g. which operand the
-  comparison reads at runtime, or the required-level
-  field's runtime value): ONE bounded native
+  summation comparison reads at runtime, or the
+  required-level field's runtime value): ONE bounded native
   discriminator through the proven recipe (pid from the
   process list, in-band picker click (175,230),
   SPACE,SPACE intro dismissal, I x4 with settle 15 s,
@@ -152,20 +145,22 @@ conflated with effect application.
    (conditional leg ii, only on the condition above) is
    planned. No inherited launch cap or offline-only limit
    from any earlier cycle is carried as policy.
-2. Arm isolation; required-level source bind; conditional
-   fix/acceptance or conditional discriminator;
-   contingency. Script, harness and in-session fixes live
-   inside the start that uses them. Legs may span starts
-   when the decompile requires it; starts are not quotas
-   per question.
-3. Early review on acceptance, on a refuted arm
+2. Summation identification; required-level source bind;
+   conditional fix/acceptance or conditional
+   discriminator; contingency. Script, harness and
+   in-session fixes live inside the start that uses them.
+   Legs may span starts when the decompile requires it;
+   starts are not quotas per question.
+3. Early review on acceptance, on a refuted summation
    characterization that materially invalidates the route,
-   or on the proven boundary (arm/source unbindable after
-   the bounded legs); in any case after the sixth start
-   above 2917 (2923), when the interval budget N=6 is
-   spent. The review then decides extend / revise /
-   close under the workflow; no outcome is pre-registered
-   as a forced close.
+   or on the proven boundary (summation/source unbindable
+   after the bounded legs); in any case after the fourth
+   start above 2923 (2927), when the interval budget N=4
+   is spent and the cycle hard maximum of 10 counted
+   starts is reached. The r2 review then closes the cycle
+   in every outcome (COMPLETED on a bound rule landed with
+   consumer acceptance, PARTIAL otherwise); no outcome
+   extends this cycle further.
 
 ## Verification and limits
 
@@ -204,34 +199,38 @@ Protect unrelated changes.
 ## Accounting
 
 Cycle baseline **2917** (RE-C639 closed PARTIAL at the
-hard maximum of ten counted starts, 2908-2917). Review
-baseline **2917** (factual STATE high-water covered by
-the C639 r2 review). Revision 1 of a fresh cycle. N = **6**,
-the workflow default min(6, 10-0). First possible start
-**2918**; review due when the sixth start above 2917 is
-consumed (2923) or earlier on acceptance/boundary. Cycle
-hard maximum 10 unique starts.
+hard maximum of ten counted starts, 2908-2917; preserved
+unchanged by this revision). Review baseline **2923**
+(factual STATE high-water covered by the C640 r1 review).
+Revision 2. N = **4**, the workflow default
+min(6, 10-6 counted starts 2918-2923) - the full remaining
+ceiling. First possible start **2924**; review due when
+the fourth start above 2923 is consumed (2927) or earlier
+on acceptance/boundary. Cycle hard maximum 10 unique
+starts; the r2 review closes the cycle in every outcome.
 
 ## Close rule
 
-COMPLETED only if the FUN_1404f980 requirement/level arm
-is isolated (operands and writers named) and the
-per-record required-level source is bound reproducing
+COMPLETED only if the sheet stat summation (or the
+predicate helper it calls) is identified with its
+level/requirement comparison operands and writers named,
+the per-record required-level source is bound reproducing
 every retained point over the same produced rows, and the
 port consumer reproduces the hand rule at the named level
 points (L4 exclusion, L20 inclusion control, base sheet
 unchanged, L19 where the rule speaks), with a product fix
 at the implicated site only if a shown divergence over
 the same produced rows required it. PARTIAL otherwise -
-the arm refuted or unisolated after the bounded legs, the
-level source unbound, or the only route forward beyond
-the one conditional discriminator - level dependence then
-stays a named boundary with the exclusion table recorded,
-and the gate parks (reopening only on a level source or
-arm named by other static/runtime evidence). No rival
-families beyond the decompiles and sources named here
-(and the one conditional discriminator), no invented
-records, no formula fits, capacity branch not mixed in.
+the summation refuted or unidentified after the bounded
+legs, the level source unbound, or the only route forward
+beyond the one conditional discriminator - level
+dependence then stays a named boundary with the exclusion
+table recorded, and the gate parks (reopening only on a
+level source or summation site named by other
+static/runtime evidence). No rival families beyond the
+decompiles and sources named here (and the one conditional
+discriminator), no invented records, no formula fits,
+capacity branch not mixed in.
 
 Count failed and interrupted starts against the hard
 maximum. Repair local problems and pivot within scope.
