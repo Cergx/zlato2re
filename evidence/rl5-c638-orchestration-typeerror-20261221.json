@@ -1,0 +1,29 @@
+{
+  "title": "RE-C638 r1 launch retry succeeded but the capture did not run: the run runs/20261221T151159.507154Z-input-21e190b9 executed all seven steps (row click 2018, load 2533/1.0, then three I presses with frame changes 2790/2781/2786/2772 - the game loaded and I was pressed after loading), but runs/re-2891/live_capture.py raised 'TypeError: can only concatenate str (not \"NoneType\") to str' after the launch, so the observer step never executed and capture.out stayed STALE from 2897 (pid 8648). Orchestration bug, not a game result",
+  "date": "2026-12-21",
+  "iteration": "Iteration2899",
+  "cycle": "RE-C638 r1/G3",
+  "base_commit": "8fe6382f0e",
+  "prior": "evidence/rl5-c638-launch-focus-blocked-20261221.json",
+  "method": "runs/re-2891/live_capture.py (STEPS=...,I,I,I; settle 10 s; sleep 50 s); the manifest of runs/20261221T151159.507154Z-input-21e190b9 plus capture.out",
+  "step_stats": [
+    {"index": 0, "distinct_colors": 2778, "content_ratio": 1.0},
+    {"index": 1, "distinct_colors": 2378, "content_ratio": 0.958333},
+    {"index": 2, "distinct_colors": 2018, "content_ratio": 0.823893},
+    {"index": 3, "distinct_colors": 2533, "content_ratio": 1.0},
+    {"index": 4, "distinct_colors": 2790, "content_ratio": 1.0},
+    {"index": 5, "distinct_colors": 2781, "content_ratio": 1.0},
+    {"index": 6, "distinct_colors": 2786, "content_ratio": 1.0},
+    {"index": 7, "distinct_colors": 2772, "content_ratio": 1.0}
+  ],
+  "fix_plan": [
+    "redirect the launcher's stdout to the log FILE instead of a pipe (removes the drain thread and the pipe-blocking risk)",
+    "wait for GAME_WINDOW_READY by polling that file",
+    "run the observer capture synchronously after the sleep, before any cleanup"
+  ],
+  "limits": [
+    "No capture: v0/v40 not read (capture.out is stale from 2897, pid 8648).",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2899}
+}
