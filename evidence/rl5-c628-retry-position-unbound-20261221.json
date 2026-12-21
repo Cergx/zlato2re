@@ -1,0 +1,27 @@
+{
+  "title": "RE-C628 retry (continued session): the actor position could not be bound - differential sampling while holding LEFT picked a small counter (offset 32, 6/0 with dx 5), not a map position - so the west drive stays unverified and no rival is discriminated; the leftover game was closed by WM_CLOSE and the work tree reset verifies baseline_hashes_match true",
+  "date": "2026-12-21",
+  "iteration": "Iteration2854",
+  "cycle": "RE-C628 r1/G2",
+  "base_commit": "daf752533d",
+  "prior": "evidence/rl5-c628-native-session-delivery-failure-20261221.json",
+  "reproduction": [
+    "The 2853 session's GoldenLand.exe (PID 12224) was still alive after the runner hold ended, so runs/re-2854/drive2.py drove it directly (no relaunch): locate the person row via the world table, sample the 0x800-byte window, hold LEFT 0.8 s, diff the windows",
+    "python runs/re-2854/close_game.py then disposable.reset (final: reset true, baseline_hashes_match true)"
+  ],
+  "behavior": {
+    "binding_attempt": "217 samples; the chosen pair (offset 32) changed by 5 per LEFT hold with values around 6/0 - a counter or timer, not a map coordinate; no candidate pair matched a plausible hero position trajectory, so the position-binding criterion (a pair tracking the held direction with map-scale deltas) failed.",
+    "delivery": "No drive with feedback and no activation attempt; the plan's retry is spent.",
+    "cleanup": "WM_CLOSE posted to the one GX-Class window; the process exited; a leftover owned runtime process (19612) had to expire before reset; the final reset reports baseline_hashes_match true, external_writes false."
+  },
+  "controls": [
+    "The differential method is self-controlled (the pair must move with the held direction), and it rejected the counter candidate? no - it ACCEPTED a counter because the bounds filter admitted it; recorded as a method failure, not a positive.",
+    "Reset verification is the environment control."
+  ],
+  "limits": [
+    "Environment trap recorded: `tasklist //FI ...` through bash returned nothing while the same command via a Python subprocess listed GoldenLand.exe - use the subprocess form or check both before concluding a process is gone.",
+    "The actor position field remains unknown; a bounding-box criterion (map-scale deltas over repeated holds in two directions) is the next method if this edge is reopened.",
+    "No rival (a)/(b)/(c) discriminated; the trigger edge stays parked on the boundary if the review so decides."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2854}
+}
