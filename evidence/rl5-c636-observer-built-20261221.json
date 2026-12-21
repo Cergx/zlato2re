@@ -1,0 +1,22 @@
+{
+  "title": "RE-C636 r1 observer extension BUILDS: csc (Framework v4.0.30319, C# 5) -platform:x86 compiles runs/re-2884/ObservePump.cs with no errors into runs/re-2885/ObservePump.exe (51.5K, same size class as the C622 build). No live run was made in this iteration",
+  "date": "2026-12-21",
+  "iteration": "Iteration2885",
+  "cycle": "RE-C636 r1/G3",
+  "base_commit": "fdc5a0b65f",
+  "prior": "evidence/rl5-c636-observer-extension-prepared-20261221.json",
+  "build": {
+    "compiler": "C:/Windows/Microsoft.NET/Framework/v4.0.30319/csc.exe (14.8.10001.0, C# 5)",
+    "command": "csc.exe -platform:x86 -out:C:\\re\\zlato2re\\runs\\re-2885\\ObservePump.exe -nologo C:\\re\\zlato2re\\runs\\re-2884\\ObservePump.cs",
+    "result": "runs/re-2885/ObservePump.exe 51.5K, exit 0"
+  },
+  "gotchas": [
+    "Through bash the //platform:x86 form arrives literally and is rejected; use -platform:x86.",
+    "Relative source paths were mangled by the shell/csc combination; absolute Windows paths work."
+  ],
+  "limits": [
+    "The v0/v40 values are not captured yet - the bounded disposable session is the next step.",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2885}
+}

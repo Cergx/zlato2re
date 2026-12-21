@@ -13,3 +13,9 @@ Retained-dump check (r1 leg 1, first half): the C622 hit log runs/re-2821/observ
 <!-- re-report {"iteration": 2884, "iteration_id": "Iteration2884", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "692bafec3fe1294695535d1af0d3183c8ac62832891b024a20f2bea4662ad934"} -->
 Observer extension prepared: runs/re-2884/ObservePump.cs is a verbatim copy of the C622 pump source (runs/re-2820/ObservePump.cs, original untouched) with ONE edit - the PUMP dump block also emits v0 = [obj] (owner vtable) and v40 = [obj+0x40] (sub-object vtable) beside the existing fields. No build or live run in this iteration; the next step is the rebuild plus one bounded disposable session, then RVA normalisation and the slot decompiles vs the C621 container. Positive control: count 30 at L20. Limits: v0/v40 not captured yet; the 30->20 drop remains unexplained. No port change. evidence/rl5-c636-observer-extension-prepared-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2885, "iteration_id": "Iteration2885", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:29:37.535320+00:00"} -->
+
+<!-- re-report {"iteration": 2885, "iteration_id": "Iteration2885", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "84f022303a8c9b36c20bb13061958db611137d0f9414caaf9cfe09e1aee88413"} -->
+Observer extension BUILDS: csc (Framework v4.0.30319, C# 5) -platform:x86 compiles runs/re-2884/ObservePump.cs with no errors into runs/re-2885/ObservePump.exe (51.5K, same size class as C622's build). Gotchas recorded: through bash the //platform form is rejected (use -platform), and relative paths were mangled (absolute Windows paths work). No live run in this iteration - the bounded disposable session capturing v0/v40 is the next step. Limits: v0/v40 not captured; 30->20 drop unexplained. No port change. evidence/rl5-c636-observer-built-20261221.json.
+<!-- /re-report -->
