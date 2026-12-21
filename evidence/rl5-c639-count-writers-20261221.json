@@ -1,0 +1,22 @@
+{
+  "title": "RE-C639 r2 writers of source+0x14f4: 22 references, stores in 7 functions (FUN_14018848 x2, FUN_1404f980, FUN_1401d8bc, FUN_14018f7c, FUN_1401798c, FUN_1401792c, FUN_1401757c). FUN_1401792c (body [[1401792c, 14017988]]) is a plain bounded appender - it increments the count when count < 0x32 and count < capacity (+0x14f8) and copies five dwords at stride 0x14 into +0x110c - with NO requirement/level comparison, so the filter is in ITS CALLER",
+  "date": "2026-12-21",
+  "iteration": "Iteration2916",
+  "cycle": "RE-C639 r2/G3",
+  "base_commit": "173849aed5",
+  "prior": "evidence/rl5-c639-source-object-20261221.json",
+  "method": "FindDispRefs.java 0x14f4 on srv_p3 (runs/re-2916-disp14f4.log) filtered to stores; CreateAndDump.java 0x1401792c (runs/re-2916-ghidra-1792c.log)",
+  "count_writers": ["FUN_14018848 (2)", "FUN_1404f980", "FUN_1401d8bc", "FUN_14018f7c", "FUN_1401798c", "FUN_1401792c", "FUN_1401757c"],
+  "appender": {
+    "function": "FUN_1401792c(void *this, undefined4 *param_1)",
+    "guard": "param_1 != 0 && count(+0x14f4) < 0x32 && count < capacity(+0x14f8)",
+    "action": "count += 1; copy param_1[0..4] to this + count*0x14 + 0x110c",
+    "gate": "absent"
+  },
+  "next": "CallersOf FUN_1401792c - the caller that decides to add an effect record is where requirement/level filtering happens",
+  "limits": [
+    "No comparison bound yet.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2916}
+}

@@ -49,3 +49,9 @@ Appender characterized (runs/re-2904-ghidra.log): FUN_14050dd0 is a COPY/MERGE -
 <!-- re-report {"iteration": 2915, "iteration_id": "Iteration2915", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "8e051b7d712e5316b40a9472760dea5f6afa8006972da47bab0a12bded926790"} -->
 Source object identified: in FUN_14050dd0(this, param_1, ...) the CONTAINER is param_1 and this only supplies a registry index - this+0x14 is validated against DAT_14088dc4 (count +0x256c, bitmap +0x2568, table +0x2564) and iVar12 = table[index] is the source. So the appender merges one registry object's modifier list (+0x110c, count +0x14f4, flags +0x14 bit 2) into the sheet container; the level filter lives in that object's list builder. Next: census writers of source+0x14f4. Limits: the object's type is inferred from the registry's known role; no port change. evidence/rl5-c639-source-object-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2916, "iteration_id": "Iteration2916", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:58:39.135585+00:00"} -->
+
+<!-- re-report {"iteration": 2916, "iteration_id": "Iteration2916", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "9e6561e0387cde6af7c3b49bcdc7efdfbcf5e74c56173d19cbc0f3c63330b583"} -->
+Writers of source+0x14f4: 22 references, stores in 7 functions (FUN_14018848 x2, FUN_1404f980, FUN_1401d8bc, FUN_14018f7c, FUN_1401798c, FUN_1401792c, FUN_1401757c). FUN_1401792c (body [1401792c, 14017988]) is a plain bounded appender - increments when count < 0x32 and count < capacity (+0x14f8), copies five dwords at stride 0x14 into +0x110c - with NO requirement/level comparison, so the filter is in ITS CALLER. Next: CallersOf FUN_1401792c. Limits: no comparison bound yet. No port change. evidence/rl5-c639-count-writers-20261221.json.
+<!-- /re-report -->
