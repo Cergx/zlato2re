@@ -2,17 +2,17 @@
 
 Сейчас помощь пользователя не требуется.
 
-**C630 r2 — [тот же цикл: старение записей эффектов в конце боевого хода](AUTONOMOUS_RE_TASK_PLAN.md).**
-Первые два старта проверили восемь заклинаний в боях
-порта: везде только записи первого типа, нужной записи
-второго типа не было ни в одном бою, порт не менялся.
-Но проверены были не все заклинания, поэтому вывод
-«такого пути нет» делать рано. Ревизия меняет способ
-проверки: теперь все заклинания будут разобраны по
-данным, без боёв, и только если найдётся подходящее
-заклинание, для него сделают боевой тест. Это только
-порт, без запуска игры. N=2, первый возможный старт
-2860. Помощь не нужна.
+**C631 — [новый цикл: проверка истечения записи эффекта в настоящем бое порта](AUTONOMOUS_RE_TASK_PLAN.md).**
+Предыдущий цикл закрыт частично: по всем заклинаниям сразу,
+без боёв, доказано, что через боевые заклинания героя запись
+второго нужного типа не появляется ни у одного заклинания,
+поэтому та ветка отложена, а порт не менялся. Новый цикл
+проверяет достижимую ветку: может ли в обычном бою порта
+старшая запись первого типа истечь в конце хода, а следующая
+запись при этом обработаться в том же ходу. Сначала расчёт
+по всем заклинаниям и предсказуемым боям, боевой тест —
+только если кандидат найдётся. Это только порт, без запуска
+игры. N=3, первый возможный старт 2861. Помощь не нужна.
 `UA-C023-ATTACH` отложено и необязательно.
 
 **Постоянное разрешение от 04.12.2026 здесь не применяется.** В другом
@@ -24,4 +24,4 @@ GoldenLand, затем DXWnd. Перед каждым закрытием про�
 Другие процессы не трогать. Это не разрешение на запуск или обход проверок
 простоя, фокуса, владения, STOP и защиты файлов.
 
-[Проверка C629](reviews/review-RE-C629.md) · [Закрытие C629](reviews/archive/RE-C629/closure.json) · [Проверка C628](reviews/review-RE-C628.md) · [Закрытие C628](reviews/archive/RE-C628/closure.json) · [Проверка C627](reviews/review-RE-C627.md) · [Закрытие C627](reviews/archive/RE-C627/closure.json) · [Проверка C626](reviews/review-RE-C626.md) · [Закрытие C626](reviews/archive/RE-C626/closure.json) · [Проверка C625 r1](reviews/review-RE-C625-r1.md) · [Закрытие C625](reviews/archive/RE-C625/closure.json) · [Проверка C624 r2](reviews/review-RE-C624-r2.md) · [Закрытие C624](reviews/archive/RE-C624/closure.json) · [Проверка C623 r1](reviews/review-RE-C623-r1.md) · [Закрытие C623](reviews/archive/RE-C623/closure.json) · [Проверка C622 r2](reviews/review-RE-C622-r2.md) · [Закрытие C622](reviews/archive/RE-C622/closure.json) · [Проверка C621 r2](reviews/review-RE-C621-r2.md) · [Закрытие C621](reviews/archive/RE-C621/closure.json) · [Проверка C621 r1](reviews/review-RE-C621-r1.md) · [Проверка C620 r2](reviews/review-RE-C620-r2.md) · [Закрытие C620](reviews/archive/RE-C620/closure.json) · [Проверка C620 r1](reviews/review-RE-C620-r1.md) · [Проверка C619 r3](reviews/review-RE-C619-r3.md) · [Закрытие C619](reviews/archive/RE-C619/closure.json) · [Проверка C619 r2](reviews/review-RE-C619-r2.md) · [Результаты](AUTONOMOUS_RE_RESULTS_RU.md)
+[Проверка C630 r2](reviews/review-RE-C630-r2.md) · [Закрытие C630](reviews/archive/RE-C630/closure.json) · [Проверка C629](reviews/review-RE-C629.md) · [Закрытие C629](reviews/archive/RE-C629/closure.json) · [Проверка C628](reviews/review-RE-C628.md) · [Закрытие C628](reviews/archive/RE-C628/closure.json) · [Проверка C627](reviews/review-RE-C627.md) · [Закрытие C627](reviews/archive/RE-C627/closure.json) · [Проверка C626](reviews/review-RE-C626.md) · [Закрытие C626](reviews/archive/RE-C626/closure.json) · [Проверка C625 r1](reviews/review-RE-C625-r1.md) · [Закрытие C625](reviews/archive/RE-C625/closure.json) · [Проверка C624 r2](reviews/review-RE-C624-r2.md) · [Закрытие C624](reviews/archive/RE-C624/closure.json) · [Проверка C623 r1](reviews/review-RE-C623-r1.md) · [Закрытие C623](reviews/archive/RE-C623/closure.json) · [Проверка C622 r2](reviews/review-RE-C622-r2.md) · [Закрытие C622](reviews/archive/RE-C622/closure.json) · [Проверка C621 r2](reviews/review-RE-C621-r2.md) · [Закрытие C621](reviews/archive/RE-C621/closure.json) · [Проверка C621 r1](reviews/review-RE-C621-r1.md) · [Проверка C620 r2](reviews/review-RE-C620-r2.md) · [Закрытие C620](reviews/archive/RE-C620/closure.json) · [Проверка C620 r1](reviews/review-RE-C620-r1.md) · [Проверка C619 r3](reviews/review-RE-C619-r3.md) · [Закрытие C619](reviews/archive/RE-C619/closure.json) · [Проверка C619 r2](reviews/review-RE-C619-r2.md) · [Результаты](AUTONOMOUS_RE_RESULTS_RU.md)

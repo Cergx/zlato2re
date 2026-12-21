@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C630",
+  "closed_cycle": "RE-C630",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2857,
+  "review_baseline": 2859,
+  "reviewed_range": [2858, 2860],
+  "iteration_range": [2858, 2860],
+  "revision_ranges": {
+    "1": [2858, 2859],
+    "2": [2860, 2860]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2860],
+  "research_only_iterations": [],
+  "partial_iterations": [2858, 2859],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C630 closes PARTIAL at revision 2 with three starts (2858-2859 partial in r1, 2860 completed in r2; the second r2 start and the rest of the ceiling - seven starts in all - surrendered with the cycle, not transferred). This is the r2 plan's own boundary branch: the completed analytic census over all admitted entries proves rival (b) for the hero_spell producer set - zero BUFF-arm specials carry the 0x20 flag (93 carry 0x10), and only the BUFF append arm can mint a 0x20 record (record flags = first-ported-special flags | 0x400), so no admitted entry can append a 0x20 record through this consumer and the 0x10+0x20 acceptance pair cannot be built from admitted producers (fight samples agree: eight entries x two seeds, only 0x450 survivors). No port change landed and none is implicated. The 0x20 re-apply branch of the native walk stays model-pinned and is parked at product level; the successor RE-C631/G4 witnesses the reachable removal+shift branch with real 0x10 records instead.",
+  "accepted": [
+    "2858 (partial, r1, offline): producer enumeration - the generic resolve_entry_cast sweep with nominal inputs appended 0 status records (stated not a census); deterministic simulate_battle for gods_ice_blood, dark_boiling_blood and elem_brick_wall (two seeds each) showed only 0x10-bearing survivors (flags 0x450) and zero 0x20 records. No port change. evidence/rl5-c630-producer-enumeration-20261221.json.",
+    "2859 (partial, r1, offline): sample extended - 98 duration-bearing specials exist across admitted entries (all-specials predicate, not first-ported/arm/flag-filtered), but five more entries x two seeds (gods_deadlght, gods_tucha_moshki, lght_blindess, gods_svarog_help, gods_pop_wind) also produced ZERO 0x20 records; eight entries x two seeds in total, only 0x450 survivors. Rival (b) supported by sample with the census incomplete; no acceptance test. evidence/rl5-c630-producer-sample-extended-20261221.json.",
+    "2860 (completed, r2, offline): analytic census over ALL admitted entries through the exact hero_spell inputs - BUFF-arm specials with flag 0x20 = 0, with flag 0x10 = 93; only the IDSPEC_BUFF append arm can mint a 0x20 record (flags = special flags | 0x400), so no admitted entry can append a 0x20 record and rival (b) is proven for that producer set, not merely sampled. Scope limit recorded: NPC-cast or item-effect producers outside the hero_spell consumer are not excluded as native possibilities; neither exists as a port consumer (NPC side never casts in combat_sim; effect_battery has no product caller). No port change, no acceptance test. evidence/rl5-c630-buff-census-zero-0x20-20261221.json."
+  ],
+  "remaining": [
+    "C630 boundary named per the r2 close rule: entry set = all admitted entries (load_magic_entries), arm = IDSPEC_BUFF append (the only arm that can mint 0x20), reason = zero BUFF-arm specials carry flag 0x20 (93 carry 0x10), so no 0x20 record and no qualifying pair can form through the hero_spell consumer. The 0x20 re-apply branch reopens at product level only if a genuinely new producer with a real consumer appears (e.g. a wired weapon-effect battery whose rows carry 0x20, bound to native evidence) - not by direct seeding, pool inflation or parameter changes.",
+    "Product-level whole-list tick witness remains open on the reachable branch and is successor RE-C631/G4 (baseline/review baseline 2860, N=3 shortened for the bounded census/acceptance/conditional-fix shape): expiry-reachability census over all admitted entries through the exact hero_spell inputs plus a pre-registered deterministic seed sweep, then older-0x10-expires-with-shifted-record-fully-processed at a round-end tick in simulate_battle via max_rounds truncation stages against the hand-computed walk, or close on the named entry/duration/fight-length boundary. Direct seeding is not consumer acceptance. The pinned gods_ice_blood control (flags 0x450, five affordable casts, final field3 0x300..0x700, defeat at round 6 before the tick-8 expiry) is the known negative instance its census must reproduce.",
+    "Carried parked boundaries unchanged: trigger_11/tg_exit_L1_2 pedestrian edge PARKED per C628 (exit-select remains the verified port route; reopening only on a bound actor-position reader proven for another consumer); capacity x1.1 branch PARKED per C627 (no third successor absent genuinely new positive evidence); level-4 worn-effect divergence stays the C619/C623 boundary; product-level clock-gated rows remain model-only (2766) and a named limit; RL_24/P55/Diary (C8) and the C593 retaliation route stay parked. G4 remains PARTIAL in every outcome (connected progression and ending stay open); G2 and G3 remain PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C630-r1.md",
+    "reviews/review-RE-C630-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C630-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C630-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C630 only. Supported: rival (b) proven for the admitted hero_spell producer set by complete analytic census (zero BUFF-arm 0x20 specials; 93 carry 0x10; only the BUFF arm can mint 0x20), agreeing with eight-entry fight samples (only 0x450 survivors); r1 sampling honestly scoped as not a census. Limits: no acceptance test was written, no port change landed, the 0x20 re-apply branch stays model-pinned and product-unwitnessed (parked), and per-entry expiry arithmetic for sampled non-control entries was not computed. G4 remains PARTIAL; successor RE-C631/G4 witnesses the reachable 0x10 removal+shift branch.",
+  "next_cycle": "RE-C631"
+}

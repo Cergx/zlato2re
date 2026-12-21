@@ -1,3 +1,52 @@
+# 2026-12-21 - RE-C630 closed partial at three starts; the analytic census over all admitted entries proves no admitted hero_spell producer can append a 0x20 record (zero BUFF-arm 0x20 specials, 93 carry 0x10, only the BUFF arm can mint 0x20), so the 0x10+0x20 pair cannot be built and the 0x20 re-apply branch parks at product level, RE-C631/G4 takes the reachable 0x10 removal+shift witness
+
+G4, baseline 2857. [r2 review](../reviews/review-RE-C630-r2.md) ·
+[r1 review](../reviews/review-RE-C630-r1.md) ·
+[Closure](../reviews/archive/RE-C630/closure.json) · [r2 final
+plan](../reviews/archive/RE-C630/task-plan-r2.md) · [r1 final
+plan](../reviews/archive/RE-C630/task-plan-r1.md) · [reports](../reviews/archive/RE-C630/iteration-reports.md).
+Three starts (2858-2859 partial in r1, 2860 completed in r2);
+no failed, interrupted or unfinished iteration; the second
+r2 start and the rest of the ceiling (seven starts) are
+surrendered with the cycle, not transferred.
+
+Sampling (2858-2859, both partial): the generic resolver
+sweep appended nothing with nominal inputs (stated not a
+census), and deterministic simulate_battle runs for eight
+entries x two seeds produced only 0x450 (0x10-bearing)
+survivors and ZERO 0x20 records, while 98 duration-bearing
+specials exist across admitted entries - rival (b) supported
+by sample, census incomplete, no port change. Census (2860,
+completed): over ALL admitted entries through the exact
+hero_spell inputs, BUFF-arm specials with flag 0x20 = 0 and
+with 0x10 = 93; only the IDSPEC_BUFF append arm can mint a
+0x20 record (flags = special flags | 0x400), so no admitted
+entry can append a 0x20 record through this consumer and
+rival (b) is proven for that producer set. The pinned
+gods_ice_blood control's non-expiry is explained by the r1
+review's arithmetic (defeat at round 6 before the tick-8
+expiry); other sampled entries were not individually
+computed. Scope limit: NPC-cast or item-effect producers
+outside hero_spell are not excluded as native possibilities,
+but neither exists as a port consumer (the NPC side never
+casts; effect_battery has no product caller), so the 0x20
+re-apply branch parks at product level, reopening only on a
+genuinely new producer with a real consumer.
+
+Remaining for RE-C631/G4 (baseline/review baseline 2860,
+N=3): live whole-list tick witness on the reachable branch -
+expiry-reachability census over all admitted entries plus a
+pre-registered deterministic seed sweep (two live 0x10
+records at tick-1, expiry tick reached undecided), then
+older-expires-with-shifted-record-fully-processed at a
+round-end tick in simulate_battle via max_rounds truncation
+stages against the hand-computed walk, or close on the named
+entry/duration/fight-length boundary. Offline PORT_ONLY; no
+direct seeding, pool inflation or parameter changes. The
+Training-consumer stage stays unobservable per C629; the
+trigger_11 edge stays parked per C628; the capacity branch
+stays parked per C627. G4 remains PARTIAL.
+
 # 2026-12-21 - RE-C629 closed partial at three starts; model-level two-record walk pinned and Training snapshot carries the older record, but the demo-cast consumer ticks per record so the cross-record dance is structurally unobservable there, RE-C630/G4 takes combat round-end whole-list aging
 
 G4, baseline 2854. [r1 review](../reviews/review-RE-C629.md) ·

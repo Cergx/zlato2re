@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C630-to-RE-C631",
+  "closed_cycle": "RE-C630",
+  "next_cycle": "RE-C631",
+  "review_path": "reviews/review-RE-C630-r2.md",
+  "review_sha256": "7d321fd950dbe3c7bf9b6ccd2b91d1f5a6eb0c07075ff99b49a95126a77a0679",
+  "next_plan_sha256": "0d9ef4cd5531cb3aa0b78f073d8326826543e52a9ce58e5a75d06732a41ed199",
+  "global_plan_sha256": "42aa61be6dc82a208ff5c1144274a72ac6829591ec4893deb4a3f1ae527e6fca",
+  "user_actions_sha256": "4443f5b9ad591b5b6ed2fb674162e7c608893c4ecf021c1684cb032e1688f83f",
+  "reports_sha256": "c74b0d89f27cdcb7e6a8af0573f927f8c10adc9e30d4a646c01dc948c9312488",
+  "closure_path": "reviews/archive/RE-C630/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C630/task-plan-r2.md",
+      "sha256": "b6940099543f18d8a476ecf8aaa635d6ec89dafb876d70b1bf9329a3ce3010ce"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C630/iteration-reports.md",
+      "sha256": "097553857d9f84cd750d40c1c7d4e16d987a860821e81d5c75c8dc54ab673617"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C630/closure.json",
+      "sha256": "f804cfb8ae3eda701e92ccb067ec08a5ff8b6722bf6a72c9780043ade81d8a9c"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2858-2860 as executed and recorded within their stated scopes. Decide close_partial: RE-C630 closes PARTIAL at revision 2 (3 unique starts: 2858-2859 partial in r1, 2860 completed in r2; no failed, interrupted or unfinished starts; the second r2 start and the rest of the ceiling - seven starts in all - are surrendered with the cycle, not transferred). The r2 close rule fires verbatim (PARTIAL if the completed census shows no qualifying producer for this route, named entry/arm/flag/duration boundary): 2860 censused ALL admitted entries through the exact hero_spell inputs - BUFF-arm specials with flag 0x20 = 0 (93 carry 0x10), and only the BUFF append arm can mint a 0x20 record (record flags = first-ported-special flags | 0x400; DMG ids 0/1 appends are the constants 0x50/0x41), so no admitted entry can append a 0x20 record through this consumer, the fight samples agree (eight entries x two seeds, only 0x450 survivors), and rival (b) is proven for the admitted producer set. No port change landed and none is implicated. The 0x20 re-apply branch stays model-pinned and parks at product level (reopening only on a genuinely new producer with a real consumer; the NPC side never casts in combat_sim and effect_battery has no product caller, so neither outside-set route in 2860's scope limit qualifies today). One framing correction carried into the review: the pinned gods_ice_blood control's non-expiry is explained by the r1 review's arithmetic (defeat at round 6 before the tick-8 expiry); other sampled entries were not individually computed. Successor RE-C631/G4 (baseline/review baseline 2860, N=3 shortened from the default 6 for the bounded census/acceptance/conditional-fix shape) witnesses the reachable branch: expiry-reachability census over all admitted entries plus a pre-registered deterministic seed sweep (two live 0x10 records at tick-1, expiry tick reached undecided; gods_ice_blood as the pinned negative control), then older-0x10-expires-with-shifted-record-fully-processed at a round-end tick in simulate_battle via max_rounds truncation stages against the hand-computed walk, conditional defect fix only on shown divergence, offline PORT_ONLY, no direct seeding, pool inflation or parameter changes. G4 stays PARTIAL. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2860 (unchanged header; it already equals the new review baseline 2860 that verify-transition requires).\n- Current NEXT: RE-C631 r1/G4 active (baseline 2860, review baseline 2860, N=3, first possible start 2861; review due after 2863 or earlier on acceptance/boundary): live whole-list tick witness on the reachable branch - expiry-reachability census first (all admitted entries through the exact hero_spell inputs plus a pre-registered deterministic simulate_battle seed sweep; qualifying instance pre-registered by criteria: two live timed 0x10 records at tick-1, expiry tick reached undecided; gods_ice_blood pinned negative control reproduced), then older-0x10-expires-with-shifted-record-fully-processed at a round-end tick via max_rounds truncation stages against the hand-computed walk, defect fix only on shown divergence, offline PORT_ONLY, no direct seeding as acceptance, no pool inflation or parameter changes. RE-C630 closed PARTIAL at three starts (2858-2859 partial, 2860 completed; seven ceiling starts surrendered): census proves no admitted hero_spell producer can append a 0x20 record, so the 0x20 re-apply branch parks at product level. Remove the now-superseded RE-C630 r2 NEXT sentence when aligning.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C630-to-RE-C631.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C630-to-RE-C631.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C630-r2.md",
+    "reviews/archive/RE-C630/closure.json",
+    "reviews/archive/RE-C630/task-plan-r2.md",
+    "reviews/archive/RE-C630/task-plan-r1.md",
+    "reviews/archive/RE-C630/iteration-reports.md",
+    "reviews/archive/RE-C630/revision-r1-to-r2.json",
+    "reviews/transitions/RE-C630-to-RE-C631.json",
+    "evidence/rl5-c630-producer-enumeration-20261221.json",
+    "evidence/rl5-c630-producer-sample-extended-20261221.json",
+    "evidence/rl5-c630-buff-census-zero-0x20-20261221.json"
+  ],
+  "required_report_content": "RE-C630, старты 2858–2860, закрыт частично (PARTIAL). Цель: в бое порта показать, как старая запись эффекта истекает в конце хода, а младшая запись второго типа перестраивает остаток времени. Итог: проверка по всем заклинаниям сразу, без боёв, доказала, что через боевые заклинания героя запись второго типа не может появиться ни у одного заклинания — таких заклинаний просто нет среди допущенных; бои это подтвердили. Порт не менялся, боевого теста такой пары не было. Главная оговорка: ветка с записью второго типа остаётся проверенной только на уровне модели и отложена до появления настоящего производителя; преемник RE-C631 проверит достижимую ветку с записями первого типа. Новых игровых возможностей не добавлено. Подробности: reviews/review-RE-C630-r2.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C631: (1) C630 boundary named per the r2 close rule - entry set = all admitted entries, arm = IDSPEC_BUFF append (the only arm that can mint 0x20), reason = zero BUFF-arm specials carry flag 0x20 (93 carry 0x10); the 0x20 re-apply branch parks at product level and reopens only on a genuinely new producer with a real consumer (NPC casts do not exist in the port fight consumer; effect_battery has no product caller). (2) Product-level whole-list tick witness on the reachable 0x10 removal+shift branch unattempted - successor RE-C631/G4 scopes expiry reachability first (N=3). (3) Trigger_11 pedestrian edge PARKED per C628 (exit-select remains the verified route). (4) Capacity x1.1 branch PARKED per C627. (5) Level-4 worn-effect divergence stays the C619/C623 boundary. (6) Product-level clock-gated rows remain model-only (2766).",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2860, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C630 r2, AUTONOMOUS_RE_REPORTS.md (2858-2860), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json, reviews/review-RE-C630-r1.md and the 2860 census evidence; ran python tools/re_workflow.py status (RE-C630 r2, review pending early on the census-proven boundary after one start, no reporting pending). Independently checked the decisive claims against source: magic_cost._append_row (BUFF/resolver append = flags | 0x400 with packed time only when flags & 0x38), effect_rows.tick_timed_durations (0x10 removal, 0x20 re-apply to previous record, shifted record processed fully including the index-0 wrap corner), combat_sim.step_attack (hero_spell is the only spell-cast append; the NPC side arms/shoots and never casts), and effect_battery (model-only, no product caller in replay/). Archives copied verbatim before any live-file edit and hash-verified identical to sources (task-plan-r2 b6940099..., iteration-reports 09755385...); REPORTS reset to the RE-C631 header only after verified archives; this receipt written last. No tests, game, debugger or builds run by the reviewer; the parent runs checks after the owners finish."
+}
