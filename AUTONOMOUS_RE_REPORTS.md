@@ -19,3 +19,9 @@ Launch blocked by foreground ownership: the launcher's next attempts fail before
 <!-- re-report {"iteration": 2899, "iteration_id": "Iteration2899", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "f628512731c236bda381270756e1c599d8e08cf62989620abc8ad8a0ac9a1586"} -->
 Launch retry succeeded but the capture did not run: runs/20261221T151159.507154Z-input-21e190b9 executed all seven steps (row click 2018, load 2533/1.0, three I presses with changes 2790/2781/2786/2772 - the game loaded and I was pressed after loading), but live_capture.py raised "TypeError: can only concatenate str (not NoneType) to str" after the launch, so the observer never executed and capture.out stayed stale from 2897 (pid 8648). Orchestration bug, not a game result. Fix plan: launcher stdout to a log FILE (no drain thread, no pipe-blocking), poll the file for GAME_WINDOW_READY, run the capture synchronously. Limits: v0/v40 not read; 30->20 drop unexplained. No port change. evidence/rl5-c638-orchestration-typeerror-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2900, "iteration_id": "Iteration2900", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:16:34.842641+00:00"} -->
+
+<!-- re-report {"iteration": 2900, "iteration_id": "Iteration2900", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "c82b0084fdff25290bcb43969bc96e793cbe54939172a8c15b96f71c538f7c58"} -->
+Orchestration v2 ran and self-cleaned but detected no GAME_WINDOW_READY within 90 s: with the launcher stdout redirected to a FILE, Python buffers it, so the readiness line may not reach the log while the process runs - the fix needs an unbuffered launcher (-u). Whether the launch itself also failed is not separated. No capture; no PUMP lines. Limits: v0/v40 not read; 30->20 drop unexplained. No port change. evidence/rl5-c638-orchestration-buffering-20261221.json.
+<!-- /re-report -->

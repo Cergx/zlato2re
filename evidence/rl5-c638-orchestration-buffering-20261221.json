@@ -1,0 +1,16 @@
+{
+  "title": "RE-C638 r1 orchestration v2 ran and self-cleaned but detected no GAME_WINDOW_READY within 90 s: with the launcher's stdout redirected to a FILE, Python buffers it, so the readiness line may not reach the log while the process runs - the fix needs an unbuffered launcher ('-u'); whether the launch itself also failed is not separated",
+  "date": "2026-12-21",
+  "iteration": "Iteration2900",
+  "cycle": "RE-C638 r1/G3",
+  "base_commit": "491fd87490",
+  "prior": "evidence/rl5-c638-orchestration-typeerror-20261221.json",
+  "method": "runs/re-2900/live_capture.py (launcher stdout -> runs/re-2900/launcher.log, polled; capture synchronous; finally taskkill); timeout 290 s",
+  "result": "no GAME_WINDOW_READY; no capture; no PUMP lines in runs/re-2886/observer/hits.jsonl",
+  "analysis": "when stdout is not a tty Python block-buffers print output, so the readiness event can be missing from the log even during a healthy launch; the launcher must be started with -u (or PYTHONUNBUFFERED=1)",
+  "limits": [
+    "Does not separate 'launch failed' from 'readiness line buffered'.",
+    "v0/v40 not read; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2900}
+}
