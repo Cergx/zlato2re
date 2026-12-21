@@ -21,3 +21,18 @@
   exactly-once step-run assertions.
 - evidence/rl5-c624-diary-continuity-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2833, "iteration_id": "Iteration2833", "cycle_id": "RE-C624", "started_utc": "2026-12-21T08:09:03.542727+00:00"} -->
+
+<!-- re-report {"iteration": 2833, "iteration_id": "Iteration2833", "cycle_id": "RE-C624", "outcome": "completed", "body_sha256": "5281587d5a900f08bf59ea5c6b2636928ccf5bc40cffd8cecc66efc07fa3032c"} -->
+## Iteration2833 (RE-C624 r1/G2): the left-click Go counter
+
+- test_direct_left_click_route: the Go button's own Tcl command is wrapped with
+  a counter before the left click; zero invocations are recorded through the
+  whole walk - Go-no-invocation is proven independently, not as a constant.
+- The priest page is asserted closed (session.view None, phrase key != 5224) and
+  the diary rows equal at arrival, page open and close.
+- Full file green: 7 tests OK.
+- Not yet exercised: both supported window sizes for these assertions.
+- evidence/rl5-c624-left-click-counter-20261221.json.
+<!-- /re-report -->

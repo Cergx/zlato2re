@@ -1,0 +1,20 @@
+{
+  "title": "The direct left-click route now proves Go-no-invocation with an independent counter (the Go button's own Tcl command wrapped, zero calls) and asserts the priest page is closed (session view None, phrase key not 5224) with diary rows equal at arrival, open and close",
+  "date": "2026-12-21",
+  "iteration": "Iteration2833",
+  "cycle": "RE-C624 r1",
+  "base_commit": "dfbabbf858",
+  "prior": "evidence/rl5-c624-diary-continuity-20261221.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_direct_left_click_route",
+    "python tests/test_journey_actor_marker.py (7 tests)"
+  ],
+  "behavior": {
+    "fact": "In test_direct_left_click_route the Go button's Tcl command is wrapped with a counter before the left click; the counter records zero invocations through the whole left-click walk to page 5224, so Go-no-invocation is proven by an independent counter rather than the former constant False. After invoking 568 the test asserts session.view is None and the recorded phrase key is not 5224, and the diary rows stay equal at arrival, page open and close. The full file passes (7 tests).",
+    "confidence": "High (real Tk, withdrawn windows, actual panel; the counter is the button's own command)."
+  },
+  "limits": "Both supported window sizes are not yet exercised for these assertions. No port code change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2833
+  }
+}

@@ -1140,7 +1140,14 @@ class JourneyActorMarkerTest(unittest.TestCase):
             data['arrival'] = self._diary(session)
             markers = list(panel.journey_markers)
             priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
+            # independent counter: the Go button's own Tcl command is wrapped,
+            # so a hidden Go invocation would be counted, not assumed
             go = button(panel, 'Go to selected actor')
+            go_calls = []
+            go_command = go.cget('command')
+            go.configure(command=lambda: (go_calls.append(1),
+                                          root.tk.call(go_command)))
+            go_identity = id(go)
             self._send_image(root, panel, caption_point(priest, markers),
                              sequence='<Button-1>')
             motion = panel.journey_motion
@@ -1149,7 +1156,8 @@ class JourneyActorMarkerTest(unittest.TestCase):
             data['motion'] = {'kind': motion['kind'],
                               'person_id': motion['person_id'],
                               'steps': len(motion.get('steps') or ()),
-                              'go_invoked': False}
+                              'go_calls': list(go_calls),
+                              'go_widget_same': id(button(panel, 'Go to selected actor')) == go_identity}
             self.assertGreater(len(motion.get('steps') or ()), 0)
             self._wait_page(root, session, 5224)
             data['priest_open'] = self._diary(session)
@@ -1157,12 +1165,16 @@ class JourneyActorMarkerTest(unittest.TestCase):
             numbered_replies(panel)[0].invoke()
             root.update()
             data['priest_close'] = self._diary(session)
+            data['page_after_close'] = (None if session.view is None
+                                        else session.view.get('phrase_key'))
+            self.assertIsNone(session.view)
             self._hidden(root)
 
         with mock.patch.dict(os.environ, {'ZLATO2RE_JOURNEY_AUDIO': '0'}):
             runner.run(driver)
         self.assertEqual(runner.errors, [])
-        self.assertEqual(data['motion']['go_invoked'], False)
+        self.assertEqual(data['motion']['go_calls'], [])
+        self.assertNotEqual(data['page_after_close'], 5224)
         self.assertEqual(data['priest_open'], data['arrival'])
         self.assertEqual(data['priest_close'], data['arrival'])
         with open(os.path.join(MANIFEST_DIR, 'direct-left-click.json'), 'w',
