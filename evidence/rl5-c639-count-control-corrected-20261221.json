@@ -1,0 +1,17 @@
+{
+  "title": "RE-C639 r1 correction of my own 2907 control: grouping the retained hit logs by sheet object gives exactly ONE object (ecx) per log with count 20 THROUGHOUT in both runs/re-2821 (the C622 L20 capture) and runs/re-2886 (the L4 capture) - so 'count 20 matches the staged L4 save' was NOT a valid same-hit control, and the 'count 30 at L20' recorded in the C622 evidence is not reproduced by the retained re-2821 log. The per-object row lists are 20 at both points",
+  "date": "2026-12-21",
+  "iteration": "Iteration2912",
+  "cycle": "RE-C639 r1/G3",
+  "base_commit": "036bd4b264",
+  "prior": "evidence/rl5-c639-record-identity-20261221.json",
+  "method": "all PUMP records of each hits.jsonl grouped by ecx, counts collected",
+  "observed": {"re-2821": {"objects": 1, "counts": [20]}, "re-2886": {"objects": 1, "counts": [20]}},
+  "corrected_claim": "evidence/rl5-c638-vtable-captured-20261221.json - the same_hit_control field is WEAKENED: count 20 is not unique to the L4 save",
+  "implication": "the 30 -> 20 composition question rests on the C622 evidence text, not on the retained re-2821 log - a discrepancy to resolve before any composition claim",
+  "limits": [
+    "Does not say which log or save the count-30 came from.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2912}
+}

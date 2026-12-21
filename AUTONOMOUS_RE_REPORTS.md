@@ -25,3 +25,9 @@ The whole "word + level // k" family is REFUTED by the retained points: ref 76 f
 <!-- re-report {"iteration": 2911, "iteration_id": "Iteration2911", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "b241bdfeeb7c12d1fc4fa789916a09b9b6da664a0b61f98734b4a7a459910066"} -->
 Record-identity check: the 15:50 row (ref 76) is the same string '15:50:68:0:4294967295' (flags 0x44, saved -1) in EVERY retained capture across levels - the level-dependent exclusion is NOT encoded in the record's saved fields; the decision compares the hero level against a per-record value held elsewhere (id table, template level, or the comparison itself). Limits: threshold source not identified; 30->20 composition unexplained. No port change. evidence/rl5-c639-record-identity-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2912, "iteration_id": "Iteration2912", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:49:21.397781+00:00"} -->
+
+<!-- re-report {"iteration": 2912, "iteration_id": "Iteration2912", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "37978051ac7a851372911ace33b7e532a62faf4de102c50f1455d3fbeb58d4b0"} -->
+Correction of my own 2907 control: grouping the retained hit logs by sheet object gives exactly ONE object per log with count 20 THROUGHOUT in both runs/re-2821 (the C622 L20 capture) and runs/re-2886 (L4) - so "count 20 matches the staged L4 save" was NOT a valid same-hit control, and the recorded "count 30 at L20" is not reproduced by the retained re-2821 log. The 30->20 composition question rests on the C622 evidence text, not on the retained log - resolve that discrepancy before any composition claim. Limits: does not say which log/save the count-30 came from. No port change. evidence/rl5-c639-count-control-corrected-20261221.json.
+<!-- /re-report -->
