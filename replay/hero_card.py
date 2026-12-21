@@ -141,8 +141,8 @@ def _clothing_requirement(reference):
     return True, stats.get('con_requirement_word')
 
 
-def _displayed_con(sheet_stats, worn_mods, exclude_reference):
-    total = sheet_stats[1]
+def _displayed_stat(sheet_stats, worn_mods, exclude_reference, stat):
+    total = sheet_stats[stat]
     for kind, reference, saved in worn_mods:
         if reference == exclude_reference:
             continue
@@ -152,9 +152,13 @@ def _displayed_con(sheet_stats, worn_mods, exclude_reference):
             if rows is None:
                 rows = saved
         for effect, amount in rows:
-            if _EFFECT_STAT.get(effect) == 1:
+            if _EFFECT_STAT.get(effect) == stat:
                 total += amount
     return total
+
+
+def _displayed_con(sheet_stats, worn_mods, exclude_reference):
+    return _displayed_stat(sheet_stats, worn_mods, exclude_reference, 1)
 
 
 def _gated_worn_mods(worn_mods, sheet_stats, level):
@@ -185,29 +189,43 @@ def _gated_worn_mods(worn_mods, sheet_stats, level):
     return (tuple(m for m in worn_mods if m[1] not in dropped), dropped)
 
 
-def _constitution_requirement(reference):
-    """Explicit template constitution requirement for clothing, else None."""
+
+def _group_requirement(reference):
+    """(sheet stat index, requirement) the native group packer tests.
+
+    Measured classes only: clothing (header 12/14) tests explicit
+    constitution (297: 13, 381: 12), a header-4 weapon tests explicit
+    dexterity (702: 13, relocated at displayed 2 in
+    runs/re-2785/resave-dex0.sav). Other classes are unmeasured and not
+    gated.
+    """
     try:
         stats = load_item_stats(reference)
     except Exception:
         return None
-    if stats['header'][0] not in (12, 14):
-        return None
-    return (stats.get('requirements') or {}).get('constitution')
+    klass = stats['header'][0]
+    requirements = stats.get('requirements') or {}
+    if klass in (12, 14):
+        return 1, requirements.get('constitution')
+    if klass == 4:
+        return 2, requirements.get('dexterity')
+    return None
 
 
 def _group_gated_worn_mods(worn_mods, sheet_stats):
-    """Drop clothing the native group packer returns to the backpack.
+    """Drop records the native group packer returns to the backpack.
 
-    Measured on native menu-saves read back by ordered groups (six
-    observations over two input saves at sheet dword 1 = 7/8/9): ref 297
-    (explicit constitution 13) is in the backpack at displayed 12 and
-    worn at 13; ref 381 (12) is in the backpack at 11 and worn at 12
-    (runs/re-2783/resave-dword8.sav, 5516-slot16). This is a DIFFERENT
-    native check from the sheet-effect gate above (tail[10] +
-    level//4): on one dword-8 load the sheet applies 297's effect row and
-    not 381's while the written save holds 297 in the backpack and 381
-    worn. The candidate's own con modifiers are excluded as above.
+    Measured on native menu-saves read back by ordered groups (raw
+    groups, never the port's relocated view): ref 297 (explicit
+    constitution 13) is in the backpack at displayed 12 and worn at 13;
+    ref 381 (12) is in the backpack at 11 and worn at 12
+    (runs/re-2783/resave-dword8.sav, 5516-slot16); weapon 702
+    (dexterity 13) is in the backpack at displayed 2
+    (runs/re-2785/resave-dex0.sav). This is a DIFFERENT native check from
+    the sheet-effect gate above (tail[10] + level//4): on one dword-8
+    load the sheet applies 297's effect row and not 381's while the
+    written save holds 297 in the backpack and 381 worn. The candidate's
+    own modifiers are excluded as above.
     """
     dropped = set()
     checked = set()
@@ -215,10 +233,13 @@ def _group_gated_worn_mods(worn_mods, sheet_stats):
         if reference in checked:
             continue
         checked.add(reference)
-        need = _constitution_requirement(reference)
+        requirement = _group_requirement(reference)
+        if requirement is None:
+            continue
+        stat, need = requirement
         if need is None or need <= 1:
             continue
-        if _displayed_con(sheet_stats, worn_mods, reference) < need:
+        if _displayed_stat(sheet_stats, worn_mods, reference, stat) < need:
             dropped.add(reference)
     return dropped
 

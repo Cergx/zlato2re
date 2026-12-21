@@ -114,9 +114,9 @@ class TestSaveCorpus(unittest.TestCase):
         import json
         from pathlib import Path
         from save_reader import load_hero_worn_mods, load_world
-        from hero_card import (_clothing_requirement,
-                               _constitution_requirement, _displayed_con,
-                               _gated_worn_mods, _group_gated_worn_mods)
+        from hero_card import (_clothing_requirement, _displayed_con,
+                               _gated_worn_mods, _group_gated_worn_mods,
+                               _group_requirement)
         from hero_core import parse_hero_core
         from xp_level import xp_to_level
         root = Path(_ROOT)
@@ -137,8 +137,8 @@ class TestSaveCorpus(unittest.TestCase):
         self.assertEqual(_displayed_con(stats8, worn, 381), 12)
         self.assertEqual(_clothing_requirement(297), (True, 7))
         self.assertEqual(_clothing_requirement(381), (True, 8))
-        self.assertEqual(_constitution_requirement(297), 13)
-        self.assertEqual(_constitution_requirement(381), 12)
+        self.assertEqual(_group_requirement(297), (1, 13))
+        self.assertEqual(_group_requirement(381), (1, 12))
         # sheet-effect check at displayed 12: 381 fails, 297 passes
         self.assertEqual(sorted(_gated_worn_mods(worn, stats8, level)[1]),
                          [381])
@@ -190,6 +190,18 @@ class TestSaveCorpus(unittest.TestCase):
         stats_probe = (core['stats'][0], 9, core['stats'][2], 0) + tuple(
             core['stats'][4:])
         self.assertEqual(_group_gated_worn_mods(worn, stats_probe), set())
+        # ... but a weapon's dexterity requirement IS tested: at displayed
+        # dexterity 2 the native save holds 702 in the backpack and the
+        # clothing records stay worn
+        self.assertEqual(_group_requirement(702), (2, 13))
+        dex_probe = same['dexterity_probe']
+        self.assertLess(dex_probe['sheet']['dexterity'], 13)
+        self.assertEqual(dex_probe['resave']['candidate_groups'],
+                         {'297': 'worn', '381': 'worn', '702': 'backpack',
+                          '265': 'worn'})
+        stats_dex = (core['stats'][0], 9, 0) + tuple(core['stats'][3:])
+        self.assertEqual(sorted(_group_gated_worn_mods(worn, stats_dex)),
+                         [702])
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)
@@ -410,7 +422,11 @@ class TestSaveCorpus(unittest.TestCase):
             load_hero_root_state(world)
 
     def test_wallet_and_worn_are_separate_and_skip_item_extras(self):
-        from save_reader import SavedWalletItem, load_hero_inventory
+        # Raw groups: the synthetic world has no sheet stats, so the
+        # load-time group gate (tested separately) would relocate the
+        # weapon 702 and hide the structural split this test pins.
+        from save_reader import (SavedWallet, SavedWalletItem,
+                                 _load_hero_owner_items)
 
         extra = bytearray(0xc0 + 8)
         struct.pack_into('<I', extra, 8, 0x12)
@@ -420,12 +436,12 @@ class TestSaveCorpus(unittest.TestCase):
             [(0x12, 17, bytes(extra)), (0x19, 200, b''),
              (0x12, 23, b'')],
             [(4, 1, bytes(20), 702), (9, 50, b'', 922)]))
-        wallet, worn = load_hero_inventory(world)
-        self.assertEqual(wallet.items, (
+        wallet, worn = _load_hero_owner_items(world, (1, 2))
+        self.assertEqual(wallet, (
             SavedWalletItem(0x12, 0, 17, 0, 0),
             SavedWalletItem(0x19, 0, 200, 0, 0),
             SavedWalletItem(0x12, 0, 23, 0, 0)))
-        self.assertEqual(wallet.money, 40)
+        self.assertEqual(SavedWallet(wallet).money, 40)
         self.assertEqual(worn, (
             SavedWalletItem(4, 702, 1, 0, 0),
             SavedWalletItem(9, 922, 50, 0, 0)))

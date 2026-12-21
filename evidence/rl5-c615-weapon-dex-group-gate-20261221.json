@@ -1,0 +1,22 @@
+{
+  "title": "The native group packer applies each item class's own explicit requirement: clothing constitution, header-4 weapon dexterity (702 relocated at displayed dexterity 2, clothing kept)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2785",
+  "cycle": "RE-C615 r1/G3",
+  "base_commit": "64ccf6aaa4",
+  "prior": "evidence/rl5-c614-d7-and-attention-scope-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2785-save-corpus.log",
+    "python -m unittest tests.test_skirmish_viewer_path -k saved_gate_exclusion",
+    "python -m unittest tests.test_hero_card"
+  ],
+  "behavior": {
+    "fact": "Native load of runs/re-2785/crafted-d9-dex0.sav (sheet constitution 9, dexterity 0 on tests/fixtures/skirmish/rl5-viewer-slot1.sav, sha 7a9ba000...), sheet frame read (displayed dexterity 2, constitution 13, intelligence 11, AC 6, LIFE 71), then menu-save and RAW ordered group read: worn 8 / backpack 126 with weapon 702 in the backpack and 297, 381, 265 still worn (runs/re-2785/resave-dex0.sav sha 71638c72...). 702's template dexterity requirement is 13 and displayed dexterity was 2; the clothing records' constitution requirements (297: 13, 381: 12, 265: 9) were all met at displayed 13. So the group check is a per-item explicit-requirement check that for clothing tests constitution and for a header-4 weapon tests dexterity - not a constitution-only rule, and not an all-stats rule either (the attention probe at displayed 1 left 297 worn despite its attention requirement 10). hero_card._group_requirement now returns (sheet stat index, requirement) for clothing (constitution) and header-4 weapons (dexterity); _group_gated_worn_mods uses it; _displayed_stat generalizes the displayed-value computation. The structural wallet/worn split test now reads raw groups so the gate cannot hide the split it pins.",
+    "confidence": "High for 702's dexterity requirement being enforced by the group packer (one direct same-load file readout at displayed 2, controls at displayed 22 kept). Medium for the class->stat model: only clothing (constitution), attention (negative) and one header-4 weapon are measured; other classes and a weapon's strength requirement are unmeasured."
+  },
+  "limits": "One crafted artificial save per probe; the trigger time of the group check inside load is still unobserved; the port relocates in memory at load (matches both measured end readouts). PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2785
+  },
+  "port_only": true
+}

@@ -28,7 +28,13 @@
     "input": {"file": "runs/re-2783/crafted-d9-attn0.sav", "sha256": "337ff7ad50b5ad044a3559aab0c8c4a701170ca48e47dc7d103807e4842c7df8", "crafted": "set_sheet_dword(1, 9) and set_sheet_dword(3, 0) on the same fixture"},
     "sheet": {"attention": 1, "constitution": 13, "dexterity": 22, "intelligence": 11, "armor_class": 13, "life_max": 71, "frame": "runs/re-2783/attn0-sheetA.png"},
     "resave": {"file": "runs/re-2783/resave-attn0.sav", "sha256": "f1fd55775fb5aae73f9978e9b57f4b09b5f0f8b02cba4c59f61ea1fb726b7e44", "written_slot": 9, "worn_count": 10, "backpack_count": 124, "candidate_groups": {"297": "worn", "381": "worn"}},
-    "conclusion": "Displayed attention 1 is below 297's template attention requirement (10) yet nothing is relocated: the group check does not test attention in this measured case (constitution-only so far)."
+    "conclusion": "Displayed attention 1 is below 297's template attention requirement (10) yet nothing is relocated: the group check does not test attention in this measured case."
+  },
+  "dexterity_probe": {
+    "input": {"file": "runs/re-2785/crafted-d9-dex0.sav", "sha256": "7a9ba000dc566d79e4006a3521b52d32b5ca524d2bd19a4c5be0f577bcc20b2d", "crafted": "set_sheet_dword(1, 9) and set_sheet_dword(2, 0) on the same fixture"},
+    "sheet": {"dexterity": 2, "constitution": 13, "intelligence": 11, "armor_class": 6, "life_max": 71, "base_accuracy": "62%", "frame": "runs/re-2785/dex0-sheetA.png", "frame_sha256": "1d90d5e246ffbfc86943c807b88c7bcda08b4d6965ed44f2bbbe5576839802ea"},
+    "resave": {"file": "runs/re-2785/resave-dex0.sav", "sha256": "71638c72e0abf22114ee68c075f9438729fd12ace3e34467b81198fbd5f74c89", "written_slot": 9, "worn_count": 8, "backpack_count": 126, "candidate_groups": {"297": "worn", "381": "worn", "702": "backpack", "265": "worn"}},
+    "conclusion": "Displayed dexterity 2 is below weapon 702's template dexterity requirement (13) and 702 is returned to the backpack while every clothing record stays worn: the group check applies the explicit requirement of the class-bound stat (clothing -> constitution, header-4 weapon -> dexterity)."
   },
   "dword8": {
     "sheet": {
