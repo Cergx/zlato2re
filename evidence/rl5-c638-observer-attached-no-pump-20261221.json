@@ -1,0 +1,16 @@
+{
+  "title": "RE-C638 r1 observer attached to the right pid (18208 from the process list) but the target point never fired: the hit log holds 53 ARM, 27 MASKWATCH_DEFERRED, DETACHED, END and PUMP_BOUNDED_END - ZERO PUMP hits and no MASKWATCH_BOUND - so the modifier-manager code path did not execute: the sheet was not open despite the three I presses after loading",
+  "date": "2026-12-21",
+  "iteration": "Iteration2902",
+  "cycle": "RE-C638 r1/G3",
+  "base_commit": "388ff58417",
+  "prior": "evidence/rl5-c638-readiness-line-absent-20261221.json",
+  "method": "runs/re-2900/live_capture.py with the pid taken from tasklist (GoldenLand.exe) instead of the readiness line; observer runs/re-2886; tags counted from runs/re-2886/observer/hits.jsonl",
+  "tag_counts": {"ARM": 53, "MASKWATCH_DEFERRED": 27, "DETACHED": 1, "END": 1, "PUMP_BOUNDED_END": 1},
+  "conclusion": "the orchestration now reaches the observer with the right pid; the remaining gap is opening the sheet - the I presses did not (likely the game was still loading or an intro/dialogue consumed the input)",
+  "limits": [
+    "Zero PUMP hits without a positive control - inconclusive as to why the sheet is closed.",
+    "v0/v40 not read; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2902}
+}

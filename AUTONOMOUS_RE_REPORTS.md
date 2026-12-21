@@ -31,3 +31,9 @@ Orchestration v2 ran and self-cleaned but detected no GAME_WINDOW_READY within 9
 <!-- re-report {"iteration": 2901, "iteration_id": "Iteration2901", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "1a643e855e8d2be6982810188c28f2dc3661ed4cbdcdb896d962c161d2a0b02c"} -->
 Orchestration v3 with -u: the launcher runs (log shows steps 1 and 2) but NO GAME_WINDOW_READY line reaches the redirected log (grep finds none), so the pid cannot be taken from stdout in this path; the 90 s poll deadline expired and the finally killed the tree. Alternatives: read the pid from the run manifest or the game process list. Limits: no capture; v0/v40 not read; event-print conditions unexamined (context budget); 30->20 drop unexplained. No port change. evidence/rl5-c638-readiness-line-absent-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2902, "iteration_id": "Iteration2902", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:22:03.831387+00:00"} -->
+
+<!-- re-report {"iteration": 2902, "iteration_id": "Iteration2902", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "c6825d5a7969382468021a88a0bc199fa22c795faf36edf829d0af7029eb9682"} -->
+Observer attached to the right pid (18208 from the process list) but the point never fired: the hit log holds 53 ARM, 27 MASKWATCH_DEFERRED, DETACHED, END and PUMP_BOUNDED_END - ZERO PUMP hits, no MASKWATCH_BOUND - so the modifier-manager path did not execute: the sheet was not open despite three I presses after loading (likely still loading or an intro/dialogue consumed the input). The orchestration now reaches the observer correctly. Limits: zero hits without a control - inconclusive as to why; v0/v40 not read; 30->20 drop unexplained. No port change. evidence/rl5-c638-observer-attached-no-pump-20261221.json.
+<!-- /re-report -->
