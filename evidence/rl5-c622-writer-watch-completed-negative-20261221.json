@@ -1,0 +1,20 @@
+{
+  "title": "Completed-negative writer-watch on the record count: the pump watch bound and armed correctly as a 4-byte write watch on the count dword (DR7 0xD00014 with slot 1 RW=write LEN=4 verified in the ARM line), but no write occurred during the sheet-display window - the population happens before the sheet is shown or outside the attach window",
+  "date": "2026-12-21",
+  "iteration": "Iteration2827",
+  "cycle": "RE-C622 r2",
+  "base_commit": "9a9ec5e772",
+  "prior": "evidence/rl5-c622-writer-watch-control-failed-20261221.json",
+  "reproduction": [
+    "PUMP_WATCH_FIELD=72 python runs/re-2827/capture.py 17012 8 on runs/re-2801-crafted-level4.sav",
+    "hit log: runs/re-2827/observer/hits.jsonl (4669 PUMP, 1 PUMPWATCH_BOUND at addr 66965552, 0 PUMPWRITE)"
+  ],
+  "behavior": {
+    "fact": "After the bind fix the pump watch bound to the record count dword (66965552) and the following ARM line shows after [0, 66965552, ..., 0] with dr7_after 0xD00014 - slot 1 enabled with RW=write and LEN=4 - so the watchpoint was armed correctly. No PUMPWRITE line followed in the eight-second sheet window: no write to the count occurred while the sheet was displayed. The population of the list therefore happens before the sheet is shown (at load) or outside the attach window, and the writer cannot be identified from this window.",
+    "confidence": "High that no write occurred in the window and that the watchpoint state was correct. The writer is not identified - a completed negative for this window, not a proof that the population code is unreachable."
+  },
+  "limits": "The observer attaches after the save is loaded; a load-time population cannot be caught this way without attaching before the load. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2827
+  }
+}

@@ -141,3 +141,19 @@
 - Guest died after detach (known hazard); runtime reset by the runner.
 - evidence/rl5-c622-writer-watch-control-failed-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2827, "iteration_id": "Iteration2827", "cycle_id": "RE-C622", "started_utc": "2026-12-21T07:12:46.910934+00:00"} -->
+
+<!-- re-report {"iteration": 2827, "iteration_id": "Iteration2827", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "8903d22b3388aa55959d078de513b6612366190f9d3fbd13aa79ca5c75115a11"} -->
+## Iteration2827 (RE-C622 r2/G3): writer-watch completed-negative on +0x48
+
+- Fixed-bind rerun on L4: PUMPWATCH_BOUND at 66965552 and the ARM line shows slot 1
+  armed as a 4-byte write watch (dr7 0xD00014) - the watchpoint state is correct.
+- No PUMPWRITE line in the eight-second sheet window: the record count is not
+  written while the sheet is displayed; the population happens at load or outside
+  the attach window.
+- The writer is not identified. To catch a load-time population the observer
+  must attach before the load - the next bounded step.
+- No port change.
+- evidence/rl5-c622-writer-watch-completed-negative-20261221.json.
+<!-- /re-report -->
