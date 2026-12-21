@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C632",
+  "closed_cycle": "RE-C632",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2863,
+  "review_baseline": 2863,
+  "reviewed_range": [2864, 2866],
+  "iteration_range": [2864, 2866],
+  "revision_ranges": {
+    "1": [2864, 2866]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2864, 2865, 2866],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C632 closes PARTIAL at revision 1 with three starts (2864-2866, all partial; seven ceiling starts surrendered with the cycle, not transferred). The plan's PARTIAL close branch fires: across all admitted magic entries zero specials carry a clock-gate bit (0x02/0x04/0x08), so no hero_spell cast can append a clock-gated status row through the BUFF arm (flags | 0x400) - that census is complete over its set; the save carries worn modifier rows only as (effect, amount) pairs, so worn gate bits are not save-visible and no census API was located; Training demo-cast records trace to the same zero cast producers. No real producer -> consumer pair with a clock-gated row was produced, so no product-level counted-inside/zeroed-outside witness exists and the only route to a gated witness in the examined sets is direct seeding, which the plan excludes. The gate model stays pinned by test_clock_gated_status_rows (0x02 phase 1.0, 0x04 phase 0.0, 0x08 hour window). One limit is carried unexcluded: the port models template effect flags for rings/bracelets (item_stats._accessory_template_mods from the .itm tail, 2866), so a template-derived gate bit is possible in principle but uncensused, and the reviewer-verified consumer join strips those flags (hero_card._template_rows returns pairs, subtype-1 filter; worn sums ungated). Product-level clock-gated rows park; successor RE-C633/G4 takes the full .itm template census plus consumer-join classification. No port change landed and none is implicated.",
+  "accepted": [
+    "2864 (partial, offline): across all admitted magic entries, ZERO specials carry a clock-gate bit (0x02/0x04/0x08), so no hero_spell cast can append a clock-gated status row through the BUFF arm (record flags = special flags | 0x400). The gate model is pinned (test_clock_gated_status_rows). Worn-row flag census not done in this step (hero_card exposes worn but not raw modifier rows). No product-level clock-stage assertion. No port change. evidence/rl5-c632-gate-bit-census-20261221.json.",
+    "2865 (partial, offline): the save carries worn modifier rows only as (effect, amount) dword pairs (stride 0x14), so a worn row's gate bits are template/runtime-derived and not save-visible; no census API located. With the magic side at zero, no real producer -> consumer gated-row pair was produced - the plan's boundary branch applies (clock-gated rows parked at product level), the model gate staying pinned by its test. A template-derived worn gate bit is not excluded. No port change. evidence/rl5-c632-worn-flags-not-save-visible-20261221.json.",
+    "2866 (partial, offline): lead - the port DOES model template effect flags for rings/bracelets (item_stats._accessory_template_mods: (effect, amount, flags, zero) rows from the .itm tail, verified against 236.itm), so a template-derived clock-gate bit on a worn accessory row is possible in principle. A full .itm template scan was not run (needs the load_item_stats pipeline per uid) and a positive would still need a clock-forwarding consumer stage. No port change. evidence/rl5-c632-accessory-template-flags-lead-20261221.json."
+  ],
+  "remaining": [
+    "The .itm template flag census is open and is successor RE-C633/G4: every header 15/17 template_mods row classified by subtype (flags&63) and gate bits (flags&0x0E), with the consumer join bound (hero_card._template_rows strips flags and subtype-filters; worn totals sum ungated - only status records are clock-gated today). Reviewer note carried into the successor: gate bits 0x02/0x04/0x08 overlap the subtype encoding (a subtype-1 applied row cannot carry any gate bit; bracelet 76 flags 68 = subtype 4 with bit pattern 0x04, native-observed unapplied), so the subtype-vs-gate reading is the successor's pre-registered rival, not settled here.",
+    "Product-level clock-gated rows stay model-pinned (2766) and PARKED at product level after this cycle; reopening only on a qualifying template row (RE-C633), a native clock-stage discriminant, or a genuinely new producer with a real consumer - never by direct seeding.",
+    "Carried parked boundaries unchanged: the 0x20 re-apply branch stays model-pinned and PARKED per C630 (no admitted hero_spell producer can mint a 0x20 record); the Training cross-record tick stage stays unobservable per C629; trigger_11/tg_exit_L1_2 pedestrian edge PARKED per C628; capacity x1.1 branch PARKED per C627; level-4 worn-effect divergence stays the C619/C623 boundary; RL_24/P55/Diary (C8) and the C593 retaliation route stay parked. G4 remains PARTIAL (connected progression and ending stay open); G2 and G3 remain PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C632.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C632.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C632 only. Supported: complete zero census over all admitted magic specials for gate bits 0x02/0x04/0x08 (2864); worn gate bits are not stored in the save and no census API exists on that side (2865); the port's template flag channel for accessories exists but is uncensused and flag-stripped at the hero_card join (2866 + reviewer check). Limits: no produced gated row, no product-level clock-stage witness, template census open; the FUN_1400dec0 gate stays model-pinned only. No port change. G4 remains PARTIAL; successor RE-C633/G4 scopes the full .itm template census and consumer-join classification.",
+  "next_cycle": "RE-C633"
+}

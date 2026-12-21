@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C632-to-RE-C633",
+  "closed_cycle": "RE-C632",
+  "next_cycle": "RE-C633",
+  "review_path": "reviews/review-RE-C632.md",
+  "review_sha256": "dc8766b0bb4612fe46e0b7de6ebb25034ae230881fadb5e4e3181f1edf3e3e44",
+  "next_plan_sha256": "3b076d4ce92db7d4647247af53fd4eb4070bbd3b860504b89edce8e039a58b4a",
+  "global_plan_sha256": "748f4447de89a688ad0c338ff531bee1a7b5117c9473eef91139f8f109be40ba",
+  "user_actions_sha256": "80d8a392998c977364c3c60f9e9c76b5b7565f0de033219d4b7d07f01968fd01",
+  "reports_sha256": "9d34e57a1b0b842cc29eb771b47b013b08d1572cf3fa15da52123208f1b1f8b3",
+  "closure_path": "reviews/archive/RE-C632/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C632/task-plan-r1.md",
+      "sha256": "09e3c678054e14280651d2677145e27a8ca64555bf922a151164af50394c6153"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C632/iteration-reports.md",
+      "sha256": "70b5b944993a97584635cdf642c7ff7e018aba7f1f25e9ba15a19a66dc2c7d27"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C632/closure.json",
+      "sha256": "40cd7b9b840ba03b436fc69fd58e686aff76f19d1a20e9fcf4a77b7d70146a02"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2864-2866 as executed and recorded within their stated scopes. Decide close_partial: RE-C632 closes PARTIAL at revision 1 (3 unique starts, all partial: 2864 magic census, 2865 worn-side save limit, 2866 template lead; no failed, interrupted or unfinished starts; the rest of the ceiling - seven starts - is surrendered with the cycle, not transferred). The plan's PARTIAL close branch fires: across all admitted magic entries zero specials carry a clock-gate bit (0x02/0x04/0x08), so no hero_spell cast can append a clock-gated status row through the BUFF arm; the save carries no worn flag words; Training demo-cast records trace to the same zero cast producers. No real producer -> consumer pair with a clock-gated row was produced, the only route to a gated witness in the examined sets is direct seeding (excluded as acceptance), and the FUN_1400dec0 gate model stays pinned by test_clock_gated_status_rows. No port change landed and none is implicated. Carried unexcluded: the accessory template flag channel (2866) is uncensused, and the reviewer-verified hero_card join strips template flags today (subtype-1 pairs only; worn sums ungated) - successor RE-C633/G4 takes the full .itm template census plus consumer-join classification with the subtype-vs-gate rival pre-registered (gate bits lie inside flags&63, so a subtype-1 applied row cannot carry one).",
+  "recommended_state_alignment": "- Iteration: 2866 (unchanged header; it already equals the new review baseline 2866 that verify-transition requires).\n- Current NEXT: RE-C632 closed PARTIAL at three starts (2864-2866, all partial); RE-C633 r1/G4 active (baseline 2866, review baseline 2866, N=3, first possible start 2867; review due after 2869 or earlier on acceptance/boundary): the full .itm template flag census and its consumer join - enumerate every items\\data\\*.itm uid through load_item_stats, classify each header 15/17 template_mods row by subtype (flags&63) and gate bits (flags&0x0E) with known-row controls (236 flags 65/65, ring 233 flags 129, bracelet 76 flags 68) and load-failure/rejected-shape counts named, bind the template_mods consumers (hero_card._template_rows strips flags, subtype-1 filter, worn sums ungated; only status records are clock-gated), then counted-inside/zeroed-outside at named clock stages only on a qualifying candidate (an applied row carrying a gate bit outside the subtype position) or close PARTIAL on the classification boundary (gate patterns only in subtype positions, or zero gate bits). Rivals pre-registered (a) qualifying candidate reaches a clock-forwarding consumer, (b) subtype reading stands - no applied gate row, (c) flags&0x0E == 0 everywhere. Offline PORT_ONLY, no native session in plan; a native subtype-vs-gate discriminant for a specific row needs a separately reviewed revision. Direct seeding is not acceptance; no invented templates, formula fits or gate widening. Carried limits: 0x20 branch PARKED per C630, Training cross-record stage unobservable per C629, trigger_11 PARKED per C628, capacity branch PARKED per C627, level-4 worn divergence the C619/C623 boundary. G4 stays PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C632-to-RE-C633.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C632-to-RE-C633.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C632.md",
+    "reviews/archive/RE-C632/closure.json",
+    "reviews/archive/RE-C632/task-plan-r1.md",
+    "reviews/archive/RE-C632/iteration-reports.md",
+    "reviews/transitions/RE-C632-to-RE-C633.json",
+    "evidence/rl5-c632-gate-bit-census-20261221.json",
+    "evidence/rl5-c632-worn-flags-not-save-visible-20261221.json",
+    "evidence/rl5-c632-accessory-template-flags-lead-20261221.json"
+  ],
+  "required_report_content": "RE-C632, старты 2864–2866, закрыт частично (PARTIAL). Цель: проверить, есть ли в настоящем порту записи эффектов, которые действуют только днём, только ночью или только в определённые часы, и правильно ли их учитывает потребитель. Итог: по всем допущенным заклинаниям таких записей нет ни одной; в сохранениях у надетых вещей флаги таких записей вообще не хранятся, поэтому и по ним пропустить ничего нельзя; тренировочные записи берут свои источники из тех же заклинаний. Сама модель «действует только в свои часы» уже была раньше выведена и закреплена тестом, и она не менялась. Порт не менялся. Осталась одна непроверенная нить: флаги могут быть в описаниях самих вещей в игровых шаблонах, но не в сохранениях; следующий цикл проверит все шаблоны и то, как порт читает эти флаги. Подробности: reviews/review-RE-C632.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C633: (1) the .itm template flag census is open (successor RE-C633) - a template-derived gate bit is not excluded; (2) template low bits carry the subtype encoding (flags&63), which overlaps 0x02/0x04/0x08 exactly, so the subtype-vs-gate reading of any gate-bit-pattern row is unproven and a subtype-1 applied row cannot carry a gate bit; (3) the port's hero_card template join strips flags and sums worn rows ungated, so no template gate could gate a worn total today; (4) the 0x20 re-apply branch parks per C630; (5) the Training cross-record tick stage stays unobservable per C629; (6) trigger_11 pedestrian edge PARKED per C628; (7) capacity x1.1 branch PARKED per C627; (8) level-4 worn-effect divergence stays the C619/C623 boundary. G4 remains PARTIAL; no user action required.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2866, AUTONOMOUS_RE_LOOP.md head, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C632 r1, AUTONOMOUS_RE_REPORTS.md (2864-2866), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json, reviews/review-RE-C631.md, the C631 closure/transition as format precedent, and all three C632 evidence records; ran python tools/re_workflow.py status (RE-C632 r1, review pending at the N=3 budget after 2864-2866, no reporting pending). Independently checked the decisive claims statically: effect_rows._row_gate (0x02 phase 1.0, 0x04 phase 0.0, 0x08 packed hour window, 0x200 invalidates), tests/test_effect_rows.py::test_clock_gated_status_rows as its pin, magic_entries passes special flags into resolve_cast (the BUFF-arm flags | 0x400 source censused at zero in 2864), item_stats._accessory_template_mods + load_item_stats (template_mods only for headers 15/17, exact tail shape), and hero_card._template_rows/effect_totals (flags stripped, subtype-1 filter, worn rows summed ungated; only status records clock-gated) - the last is a reviewer-added consumer boundary carried into RE-C633. Archives verified byte-identical to the pre-reset live plan/reports by sha256 before the REPORTS reset; closure JSON parses; receipt written last with recomputed hashes. No tests, game or builds run by the reviewer; the parent runs checks after all owners finish."
+}

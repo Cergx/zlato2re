@@ -1,3 +1,58 @@
+# 2026-12-21 - RE-C632 closed partial at three starts; the magic gate-bit census is complete at zero and worn flags are not save-visible, so product-level clock-gated rows park with the model gate still pinned, no port change, the accessory template flag channel stays uncensused as successor RE-C633/G4
+
+G4, baseline 2863. [Review](../reviews/review-RE-C632.md) ·
+[Closure](../reviews/archive/RE-C632/closure.json) · [r1 final
+plan](../reviews/archive/RE-C632/task-plan-r1.md) · [reports](../reviews/archive/RE-C632/iteration-reports.md).
+Three starts (2864-2866, all partial); no failed,
+interrupted or unfinished iteration; the rest of the
+ceiling (seven starts) is surrendered with the cycle,
+not transferred.
+
+Magic census (2864, partial): across all admitted magic
+entries, zero specials carry a clock-gate bit
+(0x02/0x04/0x08), so no hero_spell cast can append a
+clock-gated status row through the BUFF arm (record flags
+= special flags | 0x400); the gate model stays pinned by
+test_clock_gated_status_rows (0x02 phase 1.0, 0x04 phase
+0.0, 0x08 hour window). Worn limit (2865, partial): the
+save carries worn modifier rows only as (effect, amount)
+pairs (stride 0x14), so worn gate bits are
+template/runtime-derived and not save-visible; no census
+API located; with the magic side at zero no real
+producer -> consumer gated pair was produced, and this
+cycle closes on the plan's boundary branch. Template lead
+(2866, partial): the port DOES model template effect
+flags for rings/bracelets (item_stats._accessory_template_mods,
+(effect, amount, flags, zero) rows from the .itm tail,
+verified against 236.itm), so a template-derived gate bit
+is possible in principle; a full .itm scan was not run,
+and the reviewer verified the consumer join strips those
+flags today (hero_card._template_rows returns subtype-1
+(effect, amount) pairs; worn sums ungated; only status
+records pass the clock gate). No port change landed and
+none is implicated. G4 remains PARTIAL (connected
+progression and ending stay open).
+
+Remaining for RE-C633/G4 (baseline/review baseline 2866,
+N=3): the full .itm template flag census - every header
+15/17 template_mods row over all uids in items.pak
+classified by subtype (flags&63) and gate bits
+(flags&0x0E) with known-row controls (236: 65/65, ring
+233: 129, bracelet 76: 68), the consumer join bound, then
+counted-inside/zeroed-outside at named clock stages only
+on a qualifying candidate (a subtype-applied row carrying
+a gate bit outside the subtype position - a subtype-1 row
+cannot by the &63 overlap) or close on the named
+classification boundary. Offline PORT_ONLY; direct seeding
+is not acceptance, no invented templates or formula fits;
+any native subtype-vs-gate discriminant needs a separately
+reviewed revision. Carried boundaries stand: the 0x20
+branch PARKED per C630, the Training cross-record stage
+unobservable per C629, trigger_11 PARKED per C628, the
+capacity branch PARKED per C627, the level-4 worn-effect
+divergence the C619/C623 boundary. G2 and G3 remain
+PARTIAL; project_complete false.
+
 # 2026-12-21 - RE-C631 closed completed at three starts; the combat round-end whole-list tick witnesses the reachable branch in real fights (12 observer removals over all admitted entries seeds 1-2; dark_imbecility round-4 expiry pinned at named truncation stages against the hand walk), no port change, tick tail parks, RE-C632/G4 takes product-level clock-gated rows
 
 G4, baseline 2860. [Review](../reviews/review-RE-C631.md) ·
