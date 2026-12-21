@@ -1413,12 +1413,13 @@ class SkirmishUI:
         self.state['demo_cast_effects'] = kept_records
         self.state['demo_cast_effect_sources'] = kept_sources
         clock = self.state.get('saved_effect_clock') or (0.0, 0, 0)
-        phase, hour, minute = clock
+        phase = clock[0]
+        level = int((self.state.get('saved_hero_sheet') or {}).get('level') or 0)
         self.state['demo_cast_effect_totals'] = active_totals(
-            kept_records, phase=phase, hour=hour, minute=minute)
+            kept_records, phase=phase, level=level, sublevel=0)
         self.state['combined_effect_totals'] = combined_totals(
             self.state.get('saved_worn_mods'), kept_records,
-            phase=phase, hour=hour, minute=minute)
+            phase=phase, level=level, sublevel=0)
 
     def _publish_pools(self, sk):
         """One narrow sync: the saved cast mirror of the skirmish pools.

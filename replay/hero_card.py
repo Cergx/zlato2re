@@ -339,7 +339,7 @@ def _effective_rows(worn_mods, template_rows_of):
 
 
 def effect_totals(worn_mods, template_rows_of=_template_rows,
-                  status_records=(), phase=0.0, hour=0, minute=0):
+                  status_records=(), phase=0.0, level=0, sublevel=0):
     """Summed worn amounts by effect id (same row selection as stats).
 
     With status_records (BT_HERO tail, FUN_14050dd0-filtered): ids
@@ -361,7 +361,7 @@ def effect_totals(worn_mods, template_rows_of=_template_rows,
             combined += [r for r in active if r[0] == effect_id]
             totals[effect_id] = int(modifier_value(
                 0.0, combined, effect_id, phase=phase,
-                hour=hour, minute=minute))
+                level=level, sublevel=sublevel))
     return totals
 
 
@@ -389,7 +389,7 @@ def worn_bonuses(totals):
 
 
 def effective_stats(stats, worn_mods, template_rows_of=_template_rows,
-                    status_records=(), phase=0.0, hour=0, minute=0):
+                    status_records=(), phase=0.0, level=0, sublevel=0):
     """Base stats plus worn attribute effects (see module docstring).
 
     Stat effects present in active status records are recomputed
@@ -415,7 +415,7 @@ def effective_stats(stats, worn_mods, template_rows_of=_template_rows,
             combined += [r for r in active if r[0] == effect_id]
             out[index] = int(modifier_value(
                 float(stats[index]), combined, effect_id,
-                phase=phase, hour=hour, minute=minute))
+                phase=phase, level=level, sublevel=sublevel))
     return tuple(out)
 
 
@@ -695,9 +695,8 @@ def hero_card(world: bytes) -> dict:
     try:
         _clock = load_info_clock(world)
         _phase = day_night(_clock[4], _clock[5], _clock[6])
-        _hour, _minute = _clock[4], _clock[5]
     except Exception:
-        _phase, _hour, _minute = 0.0, 0, 0
+        _phase = 0.0
     # Native save-load (FUN_1401d84c asm): record byte count =
     # stale actor +0x14f4 x 0x14 (0 on fresh load); the file count
     # dword is transferred to a stack temp and discarded. Saved
@@ -707,11 +706,14 @@ def hero_card(world: bytes) -> dict:
     # mirrors fresh-load semantics; explicit runtime status lists
     # still flow through effect_totals/effective_stats params.
     _status = ()
+    # The gate's level range reads the sheet level; the sub-level is not
+    # stored in a save, so it is the explicit unknown 0 (FUN_1400dec0
+    # edge compares only).
     totals = effect_totals(worn_mods, status_records=_status,
-                           phase=_phase, hour=_hour, minute=_minute)
+                           phase=_phase, level=level, sublevel=0)
     effective = effective_stats(core['stats'], worn_mods,
                                 status_records=_status, phase=_phase,
-                                hour=_hour, minute=_minute)
+                                level=level, sublevel=0)
     worn = load_hero_worn(world)
     weapon = weapon_damage(worn, totals, core['skills'], effective, level)
     # Crit: native Client FUN_1201e384 formula (see _crit_value);

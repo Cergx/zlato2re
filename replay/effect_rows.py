@@ -429,39 +429,42 @@ def tick_timed_durations(records, elapsed):
     return [tuple(record) for record in out]
 
 
-def _row_gate(flags, packed, phase, hour, minute):
+def _row_gate(flags, packed, phase, level, sublevel):
     """FUN_1400dec0 row validity gate.
 
     Bit 0x02 requires phase == 1.0 (day constant _DAT_1408dc68),
     bit 0x04 requires phase == 0.0 (night _DAT_1408dc64); bit 0x08
-    is a packed hour-window [start,end] with minute nibble bounds
-    at the edges; bit 0x200 always invalidates. Packed layout:
-    start_h=(f3>>8)&0xf, start_m=f3&0xf, end_h=(f3>>24)&0xf,
-    end_m=(f3>>16)&0xf (ctx hour/minute are explicit inputs).
+    is a LEVEL RANGE against the container's level/sub-level
+    (FUN_1400dec0 0x1400df06..0x1400df4a: 0x2c(%ebx) and
+    0x30(%ebx)); bit 0x200 always invalidates. Packed layout:
+    min_level=(f3>>8)&0xf, min_sub=f3&0xf, max_level=(f3>>24)&0xf,
+    max_sub=(f3>>16)&0xf. At the edges the sub-level must exceed
+    the minimum (level == min and sub > min_sub denies) and reach
+    the maximum (level == max and sub < max_sub denies).
     """
     if flags & 0x02 and phase != 1.0:
         return False
     if flags & 0x04 and phase != 0.0:
         return False
     if flags & 0x08:
-        start_h = (packed >> 8) & 0xF
-        start_m = packed & 0xF
-        end_h = (packed >> 24) & 0xF
-        end_m = (packed >> 16) & 0xF
-        if hour < start_h:
+        min_level = (packed >> 8) & 0xF
+        min_sub = packed & 0xF
+        max_level = (packed >> 24) & 0xF
+        max_sub = (packed >> 16) & 0xF
+        if level < min_level:
             return False
-        if hour == start_h and minute < start_m:
+        if level == min_level and sublevel > min_sub:
             return False
-        if hour > end_h:
+        if level > max_level:
             return False
-        if hour == end_h and minute > end_m:
+        if level == max_level and sublevel < max_sub:
             return False
     if flags & 0x200:
         return False
     return True
 
 
-def combined_totals(worn_mods, records, *, phase=0.0, hour=0, minute=0):
+def combined_totals(worn_mods, records, *, phase=0.0, level=0, sublevel=0):
     """The native one-call aggregation: worn rows and status records.
 
     Not the sum of two partial calls - a replace or relative status row
@@ -470,10 +473,10 @@ def combined_totals(worn_mods, records, *, phase=0.0, hour=0, minute=0):
     """
     from replay.hero_card import effect_totals
     return effect_totals(worn_mods or (), status_records=records,
-                         phase=phase, hour=hour, minute=minute)
+                         phase=phase, level=level, sublevel=sublevel)
 
 
-def active_totals(records, *, phase=0.0, hour=0, minute=0):
+def active_totals(records, *, phase=0.0, level=0, sublevel=0):
     """Named stat totals of the live status records.
 
     The same hero_card aggregation as the save-backed card, over empty
@@ -482,7 +485,7 @@ def active_totals(records, *, phase=0.0, hour=0, minute=0):
     """
     from replay.hero_card import effect_totals
     return effect_totals([], status_records=records,
-                         phase=phase, hour=hour, minute=minute)
+                         phase=phase, level=level, sublevel=sublevel)
 
 
 def ctx_effect_records(records):
@@ -499,7 +502,7 @@ def ctx_effect_records(records):
 MOD_RELATIVE_SCALE = _f32(0.01)  # _DAT_1408d9c4 (file bytes)
 
 
-def modifier_value(base, rows, mod_id, *, phase=0.0, hour=0, minute=0):
+def modifier_value(base, rows, mod_id, *, phase=0.0, level=0, sublevel=0):
     """FUN_14007fb0: aggregate ctx-list rows for one modifier id.
 
     Rows are 5-dwords [id, amount, flags, packed, ?]. Per gated row
@@ -520,7 +523,7 @@ def modifier_value(base, rows, mod_id, *, phase=0.0, hour=0, minute=0):
         if row[0] != mod_id:
             continue
         flags = row[2]
-        if not _row_gate(flags, row[3], phase, hour, minute):
+        if not _row_gate(flags, row[3], phase, level, sublevel):
             continue
         amount = row[1]
         if flags & 0x40:

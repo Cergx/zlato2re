@@ -1,0 +1,26 @@
+{
+ "title": "RE-C643 r1: the port's row gate models bit 0x08 as an hour window, but FUN_1400dec0 compares the container's level/sub-level against the packed row nibbles",
+ "date": "2026-12-21",
+ "iteration": "Iteration2947",
+ "cycle": "RE-C643 r1/G3",
+ "prior": ["evidence/rl5-c643-gate-semantics-20261221.json"],
+ "method": "Static read of evidence/native-server-full-disassembly-20260916.txt (FUN_1400dec0 at 0x1400dec0..0x1400df6a) versus replay/effect_rows._row_gate (line 432).",
+ "native": {
+  "bit_0x08_block": "1400df06..1400df4a",
+  "fields": {
+   "container+0x2C": "compared with (packed>>8)&0xf (minimum); if level < min -> deny; if level == min, container+0x30 is compared with packed&0xf and sub-level > that denies",
+   "container+0x30": "sub-level edge compare at the minimum",
+   "max": "(packed>>24)&0xf is the maximum level and (packed>>16)&0xf the maximum sub-level; level > max denies; at level == max, sub-level >= max_sub allows else denies"
+  },
+  "note": "the gate object is the modifier container (FUN_14007fb0 passes it as ecx), whose +0x2C/+0x30 are the level/sub-level fields"
+ },
+ "port": {
+  "code": "replay/effect_rows.py:432 _row_gate(flags, packed, phase, hour, minute)",
+  "defect": "for bit 0x08 it extracts the same nibbles but compares them with an hour/minute window instead of level/sub-level",
+  "docstring_claim": "bit 0x08 is a packed hour-window [start,end] with minute nibble bounds"
+ },
+ "consequence": "a row with bit 0x08 is admitted or denied by the port for the wrong reason whenever the hero's level differs from the clock hour; the phase bits 0x02/0x04 are modelled correctly (exact equality).",
+ "callers": "41 hour=/minute= keyword sites across replay/effect_rows.py, hero_card.py, input_play.py, skirmish_ui.py and tests/test_effect_rows.py; the cutover must pass the hero level instead of the clock hour",
+ "next": "red regression on the gate (a 0x08 row where the hour-based and level-based decisions differ), then rename the parameters to level/sublevel and update every call site with the level available in its scope",
+ "state_integrity": {"recorded_at_iteration": 2947}
+}

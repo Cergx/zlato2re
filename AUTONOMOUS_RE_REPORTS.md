@@ -38,3 +38,32 @@ the container phase value at runtime.
 
 Port unchanged. G3 PARTIAL, G4 PARTIAL.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2947, "iteration_id": "Iteration2947", "cycle_id": "RE-C643", "started_utc": "2026-12-21T19:02:12.628055+00:00"} -->
+
+<!-- re-report {"iteration": 2947, "iteration_id": "Iteration2947", "cycle_id": "RE-C643", "outcome": "partial", "body_sha256": "553b25e71a114f52abfb1e02bf437c52a52ce8c42ffe85129fc582fbffa2c3c9"} -->
+RE-C643 r1, iteration 2947: the 0x08 row gate ported to its native level-range semantics.
+
+Static proof (Ghidra + full disassembly): FUN_1400dec0 tests row flags bit 0x08 and compares
+container+0x2C/+0x30 (level/sub-level) against the packed row nibbles - min_level=(f3>>8)&0xf,
+min_sub=f3&0xf, max_level=(f3>>24)&0xf, max_sub=(f3>>16)&0xf; at the min edge sub > min_sub
+denies, at the max edge sub < max_sub denies. The gate object is the modifier container
+(FUN_14007fb0 passes it as ecx; FUN_14007e20 copies the 0x47-dword sheet record to this+0x50 and
+calls vtable+0x10(this+0x40) to rebuild rows). Bits 0x02/0x04 were already exact phase
+equalities (1.0/0.0, constants verified in Server.dll).
+
+Port defect: replay/effect_rows._row_gate modelled bit 0x08 as an hour/minute window.
+Fix: _row_gate compares level/sublevel; hour/minute renamed to level/sublevel in
+effect_totals, effective_stats, modifier_value, combined_totals and active_totals; callers pass
+the hero level (hero_card: the derived level; input_play/skirmish_ui: the saved sheet level;
+sub-level is the documented unknown 0). Tests updated to the native semantics (red under the old
+code: e.g. level 8 with sub-level 15 must deny, the hour model admitted it).
+
+Verification: tests/test_effect_rows.py 35 OK; the four previously failing
+test_skirmish_viewer_path tests pass; test_hero_card 17 OK; test_save_corpus 25 OK; compileall and
+imports OK.
+
+Also in this iteration: the native container scan found no sheet record while the sheet window is
+not drawn; the proxy's modifier container is empty when nothing is selected. Port row-gate fix
+delivered; the item-76 row filter question remains open. G3 PARTIAL, G4 PARTIAL.
+<!-- /re-report -->

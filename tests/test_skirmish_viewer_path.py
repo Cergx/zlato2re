@@ -9519,9 +9519,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             self.assertEqual((item.kind, item.item_reference),
                              (mods[0], mods[1]), index)
         clock = parsed['saved_effect_clock']
+        level = int((parsed.get('saved_hero_sheet') or {}).get('level') or 0)
         expected_totals = effect_totals(
-            worn_mods, phase=clock[0], hour=clock[1], minute=clock[2])
-        # worn-only rows are not clock-gated on this fixture
+            worn_mods, phase=clock[0], level=level, sublevel=0)
+        # worn-only rows are not level-gated on this fixture
         self.assertEqual(effect_totals(worn_mods), expected_totals)
         empty_index = next(
             index for index, mods in enumerate(worn_mods)
@@ -9657,9 +9658,10 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertEqual(sheet['totals'], card['effect_totals'])
         self.assertEqual(sheet['bonuses'], card['worn_bonuses'])
         clock = parsed['saved_effect_clock']
+        level = int((parsed.get('saved_hero_sheet') or {}).get('level') or 0)
         expected_totals = effect_totals(
-            parsed['saved_worn_mods'], phase=clock[0], hour=clock[1],
-            minute=clock[2])
+            parsed['saved_worn_mods'], phase=clock[0], level=level,
+            sublevel=0)
         for width, height in ((1280, 720), (1440, 1040)):
             with self.subTest(size=(width, height)):
                 with tempfile.TemporaryDirectory(
@@ -9775,11 +9777,12 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         card2 = hero_card(world2)
         admitted = read_save_state(RL5_SAVE)
         clock = admitted['saved_effect_clock']
+        level = int((admitted.get('saved_hero_sheet') or {}).get('level') or 0)
         gated_totals = effect_totals(
-            gated_mods, phase=clock[0], hour=clock[1], minute=clock[2])
+            gated_mods, phase=clock[0], level=level, sublevel=0)
         raw_totals = effect_totals(
-            load_hero_worn_mods(world2), phase=clock[0], hour=clock[1],
-            minute=clock[2])
+            load_hero_worn_mods(world2), phase=clock[0], level=level,
+            sublevel=0)
         self.assertNotEqual(gated_totals, raw_totals)
         for width, height in ((1280, 720), (1440, 1040)):
             with self.subTest(size=(width, height)):
@@ -9962,8 +9965,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                     self.assertEqual(
                         control['saved_effect_totals'],
                         effect_totals(admitted['saved_worn_mods'],
-                                      phase=clock[0], hour=clock[1],
-                                      minute=clock[2]))
+                                      phase=clock[0], level=level,
+                                      sublevel=0))
                     self.assertEqual(
                         skirmish_priorities(control).get('hero'), 63)
 
@@ -10520,6 +10523,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         _clock = load_info_clock(_world)
         expected_clock = (day_night(_clock[4], _clock[5], _clock[6]),
                           _clock[4], _clock[5])
+        from hero_card import hero_card as _hero_card
+        expected_level = _hero_card(_world)['level']
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
             run = {'size': [width, height]}
@@ -10670,8 +10675,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 third['combined_after'],
                 combined_call(run['worn_mods'], status_records=[record],
                               phase=expected_clock[0],
-                              hour=expected_clock[1],
-                              minute=expected_clock[2]), where)
+                              level=expected_level,
+                              sublevel=0), where)
             self.assertEqual(busy_after['totals_after_turn'], {19: 16},
                              where)
             self.assertEqual(
@@ -10702,8 +10707,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                 live['combined'],
                 combined_call(
                     run['worn_mods'], status_records=[],
-                    phase=expected_clock[0], hour=expected_clock[1],
-                    minute=expected_clock[2]), where)
+                    phase=expected_clock[0], level=expected_level,
+                    sublevel=0), where)
             # a second effect-declaring cast after the return, if admitted
             second_effect = run['second_effect']
             if second_effect.get('admitted'):
@@ -10727,8 +10732,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                             run['worn_mods'],
                             status_records=round4['records'],
                             phase=expected_clock[0],
-                            hour=expected_clock[1],
-                            minute=expected_clock[2]), where)
+                            level=expected_level,
+                            sublevel=0), where)
                     again = round4['second_cast']
                     if again['admitted']:
                         self.assertEqual(len(again['records']), 2, where)
@@ -10744,8 +10749,8 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
                                 run['worn_mods'],
                                 status_records=again['records'],
                                 phase=expected_clock[0],
-                                hour=expected_clock[1],
-                                minute=expected_clock[2]), where)
+                                level=expected_level,
+                                sublevel=0), where)
                         self.assertTrue(again['retreat']['accepted'], where)
                         self.assertIsNotNone(again['retreat']['settled'],
                                              where)

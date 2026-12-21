@@ -456,8 +456,8 @@ class EffectRowsTests(TestCase):
 
 class EffectClockTest(TestCase):
     def test_clock_gated_status_rows(self):
-        # The row gate uses the caller's clock: day-only 0x02 needs phase
-        # 1.0, night-only 0x04 needs 0.0, 0x08 is an hour window.
+        # The row gate uses the caller's phase for 0x02/0x04 and the
+        # container's level/sub-level for the 0x08 level range.
         from replay.hero_card import effect_totals
         from replay.effect_rows import combined_totals
         day = (19, 5, 0x42, 0, 0)
@@ -468,20 +468,28 @@ class EffectClockTest(TestCase):
         self.assertEqual(effect_totals([], status_records=[night]), {19: 5})
         self.assertEqual(effect_totals(
             [], status_records=[night], phase=1.0), {19: 0})
-        # hour window 10:00-12:00 (start_h 10, end_h 12)
+        # level range 10..12 (min_level 10, min_sub 0, max_level 12,
+        # max_sub 0); at the min edge the sub-level must not exceed the
+        # minimum, at the max edge it must reach the maximum
         window = (19, 5, 0x48, 0x0C000A00, 0)
         self.assertEqual(effect_totals(
-            [], status_records=[window], hour=11), {19: 5})
+            [], status_records=[window], level=11), {19: 5})
         self.assertEqual(effect_totals(
-            [], status_records=[window], hour=9), {19: 0})
+            [], status_records=[window], level=9), {19: 0})
         self.assertEqual(effect_totals(
-            [], status_records=[window], hour=10, minute=0), {19: 5})
+            [], status_records=[window], level=13), {19: 0})
         self.assertEqual(effect_totals(
-            [], status_records=[window], hour=12, minute=1), {19: 0})
-        # an ungated row is identical under every clock
+            [], status_records=[window], level=10, sublevel=0), {19: 5})
+        self.assertEqual(effect_totals(
+            [], status_records=[window], level=10, sublevel=1), {19: 0})
+        self.assertEqual(effect_totals(
+            [], status_records=[window], level=12, sublevel=0), {19: 5})
+        self.assertEqual(effect_totals(
+            [], status_records=[window], level=12, sublevel=1), {19: 5})
+        # an ungated row is identical at every level
         plain = (19, 5, 0x40, 0, 0)
         self.assertEqual(effect_totals(
-            [], status_records=[plain], phase=1.0, hour=5), {19: 5})
+            [], status_records=[plain], phase=1.0, level=5), {19: 5})
         # the combined entry point forwards the same clock
         self.assertEqual(
             combined_totals([], [day], phase=1.0),
@@ -532,20 +540,22 @@ class ModifierValueTest(TestCase):
         # bit0x200 always invalid.
         rows = [(7, 5, 0x240, 0, 0)]
         self.assertEqual(modifier_value(10.0, rows, 7), 10.0)
-        # interval window: nibbles are 4-bit raw units (hours
-        # 0..15): start_h=8 start_m=14 end_h=15 end_m=15.
+        # level range: nibbles are 4-bit raw units: min_level=8
+        # min_sub=14 max_level=15 max_sub=15.
         packed = (15 << 24) | (15 << 16) | (8 << 8) | 14
         rows = [(7, 5, 0x48, packed, 0)]
-        self.assertEqual(modifier_value(10.0, rows, 7, hour=7), 10.0)
-        self.assertEqual(modifier_value(10.0, rows, 7, hour=8,
-                                         minute=13), 10.0)
-        self.assertEqual(modifier_value(10.0, rows, 7, hour=8,
-                                         minute=14), 15.0)
-        self.assertEqual(modifier_value(10.0, rows, 7, hour=15,
-                                         minute=15), 15.0)
-        self.assertEqual(modifier_value(10.0, rows, 7, hour=15,
-                                         minute=16), 10.0)
-        self.assertEqual(modifier_value(10.0, rows, 7, hour=16), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=7), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=8,
+                                         sublevel=13), 15.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=8,
+                                         sublevel=15), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=15,
+                                         sublevel=14), 10.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=15,
+                                         sublevel=15), 15.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=15,
+                                         sublevel=16), 15.0)
+        self.assertEqual(modifier_value(10.0, rows, 7, level=16), 10.0)
 
 
 if __name__ == '__main__':
