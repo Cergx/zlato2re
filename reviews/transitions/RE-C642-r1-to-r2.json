@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C642-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C642",
+  "next_cycle": "RE-C642",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2942,
+  "preserved_iterations": [2937, 2938, 2939, 2940, 2941, 2942],
+  "review_path": "reviews/review-RE-C642-r1.md",
+  "review_sha256": "4a2d726c3cb39b5c2eb078a1621a1161191f4e8c5711fa1780c9ab960a2a784f",
+  "disposition_path": "reviews/archive/RE-C642/revision-r1-to-r2.json",
+  "disposition_sha256": "2b712fbc5a04becae23088b4cc058d859c9d9d0c617e0266679366b7875bc91b",
+  "next_plan_sha256": "8665b0820a2a1e3d54d1631a61e0caa8a542a98fcf823cb1e582c5b0ea7fb01f",
+  "global_plan_sha256": "dd89f57149ac194b336fb860394f8dae044a3fd70cb9697f7c277a88f7fbf793",
+  "user_actions_sha256": "014be8069be4cb80481a282e2bab2b3e25cec341d8f82343b9c97c32bccec2bd",
+  "reports_sha256": "9b8bdff0534affdbbf79e94eb86c65482b23c81d002c246092d116f77e6c590f",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C642/task-plan-r1.md", "sha256": "cf704b70cfb5a4fe79ec50d92e2edf4f1df9fa9442d673f79b172c94f3005e62"},
+    {"kind": "reports", "path": "reviews/archive/RE-C642/iteration-reports-before-revision.md", "sha256": "0f3dc0fb5e2a66dc6f28e284ed5a7e9b596611e4c615acd0d1494f9ad5cdc672"},
+    {"kind": "closure", "path": "reviews/archive/RE-C642/revision-r1-to-r2.json", "sha256": "2b712fbc5a04becae23088b4cc058d859c9d9d0c617e0266679366b7875bc91b"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2937-2942 as executed within stated scopes, with qualifications (2937 hash verification only; 2938 interface documentation only; 2939 refused before input, start recorded late and disclosed - counted, must not recur; 2940 port-model attribution, not a native readout; 2941 withdraws the 2933 props[11] refutation - viable, not proven; 2942's discriminator refinement supersedes the r1 branch wording). Decide revise_approach: RE-C642 does NOT close; it stays open as r2 with N=4 (full remaining ceiling, 10-6 counted), review baseline 2942, cycle baseline 2936 preserved, starts 2937-2942 preserved verbatim (all partial, no port change), no reporter, no close. The probe was refused before input, hence unattempted not exhausted; r2 runs it in the owner session under the fixed 2936 table (v3, then v2 iff v3 base; v1 only if 702 visibility decides the fix), with exactly one census-chosen branch variant (props[11]<=4 + observable row) only on the v2-base outcome, and fixes only the implicated site on a rule reproducing all retained brackets. Prep-only and offline-substitute starts are forbidden. G3 PARTIAL; G4 PARTIAL untouched. See reviews/review-RE-C642-r1.md.",
+  "recommended_state_alignment": "- Iteration: 2942 (unchanged header; it already equals the new review baseline 2942 that verify-revision requires).\n- Current NEXT: RE-C642 r2/G3 active (cycle baseline 2936 preserved, review baseline 2942, N=4 = full remaining ceiling, counted starts 2937-2942 preserved all partial, no port change; first possible start 2943; review due after 2946 or earlier on acceptance/boundary; the r2 review closes the cycle in every outcome at the hard maximum of ten): (0) pre-begin gate - STOP absent and executing session id equals owner.json session_id (01a28f84...) BEFORE begin; on mismatch do not begin, do not launch, consume no start - ownership transfer is the one named external dependency, gate never bypassed; (1) in the owner session, re-verify variant hashes inside the first load's start and run v3-702-76, then v2-only-76 iff v3 reads base, full seven-stat tuples per the fixed 2936 table (v1-only-702 only if 702 visibility decides the fix); (2) only on v2-base, census templates for one props[11]<=4 item with a nonzero L4 port delta, craft exactly that alone-variant if one exists and load it once (census empty = boundary, no variant); (3) only on a rule reproducing all retained brackets over the same produced rows, fix the implicated site with consumer acceptance (L4 base tuple, L19 where the rule speaks, L20 control, base slot1 unchanged, save-corpus case). No prep-only starts. Runtime scope derives afresh from AGENTS.md/live STATE mode at begin. props[11] viable not proven (2941 withdrawal supersedes 2933); H_a/H_b both fit all retained points (2942). Evidence: evidence/rl5-c642-*.json (2937-2942).\n- Append one compact line noting the r1 review/revision (RE-C642 stays r2, N=4, review baseline 2942; receipt reviews/transitions/RE-C642-r1-to-r2.json) without rewriting 2937-2942 entries.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C642-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C642-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "The r2 native leg must execute in the owner session recorded in runs/opencode-control/owner.json (01a28f84-f674-74fc-9c10-387bf89ec7d6). If the executing session is that session, no operator action is required. If it is not, ownership transfer is a genuine user-only prerequisite for the native leg only: the r2 plan's pre-begin check consumes no start and launches nothing while unresolved, and the gate must not be bypassed. This blocks no revision step and no other work. No other blocker; UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2942 and its sole NEXT (2937-2942 entries), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C642 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2937-2942), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C642, review pending), runs/opencode-control/owner.json (owner 01a28f84..., STOP absent confirmed by test), reviews/review-RE-C641-r2.md, the C641 r1-to-r2 receipt/disposition as format precedent, tools/re_workflow.py verify_revision requirements (lines 283-337), and evidence 2938/2939/2940/2941/2942 in full plus the 2933 props dump. Independent checks: replay/hero_card.py con gates (word + level // 4 still at both sites); archive copies byte-identical to pre-revision plan/reports (sha256 cf704b70... / 0f3dc0fb...); git diff deletion lines for edited files are exactly the intended replaced lines. Limits: no re-run of hashing/save computations, no tests/game/builds (parent runs checks after owners finish); verify-revision left to default per receipt commands."
+}
