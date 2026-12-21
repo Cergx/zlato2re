@@ -9,7 +9,6 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.host_paths import assert_writable_target, resolve_host_path
 from tools import re_workflow as w
-from tools.omp_loop import Primary
 
 
 class TestCycleWorkflow(unittest.TestCase):
@@ -50,27 +49,19 @@ class TestCycleWorkflow(unittest.TestCase):
         self.put(w.STATE, 'Iteration: %d\nCurrent NEXT: fixture only\n' % n)
         w.finish(self.root, n, outcome, 'body.md')
 
-    def test_only_a_native_response_boundary_unlocks_next_start(self):
-        transcript = self.root / 'native-omp-session.jsonl'
-        primary = Primary('session', transcript, self.root / 'markers')
-        def append(**row):
-            with transcript.open('a', encoding='utf-8') as stream:
-                stream.write(json.dumps(row) + '\n')
-        append(type='session', id='session')
-        with self.assertRaisesRegex(RuntimeError, 'Invalid native session'):
-            w.begin(self.root, 947, primary=primary._replace(session_id='wrong'))
-        w.begin(self.root, 947, primary=primary)
-        self.put(w.STATE, 'Iteration: 947\nCurrent NEXT: fixture only\n')
-        w.finish(self.root, 947, 'completed', 'body.md')
-        before = w.status(self.root)
-        for reason in ('toolUse', 'error', 'aborted'):
-            append(type='message', id='a1', message=dict(role='assistant', stopReason=reason))
-            with self.assertRaisesRegex(RuntimeError, 'One start'):
-                w.begin(self.root, 948, primary=primary)
-            self.assertEqual(w.status(self.root), before)
-        append(type='message', id='b2', message=dict(role='assistant', stopReason='stop'))
-        self.assertEqual(w.begin(self.root, 948, primary=primary)['decision'], 'start_recorded')
-        self.assertEqual(w.begin(self.root, 948, primary=primary)['decision'], 'already_started')
+    def test_begin_uses_accounting_without_omp_reservations(self):
+        self.assertEqual(w.begin(self.root, 947)['decision'], 'start_recorded')
+        self.assertFalse((self.root / 'runs/opencode-control').exists())
+        self.assertEqual(w.begin(self.root, 947)['decision'], 'already_started')
+        self.assertEqual(w.status(self.root)['unfinished'], [947])
+
+    def test_stop_blocks_new_start_without_changing_reports(self):
+        before = w.text(self.root, w.REPORTS)
+        self.put('runs/opencode-control/STOP', 'paused')
+        with self.assertRaisesRegex(w.WorkflowError, 'STOP'):
+            w.begin(self.root, 947)
+        self.assertEqual(w.text(self.root, w.REPORTS), before)
+        self.assertEqual(w.status(self.root)['next_iteration'], 947)
 
     def test_budget_counts_failures_research_and_interrupted_iterations(self):
         for n, outcome in zip(range(947, 952), ('failed', 'research-only', 'interrupted', 'partial', 'completed')):

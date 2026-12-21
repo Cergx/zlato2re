@@ -172,20 +172,19 @@ def status(root):
     return result
 
 
-def begin(root, iteration, *, primary=None):
+def begin(root, iteration):
     s = status(root)
     if iteration in s.get('unfinished', []):
         return {'decision': 'already_started', 'iteration': iteration,
                 'instruction': 'Recover accounting/cleanup; this does not authorize more RE under the old ID.'}
+    if inside(root, 'runs/opencode-control/STOP').exists():
+        raise WorkflowError('cannot begin: STOP present')
     if s['decision'] != 'execute':
         raise WorkflowError('cannot begin: ' + s['decision'])
     if iteration != s['next_iteration']:
         raise WorkflowError('iteration must be next unused factual/accounting ID')
     row = {'iteration': iteration, 'iteration_id': 'Iteration' + str(iteration),
            'cycle_id': s['cycle_id'], 'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
-    if primary is not None:
-        from tools.omp_loop import reserve_begin
-        reserve_begin(primary, iteration)
     write_text(root, REPORTS, text(root, REPORTS) + '\n<!-- re-start ' + json.dumps(row) + ' -->\n')
     return {'decision': 'start_recorded', **row}
 
@@ -439,9 +438,7 @@ def main():
     root = resolve_host_path('project_root')
     try:
         if args.command == 'status': result = status(root)
-        elif args.command == 'begin':
-            from tools.omp_loop import primary_turn
-            result = begin(root, args.iteration, primary=primary_turn(root))
+        elif args.command == 'begin': result = begin(root, args.iteration)
         elif args.command == 'finish': result = finish(root, args.iteration, args.outcome, args.body)
         elif args.command == 'request-review': result = request_review(root, args.reason)
         elif args.command == 'verify-transition':

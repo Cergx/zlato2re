@@ -41,10 +41,6 @@ runtime/ghidra_proj/
 
 # Private migration state and local read-only snapshots
 /.omp/*
-!/.omp/config.yml
-!/.omp/extensions/
-/.omp/extensions/*
-!/.omp/extensions/re-loop.ts
 !/.omp/skills/
 /.omp/skills/*
 !/.omp/skills/zlato2re-game-command/

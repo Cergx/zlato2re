@@ -361,7 +361,7 @@ specialist and protected-input gates above remain unchanged.
 Specialists remain `re-strategist` via OMP `@slow` and `re-results-reporter` via
 OMP `@task`, through the existing bridge with independently verified role,
 definition identity, execution, actual usage and non-empty result receipts.
-Use the operator's project-local economy profile described in docs/OMP_AUTONOMOUS.md.
+Use the operator's normal OMP settings as described in docs/OMP_AUTONOMOUS.md.
 Keep user settings unchanged. Never switch providers to work around a quota.
 
 Before a new OMP primary claims ownership, verify the previous primary's native

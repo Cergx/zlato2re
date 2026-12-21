@@ -13,7 +13,6 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automation.host_paths import ROOT, assert_writable_target
-from tools.omp_loop import checked_routes
 
 AGENTS = {
     "re-strategist": ("@slow", "read,grep,glob,find,edit,write,bash,eval"),
@@ -44,6 +43,14 @@ def skill_options(agent, assignment, all_skills=False):
         return []
     names = re.findall(r"skill://([A-Za-z0-9_][A-Za-z0-9_-]*)", assignment)
     return ["--skills", ",".join(dict.fromkeys((*REVIEW_SKILLS, *names)))]
+
+
+def checked_routes(config_args):
+    """Read the operator's current roles without imposing a settings profile."""
+    result = subprocess.run(
+        ["omp", "config", "list", *config_args, "--json"], cwd=ROOT,
+        capture_output=True, text=True, encoding="utf-8", check=True)
+    return json.loads(result.stdout)["modelRoles"]["value"]
 
 
 def configured_role_route(roles, role):

@@ -9,30 +9,15 @@ watcher, adapter or separate accounting path.
 
 ## Start from the checkout
 
-Open this checkout in Orca or run `omp` from its root. Start a fresh session
-after updating project settings or extensions. Use the native command below
-after checking the prior owner. No Python launcher or global changes are needed.
-
-OMP reads `.omp/config.yml` for all sessions in this checkout, including
-ordinary chats and specialist dispatches. Choose models and providers in OMP
-as usual. Each independent specialist process reads the current saved
-mapping for its named role at dispatch. A temporary selection in the primary
-session stays local to that session. Automatic model fallback, context
-promotion, quota waiting and retries are disabled. The former bridge retry
-environment overrides no longer apply. The primary inherits OMP's configured
-tools, extensions, advisor and autolearn settings. Bounded specialists keep
-their own tool lists and no-recursion rules.
-Do not silently re-dispatch after quota errors. Preserve pending work, verify
-whether there is a usable completed result, respect retry-after and stop
-continuation on a provider blocker. Agents must preserve the operator's routes.
+Open this checkout in Orca or run `omp` from its root. Use your normal OMP
+settings for roles, tools, context management and retries. No project launcher,
+extension or prompt prefix is required. Each specialist reads the saved role
+at dispatch. Temporary model selections in the primary remain session-local.
 
 ## One response per milestone
 
-The project configuration requests soft context compaction at 160,000 tokens
-with 20,000 recent tokens retained. This is a trigger and can be exceeded.
-After compaction, refresh the compact STATE header, workflow status, current
-plan and any unfinished start before resuming the same task. Keep large logs
-in runs and read focused ranges. Use web research for a concrete question
+After compaction, refresh STATE, status and any unfinished start before resuming.
+Keep large logs in runs and read focused ranges. Use web research for a concrete question
 about the current task. Keep queries generic and keep private project files,
 game data, saves, traces and credentials out of external searches.
 
@@ -55,31 +40,11 @@ the next useful player outcome within the current plan. Replenish the plan
 through the verified strategist when needed. Never disable a healthy loop
 at a normal handoff. No time budget applies.
 
-The project extension `.omp/extensions/re-loop.ts` recognizes the [RE] prefix
-on the prompt body. It also recognizes the two previous project prompts.
-Opening OMP, ordinary prompts and specialist runs do not reserve the project.
-The first marked prompt exclusively reserves runs/opencode-control/primary.json
-using the native PID, session_id and session_file. Check these against the
-running process and native session header. Keep the same session throughout.
-Before substantive work, record that PID and session_id in owner.json with
-environment OMP and status active. If the reservation is missing, check project
-trust, extension discovery and the prompt prefix before continuing.
+This is a response rule. The workflow tracks durable iteration IDs independently
+of chat sessions. Follow the single-primary handoff procedure in the cycle
+workflow when transferring work or recovering from a crash.
 
-The workflow CLI checks STOP, the owner and the native transcript identity
-before begin. Only an assistant stop unlocks another start. Return the handoff
-on a duplicate refusal. Markers under primary-sessions/<UUID> prevent duplicate
-starts. REPORTS remains authoritative. Never edit markers.
-
-A conflicting reservation, unreleased foreign owner or STOP blocks RE work.
-After stopping the loop and verifying release, close the session. Shutdown or
-a session change removes only this extension's own reservation. It never
-releases owner.json. After a crash reconcile both records using the recovery procedure below.
-Archive a stale reservation only after verifying release. Do not remove a
-reservation on the basis of elapsed time.
-
-## Ownership checks at entry
-
-Check the prior owner before enabling the loop. On the first marked prompt, verify the reservation and complete these checks before work.
+## Entry checks
 
 1. Read `AGENTS.md`, `AUTONOMOUS_RE_LOOP.md`,
    `AUTONOMOUS_RE_GLOBAL_PLAN.md` (compact current strategy/milestones),
@@ -90,20 +55,10 @@ Check the prior owner before enabling the loop. On the first marked prompt, veri
    `reviews/workflow-status.json`; run `python tools/re_workflow.py status`.
    Read `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` only when historical cycle
    context or recovery requires it; it is not part of the mandatory entry path.
-2. Check the shared `runs/opencode-control/STOP`, the old primary's native
-   session/loop state, active requests and children, owner/session/process identity,
-   pending review/reporting/accounting gates and unfinished iteration IDs. Process
-   absence, stale PID or `idle` owner field alone does not prove closure. A normal
-   owner release requires native stop/exit evidence; if a crash leaves no cancel
-   receipt, use the shared crash-exit recovery procedure below. A live or ambiguous
-   owner blocks.
-3. Recover an unfinished iteration from its existing begin and artifacts; never
-   create a duplicate begin or advance its ID. Pending review, transition,
-   accounting, required reporting, or shared STOP blocks continuation.
-4. Once every shared gate passes, write the current OMP environment/session to the
-   shared owner record `runs/opencode-control/owner.json` before work. Keep this
-   historical path and `runs/opencode-control/STOP` unchanged. The extension
-   reservation supplements the operator's ownership protocol.
+2. Check STOP, pauses, live workflow status and pending work. The operator runs
+   one primary per checkout. Resolve any actual handoff before starting work.
+3. Recover an unfinished iteration from its existing begin. Settle pending
+   reviews, transitions and reporting before starting another iteration.
 
 The operator's explicit OMP continue instruction selects OMP under standing
 authorization; no additional RE permission is required. Do not change OMP model-role
@@ -117,7 +72,7 @@ pending; never substitute the current primary or a native subagent.
 Use OMP's built-in syntax in the selected interactive session:
 
 ```text
-/loop [RE] Продолжай по STATE и плану. Сам выбирай задачи. Один этап за ответ, краткий отчёт. Без push.
+/loop Продолжай автономный RE по AGENTS.md, STATE и плану. Сам выбирай задачи. Один этап за ответ, краткий отчёт. Без push.
 ```
 
 `/loop <prompt>` starts OMP's built-in interactive loop; bare `/loop` toggles it.
@@ -128,23 +83,6 @@ record only with session-specific evidence. An explicit continue never clears
 STOP. On a stop or pause, preserve unfinished begins and all pending workflow
 state. Only the operator clears STOP. Follow the ownership and crash-exit recovery
 protocol before another OMP primary starts; never run concurrent primaries.
-
-### Emergency/crash exit without `/loop`-off receipt
-
-If OMP exits abnormally before `/loop` is verified off, do not invent a cancellation
-receipt or treat an unclosed history as proof that the loop was stopped. Use
-`docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` → “Emergency/crash exit without native
-cancellation receipt”. Bind the exact owner to the OMP session and process tree;
-inspect the session's last loop/turn state; account for every OMP executor, worker,
-request and child; then recheck STOP and workflow/accounting immediately before
-releasing the stale owner.
-
-An OMP session file that could be resumed with `--restore` is historical/restartable,
-not a live executor by itself. Do not restore or continue the old session during
-recovery. Record current non-executability and state plainly if historical loop
-disable/cancel is unproven. Any surviving or unmapped process, request, worker,
-child, uncertain session binding or incomplete inventory blocks release; name the
-specific missing observation needed. Do not kill processes to manufacture closure.
 
 ---
 

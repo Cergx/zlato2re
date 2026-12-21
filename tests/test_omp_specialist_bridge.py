@@ -12,68 +12,22 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools import omp_specialist_bridge as bridge
-from tools import omp_loop
 
 
-class TestAutonomousProfile(unittest.TestCase):
-    def settings(self):
-        return {
-            "modelRoles": {"value": {"default": "opencode-go/example:high",
-                                     "slow": "openai-codex/example",
-                                     "task": "local/other", "custom": "other/choice"}},
-            "retry.maxRetries": {"value": 0},
-            **{k: {"value": v} for k, v in omp_loop.COMPACTION.items()},
-            **{k: {"value": False} for k in omp_loop.DISABLED},
-        }
-
-    def test_check_reads_project_defaults_without_a_model(self):
-        result = mock.Mock(stdout=json.dumps(self.settings()))
-        with mock.patch.object(omp_loop.subprocess, "run", return_value=result) as check:
-            self.assertEqual(omp_loop.checked_routes([]), self.settings()["modelRoles"]["value"])
+class TestOperatorRoles(unittest.TestCase):
+    def test_read_only_current_roles_without_profile_requirements(self):
+        responses = [
+            {"modelRoles": {"value": {"slow": "local/a"}}},
+            {"modelRoles": {"value": {"slow": "other/b"}},
+             "retry.maxRetries": {"value": 4}, "compaction.enabled": {"value": False}},
+        ]
+        with mock.patch.object(bridge.subprocess, "run", side_effect=[
+                mock.Mock(stdout=json.dumps(s)) for s in responses]) as check:
+            for settings in responses:
+                self.assertEqual(bridge.checked_routes([]), settings["modelRoles"]["value"])
+            self.assertEqual(check.call_count, 2)
             self.assertEqual(check.call_args.args[0], ["omp", "config", "list", "--json"])
-            self.assertEqual(check.call_args.kwargs["cwd"], omp_loop.ROOT)
-
-    def test_profile_inherits_operator_roles_including_changes(self):
-        overlay = (Path(ROOT) / ".omp/config.yml").read_text(encoding="utf-8")
-        self.assertNotIn("modelRoles:", overlay)
-        self.assertNotIn("advisor:", overlay)
-        self.assertNotIn("autolearn:", overlay)
-        settings = self.settings()
-        roles = settings["modelRoles"]["value"]
-        first = omp_loop.verify_profile(settings)
-        self.assertEqual(first, roles)
-        roles["slow"] = "other/new"
-        self.assertEqual(omp_loop.verify_profile(settings), roles)
-        self.assertEqual(first["slow"], "openai-codex/example")
-
-    def test_unsafe_retry_settings_fail_before_dispatch(self):
-        for key in (*omp_loop.DISABLED, "retry.maxRetries"):
-            with self.subTest(key=key), self.assertRaises(RuntimeError):
-                settings = self.settings()
-                settings[key]["value"] = 1
-                omp_loop.verify_profile(settings)
-
-    def test_missing_reservation_blocks_cli_start(self):
-        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError, "reservation"):
-            omp_loop.primary_turn(Path(tmp))
-
-    def test_primary_identity_and_stop(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            control = root / omp_loop.CONTROL
-            control.mkdir(parents=True)
-            binding = dict(pid=42, session_id="current", session_file=str(root / "omp.jsonl"))
-            (control / "primary.json").write_text(json.dumps(binding))
-            owner = dict(binding, status="active", environment="OMP")
-            for change in (dict(pid=43), dict(session_id="previous"), dict(status="released")):
-                (control / "owner.json").write_text(json.dumps({**owner, **change}))
-                with self.assertRaises(RuntimeError):
-                    omp_loop.primary_turn(root)
-            (control / "owner.json").write_text(json.dumps(owner))
-            self.assertEqual(omp_loop.primary_turn(root).session_id, "current")
-            (control / "STOP").touch()
-            with self.assertRaises(RuntimeError):
-                omp_loop.primary_turn(root)
+            self.assertEqual(check.call_args.kwargs["cwd"], bridge.ROOT)
 
     def test_review_includes_transition_only_for_strategist(self):
         for name, (role, _) in bridge.AGENTS.items():
@@ -84,7 +38,7 @@ class TestAutonomousProfile(unittest.TestCase):
                              name == "re-strategist")
 
     def test_both_specialists_launch_with_the_checked_overlays(self):
-        routes = omp_loop.verify_profile(self.settings())
+        routes = {"slow": "openai-codex/example", "task": "local/other"}
         for name, (role, _) in bridge.AGENTS.items():
             with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp).resolve()

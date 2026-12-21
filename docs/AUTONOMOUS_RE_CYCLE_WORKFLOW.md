@@ -47,10 +47,10 @@ routing must remain pending, never silently fall back to default.
 ## OMP primary ownership
 
 The explicit OMP continue instruction authorizes one primary under standing
-authorization. No renewed RE permission is required. The OMP primary must read
-the owner record (`runs/opencode-control/owner.json`), identify its native session
-and, when all gates pass, record OMP, native session ID, active status, available
-process identity and session-evidence path before work. Keep the historical
+authorization. No renewed RE permission is required. The operator runs one
+primary per checkout. Check the owner record (`runs/opencode-control/owner.json`)
+at handoff or recovery. Identify the session once at transfer. Continuing the
+same loop requires no per-turn PID or session ID check. Keep the historical
 STOP/owner paths unchanged; their names do not authorize another driver. After verified
 native stop/exit, or after the bounded crash-exit recovery below, record current
 inactivity evidence and mark the old owner `released`. A released record does not
@@ -235,9 +235,7 @@ verdict or a change of approach do not stop the run and do not complete the proj
 
 Project definitions: `.omp/agents/re-strategist.md` (`model: "@slow"`) and
 `.omp/agents/re-results-reporter.md` (`model: "@task"`). The existing specialist
-bridge invokes these OMP roles directly. OMP reads `.omp/config.yml` from the
-checkout and leaves all model roles under operator control. The bridge checks
-effective fallback and compaction settings before dispatch.
+bridge invokes these OMP roles directly using the operator's settings.
 The bridge reads the configured role afresh for each launch, records its route
 and verifies the role argument, definition identity,
 successful process, actual child usage and final result.
@@ -539,8 +537,8 @@ Use the existing OMP specialist definitions and bridge:
 `re-strategist` via `@slow`, `re-results-reporter` via `@task`. Never substitute
 the primary/default agent or native subagents for these owners. The bridge verifies
 the requested OMP role, definition identity, successful execution, actual child
-usage and non-empty result. Observed provider/model metadata is provenance only;
-the autonomous profile is checked separately before dispatch. Independently inspect
+usage and non-empty result. Observed provider/model metadata is provenance only.
+Independently inspect
 the receipt and result before applying a review or acknowledging reporting.
 Missing proof keeps the shared gate pending. Diagnostic checks do not start RE,
 request reviews, acknowledge reporting or append results.
