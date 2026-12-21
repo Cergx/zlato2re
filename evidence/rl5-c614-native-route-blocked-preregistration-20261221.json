@@ -1,0 +1,74 @@
+{
+  "check_format": "zlato2re check v1",
+  "id": "rl5-c614-native-route-blocked-preregistration",
+  "date": "2026-12-21",
+  "iteration": "2782",
+  "cycle": "RE-C614",
+  "revision": 1,
+  "scope": "RE-C614 r1 offline residue: the native same-load discrimination cannot run in this session (the operator's instruction limits it to offline work and hidden Tk without launching the game), so the crafted inputs are staged and both hypotheses' numeric fingerprints are pre-registered before any native observation.",
+  "method": "NativeSave.set_sheet_dword(1, dword) on tests/fixtures/skirmish/rl5-viewer-slot1.sav for dword 7/8/9 written under runs/re-2782/; at dword 8, _gated_worn_mods with the measured words (297:7, 381:8) versus the same call with only the 297/381 pair swapped (8/7, offset level//4 = 5 unchanged); the fingerprint records the dropped references, displayed int/dex, per-candidate displayed constitution and the hero_card.effect_totals rows.",
+  "observations": {
+    "staged": {
+      "7": "runs/re-2782/crafted-dword7.sav",
+      "8": "runs/re-2782/crafted-dword8.sav",
+      "9": "runs/re-2782/crafted-dword9.sav"
+    },
+    "sheet_stats_dword8": [
+      8,
+      8,
+      20,
+      13,
+      9,
+      7,
+      11
+    ],
+    "level": 20,
+    "preregistration_dword8": {
+      "port_words_7_8": {
+        "dropped": [
+          381
+        ],
+        "displayed_int": 9,
+        "displayed_dex": 20,
+        "con_for_297_and_381": [
+          12,
+          12
+        ],
+        "effect_rows": {
+          "9": 2
+        }
+      },
+      "swapped_pair_8_7": {
+        "dropped": [
+          297
+        ],
+        "displayed_int": 7,
+        "displayed_dex": 22,
+        "con_for_297_and_381": [
+          12,
+          12
+        ],
+        "effect_rows": {
+          "10": 2
+        }
+      }
+    },
+    "full_tables": "runs/re-2782/preregistration.json (untracked run artifact)"
+  },
+  "conclusion": "The discrimination is pre-registered: a native sheet frame after loading crafted-dword8.sav showing int 9/dex 20 (effect 9 = 2) supports the measured words, int 7/dex 22 (effect 10 = 2) supports the swapped pair, and the menu-save group read then names the appended reference ([381] versus [297]). If the frame and the file disagree on the same load, the trigger time inside load is decided instead. No gate change was made.",
+  "limitations": [
+    "No native observation was run: the operator's offline session limit forbids launching the game; the plan's own rule is to record the blocker and pivot to the offline residue",
+    "The crafted sheet is artificial, not an admitted game state",
+    "The pre-registered fingerprints are port-model values (PORT_ONLY), not native numbers; they are predictions to be checked, never evidence of the native outcome",
+    "The trigger time inside load remains unknown"
+  ],
+  "artifacts": [
+    "runs/re-2782/crafted-dword7.sav",
+    "runs/re-2782/crafted-dword8.sav",
+    "runs/re-2782/crafted-dword9.sav",
+    "runs/re-2782/preregistration.json"
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 2782
+  }
+}
