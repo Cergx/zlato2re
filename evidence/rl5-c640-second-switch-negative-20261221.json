@@ -1,0 +1,20 @@
+{
+  "title": "RE-C640 r1 second-switch leg, bounded negative: local_c4 = *param_3 (the same IDSPEC id), and the stat-reading comparisons in FUN_1404f980 (lines 355-359: id 0x27 with FUN_1400cb64(this, param_1+4, 3) > 0xe, id 0x26 with slot 2 > 0xe) are DAMAGE-scaling adjustments gated by a setting (DAT_1407fc64+0x8c) - not requirement checks. The requirement/level arm remains unisolated",
+  "date": "2026-12-21",
+  "iteration": "Iteration2919",
+  "cycle": "RE-C640 r1/G3",
+  "base_commit": "cddbd34fc6",
+  "prior": "evidence/rl5-c640-idspec-skeleton-20261221.json",
+  "method": "reading runs/re-2918-ghidra-4f980.log lines 293-380",
+  "findings": {
+    "local_c4": "= *param_3 (the IDSPEC id, line 89)",
+    "second_switch": "line 293 on the same id",
+    "stat_comparisons": "lines 355-359 multiply iVar6 by a constant when a hero stat (FUN_1400cb64 slots 3 or 2) exceeds 14, only when DAT_1407fc64+0x8c != 0 - damage scaling, not a gate"
+  },
+  "next": "follow the caseD_0 path (local_bc & 0x400 branch, another switch on local_c4) and the record-generation callers",
+  "limits": [
+    "No requirement/level arm bound.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2919}
+}

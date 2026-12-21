@@ -7,3 +7,9 @@
 <!-- re-report {"iteration": 2918, "iteration_id": "Iteration2918", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "5300061f7aa2532a9db66ec58317f65b4e7a50e27efb7c8a30130199acf55bf1"} -->
 FUN_1404f980 skeleton (body [1404f980, 1405063f]): the first switch is on the IDSPEC id (param_3) - 0/1/2 and 0x24-0x29 to the common D_0 path; 0x1f clamps via +0x14fc; 0x47 CLEARS the modifier count (param_2+0x14f4 = 0) and calls FUN_1400e020; 0x48 sets DAT_1407fb70+0x8c = 1; 0x4a-0x4d are summons. After the switch a param_3[2]&0x80 early-out leads to a SECOND switch on local_c4 - the next target for the requirement/level arm. Limits: no requirement/level arm bound yet. No port change. evidence/rl5-c640-idspec-skeleton-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2919, "iteration_id": "Iteration2919", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:09:12.193749+00:00"} -->
+
+<!-- re-report {"iteration": 2919, "iteration_id": "Iteration2919", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "17fcdfcb9e31c3ee3a5da91fa4c5ca5f4cd9f9c3a495e41dd885f4487e4f1447"} -->
+Second-switch leg, bounded negative: local_c4 = *param_3 (the same IDSPEC id), and the stat-reading comparisons (id 0x27 with FUN_1400cb64 slot 3 > 0xe, id 0x26 with slot 2 > 0xe, gated by DAT_1407fc64+0x8c) are DAMAGE-scaling adjustments, not requirement checks. The requirement/level arm remains unisolated. Next: the caseD_0 path (local_bc & 0x400 branch, another switch on local_c4) and the record-generation callers. Limits: no requirement arm bound. No port change. evidence/rl5-c640-second-switch-negative-20261221.json.
+<!-- /re-report -->
