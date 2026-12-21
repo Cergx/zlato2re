@@ -1,0 +1,24 @@
+{
+  "title": "RE-C637 r1 ENTER attempt: switching the load step to ENTER changed nothing - the frames after the row click stay IDENTICAL (2018 colors, 0.823893) through the ENTER and I steps, so neither the load button nor ENTER acts on the clicked row; a coarse comparison of my picker frame with the retained C622 reference (runs/re-2821/picker.png, both 1024x768, downscaled grayscale) gives mean abs diff 6.41 and 78% of pixels within 12 - the same screen family but not an identical layout",
+  "date": "2026-12-21",
+  "iteration": "Iteration2895",
+  "cycle": "RE-C637 r1/G3",
+  "base_commit": "215286cedb",
+  "prior": "evidence/rl5-c637-load-click-noop-20261221.json",
+  "method": "runs/re-2891/live_capture.py patched to STEPS=CLICK@760:240,CLICK@175:720,CLICK@768:230,ENTER,I with settle 6 s and a 32 s attach delay; run runs/20261221T145433.777001Z-input-68dbcc4b; frame comparison via PIL downscale (no image opened)",
+  "step_stats": [
+    {"index": 0, "distinct_colors": 2767, "content_ratio": 1.0},
+    {"index": 1, "distinct_colors": 2378, "content_ratio": 0.958333},
+    {"index": 2, "distinct_colors": 2018, "content_ratio": 0.823893},
+    {"index": 3, "distinct_colors": 2018, "content_ratio": 0.823893},
+    {"index": 4, "distinct_colors": 2018, "content_ratio": 0.823893},
+    {"index": 5, "distinct_colors": 2018, "content_ratio": 0.823893}
+  ],
+  "conclusion": "the row click is the last effective action; neither the load button nor ENTER loads the clicked row - the row selection itself is in doubt",
+  "next_ideas": ["click the row twice", "check whether the picker needs a page switch before the row click", "compare the row area of my frame with the C622 reference to locate the rows in this runtime"],
+  "limits": [
+    "Zero observer hits with no positive control - inconclusive, not a negative.",
+    "v0/v40 not captured; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2895}
+}
