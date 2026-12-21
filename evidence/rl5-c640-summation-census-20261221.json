@@ -1,0 +1,17 @@
+{
+  "title": "RE-C640 r1 sheet-summation census, bounded: 85 functions in Server.dll reference all three container fields (+0x44, +0x48, +0x4c), so the triple reference alone does not identify the sheet stat summation - the next filter must be a stride-0x14 record loop that adds amounts into a stat array. No function was decompiled in this step",
+  "date": "2026-12-21",
+  "iteration": "Iteration2923",
+  "cycle": "RE-C640 r1/G3",
+  "base_commit": "9ab4768057",
+  "prior": "evidence/rl5-c640-predicate-time-window-20261221.json",
+  "method": "offline set intersection of the functions referencing disp 0x44, 0x48 and 0x4c in the retained census logs (runs/re-2875-disp0x44.log, runs/re-2874-disp48.log, runs/re-2875-disp0x4c.log)",
+  "counts": {"triple_referencing_functions": 85},
+  "sample": ["FUN_140017e0", "FUN_140069d4", "FUN_14007e20", "FUN_14007fb0", "FUN_140088c8", "FUN_14008b78", "FUN_1400d7e4", "FUN_1400de2c", "FUN_1400ffd4", "FUN_14010d38", "FUN_14012d4c", "FUN_14018990", "FUN_14018f7c", "FUN_1401bbcc", "FUN_1401e758", "FUN_1401edc4", "FUN_14022848", "FUN_14024af0", "FUN_140254bc", "FUN_140257f0", "FUN_14025dc0", "FUN_14025f84", "FUN_1402617c", "FUN_14026354", "FUN_140265b4", "FUN_14027f7c", "FUN_14028404", "FUN_140286b0", "FUN_14028d10", "FUN_140294a0"],
+  "next": "filter the 85 by a stride-0x14 record loop that writes a stat array (decompile the plausible sheet cluster first)",
+  "limits": [
+    "No candidate was decompiled - the summation is not identified.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2923}
+}

@@ -31,3 +31,9 @@ Top guards read: the IDSPEC entry is param_3 = (id, value, flags, x, y); flags b
 <!-- re-report {"iteration": 2922, "iteration_id": "Iteration2922", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "a62d97df58108fcdb038cb6997496737d90427ede54c449e09a506cbeb022d00"} -->
 Predicate body read (runs/re-2874-ghidra.log): FUN_1400dec0 compares packed nibbles of a record dword (>>8 & 0xf, & 0xf, >>0x18 & 0xf, >>0x10 & 0xf) against an hour value and this+0x30 (minute) - a per-record TIME-WINDOW check, not a level/requirement gate. So the modifier manager filters by time only; the level-dependent worn-effect exclusion must live in the sheet's stat summation. Next: that summation. Limits: hour/minute reading follows the C622/C633 bindings; packing inferred from nibble widths. No port change. evidence/rl5-c640-predicate-time-window-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2923, "iteration_id": "Iteration2923", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:13:30.444783+00:00"} -->
+
+<!-- re-report {"iteration": 2923, "iteration_id": "Iteration2923", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "a7b19c81e2bcb30ae383567edc7c42f9dd990ff84e38f6ffa5e9d89307d2b15c"} -->
+Sheet-summation census (bounded): 85 functions in Server.dll reference all three container fields (+0x44, +0x48, +0x4c), so the triple reference alone does not identify the sheet stat summation - the next filter is a stride-0x14 record loop adding amounts into a stat array. No function was decompiled in this step. Limits: summation not identified; no port change. evidence/rl5-c640-summation-census-20261221.json.
+<!-- /re-report -->
