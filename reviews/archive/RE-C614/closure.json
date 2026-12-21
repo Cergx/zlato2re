@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C614",
+  "closed_cycle": "RE-C614",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2781,
+  "review_baseline": 2781,
+  "reviewed_range": [2782, 2784],
+  "iteration_range": [2782, 2784],
+  "revision_ranges": {
+    "1": [2782, 2784]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2783, 2784],
+  "research_only_iterations": [2782],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "One native load at displayed constitution 12 decided 297 vs 381, and the port now carries the two distinct native wear checks. 2782 (research-only): the then-current offline session instruction blocked the native route, so crafted dword 7/8/9 saves and both hypotheses were pre-registered under runs/re-2782/ per the plan's pivot rule. 2783: same-load native measurement at dword 8/9 - sheet frames pixel-identical to the retained ac_con_remeasure con8/con9 frames; RAW resave groups at dword 8 put 297 in the backpack and keep 381 worn (9/125), at dword 9 nothing relocates (10/124). Conclusion: sheet effects use tail[10] + level//4 (unchanged port gate), the group packer uses the explicit template constitution requirement (297: 13, 381: 12); the port's _relocate_wear_gate now uses hero_card._group_gated_worn_mods, the saved owner view label reads 'effect rows excluded at load', and ac_con's worn_297/worn_381 fields were corrected in place as effect inferences. The retained 5516 destination record stands as the group truth. 2784: the dword-7 control (sheet con 11/dex 20/int 9; resave both relocated 8/126) completes the triple on both readouts, and an attention probe (displayed attention 1, below 297's 10) relocated nothing - the group check did not act on attention in that case. Fixture tests/fixtures/dword8_same_load_wear.json extended; the relocation test pins dword 7 and the attention boundary with no contradiction branch.",
+  "accepted": [
+    "2782: offline residue delivered per the plan's pivot rule - crafted dword 7/8/9 saves staged under runs/re-2782/ and both hypotheses pre-registered at dword 8 (measured words predict drops [381], int 9, dex 20, effect 9 = 2; swapped pair predicts drops [297], int 7, dex 22, effect 10 = 2; displayed constitution 12 either way). No gate change.",
+    "2783: native same-load discrimination at dword 8/9 in the disposable runtime; two native checks established (effects tail[10] + level//4; groups explicit template constitution requirement 297:13 / 381:12); port group gate corrected to the measured file outcome; saved-view label corrected; ac_con worn fields corrected in place as effect inferences. test_save_corpus 25 OK (floor raised), saved_gate exclusion 1 OK, test_hero_card 17 OK, test_effect_rows, test_wear_resource_contract, test_training_tryon OK; validator 3849 files, 0 failures at the time.",
+    "2784: dword-7 control completes the 7/8/9 triple on both readouts exactly; attention probe bounds the group check to constitution in that measured case; fixture extended (dword7, attention_probe); test pins dword-7 for both checks and the attention boundary. test_save_corpus 25 OK. Validator 3850 files, 0 failures at the time. Two pre-existing red tests in test_save_editor.py fail identically with the old relocation logic and are unrelated to this cycle.",
+    "r1 acceptance met at three of four starts; the 2785 contingency start was not needed and early review on acceptance was requested."
+  ],
+  "remaining": [
+    "Trigger time inside load: at dword 8 the sheet applies 297's effect row while the same load's written save holds 297 in the backpack. Whether group relocation happens at load or only when the save is packed is unestablished; the port relocates in memory at load, matching both measured end readouts (sheet totals and written groups) but not proven for in-memory membership between load and save. Selected as part of the successor outcome RE-C615 (native inventory membership right after load by differential across loads, with a stop rule).",
+    "Other requirement stats: only constitution has positive group-side observations, plus one negative attention probe. Whether the group check tests strength/dexterity/wisdom/intellect/luck requirements is unmeasured; the port's group gate is constitution-only on current evidence. Also selected for RE-C615 (crafted-stat probes on the demonstrated 2784 route).",
+    "Only refs 297/381 have group-side native observations; generalization to other clothing rests on the template requirement reading. The dword-8 weight over capacity (48.2/46.2) remains an unproven correlation, not a cause. Crafted sheet values are artificial; PORT_ONLY value-level hidden Tk on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C614-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C614-r1.md",
+  "task_plan_path": "reviews/archive/RE-C614/task-plan-r1.md",
+  "task_plan_sha256": "894c2b588d2074e2db8ec7c13a6f730994c776c3b41a6dd1e93597480a0613af",
+  "reports_path": "reviews/archive/RE-C614/iteration-reports.md",
+  "reports_sha256": "82a6b52807aafb0d3b9b54da88c25c00dcc0fb7e96d21787ab3a58e08812335d",
+  "reporter_required": true,
+  "reporting_note": "RE-C614 only. Supported: the same-load native discrimination at dword 7/8/9 on both readouts (effects tail[10] + level//4; groups explicit template constitution 297:13 / 381:12), the corrected group relocation in the port, the re-pinned relocation test with no contradiction branch, and green saved_gate/hero_card consumers. Limits: trigger time inside load unproven (port relocates at load; native in-memory membership between load and save unobserved); group check tested for constitution positively and attention negatively only; only 297/381 observed group-side; crafted artificial sheet values; PORT_ONLY hidden Tk. G3 remains PARTIAL. The remaining group-check scope/timing questions are RE-C615.",
+  "next_cycle": "RE-C615"
+}

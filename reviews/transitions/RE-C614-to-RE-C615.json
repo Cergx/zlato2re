@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C614-to-RE-C615",
+  "closed_cycle": "RE-C614",
+  "next_cycle": "RE-C615",
+  "review_path": "reviews/review-RE-C614-r1.md",
+  "review_sha256": "a76c9becc9d5bc716adb3d5f039e7f14e45d7c510a459932bbe573a52507f16b",
+  "next_plan_sha256": "9fc3d55e611c872bbfb51c72d2213a6d6a34c6ec2ec20827fd785527bbc06b91",
+  "global_plan_sha256": "b9ea5b222894044232f7a80a890f012921f0b88d27cb85b43d48ef0b579ac5fa",
+  "user_actions_sha256": "ae14e3923bf7cf8f9a1fe32aa80f87c70ac4426d6b612370bb3513b00c9227b1",
+  "reports_sha256": "b6aef0f5c37c0687c4b9bdf4d09ffd6f1a493d7c7b9365b41be8eb9aedb37e70",
+  "closure_path": "reviews/archive/RE-C614/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C614/task-plan-r1.md",
+      "sha256": "894c2b588d2074e2db8ec7c13a6f730994c776c3b41a6dd1e93597480a0613af"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C614/iteration-reports.md",
+      "sha256": "82a6b52807aafb0d3b9b54da88c25c00dcc0fb7e96d21787ab3a58e08812335d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C614/closure.json",
+      "sha256": "239cbd9d5869cc89d66ae83966f8fdaefa5d3dee1a6fce98cde7197a54fbb91b"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2784 (unchanged header; it already equals the new review baseline 2784 that verify-transition requires).\n- Current NEXT: RE-C615 r1/G3 active (baseline 2784, review baseline 2784, N=3, first possible start 2785; review due when the third start above 2784 is consumed, at the latest after 2787, or earlier on acceptance). RE-C614 closed PARTIAL at three starts (2782-2784): 2782 pre-registered offline after the then-current session instruction blocked native launches; 2783 decided 297 vs 381 on one native load at displayed constitution 12 (sheet effects tail[10] + level//4, written groups explicit template constitution 297:13 / 381:12) and corrected the port's group gate to the measured file rule; 2784 completed the dword-7 control and bounded the group check with a negative attention probe. Remaining RE-C615 questions: other requirement stats of the group check, and trigger time inside load (load vs save-time relocation; port relocates in memory at load). C8 remains parked.\n- Then run verify-transition and activate for this receipt, and dispatch the re-results-reporter for RE-C614 only."
+}

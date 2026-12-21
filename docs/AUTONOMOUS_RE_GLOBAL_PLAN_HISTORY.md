@@ -1,3 +1,48 @@
+# 2026-12-21 - RE-C614 closed partial at three starts; RE-C615 settles group-check scope and timing
+
+G3, baseline 2781. [r1 review](../reviews/review-RE-C614-r1.md) 2782-2784.
+[Reports](../reviews/archive/RE-C614/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C614/closure.json).
+Three counted reports (2782 research-only, 2783-2784 completed); no failed,
+interrupted or unfinished iteration. The fourth start (2785) was a
+contingency and was not needed; review was requested early on acceptance.
+
+2782 (research-only): the operator's then-current offline session
+instruction blocked the native route, so per the plan's pivot rule crafted
+dword 7/8/9 saves were staged under runs/re-2782/ and both hypotheses
+pre-registered at dword 8. No gate change. That session limit expired
+with its own work and did not carry into later iterations.
+
+2783: one native load at sheet dword 8 (displayed constitution 12) and
+one at dword 9 (13), each read both ways - sheet numeric fingerprint and
+menu-save RAW ordered groups. Frames pixel-identical to the retained
+ac_con_remeasure con8/con9 frames (3c13d23a / f84d8753). Dword 8 written
+save: 297 backpack / 381 worn (9/125, reproduced twice, equal to the
+retained 5516 record); dword 9: none relocated (10/124). Two native
+checks: sheet effects tail[10] + level//4 (unchanged port gate), groups
+explicit template constitution requirement (297: 13, 381: 12). Port group
+gate corrected to the measured file outcome
+(`hero_card._group_gated_worn_mods` via `save_reader._relocate_wear_gate`);
+saved owner view label now "effect rows excluded at load"; ac_con
+worn_297/worn_381 corrected in place as effect inferences; the 5516
+destination record stands as the group truth.
+
+2784: dword-7 control completes the triple on both readouts (sheet con
+11/dex 20/int 9; resave both relocated, 8/126); attention probe
+(displayed attention 1 < 297's 10, constitution 13) relocated nothing.
+Fixture extended (dword7, attention_probe); relocation test re-pinned
+with no contradiction branch. Checks: test_save_corpus 25, saved_gate 1,
+test_hero_card 17, test_effect_rows, test_wear_resource_contract,
+test_training_tryon; validator 3850 files, 0 failures. Two pre-existing
+red tests in test_save_editor.py fail identically with the old
+relocation logic and are unrelated.
+
+Remaining for RE-C615 (baseline/review baseline 2784, N=3): other
+requirement stats of the group check (constitution positive, attention
+negative only) and trigger time inside load (sheet applies 297's effect
+at dword 8 while the written save holds it in the backpack; port
+relocates in memory at load). G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C613 closed partial at two starts; RE-C614 native discrimination at constitution 12
 
 G3, baseline 2779. [r1 review](../reviews/review-RE-C613-r1.md) 2780,
