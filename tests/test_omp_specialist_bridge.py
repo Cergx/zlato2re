@@ -18,8 +18,9 @@ from tools import omp_loop
 class TestAutonomousProfile(unittest.TestCase):
     def settings(self):
         return {
-            "modelRoles": {"value": {r: "opencode-go/example:high"
-                                     for r in omp_loop.ROLES}},
+            "modelRoles": {"value": {"default": "opencode-go/example:high",
+                                     "slow": "openai-codex/example",
+                                     "task": "local/other", "custom": "other/choice"}},
             "retry.maxRetries": {"value": 0},
             **{k: {"value": v} for k, v in omp_loop.COMPACTION.items()},
             **{k: {"value": False} for k in omp_loop.DISABLED},
@@ -35,12 +36,18 @@ class TestAutonomousProfile(unittest.TestCase):
             check.assert_called_once_with(["--config", omp_loop.PROFILE])
             call.assert_not_called()
 
-    def test_global_route_or_unsafe_retry_settings_fail_before_dispatch(self):
-        for role in omp_loop.ROLES:
-            with self.subTest(role=role), self.assertRaises(RuntimeError):
-                settings = self.settings()
-                settings["modelRoles"]["value"][role] = "openai-codex/example"
-                omp_loop.verify_profile(settings)
+    def test_profile_inherits_operator_roles_including_changes(self):
+        overlay = (Path(ROOT) / omp_loop.PROFILE).read_text(encoding="utf-8")
+        self.assertNotIn("modelRoles:", overlay)
+        settings = self.settings()
+        roles = settings["modelRoles"]["value"]
+        first = omp_loop.verify_profile(settings)
+        self.assertEqual(first, roles)
+        roles["slow"] = "other/new"
+        self.assertEqual(omp_loop.verify_profile(settings), roles)
+        self.assertEqual(first["slow"], "openai-codex/example")
+
+    def test_unsafe_retry_settings_fail_before_dispatch(self):
         for key in (*omp_loop.DISABLED, "retry.maxRetries"):
             with self.subTest(key=key), self.assertRaises(RuntimeError):
                 settings = self.settings()
@@ -68,7 +75,7 @@ class TestAutonomousProfile(unittest.TestCase):
                 allowed = command[command.index("--tools")+1].split(",")
                 self.assertIn("bash", allowed)
                 self.assertFalse({"web_search", "task", "eval", "find"} & set(allowed))
-                self.assertEqual(command[-2:], ["--model", routes["default"]])
+                self.assertNotIn("--model", command)
                 with self.assertRaisesRegex(RuntimeError, "reservation"):
                     omp_loop.main()
                 return 0
@@ -126,7 +133,7 @@ class TestAutonomousProfile(unittest.TestCase):
                         mock.patch.object(bridge.subprocess, "Popen") as launch:
                     child = launch.return_value
                     child.pid, child.returncode = 123, 0
-                    events = TestSpecialistRoleVerification().events("opencode-go", "example")
+                    events = TestSpecialistRoleVerification().events(*routes[role[1:]].split("/"))
                     child.communicate.return_value = ("\n".join(map(json.dumps, events)), "")
                     self.assertEqual(bridge.main(), 0)
                 command = launch.call_args.args[0]

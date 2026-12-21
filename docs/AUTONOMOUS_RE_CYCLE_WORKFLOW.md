@@ -217,9 +217,9 @@ verdict or a change of approach do not stop the run and do not complete the proj
 Project definitions: `.omp/agents/re-strategist.md` (`model: "@slow"`) and
 `.omp/agents/re-results-reporter.md` (`model: "@task"`). The existing specialist
 bridge invokes these OMP roles directly. The operator-approved autonomous overlay
-`tools/omp_loop.yml` scopes both roles to opencode-go for this checkout's cycle
-work. The launcher and bridge check the effective provider and disabled fallback
-settings before dispatch. The bridge records the effective route for the run
+`tools/omp_loop.yml` leaves all model roles under operator control.
+The launcher and bridge check disabled fallback settings before dispatch.
+The bridge reads the configured role afresh for each launch, records its route
 and verifies the role argument, definition identity,
 successful process, actual child usage and final result.
 

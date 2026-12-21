@@ -23,7 +23,6 @@ INSTRUCTIONS = (
 COMPACTION = {"compaction.enabled": True, "compaction.midTurnEnabled": True,
               "compaction.thresholdTokens": 160000, "compaction.keepRecentTokens": 20000,
               "compaction.methodOrder": ["soft"]}
-ROLES = ("default", "slow", "plan", "task")
 DISABLED = ("contextPromotion.enabled", "compaction.modelThresholdsEnabled",
             "advisor.enabled", "autolearn.enabled", "retry.modelFallback",
             "retry.rateLimitWalksChain", "retry.usageAwareFallback",
@@ -33,9 +32,6 @@ DISABLED = ("contextPromotion.enabled", "compaction.modelThresholdsEnabled",
 def verify_profile(settings):
     """Reject missing/ignored overlays before starting a model session."""
     routes = settings["modelRoles"]["value"]
-    for role in ROLES:
-        if not routes.get(role, "").startswith("opencode-go/"):
-            raise RuntimeError(f"Unexpected autonomous provider for @{role}")
     for key in DISABLED:
         if settings[key]["value"] is not False:
             raise RuntimeError(f"Autonomous profile requires {key}=false")
@@ -44,7 +40,7 @@ def verify_profile(settings):
     for key, value in COMPACTION.items():
         if settings[key]["value"] != value:
             raise RuntimeError(f"Unexpected autonomous setting: {key}")
-    return {role: routes[role] for role in ROLES}
+    return dict(routes)
 
 
 def checked_routes(config_args):
@@ -117,7 +113,7 @@ def blocker(control):
     return None
 
 
-def launch(config, model):
+def launch(config):
     control = ROOT / CONTROL
     control.mkdir(parents=True, exist_ok=True)
     reason = blocker(control)
@@ -128,7 +124,7 @@ def launch(config, model):
     binding = control / "primary.json"
     command = ["omp", *config, "--offline", "--no-tools", "--tools", TOOLS,
                "--session-id", sid, "--session-dir", str(directory),
-               "--append-system-prompt", INSTRUCTIONS, "--model", model]
+               "--append-system-prompt", INSTRUCTIONS]
     handle = binding.open("x", encoding="utf-8")
     process = None
     try:
@@ -153,7 +149,7 @@ def main():
         if reason := blocker(ROOT / CONTROL):
             print(f"Profile verified. Launch blocked: {reason}", file=sys.stderr)
         return 0
-    return launch(config, routes["default"])
+    return launch(config)
 
 
 if __name__ == "__main__":

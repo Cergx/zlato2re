@@ -16,15 +16,16 @@ only. Start native `/loop` explicitly after the checks below. Existing sessions
 retain their original primary configuration. Do not run two primaries.
 
 The launcher and specialist bridge load `tools/omp_loop.yml` for these processes
-only. Default, plan, slow and task use opencode-go. The bridge still invokes
-the named roles in independent sessions. Automatic model fallback, context
+only. Choose models and providers in OMP as usual. The launcher passes no
+model override. Each independent specialist process reads the current saved
+mapping for its named role at dispatch. A temporary selection in the primary
+session stays local to that session. Automatic model fallback, context
 promotion, quota waiting and retries are disabled. The former bridge retry
 environment overrides no longer apply. The OMP `--offline` option limits
 auxiliary providers, but the selected provider still needs network access.
 Do not silently re-dispatch after quota errors. Preserve pending work, verify
 whether there is a usable completed result, respect retry-after and stop
-continuation on a provider blocker. Never substitute OpenAI automatically.
-Any separate OpenAI audit is a manual operator decision outside this loop.
+continuation on a provider blocker. Agents must preserve the operator's routes.
 
 ## One response per milestone
 
@@ -103,7 +104,7 @@ pending; never substitute the current primary or a native subagent.
 Use OMP's built-in syntax in the selected interactive session:
 
 ```text
-/loop По AGENTS.md и docs/OMP_AUTONOMOUS.md выполни один этап по STATE и плану, кратко отчитайся и заверши ответ. Сам пополняй задачи для игрока. Только офлайн, скрытый Tk, без игры, OpenAI и push.
+/loop По AGENTS.md и docs/OMP_AUTONOMOUS.md выполни один этап по STATE и плану, кратко отчитайся и заверши ответ. Сам пополняй задачи для игрока. Только офлайн, скрытый Tk, без запуска игры и push.
 ```
 
 `/loop <prompt>` starts OMP's built-in interactive loop; bare `/loop` toggles it.
