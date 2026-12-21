@@ -1,3 +1,45 @@
+# 2026-12-21 - RE-C627 closed partial at three starts; the runtime mask join refutes the traced script path (mask zero while the sheet shows x1.1), the capacity branch is parked, RE-C628/G2 takes native-comparison walking at the L1_3 west exit
+
+G3, baseline 2848. [r1 review](../reviews/review-RE-C627.md) ·
+[Closure](../reviews/archive/RE-C627/closure.json) · [r1 final
+plan](../reviews/archive/RE-C627/task-plan-r1.md) · [r1 reports](../reviews/archive/RE-C627/iteration-reports.md).
+Three starts (2849-2851, all partial); no failed, interrupted
+or unfinished iteration; the remaining three interval starts
+and the rest of the ceiling (seven starts) are surrendered
+with the cycle, not transferred.
+
+Node-children correction (2849): the evaluator tag-48 case
+at 0x1403a153 passes the CScript node itself; the filler
+walks node+0x18 children (tag 0x16 -> mask [child+0x48]),
+correcting C626's item-record reading in place. Corpus join
+(2850): jump table 0x14090580 maps tag 48 to that case; over
+scripts.pak (35356 tag-48 calls) the tag-22 children carry
+person-parameter indexes, 0 calls pass 0x2000, and with the
+settings gate off the setter ORs the raw index so bit 13
+needs gate ON + index 13. Runtime join (2851, one native
+session, sheet open on crafted-dword7, 618 samples at
+0.1 s): mask-table elements 0-3 and types zero and the first
+participant's +0xf8 bit 0x2000 clear in every sample while
+the sheet shows capacity 44.0 and AP 32/36 in the same
+session. The traced script mask path is refuted as the
+source within the sampled resolution; a sub-0.1 s transient
+is unexcluded in principle, never seen, and no port-available
+input exists in any examined route, so no port change landed
+(port 40.0 vs native 44.0) and the branch is parked with no
+third successor absent genuinely new positive evidence.
+
+Remaining for RE-C628/G2 (baseline/review baseline 2851,
+N=6): native-comparison walking at the L1_3 west exit
+(trigger_11/tg_exit_L1_2.scr) on the fresh-start route -
+bind native feet walkability and the cursor activation
+domain offline-first with pre-registered rivals, one
+discriminating native session (a second only for delivery
+failure), and fix the ordinary exit walk only on the bound
+rule; no radius expansion, exit-select stays the verified
+fallback. The capacity branch stays parked; the G3 level
+leg stays closed per C623; trigger time stands. G3 remains
+PARTIAL; G2 remains PARTIAL.
+
 # 2026-12-21 - RE-C626 closed partial at six starts; town sheet refutes the combat-context reading, level rival refuted, mask input traced to script-driven participant state, RE-C627 joins the runtime mask
 
 G3, baseline 2842. [r1 review](../reviews/review-RE-C626.md) ·

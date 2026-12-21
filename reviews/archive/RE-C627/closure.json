@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C627",
+  "closed_cycle": "RE-C627",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2848,
+  "review_baseline": 2848,
+  "reviewed_range": [2849, 2851],
+  "iteration_range": [2849, 2851],
+  "revision_ranges": {
+    "1": [2849, 2851]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2849, 2850, 2851],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C627 closes PARTIAL at revision 1 with three starts (2849-2851, all partial; the remaining three interval starts and the rest of the ceiling - seven starts in all - surrendered with the cycle, not transferred). This was the final attempt on the sheet capacity x1.1 branch per the r1 plan. Offline, the mask-table filler is bound to a CScript node's children (evaluator tag-48 case at 0x1403a153 passes the node; child tag 0x16 -> mask [child+0x48]), correcting C626's item-record reading in place, and a full scripts.pak scan (35356 tag-48 call nodes) finds 0 calls passing mask 0x2000: tag-22 children carry person-parameter indexes, and with the settings gate OFF the setter ORs the raw index so bit 13 (0x2000) would need gate ON plus index 13 (index 13 = INTELLIGENCE in a packaged graph; 8192 appears only as three plain tag-24 number literals). The pre-registered runtime join then fires its stop branch: one native session with the sheet open on crafted-dword7 (618 samples at 0.1 s) shows mask-table elements 0-3 zero (mask and type) and the first participant's +0xf8 bit 0x2000 clear in every sample, while the same session's sheet shows capacity 44.0 and AP 32/36. The traced script mask path is refuted as the source within the sampled resolution; a sub-0.1 s transient fill is not excluded in principle but was never seen and the code read does not zero the table. No port-available input exists in any examined route, the capacity object's flag has no identified writer and the object was not locatable through the world table, so no port change landed (port 40.0 vs native town 44.0 on crafted-dword7). Per the r1 close rule the branch is PARKED: no third successor on this edge absent genuinely new positive evidence. G3 stays PARTIAL.",
+  "accepted": [
+    "2849: static correction and binding - the mask table is filled from a CScript node's children: evaluator case at 0x1403a153 passes the node as param_2 (node+0x40 as id), FUN_14038fa8 walks node+0x18 children, child tag [child+0x3c]==0x16 contributes [child+0x48] as mask, OR'd into the first active participant's +0xf8. The C626 'item records' reading is corrected in place in two evidence files. No port change (input not port-available).",
+    "2850: offline join - jump table 0x14090580 maps tag 48 to case 0x1403a153; over scripts.pak (35356 tag-48 call nodes via cs_reader) tag-22 children carry person-parameter indexes in [child+0x48] (index 13 resolves to INTELLIGENCE in l11.p522_desperados); with the settings gate OFF the setter ORs the raw index and cannot produce 0x2000 (only gate ON + index 13 would); 0 tag-48 calls pass 0x2000 and 8192 appears only as three plain tag-24 number literals. No port change (capacity object not proven to be the participant).",
+    "2851: runtime join (one native start, 618 samples at 0.1 s, sheet held open on crafted-dword7, disposable work runtime, reset verified) - mask-table elements 0-3 and types zero in every sample, first participant +0xf8 bit 0x2000 = 0 in every sample (LIFE 63 identifies the row), actor+0x1504 = 38 throughout, while the same session's sheet frame shows capacity 44.0 and AP 32/36. The traced script mask path is refuted as the source (H1 not observed; H2 wrong-object/other-writer supported; H3 sub-0.1 s transient not excluded in principle, never seen, table not zeroed by the code read). No port change; branch input unbound."
+  ],
+  "remaining": [
+    "Capacity x1.1 branch PARKED as a named boundary per the r1 close rule: the traced script mask chain is refuted as the source at runtime, no port-available input exists in any examined route (packaged scripts pass 0x2000 through no tag-48 call; gate-off setter cannot produce bit 13), the capacity object's flag has no identified writer, and the object was not locatable through the world table. Port capacity on crafted-dword7 stays 40.0 vs native town 44.0. No third successor on this edge absent genuinely new positive evidence (a named script command/state proven to reach the capacity object, or port-modelled state proven to be that object's input); a sub-0.1 s transient or further static chain extension does not renew it.",
+    "Level-edited save divergence (port 38.4/AP max 38 vs native 37.8/32 at level 4) remains the C619/C623 worn-effect gate boundary, not this branch; the operator level-4 pair (port 27/38 vs native 20/32, never mixed) is unchanged and not re-opened. The G3 level leg, trigger time, class model and unmeasured classes stay unchanged.",
+    "Crafted dword7 is an artificial save, not an admitted game state; the 2851 read is one staged context (town sheet open) at 0.1 s sampling. G3 stays PARTIAL; G2 native-comparison walking, integrated fresh start and occupancy beyond the RE-C628 route stay open. RL_24/P55/Diary (C8) and the retaliation route stay parked."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C627.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C627.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C627 only. Supported: the mask table is filled from CScript node children (tag-48 case passes the node; tag-0x16 child value is the mask), correcting the C626 item-record reading; no packaged tag-48 call passes 0x2000 and the gate-off setter cannot produce bit 13; at runtime with the sheet open the mask table and participant bit stayed zero across 618 samples while the sheet showed capacity 44.0/AP 32/36, refuting the traced script path as the source. Limits: the capacity object's flag has no identified writer, a sub-0.1 s transient is unexcluded in principle but unobserved, and no port-available input exists in any examined route, so no port change landed (port 40.0 vs native 44.0 on crafted-dword7); the branch is parked with no third successor absent new positive evidence. No new gameplay route. G3 stays PARTIAL; successor RE-C628/G2 takes native-comparison walking at the L1_3 west exit.",
+  "next_cycle": "RE-C628"
+}

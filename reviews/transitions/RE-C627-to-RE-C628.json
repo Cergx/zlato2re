@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C627-to-RE-C628",
+  "closed_cycle": "RE-C627",
+  "next_cycle": "RE-C628",
+  "review_path": "reviews/review-RE-C627.md",
+  "review_sha256": "483e18b98cd4f9eab88e226406dea310807b761cf38df7d1af6d38bed96c113c",
+  "next_plan_sha256": "75fbbb484ec3de0dc8f3e11a9fb220332c9ec71252960803c456e4bbc962aceb",
+  "global_plan_sha256": "3642c63ca3fe9458ce5495c2b6aebc2aa1215746ad36a3ff9197be99d201060e",
+  "user_actions_sha256": "55184362df285c547dea115def19ec25c64f66b7214d1d84dce602780d5f01bc",
+  "reports_sha256": "f22145527e8bdcde1e2488c503e551ccd972f25776abaf7dd3ec9ffaff801159",
+  "closure_path": "reviews/archive/RE-C627/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C627/task-plan-r1.md",
+      "sha256": "6ae8d073d09bde67271ed66316021790a78e59732fa4739831232e7cf25ff3a3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C627/iteration-reports.md",
+      "sha256": "030f702854ab856a1c1cb66a240ed5b54d51bffc47085fe04eb1dd583bd769bc"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C627/closure.json",
+      "sha256": "d0fa2cf7733052b19c1d5c8a121867228d8cd3f5a8a636b9a77b5aa6a380429b"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2849-2851 as executed and recorded within their stated scopes, corrections included. Decide close_partial: RE-C627 closes PARTIAL at revision 1 (3 unique starts 2849-2851, all partial; no failed, interrupted or unfinished starts; the remaining three interval starts and the rest of the ceiling, seven starts in all, surrendered, not transferred). The pre-registered runtime join fires its stop branch: with the sheet open on crafted-dword7 (618 samples at 0.1 s) mask-table elements 0-3 and the first participant's +0xf8 bit 0x2000 stayed zero while the sheet showed capacity 44.0/AP 32/36, refuting the traced script mask path as the source within the sampled resolution; offline the filler binds to CScript node children (correcting C626's item-record reading) and no packaged tag-48 call passes 0x2000 (gate-off setter ORs the raw parameter index and cannot produce bit 13). A sub-0.1 s transient fill is unexcluded in principle but never seen. No port-available input exists in any examined route and no port change landed (port 40.0 vs native town 44.0). Per the r1 close rule the capacity branch is PARKED: no third successor absent genuinely new positive evidence. Successor RE-C628/G2 (N=6, baseline/review baseline 2851) selects a different gap: native-comparison walking at the L1_3 west exit (trigger_11/tg_exit_L1_2.scr). G3 stays PARTIAL. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2851 (unchanged header; it already equals the new review baseline 2851 that verify-transition requires).\n- Current NEXT: RE-C628 r1/G2 active (baseline 2851, review baseline 2851, N=6, first possible start 2852; review due after 2857 or earlier on acceptance/boundary). RE-C627 closed PARTIAL at three starts (2849-2851, seven ceiling starts surrendered): the runtime mask join was the final attempt on the sheet capacity branch - mask-table elements 0-3 and the first participant's +0xf8 bit 0x2000 stayed zero across 618 sheet-open samples on crafted-dword7 while the sheet showed capacity 44.0/AP 32/36, refuting the traced script mask path; the filler binds to CScript node children (C626 item reading corrected) and no packaged tag-48 call passes 0x2000. No port-available input in any examined route, no port change (port 40.0 vs native town 44.0); the branch is PARKED with no third successor absent genuinely new positive evidence (a sub-0.1 s transient is unexcluded in principle but unobserved). RE-C628 binds native feet walkability and cursor activation at the L1_3 west exit (trigger_11) offline-first with pre-registered rivals, then one discriminating native session; fix the ordinary exit walk only on the bound rule.\n- Factual STATE/header and NEXT alignment is default's task; slow did not edit STATE.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C627-to-RE-C628.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C627-to-RE-C628.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C627.md",
+    "reviews/archive/RE-C627/closure.json",
+    "reviews/archive/RE-C627/task-plan-r1.md",
+    "reviews/archive/RE-C627/iteration-reports.md",
+    "reviews/transitions/RE-C627-to-RE-C628.json",
+    "evidence/rl5-c627-node-children-mask-20261221.json",
+    "evidence/rl5-c627-script-param-mask-20261221.json",
+    "evidence/rl5-c627-runtime-mask-zero-20261221.json"
+  ],
+  "required_report_content": "RE-C627, starts 2849-2851, closed PARTIAL. Goal: join the runtime mask behind the sheet capacity branch and fix the sheet surface only on a port-available input. Concrete result: the mask table is filled from a CScript node's children, not item records (the earlier reading is corrected); a scan of 35,356 packaged script calls finds none passing the 0x2000 mask, and with the settings gate off the setter cannot produce that bit; in one native session with the sheet open (618 samples) the mask table and the participant bit stayed zero while the sheet showed the raised capacity 44.0 and AP 32/36, so the traced script path is refuted as the source. Main limitation: the capacity object's flag has no identified writer and no input the port can use, so the port capacity stays 40.0 against the native 44.0 on this save; the branch is parked and reopens only on genuinely new positive evidence. No new gameplay was added. G3 stays PARTIAL; successor RE-C628/G2 takes native-comparison walking at the L1_3 west exit. Details: reviews/review-RE-C627.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C628: (1) the capacity x1.1 branch is PARKED - the traced script mask chain is refuted at runtime (mask table zero across 618 sheet-open samples while the sheet showed 44.0), no port-available input exists in any examined route, the flag's writer is unidentified and the object not locatable through the world table; port capacity on crafted-dword7 stays 40.0 vs native town 44.0. No third successor on this edge absent genuinely new positive evidence (a named script command/state proven to reach the capacity object, or port-modelled state proven to be that object's input); a sub-0.1 s transient does not renew it. (2) Level-4 worn-effect divergence (operator pair port 27/38 vs native 20/32, never mixed) remains the C619/C623 boundary with its reopening conditions unchanged. Also for default: the pending review for RE-C627 is already recorded in reviews/workflow-status.json (early review on the final-attempt boundary after three starts); activation clears it.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2851, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C627 r1, AUTONOMOUS_RE_REPORTS.md (2849-2851), AUTONOMOUS_RE_USER_ACTIONS.md and reviews/workflow-status.json; ran python tools/re_workflow.py status (RE-C627, review pending early on the final-attempt boundary after three starts, no reporting pending). Independently re-read all three evidence files whole (node-children-mask, script-param-mask with its 35356 tag-48 population and 0 hits for 0x2000, runtime-mask-zero with 618 samples and same-session sheet frame) and checked counts against their stated populations; for the successor read the board trigger_11 deferred row and the tests/test_exit_goal.py sites statically. Archived the verbatim RE-C627 r1 plan and active reports before any replacement (cmp-identical; plan hash equals the C626-to-C627 receipt hash), verified closure consistency (cycle/status/range/counts against archived accounting: starts = reports = 2849-2851, archived baseline 2848), reconciled GLOBAL_PLAN and prepended the dated history entry, wrote RE-C628 r1 (baseline/review baseline 2851, N=6) and refreshed USER_ACTIONS, hashed review/closure/archives/plan/global/user-actions, reset REPORTS to the empty RE-C628 header, re-hashed the reset reports file, and wrote this receipt last. No STATE, RESULTS_RU, implementation or evidence edits; no tests/builds/games run (parent verifies after all owners finish)."
+}
