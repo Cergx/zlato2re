@@ -141,3 +141,19 @@
   (b) copy was stale and discarded.
 - evidence/rl5-c616-ammo-follow-and-class5-attention-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2794, "iteration_id": "Iteration2794", "cycle_id": "RE-C616", "started_utc": "2026-12-21T03:36:22.014033+00:00"} -->
+
+<!-- re-report {"iteration": 2794, "iteration_id": "Iteration2794", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "75cf1214abf68d6e8430fcbb4ff5a936891ac5d5eb309ca0732bd297757f389c"} -->
+## Iteration2794 (RE-C616 r3/G3): the ammo follow is header-3-specific
+
+- Pre-registered load: slot1-derived save with one 919, one 920 and one 921 moved
+  worn, sheet dexterity 0 (probe-multi-ammo 60c298c8). After menu-save
+  (resave-multi-ammo 0379251d, world clock 21:01 11.09.1125): 702 in the backpack,
+  919/920/921 all still worn.
+- So a header-4 relocation does NOT move worn ammo, while the header-3 one did
+  (2791). The port's header-3-scoped follow matches the native totals; no
+  generalisation is supported.
+- No port change. test_save_corpus 25 OK (re-run for the record).
+- evidence/rl5-c616-header4-ammo-negative-20261221.json.
+<!-- /re-report -->

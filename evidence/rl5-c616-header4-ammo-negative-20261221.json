@@ -1,0 +1,20 @@
+{
+  "title": "The worn-ammo follow is header-3-specific: with 919/920/921 worn and a header-4 weapon 702 relocated at displayed dexterity 2, all three ammo records stay worn",
+  "date": "2026-12-21",
+  "iteration": "Iteration2794",
+  "cycle": "RE-C616 r3/G3",
+  "base_commit": "6033122e54",
+  "prior": "evidence/rl5-c616-ammo-follow-and-class5-attention-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2794-save-corpus.log"
+  ],
+  "behavior": {
+    "fact": "Pre-registered native load (runs/re-2794/preregistration.json) of a slot1-derived save with one 919, one 920 and one 921 moved to the worn group and sheet dexterity 0 (runs/re-2794/probe-multi-ammo.sav 60c298c8). Menu-save RAW groups (runs/re-2794-resave-multi-ammo.sav 0379251d, world clock 21:01 11.09.1125): 702 in the backpack, and 919/920/921 ALL still worn. So a header-4 weapon relocation does not move worn ammo, unlike the header-3 relocation in Iteration2791 - the follow is a header-3 phenomenon in every measured case, and the port's header-3 scope matches the native totals.",
+    "confidence": "High for this header-4 case (one direct load, all three ammo records present). Generalisation beyond header 3 stays unsupported and the port does not do it."
+  },
+  "limits": "Crafted artificial save; one header-4 weapon and one ammo set. The association mechanism between ammo and weapon stays unread from the save. PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2794
+  },
+  "port_only": true
+}
