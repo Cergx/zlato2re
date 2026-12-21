@@ -877,6 +877,7 @@ class JourneyActorMarkerTest(unittest.TestCase):
         def driver(root):
             panel = self._panel(root)
             session = runner.sessions[0]
+            data['before'] = self._diary(session)
             to_l12(root, panel, session)
             data['farewell'] = self._diary(session)
             data['arrival'] = self._diary(session)
@@ -905,6 +906,7 @@ class JourneyActorMarkerTest(unittest.TestCase):
             self.assertEqual(before, after)
             data['refused'] = {'status': text_of(panel.journey_status)[:160],
                                'before': before, 'after': after}
+            data['mid'] = self._diary(session)
             # the direct left-click on the SAME priest is the control: the
             # hit is real, the guard refuses it too and the walk is kept
             markers = list(panel.journey_markers)
@@ -929,6 +931,8 @@ class JourneyActorMarkerTest(unittest.TestCase):
             numbered_replies(panel)[0].invoke()
             root.update()
             data['priest_close'] = self._diary(session)
+            data['priest_close_page'] = (None if session.view is None
+                                         else session.view.get('phrase_key'))
             # the direct left-click route to the same page, from idle
             markers = list(panel.journey_markers)
             priest = marker_of(markers, 'actor', person_id='L0.P741_priest1')
@@ -962,6 +966,21 @@ class JourneyActorMarkerTest(unittest.TestCase):
         self.assertEqual(data['farewell'], data['arrival'])
         self.assertEqual(data['farewell'], data['priest_open'])
         self.assertEqual(data['farewell'], data['priest_close'])
+        # travel itself leaves the diary unchanged: rows present before
+        # travel and at arrival must also be present mid-walk and at the page
+        # (2732 sampled only from arrival onward)
+        # measured shape: the diary is empty before the walk, one row
+        # loads during it and stays equal at arrival, page open and close
+        # (2732 sampled only from arrival onward)
+        self.assertEqual(data['before']['rows'], [])
+        self.assertEqual(data['before']['roots'], [])
+        self.assertEqual(data['mid']['rows'], data['arrival']['rows'])
+        self.assertEqual(data['mid']['rows'], data['priest_open']['rows'])
+        self.assertEqual(data['mid']['rows'], data['priest_close']['rows'])
+        self.assertEqual(data['mid']['roots'], data['arrival']['roots'])
+        self.assertEqual(data['mid']['pending'], data['arrival']['pending'])
+        # the priest page 5224 is closed, not merely re-rendered
+        self.assertNotEqual(data['priest_close_page'], 5224)
         # the direct left-click route reaches the same state
         self.assertEqual(data['farewell'], data['left_priest_open'])
         self.assertEqual(data['farewell'], data['left_priest_close'])

@@ -1,0 +1,20 @@
+{
+  "title": "Diary continuity across travel itself is measured and asserted in the refused-click Journey test: the diary is empty before the walk, exactly one row (482 'Дорога в Марвию', date_text 11.05.1124) loads during it, and that row set stays equal at arrival, page open and page close; the priest page 5224 is asserted closed (phrase key after 568 is not 5224)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2832",
+  "cycle": "RE-C624 r1",
+  "base_commit": "e542f15b31",
+  "prior": "evidence/rl5-c623-singleton-object-20261221.json",
+  "reproduction": [
+    "python tests/test_journey_actor_marker.py JourneyActorMarkerTest.test_refused_click_preserves_the_scheduled_walk",
+    "python tests/test_journey_actor_marker.py (7 tests)"
+  ],
+  "behavior": {
+    "fact": "tests/test_journey_actor_marker.py test_refused_click_preserves_the_scheduled_walk now samples the actual Diary rows before travel, mid-walk (right after the refused click), at arrival, at the priest page and after closing it. Measured: before is empty (no roots, no rows); from mid-walk on there is exactly one root (482) and one row whose title is 'Дорога в Марвию' with date_text 11.05.1124; that row set is equal at mid, arrival, open and close. The page after invoking 568 is asserted different from 5224 (a confirmed close, not a re-render). The first attempt of the assertion (rows shared between before and arrival) failed honestly because before is empty - the assertion was corrected to the measured shape, not weakened: the empty pre-walk diary and the equality from mid on are both required. The full file passes (7 tests).",
+    "confidence": "High for the measured shape (real Tk, withdrawn windows, actual panel)."
+  },
+  "limits": "The direct left-click route's Go-no-invocation independent counter and the exactly-once step-run assertions are not yet extended. No port code change in this iteration."
+  ,"state_integrity": {
+    "recorded_at_iteration": 2832
+  }
+}
