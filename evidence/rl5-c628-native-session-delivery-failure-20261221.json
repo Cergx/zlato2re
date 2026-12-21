@@ -1,0 +1,33 @@
+{
+  "title": "RE-C628 native session (fresh L1_3, new Vertas): delivery FAILURE for the plan's read - the fresh-start route works (Играть -> character creation -> Kotar intro answered by digit keys -> free movement, ground clicks move the hero) but the west drive could not be verified (no actor-position reader) and no activation test was possible; the plan's one retry is earned only with position feedback",
+  "date": "2026-12-21",
+  "iteration": "Iteration2853",
+  "cycle": "RE-C628 r1/G2",
+  "base_commit": "f9589796c1",
+  "prior": "evidence/rl5-c628-offline-geometry-20261221.json",
+  "preregistration": "runs/re-2852/preregistration.json",
+  "reproduction": [
+    "python runs/re-2853/launch.py (held runner, 700 s), menu/creation/arch frames under runs/re-2853/ (menu.png, frame-1..frame-14.png), clicks via runs/re-2842/click_at.py, keys via runs/re-2840/press_key.py",
+    "runner end: reset true, baseline_hashes_match true, GoldenLand.exe gone"
+  ],
+  "behavior": {
+    "facts": [
+      "Main menu -> Играть (760,146) starts a NEW character: Вертас level 1, 10 points, classes; the checkmark (838,720) accepts.",
+      "The Kotar intro dialogue opens in the L1_3 office; reply rows are selected by DIGIT keys (1), consistent with the documented DIK_1/DIK_2 exception; mouse clicks on the reply text did not advance it.",
+      "After the dialogue, ground clicks moved the hero visibly; one click at (620,260) opened an office container (money 68 and 1000) - a real consequence of the click, not part of the plan's read.",
+      "The camera does not follow the hero within the room; the minimap tracks him (green dot moved from ~(945,60) to ~(860,57))."
+    ],
+    "delivery_status": "Route not driven to the west end; the actor's map position cannot be read from memory with existing machinery; the mask point cannot be mapped to screen coordinates without the camera/actor projection; no activation attempt, no LoadArea positive control.",
+    "retry_method": "In the retry, bind the actor position fields first: at load the actor stands at the known fresh entrance (3354,643), so a scan of the located actor record for the dword pair 3354/643 names the position fields; track them while driving, then compute the mask screen point from the actor projection."
+  },
+  "controls": [
+    "The hero's visible movement and the minimap dot prove input delivery, so the failure is route/measurement, not input.",
+    "The container opening is an unintended but real side effect, recorded rather than hidden.",
+    "Work-tree reset verified after the session."
+  ],
+  "limits": [
+    "No rival (a)/(b)/(c) was discriminated; the pre-registered predictions remain untested.",
+    "One session used; the plan allows one retry after a delivery failure."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2853}
+}
