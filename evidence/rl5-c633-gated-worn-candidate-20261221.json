@@ -1,0 +1,30 @@
+{
+  "title": "RE-C633 accessory template census: 9 accessory templates carry clock-gate rows (25 rows, bits 0x02/0x04) and the admitted fixture WEARS template 76, whose rows (effect 15 and 44) both carry the night gate 0x04 - a concrete candidate; the port's worn path drops template flags, so it never gates these rows, and whether the native gates worn aggregation is unproven",
+  "date": "2026-12-21",
+  "iteration": "Iteration2867",
+  "cycle": "RE-C633 r1",
+  "base_commit": "012c111159",
+  "prior": "evidence/rl5-c632-accessory-template-flags-lead-20261221.json",
+  "reproduction": [
+    "python inline over items.pak: parse_tag4_item_record + _native_properties + _accessory_template_mods for every .itm with header 15/17 (153 templates, 46 with rows, 149 rows); count rows with flags & 0x0E",
+    "python inline: load_hero_worn_mods / _load_hero_group_mods on tests/fixtures/skirmish/rl5-viewer-slot1.sav intersected with the gated uid set; load_info_clock for the fixture clock"
+  ],
+  "behavior": {
+    "census": "Gated accessory templates: 9 (uids 5, 16, 35, 76, 89, 213, 216, 225, 239); 25 gated rows total (bits 0x02 and 0x04).",
+    "worn_intersection": "The fixture wears [265, 233, 6, 155, 702, 922, 297, 381, 236, 76] - template 76 is gated: rows (effect 15, gate 0x04) and (effect 44, gate 0x04), i.e. night-only. Backpack intersection: none.",
+    "clock": "The fixture's info clock is (day 1125, ... hour 20) - evening, so at the saved time the 0x04 rows would be ACTIVE if the native gates worn aggregation by phase; at day they would be excluded.",
+    "port_state": "hero_card's worn sums are ungated (review-verified: _template_rows keeps subtype-1 pairs only and strips flags), so the port includes 15 and 44 at every phase."
+  },
+  "candidate_classification": "BOUND as a candidate (a gated template is worn in the admitted save), NOT yet bound as a divergence: whether the native applies the clock predicate to worn aggregation is unproven, and the retained native sheet captures are at the save's own (night) clock where both rules agree.",
+  "controls": [
+    "The full .itm census is analytic over all accessory templates, not a sample.",
+    "The worn intersection is exact over the saved container order.",
+    "At the fixture's night clock the gated and ungated rules predict the same total, so the retained matches do not discriminate - recorded, not used as proof."
+  ],
+  "limits": [
+    "No native sheet read at a day phase was taken (the trigger/sheet native route is heavy and the C628 position reader is parked).",
+    "The effects 15 and 44 meanings and amounts were not joined here.",
+    "The port's phase computation for cast records exists (_row_gate) but the worn path never calls it."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2867}
+}
