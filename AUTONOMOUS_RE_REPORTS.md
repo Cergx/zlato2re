@@ -37,3 +37,9 @@ Predicate body read (runs/re-2874-ghidra.log): FUN_1400dec0 compares packed nibb
 <!-- re-report {"iteration": 2923, "iteration_id": "Iteration2923", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "a7b19c81e2bcb30ae383567edc7c42f9dd990ff84e38f6ffa5e9d89307d2b15c"} -->
 Sheet-summation census (bounded): 85 functions in Server.dll reference all three container fields (+0x44, +0x48, +0x4c), so the triple reference alone does not identify the sheet stat summation - the next filter is a stride-0x14 record loop adding amounts into a stat array. No function was decompiled in this step. Limits: summation not identified; no port change. evidence/rl5-c640-summation-census-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2924, "iteration_id": "Iteration2924", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:25:29.898713+00:00"} -->
+
+<!-- re-report {"iteration": 2924, "iteration_id": "Iteration2924", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "0257d077e8e36a8f2dcc24cef00701048a6d289162129d6be4aa22efc047e9e4"} -->
+Post-filter attempt (bounded): the retained 0x48 census log carries no store/read markers, so the 85 triple-reference functions cannot be split offline into writers and readers (128 reference 0x48 in total). Per the appender-split skill the next target is the BUILDER of the worn source list (item-side code creating a worn row from template data), with the template-level requirement hypothesis as the lead. Limits: no Ghidra query this step; no port change. evidence/rl5-c640-writer-split-attempt-20261221.json.
+<!-- /re-report -->

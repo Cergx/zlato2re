@@ -1,0 +1,20 @@
+{
+  "title": "RE-C640 r2 post-filter attempt (bounded): the retained 0x48 census log carries no store/read markers, so the triple-reference set cannot be split into writers and pure readers offline; per the appender-split skill the next target is the BUILDER of the worn source list (the item-side code that creates a worn row from template data), with the template-level requirement hypothesis (rows exist only for eligible items) as the lead",
+  "date": "2026-12-21",
+  "iteration": "Iteration2924",
+  "cycle": "RE-C640 r2/G3",
+  "base_commit": "189546fb7a",
+  "prior": "reviews/review-RE-C640-r1.md",
+  "method": "offline parse of runs/re-2874-disp48.log looking for write/store markers, then intersection with the 0x44/0x4c reference sets",
+  "findings": {
+    "functions_referencing_0x48": 128,
+    "write_markers_in_log": 0,
+    "conclusion": "the log keeps only function references; writer/reader split needs a fresh census with store classification"
+  },
+  "next": "either a fresh CoreFieldRefs census with store classification, or read the worn-row builder on the item side (template requirement gate)",
+  "limits": [
+    "No Ghidra query ran this step.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2924}
+}
