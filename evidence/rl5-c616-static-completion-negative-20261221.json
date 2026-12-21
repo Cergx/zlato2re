@@ -1,0 +1,22 @@
+{
+  "title": "Static completion negative: the requirement check is not among the seven-offset template readers in either module - Client shares that signature with hundreds of copy/display functions and its two comparing readers are an icon renderer and an unbound one; Server's only comparison-shaped reader is the .inv generation parser",
+  "date": "2026-12-21",
+  "iteration": "Iteration2790",
+  "cycle": "RE-C616 r2/G3",
+  "base_commit": "debf266719",
+  "prior": "evidence/rl5-c616-bt-hero-paths-static-20261221.json",
+  "reproduction": [
+    "analyzeHeadless.bat runs/ceilcli-121eb84-20261214/disposable-cli_p-project cli_p -process Client.dll -readOnly -noanalysis -scriptPath tools/ghidra -postScript FindDispRefs.java 0x34/0x38/0x3c/0x40/0x44/0x48/0x4c",
+    "… CreateAndDump.java 0x120661cc / 0x120ac164 (cli_p), 0x1401ec40 (srv_p3)",
+    "logs: runs/re-2790-cli-*.log, runs/re-2790-0x120661cc-console.log, runs/re-2790-0x120ac164-console.log, runs/re-2790-q-1401ec40-console.log"
+  ],
+  "behavior": {
+    "fact": "Server (srv_p3): across the seven template requirement offsets (0x34/0x38/0x3c/0x40/0x44/0x48/0x4c) only FUN_14047784 has a comparison-shaped multi-offset read (the .inv generation-table parser); the worn-container +0x109c path FUN_1401ec40 is another hero save serializer (writes the container through FUN_1405c9d8 and ends in FUN_1401d84c), not a gate. Client (cli_p): the seven-offset signature occurs in hundreds of functions (copy constructors, icon and tooltip renderers, the stat snapshot FUN_1201b034), so it does not discriminate; of the readers that CMP all seven fields, FUN_120661cc is an icon renderer (HDC draw calls after a vtable-slot-100 record read) and FUN_120ac164 was dumped without a wear-gate shape. No function comparing a template requirement against a displayed stat and feeding a group write was identified in this bounded pass.",
+    "confidence": "High that the check is not a plain seven-offset comparator in the analysed function set; the check may read a single class-indexed field, be inlined, or live in a function outside this signature - so this is a bounded negative, not proof of absence."
+  },
+  "limits": "One bounded static pass per module; no dynamic watchpoint. The trigger-time question therefore stays undecided by code, and per the r2 plan it is carried as a named boundary. Class 3 and header 13 remain for the placement scan and conditional probe.",
+  "state_integrity": {
+    "recorded_at_iteration": 2790
+  },
+  "port_only": true
+}

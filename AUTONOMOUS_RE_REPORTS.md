@@ -61,3 +61,21 @@
   for this cycle. No product change, no tests run (nothing changed).
 - evidence/rl5-c616-bt-hero-paths-static-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2790, "iteration_id": "Iteration2790", "cycle_id": "RE-C616", "started_utc": "2026-12-21T03:04:49.298195+00:00"} -->
+
+<!-- re-report {"iteration": 2790, "iteration_id": "Iteration2790", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "2468f2e44c14ee6c18460b356514279a08efaf32771797a609c860d1f1c72310"} -->
+## Iteration2790 (RE-C616 r2/G3): static completion negative in both modules
+
+- Server: across the seven requirement offsets only FUN_14047784 (.inv generation
+  parser) has a comparison-shaped multi-offset read; the worn-container +0x109c
+  path FUN_1401ec40 is another hero save serializer (FUN_1401d84c at its end).
+- Client: the seven-offset signature is shared by hundreds of copy/display
+  functions (incl. the stat snapshot FUN_1201b034); the two readers that CMP all
+  seven were dumped - FUN_120661cc is an icon renderer, FUN_120ac164 has no
+  wear-gate shape.
+- No routine comparing a template requirement to a displayed stat and feeding a
+  group write was identified; the trigger-time question is carried as a named
+  boundary per the r2 plan. No product change; no tests (nothing changed).
+- evidence/rl5-c616-static-completion-negative-20261221.json.
+<!-- /re-report -->
