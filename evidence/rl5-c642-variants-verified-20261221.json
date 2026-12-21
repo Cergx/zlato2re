@@ -1,0 +1,20 @@
+{
+  "title": "RE-C642 r1: the three pre-registered variants verified byte-for-byte before the native leg - v1-only-702 sha ed1c61f5… (worn [702]), v2-only-76 sha 036f3b25… (worn [76]), v3-702-76 sha c6007dc7… (worn [76, 702]); each file's sha256 and worn set match runs/re-2936/variants-readback.json. The native load per variant is the next leg and needs a held live session across multiple steps, so it is not started here",
+  "date": "2026-12-21",
+  "iteration": "Iteration2937",
+  "cycle": "RE-C642 r1/G3",
+  "base_commit": "9dd1a42910",
+  "prior": "evidence/rl5-c641-preregistered-l4-discriminator-20261221.json",
+  "method": "script: sha256 of each runs/re-2936/*.sav vs the recorded hash; load_world -> load_hero_worn_mods re-read of the worn set",
+  "findings": {
+    "v1-only-702": {"sha_prefix": "ed1c61f5", "worn": [702], "match": true},
+    "v2-only-76": {"sha_prefix": "036f3b25", "worn": [76], "match": true},
+    "v3-702-76": {"sha_prefix": "c6007dc7", "worn": [76, 702], "match": true}
+  },
+  "next": "one native load per variant (launch -> picker -> load -> sheet frame -> menu-save -> copy the written save out -> WM_CLOSE -> wait reset), decided ONLY by the fixed table",
+  "limits": [
+    "No native run in this step - a live session spans many steps and must not be left half-done.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2937}
+}
