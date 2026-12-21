@@ -1,0 +1,39 @@
+{
+ "title": "RE-C643 research boundary: the worn-row sheet model is bounded by a non-reproducible native sheet readout and an unbound sheet-class vtable; the proven 0x08 gate defect is fixed in the port",
+ "date": "2026-12-21",
+ "iteration": "Iteration2948",
+ "cycle": "RE-C643 r1/G3",
+ "proven": {
+  "gate_bits": "FUN_1400dec0: 0x02 phase == 1.0, 0x04 phase == 0.0 (exact float equality; constants 0x1408dc68 = 1.0f, 0x1408dc64 = 0.0f), 0x08 = packed level/sub-level range against container+0x2C/+0x30, 0x200 deny",
+  "gate_object": "the modifier container (FUN_14007fb0 ecx); the sheet record is copied to this+0x50 and rows are rebuilt at this+0x40 (FUN_14007e20 -> vtable+0x10)",
+  "manager": "FUN_14007fb0 iterates container rows [0x11] array, [0x12] count, [0x13] bitmap; flags 0x40 absolute, 0x80 relative, 0x100 replace",
+  "attribute_ids": "the seven attribute getters request ids 6..12; id 11 is one of them",
+  "native_sheet_readouts": "v7/v6 L15 = (8,10,20,14,7,9,11); v8 L15 = (8,8,20,13,7,9,11); the L7 pair = (8,10,20,14,7,9,11): item 76's (11,+2) row changes no displayed attribute at L7 or L15, item 6's rows do change the sheet",
+  "worn_identity": "resave oracle: 76 stays worn at L7 and L15 (worn [76] / [6,76])",
+  "item_76_rows": "saved = template = (15,50),(44,25),(11,2),(26,-30); the wisdom row flags 0x41 carry no gate bits"
+ },
+ "excluded_hypotheses": {
+  "H_a": "min level = props[11]: no such compare exists in the native predicate; the level gate is bit 0x08 with nibble-packed min/max",
+  "H_b": "container refusal of the item: refuted, the resave keeps it worn",
+  "phase_gate_on_the_wisdom_row": "refuted for flags 0x41 - no 0x02/0x04/0x08 bit"
+ },
+ "delivered_port_change": {
+  "iteration": 2947,
+  "commit": "6252a1a9d4",
+  "change": "_row_gate bit 0x08 now compares level/sublevel (native range) instead of an hour window; hour/minute renamed through effect_rows/hero_card/input_play/skirmish_ui; tests to the native edge semantics",
+  "verification": "tests/test_effect_rows.py 35 OK; the four failing viewer tests pass; test_hero_card 17 OK; test_save_corpus 25 OK"
+ },
+ "not_claimed": [
+  "that the port's worn-row aggregation matches the native for gated rows (the port applies worn rows without the gate while the native gates every row)",
+  "that backpack records contribute or not (two conflicting native readouts; neither is trusted)",
+  "the container phase value at runtime"
+ ],
+ "missing_data": [
+  "A reproducible trigger for drawing the character window in a headless session: the DAT_121109A8 attributes appear only while it is drawn (1 of 6+ sessions succeeded); without vision the UI state cannot be identified",
+  "The sheet class vtable (to reach vtable+0x10, the row builder): the attribute getters appear in no data vtable; the object is only reachable at runtime",
+  "The container's phase field (+0x3C) value and its producer",
+  "A trustworthy native readout of LIFE/ENERGY/AP/capacity on the sheet (the stored pools in every resave are identical across variants, so they do not discriminate)"
+ ],
+ "next_if_resumed": "carry the template row flags through hero_card._effective_rows and apply _row_gate to worn rows (the native gates every row); find the sheet vtable via its constructor; reproduce the sheet draw with a state-identified protocol",
+ "state_integrity": {"recorded_at_iteration": 2948}
+}

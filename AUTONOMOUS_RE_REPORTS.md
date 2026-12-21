@@ -67,3 +67,23 @@ Also in this iteration: the native container scan found no sheet record while th
 not drawn; the proxy's modifier container is empty when nothing is selected. Port row-gate fix
 delivered; the item-76 row filter question remains open. G3 PARTIAL, G4 PARTIAL.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2948, "iteration_id": "Iteration2948", "cycle_id": "RE-C643", "started_utc": "2026-12-21T19:43:51.274458+00:00"} -->
+
+<!-- re-report {"iteration": 2948, "iteration_id": "Iteration2948", "cycle_id": "RE-C643", "outcome": "research-only", "body_sha256": "195c89f2fc931b459bdf8b12bf82f9de13b06a0c02b7dd8c47c37346e71f9218"} -->
+RE-C643 r1, iteration 2948: research boundary recorded (late-durable-start disclosed).
+
+Late-recorded start: the FindVtableSlots attempt and the caller-chain read in this
+iteration ran before the durable begin; the begin was recorded afterwards and this body
+discloses it. No work followed a refused begin.
+
+Work: attempted to bind the sheet class vtable - FindVtableSlots takes two slot offsets
+(the one-argument call failed), and the attribute getter appears in no data vtable; the
+caller chain shows the sheet object flows from callers, with no static global anchor.
+
+Boundary (evidence/rl5-c643-research-boundary-20261221.json): proven gate semantics and
+native readouts; excluded H_a, H_b and the phase gate on the 0x41 wisdom row; missing
+data - a reproducible character-window draw, the sheet class vtable, the container phase
+value, and a discriminating native readout of LIFE/ENERGY/AP/capacity. The delivered port
+change is the 0x08 gate fix (6252a1a9d4). No new port change in this iteration.
+<!-- /re-report -->
