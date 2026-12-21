@@ -42,6 +42,18 @@
     "resave": {"file": "runs/re-2788-resave-con1.sav", "sha256": "648421c99bdc2b7eab09abeb506b0056463e58f805f68e2a927bbd94a634fc2c", "written_slot": 9, "worn_count": 7, "backpack_count": 127, "candidate_groups": {"265": "backpack", "297": "backpack", "381": "backpack", "702": "worn"}, "worn_refs": [233, 6, 155, 702, 922, 236, 76]},
     "conclusion": "265 (header 11, template constitution 9) is returned to the backpack at displayed constitution 3: the group check covers header 11 as well, not only 12/14. 702 stays worn at displayed dexterity 20."
   },
+  "class3_probe": {
+    "input": {"file": "runs/re-2791/crafted-slot4-dex0.sav", "sha256": "b70ffea641434f481a0dc1074b563454d7ee1db7ffe6a3dcfa40a37437de4266", "crafted": "set_sheet_dword(2, 0) on runtime base slot4 (worn kinds [3, 10])"},
+    "sheet": {"dexterity": 1, "constitution": 7, "level": 4, "armor_class": 0, "frame": "runs/re-2791-class3-sheetA.png", "frame_sha256": "b31ddf5e1132ec0fc558e32e2f1214168adb7937f7a1d5c5a7ee49bf789a99b0"},
+    "resave": {"file": "runs/re-2791-resave-class3.sav", "sha256": "bcefc9ed6baa7f0b8dbacae99b5dc91fc2ffbca07fa5f748bb845fcf7360a4d2", "written_slot": 8, "worn_count": 0, "backpack_count": 25, "candidate_groups": {"713": "backpack", "919": "backpack"}},
+    "conclusion": "713 (header 3, template dexterity 5) is returned at displayed dexterity 1, and the worn ammo 919 (header 10, no requirement block) follows it to the backpack; the worn group is empty afterwards. Class 3 tests dexterity like class 4."
+  },
+  "class13_probe": {
+    "input": {"file": "runs/re-2791/crafted-slot2-con1.sav", "sha256": "5ff83d0607ecff4564c3cd01c6733881a832366af43fa9f10e2b4fcc822a76a2", "crafted": "move_item(1, bag index of 330, 330) then set_sheet_dword(1, 1) on runtime base slot2 (worn refs [249,215,6,155,742,918,380])"},
+    "sheet": {"constitution": 5, "dexterity": 19, "level": 14, "armor_class": 7, "frame": "runs/re-2791-class13-sheetA.png", "frame_sha256": "7a533d7c9e6de40afa2bc9b6989fc2b02eb572974d19b0b8616e787d3299bfea"},
+    "resave": {"file": "runs/re-2791-resave-class13.sav", "sha256": "4c66ce2d85deee3cb050a576b06d695e2a2d405dc643e7c2c4cd6e6927751a3b", "written_slot": 8, "worn_count": 6, "backpack_count": 80, "candidate_groups": {"330": "backpack", "380": "backpack"}},
+    "conclusion": "330 (header 13, template constitution 9) is returned at displayed constitution 5, together with 380 (header 14, constitution 12); class 13 tests constitution like 11/12/14."
+  },
   "dword8": {
     "sheet": {
       "displayed": {"strength": 8, "constitution": 12, "dexterity": 20, "attention": 14, "wisdom": 9, "intelligence": 11, "luck": 11},

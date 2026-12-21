@@ -79,3 +79,25 @@
   boundary per the r2 plan. No product change; no tests (nothing changed).
 - evidence/rl5-c616-static-completion-negative-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2791, "iteration_id": "Iteration2791", "cycle_id": "RE-C616", "started_utc": "2026-12-21T03:09:04.384622+00:00"} -->
+
+<!-- re-report {"iteration": 2791, "iteration_id": "Iteration2791", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "933ecf7fcf85728ac89557f2d8893bec36184622532af1fbc0e63e44ad50939e"} -->
+## Iteration2791 (RE-C616 r2/G3): class 3 and 13 probes; port extended
+
+- Offline placement scan (Saves corpus, read-only): worn class-3 record 713 in
+  slots 3-6; class-13 record 330 in slot2's backpack.
+- Native load 1 (base slot4, sheet dex 0, displayed 1): resave worn 0 / bag 25,
+  with 713 (hdr 3, dex requirement 5) and the worn ammo 919 (hdr 10, no
+  requirement block) in the backpack (resave-class3.sav bcefc9ed).
+- Native load 2 (base slot2 with 330 moved worn, sheet con 1, displayed 5):
+  resave worn 6 / bag 80, with 330 (hdr 13, con 9) and 380 (hdr 14, con 12)
+  returned (resave-class13.sav 4c66ce2d).
+- Port: `_group_requirement` now covers headers 11/12/13/14 -> constitution and
+  3/4 -> dexterity. Port drop sets on the crafted worlds: [713] and [330, 380],
+  equal to the native worn losses; the ammo 919 dependency is recorded, not
+  gated.
+- Fixture extended (class3_probe, class13_probe); test pins the mappings and the
+  recorded native groups. test_save_corpus 25 OK, saved_gate OK, hero_card 17 OK.
+- evidence/rl5-c616-class3-class13-group-gate-20261221.json.
+<!-- /re-report -->

@@ -212,6 +212,14 @@ class TestSaveCorpus(unittest.TestCase):
         stats_con1 = (core['stats'][0], 1) + tuple(core['stats'][2:])
         self.assertEqual(sorted(_group_gated_worn_mods(worn, stats_con1)),
                          [265, 297, 381])
+        # class 3 tests dexterity and class 13 constitution (crafted worlds
+        # live under runs/, so the fixture records the native outcomes)
+        self.assertEqual(_group_requirement(713), (2, 5))
+        self.assertEqual(_group_requirement(330), (1, 9))
+        self.assertEqual(same['class3_probe']['resave']['candidate_groups'],
+                         {'713': 'backpack', '919': 'backpack'})
+        self.assertEqual(same['class13_probe']['resave']['candidate_groups'],
+                         {'330': 'backpack', '380': 'backpack'})
 
     def test_slot1_walks_114_with_zero_residue(self):
         buf = read_slot(1)

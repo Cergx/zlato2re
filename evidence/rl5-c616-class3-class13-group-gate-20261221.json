@@ -1,0 +1,22 @@
+{
+  "title": "The group packer also gates header 13 by constitution and header 3 by dexterity: 330 returned at displayed 5 (requirement 9), 713 at displayed 1 (requirement 5); the worn ammo 919 followed its unequipped weapon",
+  "date": "2026-12-21",
+  "iteration": "Iteration2791",
+  "cycle": "RE-C616 r2/G3",
+  "base_commit": "8b753edf34",
+  "prior": "evidence/rl5-c616-static-completion-negative-20261221.json",
+  "reproduction": [
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2791-save-corpus.log",
+    "python -m unittest tests.test_skirmish_viewer_path -k saved_gate_exclusion",
+    "python -m unittest tests.test_hero_card"
+  ],
+  "behavior": {
+    "fact": "Offline placement scan of the Saves corpus (authoritative root and the disposable base are the same ten saves): a worn class-3 record 713 exists in slots 3-6, and a class-13 record 330 exists in slot2's backpack. Two native loads on the demonstrated route: (1) base slot4 with sheet dexterity 0 (displayed 1, level 4) then menu-save - raw groups worn 0 / backpack 25, with 713 (header 3, template dexterity 5) and the worn ammo 919 (header 10, no requirement block) in the backpack (runs/re-2791-resave-class3.sav bcefc9ed); (2) base slot2 with 330 moved worn and sheet constitution 1 (displayed 5, level 14) then menu-save - worn 6 / backpack 80, with 330 (header 13, constitution 9) and 380 (header 14, constitution 12) returned (runs/re-2791-resave-class13.sav 4c66ce2d). hero_card._group_requirement now maps headers 11/12/13/14 to constitution and headers 3/4 to dexterity; the port's drop sets on the two crafted worlds are [713] and [330, 380], equal to the native worn-group losses (the native additionally moved the ammo 919, which the port leaves worn - an unproven weapon dependency, recorded not gated).",
+    "confidence": "High for classes 13 (constitution) and 3 (dexterity) on these exemplars: direct same-load RAW group readouts with the requirement values read from the item templates. The ammo 919 relocation is observed but its cause is not established (could be its own rule or a dependency on the unequipped weapon)."
+  },
+  "limits": "One crafted artificial save per class; the ammo dependency unexplained; classes 5/8/9/10/15/16/17 remain unmeasured group-side; trigger time inside load still unobserved (named boundary). PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2791
+  },
+  "port_only": true
+}
