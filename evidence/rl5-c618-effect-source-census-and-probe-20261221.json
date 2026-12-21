@@ -1,0 +1,22 @@
+{
+  "title": "Effect-source census and probe: 297's record is semantically identical worn or packed, and a 297 placed in the backpack by file edit alone still contributes int+2 (sheet 11) - wholesale all-owned is refuted by retained frames, while 'worn plus backpack records failing their group requirement' fits every retained and new native point",
+  "date": "2026-12-21",
+  "iteration": "Iteration2797",
+  "cycle": "RE-C618 r1/G3",
+  "base_commit": "50472cc5f9",
+  "prior": "evidence/rl5-c617-sheet-group-independence-20261221.json",
+  "reproduction": [
+    "PYTHONPATH=. python runs/re-2797/census.py",
+    "pre-registration: runs/re-2797/preregistration.json",
+    "probe frame: runs/re-2797-probe-sheetA.png; probe resave: runs/re-2797-resave-probe.sav (7ba8ce24)"
+  ],
+  "behavior": {
+    "fact": "Census: 297 appears in the corpus only worn (base slot1); the only backpack copy is the game's own dword-8 resave. Its 0xc0 record differs between the worn original and that resave only in runtime pointer dwords (1, 3, 21-23, 27-31, 38-41, 43); semantic fields and extras are equal - no per-record field distinguishes the copies. Probe: 297 moved worn->backpack by file edit alone (never worn in that file) at sheet con 8; the native sheet read int 11, dex 20, con 12 (identical values to the 2796 control), and the resave confirms 297 stays in the backpack (no re-equip; worn 9 / bag 125). Retained-sheet check with the existing readers: wholesale all-owned totals differ strongly from worn-only on base slot1 (effect 0 +30, 5 +70, 23 +50, ...), so the sheet cannot aggregate the whole backpack; but the narrow rule 'worn records plus backpack records failing their class-bound requirement' predicts no change at every ac_con point (sheet con 6-13) and base, and adds exactly 297's int+2 at the control and the probe - consistent with every retained and new native point.",
+    "confidence": "High that the sheet input is not worn-only and not wholesale all-owned. Medium for the narrow fitting rule: it is an inference from one discriminating pair plus retained frames, not an identified native structure; the equipment/slot mechanism behind it is not recovered."
+  },
+  "limits": "One crafted probe and one control; the effect source's native data structure is unidentified. Port correction (one shared effect input for hero_card and read_save_state consumers) is not yet implemented - next start. PORT_ONLY value-level verification.",
+  "state_integrity": {
+    "recorded_at_iteration": 2797
+  },
+  "port_only": true
+}
