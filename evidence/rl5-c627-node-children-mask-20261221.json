@@ -1,0 +1,23 @@
+{
+  "title": "RE-C627 correction and binding step: the mask-table entries come from a CScript NODE's children (FUN_1403a010 case at 0x1403a153 passes param_2 = the node itself and node+0x40 as the id; FUN_14038fa8 walks node+0x18 children, child tag [child+0x3c]==0x16 -> mask [child+0x48]), so bit 0x2000 is a script-supplied mask OR'd into the first active participant's +0xf8 - a script-set flag, not an item or stat field",
+  "date": "2026-12-21",
+  "iteration": "Iteration2849",
+  "cycle": "RE-C627 r1/G3",
+  "base_commit": "bb75f12efd",
+  "prior": "evidence/rl5-c626-mask-filler-callers-20261221.json",
+  "sources": [
+    "evidence/native-server-full-disassembly-20260916.txt at 0x1403a153-0x1403a170 (call site) and 0x14009b40-0x14009ba0 (setter)",
+    "tools/ghidra CreateAndDump 0x14038fa8 and 0x14027f7c (C626 artifacts runs/re-2845)"
+  ],
+  "finding": "At 0x1403a153-0x1403a162 the evaluator pushes node+0x40 (double) as param_1 and the node pointer as param_2 into FUN_14039888. FUN_14038fa8 then iterates [node+0x18+4*i] - the node's child pointers in the CScript node layout the port already models - and for a child with [child+0x3c]==0x16 stores [child+0x48] into mask table element i*2. The pushed mask (element 0) is therefore the first child's value when that child's tag is 0x16, and the setter ORs it into the first active participant's +0xf8.",
+  "port_consequence": "The x1.1 capacity input is a script-set person flag. The port evaluates packaged CScript but does not model this person-flag write, so the input is still not port-available; the port keeps the no-flag capacity (no change). A port route would need this command arm in the evaluator (a separate scoped outcome).",
+  "corrections": {
+    "supersedes": "evidence/rl5-c626-participant-mask-chain-20261221.json and evidence/rl5-c626-setter-caller-mask-table-20261221.json read the +0x18 entries as item records; they are CScript node children (marked CORRECTED in place)."
+  },
+  "limits": [
+    "The evaluator case number/tag at 0x1403a153 is not yet mapped to a command name.",
+    "The runtime mask value while the sheet is open was not read (no native session this iteration).",
+    "Whether any packaged script actually sets 0x2000 was not searched."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2849}
+}

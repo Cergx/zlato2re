@@ -1,5 +1,5 @@
 {
-  "title": "RE-C626 Ghidra follow-up on the person+0xf8 flag setter: FUN_14009b38 has exactly one caller (0x14041298) which sets the bit from the runtime mask table at 0x14089740 (element 0), and that table is populated per slot from item records with [item+0x3c] type 0x16 carrying the mask in [item+0x48] - a runtime source, not a save constant, so the x1.1 input stays unbound",
+  "title": "CORRECTED by evidence/rl5-c627-node-children-mask-20261221.json: the +0x18 entries are CScript node children, not item records. Original: RE-C626 Ghidra follow-up on the person+0xf8 flag setter: FUN_14009b38 has exactly one caller (0x14041298) which sets the bit from the runtime mask table at 0x14089740 (element 0), and that table is populated per slot from item records with [item+0x3c] type 0x16 carrying the mask in [item+0x48] - a runtime source, not a save constant, so the x1.1 input stays unbound",
   "date": "2026-12-21",
   "iteration": "Iteration2845",
   "cycle": "RE-C626 r1/G3",
@@ -19,5 +19,7 @@
     "The mask table's runtime values were not read; FUN_14027f7c's returned id was not bound to the sheet object.",
     "No port change; the town sheet capacity mismatch (native 44.0 vs port 40.0) stays open."
   ],
-  "state_integrity": {"recorded_at_iteration": 2845}
+  "state_integrity": {
+    "recorded_at_iteration": 2845
+  }
 }
