@@ -1,0 +1,21 @@
+{
+  "title": "RE-C641 r2: the owner-record header zebra between the crafted L4 save and the L20 fixture is CONTAMINATED - the L20 fixture carries runtime heap-pointer values in the record header (word 1 and words 21-41 differ on every record, e.g. 490994320 / 497693032 style values), while the crafted L4 save is a disk image with small integers there (441, 6, 443, 22...). Header words therefore cannot be compared across these two saves; a clean zebra needs a disk-origin L20 save written by the same path as the crafted one. No level-correlated header field is established",
+  "date": "2026-12-21",
+  "iteration": "Iteration2934",
+  "cycle": "RE-C641 r2/G3",
+  "base_commit": "fc09c631ba",
+  "prior": "evidence/rl5-c641-prop-words-20261221.json",
+  "method": "script: for both saves walk _owner_records group 2, unpack a 42-dword header per owner record and diff per common reference (6, 76, 155, 233, 236, 702, 922)",
+  "findings": {
+    "common_refs": [6, 76, 155, 233, 236, 702, 922],
+    "diffs": "every record differs at word 1 and words 21-41",
+    "interpretation": "L20 fixture header holds runtime pointers; L4 crafted save holds serialized integers - origins differ",
+    "packed_runtime_words_L20": "e.g. 0x10000019 / 0x20000140 style values on ref 76"
+  },
+  "next": "produce a disk-origin L20 save (same writer as the crafted save) for a clean header zebra, or craft a save with one failing and one passing accessory to discriminate container-level refusal",
+  "limits": [
+    "No native probe this step.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2934}
+}
