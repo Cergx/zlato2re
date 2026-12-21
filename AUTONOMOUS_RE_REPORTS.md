@@ -96,3 +96,24 @@
 - Full file green: 7 tests OK. No port code change (no defect reproduced).
 - evidence/rl5-c624-refused-walk-exactly-once-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2837, "iteration_id": "Iteration2837", "cycle_id": "RE-C624", "started_utc": "2026-12-21T09:17:05.801770+00:00"} -->
+
+<!-- re-report {"iteration": 2837, "iteration_id": "Iteration2837", "cycle_id": "RE-C624", "outcome": "completed", "body_sha256": "c137cd2a1824f75383d9245bf348f0731e9bf2e60ff6f30419aeacb580e269f7"} -->
+## Iteration2837 (RE-C624 r2/G3): AP-max research to a fix and a boundary
+
+- Native loads of crafted-dword7/8/9 (read-only actor chain): positive controls
+  hold - LIFE 63/67/71, ENERGY 47/50/50 match the sheets - but +0x1504 reads 38
+  in all three and is stable over 60 s. The pre-registered predictions are NOT
+  confirmed; that field cannot discriminate the sheet AP in the load context.
+- Four native sheets joined: max - current = the overload term (per-load
+  capacity: x1.1 at level 20, no-flag at level 4), and the shown max equals the
+  port's unpenalized value at the three level-20 points; the level-4 max
+  difference is the known worn-effect divergence.
+- Port fix: action_points_max is now unpenalized; the term moved to a new
+  action_points pool. The capacity x1.1 branch is unchanged (condition unbound).
+- Level-4 control discrepancies recorded: LIFE 39/45, ENERGY 34/44, AP 32/27,
+  capacity 35.6/36.4, AC 12/13 - not parity.
+- Checks: test_hero_card 17 OK; the adjacent viewer sheet-summary test OK.
+- evidence/rl5-c624-ap-pool-split-20261221.json.
+<!-- /re-report -->

@@ -27,8 +27,12 @@ class CardTests(unittest.TestCase):
         over = derived_stats((8, 15, 22, 14, 11, 9, 11), {27: 3}, 20,
                              skills=tuple([0] * 6 + [1] + [0] * 19
                                           + [1]), encumbrance=3)
+        # the term is in the current pool, not in the sheet maximum
+        # (four native points; evidence/rl5-c624-ap-max-reproduction)
         self.assertEqual(base['action_points_max'], 38)
-        self.assertEqual(over['action_points_max'], 35)
+        self.assertEqual(base['action_points'], 38)
+        self.assertEqual(over['action_points_max'], 38)
+        self.assertEqual(over['action_points'], 35)
     def test_life_max_native_sweeps(self):
         # Native disposable sweeps (RE_TASKS board item): derived
         # life_max must reproduce every measured maximum exactly.
@@ -63,7 +67,8 @@ class CardTests(unittest.TestCase):
             'name': 'Вертас', 'level': 1, 'xp': 0, 'xppts': 300,
             'stats': (5, 5, 5, 5, 5, 5, 5), 'effective_stats': (5, 5, 5, 5, 5, 5, 5),
             'derived_stats': {'life_max': 21, 'energy_max': 21,
-                              'action_points_max': 12, 'capacity_max': 20.1,
+                              'action_points_max': 12, 'action_points': 12,
+                              'capacity_max': 20.1,
                               'armor_class': 2,
                               # Native (2,2,2) per naked_resist.json;
                               # formula: skills6=0 + attr5*0.334 -> 2.
@@ -89,7 +94,8 @@ class CardTests(unittest.TestCase):
             'stats': (8, 11, 20, 13, 9, 7, 11),
             'effective_stats': (8, 15, 22, 14, 11, 9, 11),
             'derived_stats': {'life_max': 80, 'energy_max': 50,
-                              'action_points_max': 38, 'capacity_max': 48.0,
+                              'action_points_max': 38, 'action_points': 38,
+                              'capacity_max': 48.0,
                               'armor_class': 13,
                               'resist': {'crushing': 29, 'piercing': 25, 'chopping': 25},
                               'magic_resist_base': 11,
@@ -138,7 +144,8 @@ class CardTests(unittest.TestCase):
             'stats': (8, 8, 18, 13, 9, 7, 11),
             'effective_stats': (8, 8, 18, 13, 9, 7, 11),
             'derived_stats': {'life_max': 42, 'energy_max': 36,
-                              'action_points_max': 30, 'capacity_max': 32.8,
+                              'action_points_max': 30, 'action_points': 30,
+                              'capacity_max': 32.8,
                               'armor_class': 6,
                               'resist': {'crushing': 10, 'piercing': 14,
                                          'chopping': 10},

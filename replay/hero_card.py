@@ -480,9 +480,20 @@ def derived_stats(effective, totals, level, worn_items=(), skills=(),
         'energy_max': pool_bound_c3b0(intel, wis, level, lambda v: v),
         # Native FUN_1400c458 on effective dex/attn and sheet skills
         # 26/6; modifier 0x1b as the flat effect-27 total (percent
-        # rows would need the row list). Encumbrance term comes
-        # from the caller (carried weight vs capacity bound).
+        # rows would need the row list). The encumbrance term
+        # (carried weight vs capacity bound, from the caller) is not
+        # part of the sheet's AP maximum: four native points (the
+        # crafted dword-7/8/9 sheets and the level-4 sheet) show
+        # max - current == the term while the shown maximum equals
+        # the unpenalized value (evidence/
+        # rl5-c624-ap-max-reproduction-20261221.json). The term stays
+        # in the current pool below; the capacity branch is still
+        # unbound.
         'action_points_max': ap_value(
+            skills[26] if len(skills) > 26 else 0, dex, attn,
+            skills[6] if len(skills) > 6 else 0, 0,
+            lambda v: v + totals.get(27, 0)),
+        'action_points': ap_value(
             skills[26] if len(skills) > 26 else 0, dex, attn,
             skills[6] if len(skills) > 6 else 0, encumbrance,
             lambda v: v + totals.get(27, 0)),

@@ -1,0 +1,21 @@
+{
+  "title": "AP-max research advanced to a port fix and an exact boundary: my own native loads of crafted-dword7/8/9 show the hero actor chain works (LIFE 63/67/71 and ENERGY 47/50/50 match the sheets) but actor+0x1504 reads 38 for all three, so that field cannot discriminate the sheet AP; joining all four native sheets (3 level-20 + the level-4 control) shows max - current = the overload term while the displayed max equals the unpenalized value; the port now publishes action_points_max unpenalized and the term in a new action_points pool, capacity branch unchanged",
+  "date": "2026-12-21",
+  "iteration": "Iteration2837",
+  "cycle": "RE-C624 r2/G2+G3",
+  "base_commit": "487703a141",
+  "prior": "evidence/rl5-c624-ap-max-reproduction-20261221.json",
+  "reproduction": [
+    "python runs/re-2837/load_and_sample.py runs/re-2782/crafted-dword7.sav (and dword8, dword9): native loads, read-only actor sampling",
+    "python tests/test_hero_card.py (17 tests OK)",
+    "python tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_saved_sheet_summary_in_the_owner_view (OK)"
+  ],
+  "behavior": {
+    "fact": "Native runtime sampling (three loads, slot10 picker route, read-only Server.dll chain 0x88dc4 -> world, +0x2564 table, hero index 1): LIFE 63/67/71 and ENERGY 47/50/50 equal the retained sheets (positive controls for the chain), but AP at +0x1504 is 38 in all three samples and stable over 60 s, while the sheet AP pairs are 32/36, 34/36, 38/38 - the pre-registered predictions (penalty_on_pool 32/34/38, no_penalty 36, port_placement 28/30/34) are NOT confirmed and the field's identity in the load context stays unresolved (the earlier cast-time binding does not transfer). Joining all four native sheets: max - current equals the overload term computed with the sheet's own capacity at every point (level 20: 4/2/0 with the x1.1 capacity; level 4: 12 with the no-flag capacity), and the shown max equals the port's unpenalized ap_value at the three level-20 points (the level-4 max 32 vs the port's 39 is the already-recorded worn-effect divergence). Port change: derived_stats now returns action_points_max from ap_value with a zero overload term and a new action_points from the penalized term; the capacity x1.1 branch is NOT changed (its condition is unbound: on at level 20, off at level 4). test_hero_card's encumbrance test now pins max 38/38 with pool 38/35, and the three full-card expectations gained the action_points key.",
+    "confidence": "High for the max/pool split structure (4 native points) and for the actor-sample negative; NOT sufficient for the capacity branch, which stays as it is."
+  },
+  "limits": "The x1.1 capacity branch condition and the level-4 worn-effect divergence remain unbound; no claim of full native/port parity. The native sheets used for the structure join are retained captures, not loads of this pass; this pass's own loads reproduced the LIFE/ENERGY chain but not a discriminating AP field.",
+  "state_integrity": {
+    "recorded_at_iteration": 2837
+  }
+}
