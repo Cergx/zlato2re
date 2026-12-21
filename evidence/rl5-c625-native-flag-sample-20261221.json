@@ -1,0 +1,35 @@
+{
+  "title": "RE-C625 native read of crafted-dword7: the hero actor's +0x1504 AP current moves from 38 to 32 exactly after combat starts (32 = the x1.1 capacity prediction), while actor+0xf8 bit 0x2000 stays 0 in every sample and the settings gate [0x1407fc64]+0x8c stays 0; so the x1.1 branch is context (combat)-dependent but its static input bit is not joined to this object yet; +0x1500 reads ENERGY max here, correcting the 2838 class-crossing",
+  "date": "2026-12-21",
+  "iteration": "Iteration2840",
+  "cycle": "RE-C625 r1/G3",
+  "base_commit": "09c02014d8",
+  "prior": "evidence/rl5-c625-capacity-ap-static-20261221.json",
+  "preregistration": "runs/re-2840/preregistration.json",
+  "reproduction": [
+    "python runs/re-2840/load_and_sample.py runs/re-2782/crafted-dword7.sav (one load, slot10 picker route, read-only RPM sampling every 2 s for 125 s, one SPACE press at ~75 s; work-tree reset verified baseline_hashes_match true)",
+    "python -c join of runs/re-2840/flags-crafted-dword7.json against the port hero_card values"
+  ],
+  "behavior": {
+    "fact": "47 samples from t=32 s. The world-table hero (LIFE 63, the chain control) shows flags_f8 = 2001919289 with bit 0x2000 = 0 in EVERY sample before and after the SPACE press; settings gate [0x1407fc64]+0x8c = 0 throughout; +0x1500 = 47 = the sheet ENERGY max; +0x1504 = 38 for t=32..74, then 32 for t=76..108 (the press landed at ~75 s, frame runs/re-2840/space-crafted-dword7.png).",
+    "port_join": "Port card on the same save: action_points_max 36, action_points 28 with the no-flag capacity 40.0, 32 with the x1.1 capacity 44.0 (the retained native sheet current is 32). The post-press 32 matches the x1.1 value; the pre-press 38 matches neither prediction, so it is not the refreshed pool.",
+    "interpretation": "The AP current is live and its post-combat value is consistent with the x1.1 branch being active at that refresh, so the capacity branch is context-dependent (combat), not save-fixed. The sampled +0xf8 bit does not track the observed change: either the capacity function reads another object's flags word (the sheet object), or the bit flips transiently between 2 s samples. Single-field arithmetic cannot by itself separate a max change from a term change, so the x1.1 attribution is a consistency match, not a unique derivation."
+  },
+  "corrections": {
+    "supersedes_2838_class_claim": "evidence/rl5-c625-capacity-ap-static-20261221.json read the 0x14017552 refresh as writing actor+0x1500 (max side) and +0x1504 (current). For the sampled hero actor class +0x1500 is ENERGY max and +0x1504 is AP current, so the refresh's object class is NOT bound to the hero; only +0x1504's AP-current identity is supported (it moves to a valid AP value after combat). The 2838 statement about +0x1500 is withdrawn for this class.",
+    "supersedes_2837_constant": "The 2837 'actor+0x1504 is 38 in all three saves, no discrimination' is a pre-combat state read: after the turn starts the field changes (38 -> 32 here), so the field does discriminate once combat begins."
+  },
+  "controls": [
+    "LIFE 63 equals the port's life_max for this save - the sampled object is the hero (chain positive control).",
+    "Gate value 0 in every sample - the x1.1 branch was not settings-disabled.",
+    "The pre-press 38 matching neither port prediction is the negative control showing the pre-combat value is not the refreshed pool."
+  ],
+  "limits": [
+    "One save, one session; the SPACE press is the only context change attempted and it did start a turn (the AP refresh followed).",
+    "No independent max/term separation; the bit 0x2000 non-tracking is unexplained (object identity of the sheet vs actor flags).",
+    "Next: a session that samples the SHEET object's flags word (or a write-watch on the flags word) to join 0x2000 to the branch, and a read of the max field beside the current."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 2840
+  }
+}

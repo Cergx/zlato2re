@@ -13,3 +13,9 @@ RE-C625 r1/G3 static stage (no load): capacity x1.1 input = actor+0xf8 bit 0x200
 <!-- re-report {"iteration": 2839, "iteration_id": "Iteration2839", "cycle_id": "RE-C625", "outcome": "completed", "body_sha256": "fff375a1e9652e9297388b67e53eb551956698b7dcae8414b5e812ea6a3ea6bf"} -->
 Consumer wiring for the landed AP split: replay/input_play.py's saved hero summary now carries action_points beside action_points_max and the owner view displays 'AP <max> cur <pool>'. tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_saved_sheet_summary_in_the_owner_view passes with a new needle on the pool value (OK, 19 s).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2840, "iteration_id": "Iteration2840", "cycle_id": "RE-C625", "started_utc": "2026-12-21T10:42:49.830605+00:00"} -->
+
+<!-- re-report {"iteration": 2840, "iteration_id": "Iteration2840", "cycle_id": "RE-C625", "outcome": "partial", "body_sha256": "1660277811e76b1a963af16eca49ecd394895525c1634b32446a92c68daeaadc"} -->
+One native load of crafted-dword7 with read-only sampling (47 samples): the hero actor's +0x1504 AP current moves 38 -> 32 exactly after the SPACE press (32 = the x1.1 capacity prediction, sheet current 32), while actor+0xf8 bit 0x2000 stays 0 and the settings gate stays 0 in every sample. So the capacity branch is combat-context dependent, the flag's object identity is not joined yet, and the 2837 constant-38 was a pre-combat state (superseded). +0x1500 reads ENERGY max for this class (2838 class-crossing corrected). Work-tree reset verified; evidence/rl5-c625-native-flag-sample-20261221.json.
+<!-- /re-report -->
