@@ -13,3 +13,9 @@ FUN_1404f980 skeleton (body [1404f980, 1405063f]): the first switch is on the ID
 <!-- re-report {"iteration": 2919, "iteration_id": "Iteration2919", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "17fcdfcb9e31c3ee3a5da91fa4c5ca5f4cd9f9c3a495e41dd885f4487e4f1447"} -->
 Second-switch leg, bounded negative: local_c4 = *param_3 (the same IDSPEC id), and the stat-reading comparisons (id 0x27 with FUN_1400cb64 slot 3 > 0xe, id 0x26 with slot 2 > 0xe, gated by DAT_1407fc64+0x8c) are DAMAGE-scaling adjustments, not requirement checks. The requirement/level arm remains unisolated. Next: the caseD_0 path (local_bc & 0x400 branch, another switch on local_c4) and the record-generation callers. Limits: no requirement arm bound. No port change. evidence/rl5-c640-second-switch-negative-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2920, "iteration_id": "Iteration2920", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:10:18.246390+00:00"} -->
+
+<!-- re-report {"iteration": 2920, "iteration_id": "Iteration2920", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "ecba3dd67b7f79492a6f5374f7b2cf2a4d1c417f4303b089a93811b82c13a57e"} -->
+caseD_0 path read: FUN_1404f980 also GENERATES modifier records - local_c4 == 0 appends id 0x50 via FUN_1401792c(param_2, ...), local_c4 == 1 appends 0x50 with amount 0x1b - so the resolver both decides the entry's own append (caller appends on return 0) and adds derived status records. No requirement/level comparison in these arms; the remaining unread region is the top guards (local_bc bits 2/4 reading a DAT_14088e14 vtable+0xc getter vs two float constants). Limits: no requirement arm bound. No port change. evidence/rl5-c640-record-generation-20261221.json.
+<!-- /re-report -->

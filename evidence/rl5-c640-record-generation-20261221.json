@@ -1,0 +1,20 @@
+{
+  "title": "RE-C640 r1 caseD_0 path read (runs/re-2918-ghidra-4f980.log lines 380-410): FUN_1404f980 also GENERATES modifier records - e.g. local_c4 == 0 appends id 0x50 via FUN_1401792c(param_2, &uStack_9c), local_c4 == 1 appends 0x50 with amount 0x1b - so the resolver both decides the entry's own append (return 0 in the caller) and adds derived status records. No requirement/level comparison appears in these arms; the remaining unread region is the top guards (local_bc bits 2/4 reading a DAT_14088e14 vtable slot 0xc getter)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2920",
+  "cycle": "RE-C640 r1/G3",
+  "base_commit": "f82df77141",
+  "prior": "evidence/rl5-c640-second-switch-negative-20261221.json",
+  "method": "reading runs/re-2918-ghidra-4f980.log lines 380-410",
+  "findings": {
+    "generated_records": "local_c4 == 0 -> append id 0x50; local_c4 == 1 -> append 0x50 amount 0x1b",
+    "append": "FUN_1401792c(param_2, &record)",
+    "top_guards": "lines 102-111: local_bc bit 2 and bit 4 read a getter at (*DAT_14088e14)+0xc and compare with two float constants"
+  },
+  "next": "read the top guards and the remaining arms for a comparison against a hero stat/level",
+  "limits": [
+    "No requirement/level arm bound.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2920}
+}
