@@ -1,0 +1,27 @@
+{
+  "title": "RE-C630 producer enumeration: a generic resolve_entry_cast sweep over all admitted magic entries appends 0 status records with nominal inputs (per-entry targeting/resist inputs are required), and deterministic simulate_battle runs for gods_ice_blood, dark_boiling_blood and elem_brick_wall (seeds 1-2) show only 0x10-bearing survivors (flags 0x450 = 1104) - NO 0x20 record is appended by any sampled producer, so a 0x10+0x20 pair cannot form in these fights (rival b supported in the sample; a and c unobserved)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2858",
+  "cycle": "RE-C630 r1/G4",
+  "base_commit": "9e6a340ddd",
+  "prior": "reviews/review-RE-C629.md",
+  "reproduction": [
+    "python runs/re-2858/enumerate.py (load_magic_entries; resolve_entry_cast per entry with caster_ep 999, ap 99, intel/skill17/school 10, factor_pct 100, draw_rng/amount_draw 16384, time_scale 1.0, effect_capacity 30)",
+    "inline python: simulate_battle(seed, hero_spell=...) for gods_ice_blood, dark_boiling_blood, elem_brick_wall at seeds 1 and 2, printing the final records' flag words"
+  ],
+  "behavior": {
+    "sweep": "0 of the admitted entries appended a status record with the nominal inputs; the resolver's append arms need per-entry real inputs (target kind, resist/draw values, time scale), so the sweep is not a producer census.",
+    "fights": "gods_ice_blood: 5 records on ilon, all flags 0x450, rounds 5-6, defeat; dark_boiling_blood: no surviving records, rounds 3-4, victory; elem_brick_wall: 2 records on ilon, flags 0x450, rounds 5-6, defeat. No 0x20 flag on any actor in any run.",
+    "rivals": {"a_qualifying_pair_exists": "not observed", "b_only_non_qualifying": "SUPPORTED for the three sampled producers", "c_outcome_before_expiry": "the 0x450 records survived the whole fight (no expiry observed), consistent with c's precondition but moot without a 0x20"}
+  },
+  "controls": [
+    "The gods_ice_blood records reproduce the pinned test values (five 0x450 rows, 0x300..0x700) - the fight path is the known one.",
+    "Two seeds per spell - the flags are identical, so the result is not seed-dependent."
+  ],
+  "limits": [
+    "The sample covers three entries; a 0x20 producer may exist elsewhere and was not enumerated (the resolver sweep failed to produce appends).",
+    "The reason the 0x450 records do not expire in six rounds is not explained here.",
+    "No acceptance test is written; the pair-based test needs a 0x20-producing entry."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2858}
+}
