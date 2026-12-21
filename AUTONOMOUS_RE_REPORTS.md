@@ -31,3 +31,9 @@ Pixel-level confirmation of the live-run failure: step-002 and step-003 screensh
 <!-- re-report {"iteration": 2895, "iteration_id": "Iteration2895", "cycle_id": "RE-C637", "outcome": "partial", "body_sha256": "8a9c09e22b06ee38565b23b7d8ccbfc0b026080aa9d40079c6e555f42d6d2930"} -->
 ENTER attempt: switching the load step to ENTER changed nothing - the frames after the row click stay IDENTICAL (2018 colors, 0.823893) through ENTER and I, so neither the load button nor ENTER acts on the clicked row; the row selection itself is in doubt. Coarse comparison with the retained C622 picker reference (both 1024x768, downscaled grayscale): mean abs diff 6.41, 78% of pixels within 12 - same screen family, not an identical layout. Next ideas: click the row twice, check a page switch, locate the rows in this runtime. Limits: zero hits without a positive control = inconclusive; v0/v40 uncaptured; 30->20 drop unexplained. No port change. evidence/rl5-c637-enter-attempt-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2896, "iteration_id": "Iteration2896", "cycle_id": "RE-C637", "started_utc": "2026-12-21T14:58:09.608358+00:00"} -->
+
+<!-- re-report {"iteration": 2896, "iteration_id": "Iteration2896", "cycle_id": "RE-C637", "outcome": "partial", "body_sha256": "9e22319f7daab4d9f51d891e12f55e99edca991e343a389ae4b9647e0372479c"} -->
+Row-geometry check: the bright-text profile (x 45..330) of the live picker frame gives centers 143/231/319/405/493/580 vs the skill's 142/230/318/406/494/582 - within 1 px. So the row click at y=230 hit row 2 and geometry is not the failure; the select/load mechanics are, with the click x=768 (outside the text band) as prime suspect - clicking inside the band (175,230) is the next materially different attempt. Limits: does not prove the row was not selected; v0/v40 uncaptured; 30->20 drop unexplained. No port change. evidence/rl5-c637-row-geometry-check-20261221.json.
+<!-- /re-report -->

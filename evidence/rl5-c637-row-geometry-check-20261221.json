@@ -1,0 +1,17 @@
+{
+  "title": "RE-C637 r1 row-geometry check: the bright-text profile (x 45..330) of the live picker frame yields row centers 143/231/319/405/493/580, matching the project skill's expected 142/230/318/406/494/582 within 1 px - so the row click at y=230 hit row 2 and the geometry is not the failure; the select/load mechanics are, with the click x=768 (far right, outside the text band the rows were measured in) as the prime suspect",
+  "date": "2026-12-21",
+  "iteration": "Iteration2896",
+  "cycle": "RE-C637 r1/G3",
+  "base_commit": "818c0f4979",
+  "prior": "evidence/rl5-c637-enter-attempt-20261221.json",
+  "method": "PIL grayscale profile of runs/20261221T145433.777001Z-input-68dbcc4b/screenshots/step-002-CLICK.png: per-row count of pixels >150 in x 45..330, contiguous bands with >=3 bright pixels, centers of bands >=4 px tall",
+  "measured_centers": [143, 231, 319, 405, 493, 580],
+  "expected_centers": [142, 230, 318, 406, 494, 582],
+  "conclusion": "row geometry verified in this runtime (within 1 px); the row click targeted row 2 correctly, so the failure is in selection/loading. The click used x=768 while the rows were characterised in x 45..330 - clicking inside the text band (e.g. 175,230) is the next materially different attempt",
+  "limits": [
+    "Does not prove the row was not selected - only that the geometry is right and the load path is the failing part.",
+    "v0/v40 not captured; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2896}
+}
