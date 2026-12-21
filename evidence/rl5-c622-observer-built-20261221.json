@@ -1,0 +1,21 @@
+{
+  "title": "Custom-point observer built for FUN_14007fb0 entry: ObservePump.exe from the patched Observe.cs (PumpAddr armed from the first points-file line, one-byte step-over at the entry prologue, per-hit dump of the sheet object fields and up to 32 stride-0x14 records), and the stack layout corrected: return address at [ESP], base float at [ESP+4], id at [ESP+8]",
+  "date": "2026-12-21",
+  "iteration": "Iteration2820",
+  "cycle": "RE-C622 r1",
+  "base_commit": "4354606176",
+  "prior": "evidence/rl5-c622-capture-preregistration-20261221.json",
+  "reproduction": [
+    "runs/re-2820/ObservePump.cs patched from runs/verify-0x100-live/Observe.cs",
+    "csc /platform:x86 -> runs/re-2820/ObservePump.exe (51.0K)",
+    "points line for the entry: 14007fb0 558BEC6AFF68 (read from Server.dll via tools.pe_map)"
+  ],
+  "behavior": {
+    "fact": "The observer was patched for the custom entry point: a PumpAddr field armed from the first points-file line, the INSTALL arm using it in short mode, a PUMP hit branch dumping id [ESP+8], base [ESP+4], ECX and the sheet object's +0x2c/+0x30/+0x3c/+0x44/+0x48/+0x4c plus up to 32 records (five dwords each), and a PUMP_RET branch after the one-byte step-over (the entry's first instruction PUSH EBP is one byte; the listing shows PUSH EBP; MOV EBP,ESP). It compiles with csc x86. Correction to the 2819 pre-registration recorded in that evidence: at the callee entry the return address is at [ESP], the float base at [ESP+4] and the id at [ESP+8].",
+    "confidence": "High for the build and the stack layout (compiled, listing-verified). Nothing runtime was captured yet."
+  },
+  "limits": "No attach and no load in this iteration. The capture itself follows in the next start.",
+  "state_integrity": {
+    "recorded_at_iteration": 2820
+  }
+}

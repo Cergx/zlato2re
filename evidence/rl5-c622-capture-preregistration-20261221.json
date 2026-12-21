@@ -16,5 +16,14 @@
   "limits": "No load and no attach in this iteration. Known traps recorded: custom-point attach may kill the WOW64 guest after detach (single-use per attach), the point is hot (id filter and hit cap needed), and the observer process must never be terminated.",
   "state_integrity": {
     "recorded_at_iteration": 2819
-  }
+  },
+  "corrections": [
+    {
+      "field": "capture_per_hit / call_contract",
+      "claim": "[ESP] = base value, [ESP+4] = id",
+      "superseded_by": "at the callee entry the CALL push is on top: [ESP] = return address, [ESP+4] = the float base value, [ESP+8] = the id (FUN_1400d5a8 listing: PUSH float, PUSH id, CALL)",
+      "source": "runs/re-2811/q-console-listing2.log + 2820 entry listing",
+      "effect": "the patched observer reads id at [ESP+8] and the base at [ESP+4]"
+    }
+  ]
 }

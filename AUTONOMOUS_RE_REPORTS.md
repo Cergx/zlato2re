@@ -19,3 +19,21 @@
 - No load, no attach, no port change.
 - evidence/rl5-c622-capture-preregistration-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2820, "iteration_id": "Iteration2820", "cycle_id": "RE-C622", "started_utc": "2026-12-21T06:28:28.172048+00:00"} -->
+
+<!-- re-report {"iteration": 2820, "iteration_id": "Iteration2820", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "5cb4ca919236d29a2ac3245bd401bdd448b0ed625595eaf8424fda08cac7003b"} -->
+## Iteration2820 (RE-C622 r1/G3): custom-point observer built
+
+- runs/re-2820/ObservePump.cs patched from runs/verify-0x100-live/Observe.cs:
+  PumpAddr armed from the first points-file line, INSTALL arm uses it in short
+  mode, a PUMP hit branch dumps id [ESP+8], base [ESP+4], ECX and the sheet
+  object's +0x2c/+0x30/+0x3c/+0x44/+0x48/+0x4c plus up to 32 stride-0x14 records,
+  and a PUMP_RET branch after the one-byte step-over (entry: PUSH EBP).
+- Built: runs/re-2820/ObservePump.exe (51.0K, csc x86).
+- Points line for the entry: 14007fb0 558BEC6AFF68.
+- Correction recorded: at the callee entry [ESP] is the return address, the base
+  float is at [ESP+4] and the id at [ESP+8] (the 2819 pre-registration superseded).
+- No load, no attach, no port change.
+- evidence/rl5-c622-observer-built-20261221.json.
+<!-- /re-report -->
