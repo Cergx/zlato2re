@@ -142,3 +142,18 @@
   (runs/re-2805/preregistration.json).
 - evidence/rl5-c619-field-hunt-negative-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2806, "iteration_id": "Iteration2806", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:28:47.723416+00:00"} -->
+
+<!-- re-report {"iteration": 2806, "iteration_id": "Iteration2806", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "ffd5e81432d74987792840263b68913683d02ba3f3c8525f179f0dd3808892ab"} -->
+## Iteration2806 (RE-C619 r3/G3): the level-15 narrowing load
+
+- Loaded runs/re-2805-crafted-L15.sav (con 10, level 15) from slot8 (page II
+  row 2, preview clock verified); sheet before any save: Сила 8, Телосложение 12,
+  Ловкость 20, Внимание 14, Мудрость 7, Интеллект 9, Удача 11.
+- Exactly the pre-registered "both thresholds > 15" tuple: ref 6 applied,
+  refs 76 and 297 did not.
+- Brackets now: req(6) in [5, 10]; req(76), req(297) in [16, 20].
+- No port change; the mechanism stays unbound. The r3 review is due after 2808.
+- evidence/rl5-c619-l15-native-load-20261221.json.
+<!-- /re-report -->

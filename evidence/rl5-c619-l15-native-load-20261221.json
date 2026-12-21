@@ -1,0 +1,21 @@
+{
+  "title": "Level-15 load: refs 76 and 297 still do not apply (thresholds narrowed to [16, 20]) while ref 6 does - the per-record brackets are now 6 in [5, 10], 76 and 297 in [16, 20]",
+  "date": "2026-12-21",
+  "iteration": "Iteration2806",
+  "cycle": "RE-C619 r3",
+  "base_commit": "ef4238fbe4",
+  "prior": "evidence/rl5-c619-field-hunt-negative-20261221.json",
+  "reproduction": [
+    "save: runs/re-2805-crafted-L15.sav (runs/re-2788-resave-con1.sav with sheet constitution 10 and xp 11000)",
+    "pre-registration: runs/re-2805/preregistration.json",
+    "load from slot8 (picker page II row 2, preview clock 21:14 11.09.1125); frame runs/re-2806/sheet.png before any save"
+  ],
+  "behavior": {
+    "fact": "Native sheet at level 15 (sheet constitution 10): Сила 8, Телосложение 12, Ловкость 20, Внимание 14, Мудрость 7, Интеллект 9, Удача 11 - exactly the pre-registered 'both thresholds > 15' tuple. Ref 6 applied (constitution 12, attention 14); ref 76 (wisdom) and bag record 297 (intelligence) still did not at displayed 12. Per-record brackets: req(6) in [5, 10], req(76) in [16, 20], req(297) in [16, 20].",
+    "confidence": "High for the readout and the bracket narrowing. The per-record level requirement remains an inference - no such field was found in the raw record (2805)."
+  },
+  "limits": "One native load. No port change: the mechanism is still unbound. The r3 review is due after 2808.",
+  "state_integrity": {
+    "recorded_at_iteration": 2806
+  }
+}
