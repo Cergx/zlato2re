@@ -1,0 +1,16 @@
+{
+  "title": "RE-C639 r1 record-identity check: the 15:50 row (ref 76) is byte-for-byte the same string '15:50:68:0:4294967295' (flags 0x44, saved amount -1) in EVERY retained capture (re-2821/2823/2826-2830/2886 across levels) - so the level-dependent exclusion is NOT encoded in the record's saved fields; the decision must compare the hero's level against a per-record value held elsewhere (id or template)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2911",
+  "cycle": "RE-C639 r1/G3",
+  "base_commit": "d2ce045817",
+  "prior": "evidence/rl5-c639-level-division-family-refuted-20261221.json",
+  "method": "first PUMP record of every runs/*/observer/hits.jsonl parsed; the 15:50 row extracted",
+  "observed": "15:50:68:0:4294967295 in all eight logs",
+  "conclusion": "the record's saved fields are level-invariant; the threshold source is external to the record (modifier id table, template level, or the hero-level comparison itself)",
+  "limits": [
+    "Does not identify the threshold source.",
+    "The 30 -> 20 composition remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2911}
+}

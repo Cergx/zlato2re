@@ -19,3 +19,9 @@ Group-requirement rival tested: the port's displayed constitution (index 1) is C
 <!-- re-report {"iteration": 2910, "iteration_id": "Iteration2910", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "3784bf150444c71e40d32ba0ed658a5a686426707d387535db1f1ccf4f65788e"} -->
 The whole "word + level // k" family is REFUTED by the retained points: ref 76 flips at level 19 and the backpack refs at 20, but level//k changes at 19 only for k=19 (prime) and at 20 only for k in {2,4,5,10,20} - no k >= 2 flips at both (k=1 is absurd). The surviving shape is a DIRECT per-record level threshold (the record's own required level). Limits: the per-record level source is not identified; 30->20 composition unexplained. No port change. evidence/rl5-c639-level-division-family-refuted-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2911, "iteration_id": "Iteration2911", "cycle_id": "RE-C639", "started_utc": "2026-12-21T15:48:19.700394+00:00"} -->
+
+<!-- re-report {"iteration": 2911, "iteration_id": "Iteration2911", "cycle_id": "RE-C639", "outcome": "partial", "body_sha256": "b241bdfeeb7c12d1fc4fa789916a09b9b6da664a0b61f98734b4a7a459910066"} -->
+Record-identity check: the 15:50 row (ref 76) is the same string '15:50:68:0:4294967295' (flags 0x44, saved -1) in EVERY retained capture across levels - the level-dependent exclusion is NOT encoded in the record's saved fields; the decision compares the hero level against a per-record value held elsewhere (id table, template level, or the comparison itself). Limits: threshold source not identified; 30->20 composition unexplained. No port change. evidence/rl5-c639-record-identity-20261221.json.
+<!-- /re-report -->
