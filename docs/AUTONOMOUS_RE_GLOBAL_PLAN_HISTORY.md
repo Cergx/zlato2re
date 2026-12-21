@@ -1,3 +1,46 @@
+# 2026-12-21 - RE-C615 closed partial at two starts; RE-C616 binds the wear checks to native code
+
+G3, baseline 2784. [r1 review](../reviews/review-RE-C615-r1.md) 2785-2786.
+[Reports](../reviews/archive/RE-C615/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C615/closure.json).
+Two completed reports (2785-2786); no failed, interrupted or unfinished
+iteration. Review was requested early on acceptance at 2 of 3 starts.
+
+2785: offline enumeration of the worn set's template requirements
+found one meaningful non-constitution requirement - weapon 702 needs
+dexterity 13 (265 constitution 9; 297 attention 10 + constitution 13;
+381 constitution 12; other stats are the 1 sentinel). One native load
+of a dword-9 save with sheet dexterity 0 (displayed 2, constitution
+13, AC 6, LIFE 71), sheet frame captured, menu-save read back as RAW
+ordered groups: 702 in the backpack, 297/381/265 worn (8/126,
+resave-dex0.sav 71638c72). The group check is a per-item explicit
+requirement with a class-bound stat (clothing constitution, header-4
+weapon dexterity) - not all-stats (attention 10 ignored at displayed
+1) and not constitution-only. Port: `_group_requirement` /
+`_displayed_stat` generalised, `_group_gated_worn_mods` extended, the
+structural wallet/worn split test reads raw groups. Checks reported:
+test_save_corpus 25 OK, saved_gate exclusion OK, test_hero_card 17 OK.
+
+2786: one bounded native session at sheet dword 8 probed every
+reachable panel with frame evidence (sheet via held I / HUD bag
+24,608, spellbook 906,742, ESC menu 41,742, close buttons). The
+sheet's item strip has scroll handles but no group separation, no
+tooltip names a group, and no backpack view was found; per the plan's
+stop rule trigger time is closed as a boundary in this cycle, with no
+escalation to live-memory hunting and no port change. Whether 297 is
+in the in-memory worn group between load and save stays unobserved;
+the port relocates in memory at load, matching both measured end
+readouts.
+
+Remaining for RE-C616 (baseline/review baseline 2786, N=3): bind both
+wear checks (sheet-effect gate tail[10] + level//4; group packer
+explicit class-bound requirement) to their native routines and read
+the packer's call sites, which decides load-time vs save-pack timing;
+enumerate every wearable template class offline first and probe a
+class natively only if it carries a distinct >1 requirement with a
+supported placement. Other classes and a weapon's strength
+requirement remain unmeasured. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C614 closed partial at three starts; RE-C615 settles group-check scope and timing
 
 G3, baseline 2781. [r1 review](../reviews/review-RE-C614-r1.md) 2782-2784.

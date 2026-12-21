@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C615",
+  "closed_cycle": "RE-C615",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2784,
+  "review_baseline": 2784,
+  "reviewed_range": [2785, 2786],
+  "iteration_range": [2785, 2786],
+  "revision_ranges": {
+    "1": [2785, 2786]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [2785, 2786],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "The group check's scope is measured for the worn set and the port carries it; trigger time is bounded out of the native UI by the plan's own stop rule. 2785: offline enumeration of the worn set's template requirements found one meaningful non-constitution requirement (weapon 702 dexterity 13; 265 constitution 9; 297 attention 10 + constitution 13; 381 constitution 12; other stats the 1 sentinel); one native load of a dword-9 save with sheet dexterity 0 (displayed 2, constitution 13) menu-saved with 702 in the backpack and 297/381/265 worn (8/126), so the group check is a per-item explicit requirement with a class-bound stat (clothing constitution, header-4 weapon dexterity) - not all-stats and not constitution-only. The port's _group_requirement/_displayed_stat/_group_gated_worn_mods were extended and the structural wallet/worn test now reads raw groups. 2786: one bounded native session at dword 8 probed every reachable panel (sheet, spellbook, ESC menu, close buttons); the item strip has no group separation, no tooltip names a group and no backpack view exists among the probed panels, so per the plan's stop rule trigger time is closed as a boundary in this cycle with no port change. r1 acceptance met at 2 of 3 starts; the 2787 contingency start was not needed and early review on acceptance was requested.",
+  "accepted": [
+    "2785: weapon 702's dexterity requirement enforced by the native group packer (displayed 2 < 13 -> backpack, clothing kept), port group gate extended by class-bound requirement stat and pinned to the fixture's RAW groups. test_save_corpus 25 OK, saved_gate exclusion OK, test_hero_card 17 OK, as reported in the iteration report and evidence/rl5-c615-weapon-dex-group-gate-20261221.json.",
+    "2786: bounded native membership session with frame evidence over sheet/spellbook/ESC menu/close buttons; no group-separated backpack view reached; stop rule applied honestly, no escalation, no port change. evidence/rl5-c615-trigger-time-boundary-20261221.json.",
+    "r1 acceptance met at two of three starts; early review on acceptance requested; the 2787 contingency start was not needed."
+  ],
+  "remaining": [
+    "Class scope beyond the measured exemplars: clothing (constitution) positive, attention negative, one header-4 weapon (dexterity) positive. Other item classes and a weapon's strength requirement are unmeasured; the port gates only the measured classes. Selected for RE-C616 (offline enumeration of all wearable template classes first, native probe only for an enumerated class with a distinct >1 requirement and a supported placement).",
+    "Trigger time inside load: in-memory worn/backpack membership between load and save stays unobserved because the native UI exposes no readable backpack view. The port relocates in memory at load, matching both measured end readouts. Selected for RE-C616 via native-code call sites (load routine vs save-pack routine), with a stop rule against repeating UI archaeology or escalating to live-memory hunting.",
+    "Crafted sheet values are artificial, not admitted game states. PORT_ONLY value-level hidden Tk on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C615-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C615-r1.md",
+  "task_plan_path": "reviews/archive/RE-C615/task-plan-r1.md",
+  "task_plan_sha256": "9fc3d55e611c872bbfb51c72d2213a6d6a34c6ec2ec20827fd785527bbc06b91",
+  "reports_path": "reviews/archive/RE-C615/iteration-reports.md",
+  "reports_sha256": "c02e22362f0f790f2230dfce56b164b6c75d6b1ec475a47e6ebad8024bd47d16",
+  "reporter_required": true,
+  "reporting_note": "RE-C615 only. Supported: the group check applies each measured item class's own explicit requirement (clothing constitution 297:13/381:12/265:9, header-4 weapon 702 dexterity 13 relocated at displayed 2), attention ignored, and the port gate extended and pinned to RAW native groups; trigger-time membership bounded out by the plan's stop rule (no backpack view in the probed native panels). Limits: class model medium confidence (other classes and weapon strength unmeasured, port gates measured classes only); in-memory membership between load and save unobserved (port relocates at load, matching both end readouts); crafted artificial sheet values; PORT_ONLY hidden Tk. G3 remains PARTIAL. Native-code binding and full class enumeration are RE-C616.",
+  "next_cycle": "RE-C616"
+}

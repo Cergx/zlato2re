@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C615-to-RE-C616",
+  "closed_cycle": "RE-C615",
+  "next_cycle": "RE-C616",
+  "review_path": "reviews/review-RE-C615-r1.md",
+  "review_sha256": "15a746e55082da167f8e0c4c0988e634c299c18613574e5b7e8f911dad54b697",
+  "next_plan_sha256": "28b5f722a217ecd52e56a4a12fcb2ee081c4ca6a02f1f7e2be62eec0357bdce7",
+  "global_plan_sha256": "d0e76b33b5b3e7c7f5487f6503b6289a070e1d1cc04bc8a54502342af6b7468e",
+  "user_actions_sha256": "b827322fdb0db582bd34f26964a742496919872bde297f4e0495720b266566fd",
+  "reports_sha256": "9b4c2393e9c9bd97af158bff795cdf6e3db322e0356b51f35268f448ab81cd64",
+  "closure_path": "reviews/archive/RE-C615/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C615/task-plan-r1.md",
+      "sha256": "9fc3d55e611c872bbfb51c72d2213a6d6a34c6ec2ec20827fd785527bbc06b91"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C615/iteration-reports.md",
+      "sha256": "c02e22362f0f790f2230dfce56b164b6c75d6b1ec475a47e6ebad8024bd47d16"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C615/closure.json",
+      "sha256": "dd30c757a28d3af9d54d3756e59998da5d2dcafdb2b139de379a66c0e5118d1c"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2786 (unchanged header; it already equals the new review baseline 2786 that verify-transition requires).\n- Current NEXT: RE-C616 r1/G3 active (baseline 2786, review baseline 2786, N=3, first possible start 2787; review due when the third start above 2786 is consumed, at the latest after 2789, or earlier on acceptance). RE-C615 closed PARTIAL at two starts (2785-2786): 2785 measured the header-4 weapon 702 dexterity requirement in the native group packer (displayed 2 -> backpack, clothing worn) and extended the port gate by class-bound stat; 2786 bounded trigger-time membership out of the native UI per the plan's stop rule (no backpack view among sheet/spellbook/ESC menu). RE-C616 binds both wear checks to their native code and completes the class scope offline-first; a probe follows only for an enumerated class with a distinct >1 requirement. C8 remains parked."
+}
