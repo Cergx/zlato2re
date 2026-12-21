@@ -1,0 +1,32 @@
+{
+  "title": "RE-C627 runtime join (618 samples at 0.1 s with the sheet open on crafted-dword7): mask table elements 0-3 are ZERO and the first participant's +0xf8 bit 0x2000 is 0, while the sheet displays the x1.1 capacity 44.0 and AP 32/36 - the traced script mask path is refuted as the source and the capacity object's flag has no identified writer",
+  "date": "2026-12-21",
+  "iteration": "Iteration2851",
+  "cycle": "RE-C627 r1/G3",
+  "base_commit": "4985c05ceb",
+  "prior": "evidence/rl5-c627-script-param-mask-20261221.json",
+  "preregistration": "runs/re-2851/preregistration.json",
+  "reproduction": [
+    "python runs/re-2851/load_and_sample.py runs/re-2782/crafted-dword7.sav (one load, slot10 route, held-I at ~42 s, sampler runs/re-2851/sample_join.py reading 0x89740..0x89760, +0xf8, +0x1504, LIFE at 0.1 s; frame runs/re-2851/sheet-crafted-dword7.png; reset verified baseline_hashes_match true)"
+  ],
+  "behavior": {
+    "fact": "618 samples. Mask table (0x14089740 + 8*i) element masks 0,0,0,0 and types 0,0,0,0 in every sample. Hero +0xf8 bit 0x2000 = 0 in every sample. +0x1504 = 38 in every sample (pre-combat, not the sheet's 32). The frame at the same session shows Вес 48.2/44 and Очки действия 32/36.",
+    "rival_result": {
+      "H1_script_path_is_the_source": "NOT OBSERVED - mask0 never carried 0x2000, type0 never 3, the participant bit never set",
+      "H2_join_wrong_object_or_other_writer": "SUPPORTED by this read (the mask carries nothing while the sheet shows x1.1)",
+      "H3_transient": "not excluded in principle (the fill could be momentary between samples) but the table is not zeroed by the code read so far; no fill was ever seen"
+    },
+    "port_consequence": "No port change: the capacity branch input remains unbound and unreachable from port-available state in every route examined. The port keeps the no-flag capacity; the boundary is recorded."
+  },
+  "controls": [
+    "The sheet frame proves the x1.1 branch was active during the same session as the zero mask.",
+    "LIFE 63 identifies the participant row.",
+    "The sampler read four table elements and their types, so a nonzero fill anywhere there would have been visible."
+  ],
+  "limits": [
+    "A sub-0.1 s transient fill would be missed.",
+    "The capacity object itself was not located; the 'join wrong object' conclusion is from the absence of any mask value.",
+    "The 0x2000 flag's writer is still unidentified."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2851}
+}
