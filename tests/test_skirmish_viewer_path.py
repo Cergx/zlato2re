@@ -10895,6 +10895,46 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         run['entries'] = entries
         run['worn_mods'] = ui.state.get('saved_worn_mods')
         run['effect_clock'] = ui.state.get('saved_effect_clock')
+        # discriminating control: the 0x08 gate's container words are
+        # explicit unknowns, so the demo publish must not forward the
+        # hero level. A crafted range [0..0] applies at level 0 and is
+        # refused at any nonzero level: the published totals must equal
+        # the level-0 convention and differ from the level-L one.
+        from effect_rows import active_totals, combined_totals
+        clock = ui.state.get('saved_effect_clock') or (0.0, 0, 0)
+        hero_level = int((ui.state.get('saved_hero_sheet') or {})
+                         .get('level') or 0)
+        saved = {key: ui.state.get(key) for key in
+                 ('demo_cast_effects', 'demo_cast_effect_sources',
+                  'demo_cast_effect_totals', 'combined_effect_totals')}
+        try:
+            crafted = (19, 5, 0x48, 0, 0)
+            ui.state['demo_cast_effects'] = [crafted]
+            ui.state['demo_cast_effect_sources'] = []
+            ui._tick_demo_effects(sk)
+            unknown_totals = active_totals(
+                [crafted], phase=clock[0], level=0, sublevel=0)
+            hero_totals = active_totals(
+                [crafted], phase=clock[0], level=hero_level, sublevel=0)
+            run['unknown_field_control'] = {
+                'hero_level': hero_level,
+                'published': ui.state.get('demo_cast_effect_totals'),
+                'published_combined':
+                    ui.state.get('combined_effect_totals'),
+                'unknown': unknown_totals,
+                'hero': hero_totals,
+                'unknown_combined': combined_totals(
+                    ui.state.get('saved_worn_mods'), [crafted],
+                    phase=clock[0], level=0, sublevel=0)}
+        finally:
+            for key, value in saved.items():
+                ui.state[key] = value
+        control = run['unknown_field_control']
+        self.assertGreater(control['hero_level'], 0)
+        self.assertNotEqual(control['unknown'], control['hero'])
+        self.assertEqual(control['published'], control['unknown'])
+        self.assertEqual(control['published_combined'],
+                         control['unknown_combined'])
         # the spellbook selector is a real control listing the entries
         selectors = [widget for widget in widgets(cast.master)
                      if isinstance(widget, tkinter.Listbox)

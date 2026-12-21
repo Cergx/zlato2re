@@ -113,3 +113,28 @@ Real data: all 1848 packaged item templates and the fixture saves carry no 0x08
 row, so the fix changes no real-data outcome; it corrects a proven-wrong
 predicate. Evidence: evidence/rl5-c643-corrective-0x08-20261222.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2950, "iteration_id": "Iteration2950", "cycle_id": "RE-C643", "started_utc": "2026-12-21T21:14:40.070029+00:00"} -->
+
+<!-- re-report {"iteration": 2950, "iteration_id": "Iteration2950", "cycle_id": "RE-C643", "outcome": "completed", "body_sha256": "7a56d1d818d9de530b33a02c646f83f4fa0a902af99967d0f1554895b9180397"} -->
+RE-C643 follow-up, iteration 2950 (late-durable-start disclosed: the edits and
+the first verification run preceded the durable begin).
+
+Review finding accepted: the revert of the unproven hero-level passing covered
+only hero_card.py. The four remaining sites now pass the explicit unknown
+container words (level=0, sublevel=0): input_play.py read_save_state (945),
+open_saved_owner_items (3463), run_demo_cast (5043) and skirmish_ui.py
+_tick_demo_effects (1417). The equipment requirement gate still receives the
+hero level - the proven requirement rules are unchanged.
+
+Discriminating control added to test_training_per_entry_cast_chain: a crafted
+0x08 record with the packed range [0..0] applies at level 0 and is refused at
+any nonzero level; the test asserts the published demo totals equal the
+level-0 convention and that the conventions differ. Red proof: a narrow
+reintroduction forwarding the hero level gave {19: 0} != {19: 5}; after
+restore the test passes (41 s). test_effect_rows OK; the earlier full viewer
+run had only the vacuous control failing, the other 79 tests OK.
+
+The review's spell fact (no 0x08 in 144 rows of 97 spells) is recorded; further
+research of the bit is deferred per the instruction.
+<!-- /re-report -->

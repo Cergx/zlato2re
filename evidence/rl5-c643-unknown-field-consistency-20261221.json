@@ -1,0 +1,29 @@
+{
+ "title": "RE-C643 follow-up: every consumer of the 0x08 gate now passes the explicit unknown container words, with a discriminating regression control",
+ "date": "2026-12-21",
+ "iteration": "Iteration2950",
+ "cycle": "RE-C643 r1/G3",
+ "review_finding": "the revert of the unproven hero-level passing was done only in hero_card.py; input_play.py (945, 3463, 5043) and skirmish_ui.py (1417) still forwarded the hero level",
+ "alignment": {
+  "replay/input_play.py:945": "read_save_state: effect_totals(..., level=0, sublevel=0)",
+  "replay/input_play.py:3463": "open_saved_owner_items: effect_totals(..., level=0, sublevel=0)",
+  "replay/input_play.py:5043": "run_demo_cast: active_totals/combined_totals(..., level=0, sublevel=0)",
+  "replay/skirmish_ui.py:1417": "_tick_demo_effects: active_totals/combined_totals(..., level=0, sublevel=0)",
+  "unchanged": "the equipment requirement gate still receives the hero level (_gated_worn_mods(..., _card['level'])) - proven requirement rules are not touched"
+ },
+ "discriminating_control": {
+  "where": "tests/test_skirmish_viewer_path.py TrainingWearHiddenWindowTest.test_training_per_entry_cast_chain",
+  "crafted_record": "(19, 5, 0x48, 0, 0) - flags 0x08 with the packed range [0..0]",
+  "logic": "the row applies at level 0 and is refused at any nonzero level; the control asserts the published totals equal the level-0 convention and that the two conventions differ (guarded by hero_level > 0 and a saved/restored state)",
+  "red_proof": "a narrow reintroduction forwarding the hero level in skirmish_ui produced AssertionError {19: 0} != {19: 5}",
+  "green": "after restore the single test passes (41 s)"
+ },
+ "regressions": {
+  "test_effect_rows": "OK (35)",
+  "test_skirmish_viewer_path": "the full run with the control before the fix had 1 failure (the vacuous control, {19:0} == {19:0}); all other 79 tests OK; the corrected control test passes individually"
+ },
+ "spell_rows": "the review reports 0x08 absent in all 144 rows of 97 spells; further research of the bit is deferred",
+ "late_durable_start": "the edits and the first verification run preceded the durable begin of iteration 2950; disclosed at finish"
+ ,
+ "state_integrity": {"recorded_at_iteration": 2950}
+}

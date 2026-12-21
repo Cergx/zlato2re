@@ -941,9 +941,10 @@ def read_save_state(path):
         try:
             # one set for every consumer: the priority input aggregates the
             # same gated worn set as the view and the card
+            # the 0x08 gate's container words are explicit unknowns:
+            # no hero level is forwarded (record +0x2C/+0x30 unbound)
             effect_totals_of_worn = effect_totals(
-                _kept, phase=effect_clock[0], level=_card['level'],
-                sublevel=0)
+                _kept, phase=effect_clock[0], level=0, sublevel=0)
         except Exception:
             effect_totals_of_worn = None
         _derived = _card['derived_stats']
@@ -3459,8 +3460,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Training UI passes (worn-only rows are not clock-gated, verified
         # by the test comparing both calls on this fixture)
         worn_effect_totals = effect_totals(
-            gated_mods, phase=effect_clock[0],
-            level=int(hero_sheet.get('level') or 0), sublevel=0)
+            gated_mods, phase=effect_clock[0], level=0, sublevel=0)
 
         def effect_label(effect):
             return _BONUS_FIELDS.get(effect) or ('effect 0x%02x' % effect)
@@ -5040,12 +5040,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     state['demo_cast_effects'] = appended
                     clock = state.get('saved_effect_clock') or (0.0, 0, 0)
                     phase = clock[0]
-                    level = int((state.get('saved_hero_sheet') or {}).get('level') or 0)
                     state['demo_cast_effect_totals'] = active_totals(
-                        appended, phase=phase, level=level, sublevel=0)
+                        appended, phase=phase, level=0, sublevel=0)
                     state['combined_effect_totals'] = combined_totals(
                         state.get('saved_worn_mods'), appended,
-                        phase=phase, level=level, sublevel=0)
+                        phase=phase, level=0, sublevel=0)
                     round_now = (state['skirmish']['round']
                                  if state.get('skirmish') else None)
                     state['demo_cast_effect_sources'] = (
