@@ -1,0 +1,25 @@
+{
+  "title": "RE-C631 first step: an in-fight observer on tick_timed_durations proves the combat consumer forms the WHOLE-LIST tick (5 calls, elapsed 1 per round, every record decremented per call) in the gods_ice_blood fight, but no record expires before the fight ends at round 6 (defeat), so the removal-plus-shift stage needs a longer fight",
+  "date": "2026-12-21",
+  "iteration": "Iteration2861",
+  "cycle": "RE-C631 r1",
+  "base_commit": "9db572c2ea",
+  "prior": "evidence/rl5-c630-buff-census-zero-0x20-20261221.json",
+  "reproduction": [
+    "python inline: monkeypatch replay.effect_rows.tick_timed_durations with a logging wrapper, run replay.combat_sim.simulate_battle(1, hero_spell='gods_ice_blood'), print each call's input list, elapsed and output"
+  ],
+  "behavior": {
+    "fact": "Five whole-list tick calls, elapsed 1 each, on the ilon record list; every record decremented per call (e.g. the last call: [1024,1280,1536,1792,2048] -> [768,1024,1280,1536,1792]). No removal occurred; the fight ended with outcome defeat at round 6.",
+    "implication": "The combat path DOES exercise the multi-record list the native walk needs - the C607 tail's structural observability is confirmed there (unlike the per-record demo path from C629). The remaining requirement is a fight long enough for the first record's expiry (the packed 3 s record expires on its third tick).",
+    "apparent_constant_list": "The final list looks like the appended values because each cast appends a fresh higher record while the older ones tick down in lockstep; the observer is what separates this from 'no tick'."
+  },
+  "controls": [
+    "The passive observer is restored after the run (er.tick_timed_durations = orig).",
+    "The spy returns the original function's output unchanged, so the fight result is the unmodified consumer's."
+  ],
+  "limits": [
+    "No expiry removal was witnessed yet; a longer fight (more rounds) is needed, which the plan's max_rounds truncation stage would provide.",
+    "The per-cast append order and packed values were not individually computed in this step."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2861}
+}
