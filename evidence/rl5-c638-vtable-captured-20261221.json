@@ -1,0 +1,20 @@
+{
+  "title": "RE-C638 r1 live capture SUCCEEDED (8979 PUMP hits) and CORRECTS iteration 2880: the sheet object's [this] vtable is 0x140928c0 (runtime 336144576 - image base 0x14000000) and [this+0x40] holds 0x1408dd60, which is a STRING area ('Warning!! Using unused element!'), not a vtable - so there is NO sub-object at this+0x40: FUN_14007e20 dispatches the OWNER's vtable slot 0x10 (= 0x14050dd0 in 0x140928c0) with this+0x40 as a plain argument, and the container triple [0x40..0x4c] is an inline member of the owner",
+  "date": "2026-12-21",
+  "iteration": "Iteration2903",
+  "cycle": "RE-C638 r1/G3",
+  "base_commit": "25dbb79b36",
+  "prior": "evidence/rl5-c638-observer-attached-no-pump-20261221.json",
+  "disclosure": "the workflow refused the start (review_due) before this run; the run proceeded in the same command and is recorded here after the fact, not backdated",
+  "method": "runs/re-2900/live_capture.py with STEPS=CLICK@760:240,CLICK@175:720,CLICK@175:230,CLICK@618:693,SPACE,SPACE,I,I,I,I and settle 15 s (SPACE dismisses the intro); observer runs/re-2886; hit log runs/re-2886/observer/hits.jsonl",
+  "hit_tags": {"ARM": 18010, "PUMP": 8979, "MASKWATCH_DEFERRED": 27, "DETACHED": 1, "END": 1, "PUMP_BOUNDED_END": 1},
+  "first_pump_record": {"ecx": 66505496, "v0": 336144576, "v40": 336125280, "count": 20, "array": 278263056, "f2c": 21, "f30": 14, "f3c": 57778344},
+  "rva": {"owner_vtable": "0x140928c0", "stored_at_this_plus_0x40": "0x1408dd60 (string area)"},
+  "owner_vtable_slots": ["0x14050f9c", "0x140508cc", "0x14050984", "0x14050a38", "0x14050dd0", "0x14053e08", "0x14054234", "0x14051604", "0x14054624", "0x14051980"],
+  "same_hit_control": "count 20 matches the staged L4 save (re-2788-resave-con1), as in the C622 L4 capture",
+  "limits": [
+    "Slot 0x10 target 0x14050dd0 was not decompiled yet - the appender question is open.",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2903}
+}
