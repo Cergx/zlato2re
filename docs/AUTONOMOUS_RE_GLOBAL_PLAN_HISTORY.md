@@ -1,3 +1,61 @@
+# 2026-12-21 - RE-C623 closed partial at three starts; the level leg ends as a boundary, RE-C624 takes one uninterrupted Journey walk
+
+G2 successor, baseline 2831. [r1 review](../reviews/review-RE-C623-r1.md) ·
+[Closure](../reviews/archive/RE-C623/closure.json) · [r1 final
+plan](../reviews/archive/RE-C623/task-plan-r1.md) · [r1 reports](../reviews/archive/RE-C623/iteration-reports.md).
+Three completed starts (2829-2831); no failed, interrupted or
+unfinished iteration; the fourth planned start is surrendered
+with the cycle, not transferred.
+
+2829 attached the observer before the load this time: READY
+fired with the actor list and the pump watch bound at the
+first entry hit after the sheet opened, ahead of a 90 s
+window - but the in-game reload that would re-populate the
+watched list was not delivered inside the window (the in-game
+picker's rows could not be identified by preview clock in
+time), PUMPWRITE 0: a delivery failure, correctly not a
+negative. 2830 armed a 150 s window and delivered the reload
+(picker row identified by preview clock 21:14 11.09.1125,
+world view after it): combat entry, sheet reopen and reload
+all fired with zero PUMPWRITE to the +0x48 count. Its
+object-recreation reading ("a load recreates the sheet object,
+so an address-bound watch can never catch the population")
+was an inference, and 2831 refuted it from the retained log:
+every PUMP hit carries the single ECX 66703336 - the sheet
+object is a singleton across the reload. The absent write
+then means the reload did not rebuild the watched list, or
+no load occurred at that click; which holds stays unknown.
+The firing PUMPWRITE control the plan required never fired,
+no writer was captured, the replay gate was never reached,
+the conditional verified-equip leg was never triggered (no
+bind proved too late), and no port change was made: the rule
+shipped at 2800 (word + level//4) matches every level-20
+point and stays contradicted below; the per-record
+requirement stays an unbound inference and the native
+structure stays unidentified. This leg consumed 33 starts
+across C619-C623 with no port change since 2800.
+
+Remaining for RE-C624 (baseline/review baseline 2831,
+N=4 shortened - the withdrawn production harness and three
+landed test shapes already exist): one continuous
+calculated-Journey walk in the withdrawn production panel -
+follow the SAME walk after a refused different-actor click
+(no second Go) through arrival and confirmed page close with
+exactly-once step execution; Diary rows sampled before
+travel, mid-walk, at arrival, open and close in the same run
+and asserted equal across travel itself; the direct
+left-click route asserted to close its page (5224 offers only
+568) with Go-no-invocation proven by an independent counter;
+earned Kotar result still visible afterwards; a reproduced
+defect is fixed minimally in the same outcome. The G3 level
+leg is closed as a boundary: reopening requires a genuinely
+new evidence type named in the C623 review (a statically
+identified appender anchor from a different structure than
+the closed C620/C621 routes, or the never-run verified-equip
+mutation route) - a third timing attempt does not qualify.
+Trigger time stays a named boundary. G3 remains PARTIAL;
+RE-C624 is G2.
+
 # 2026-12-21 - RE-C622 closed partial at the hard maximum; RE-C623 attaches the writer watch before the load
 
 G3, baseline 2818. [r2 review](../reviews/review-RE-C622-r2.md) ·

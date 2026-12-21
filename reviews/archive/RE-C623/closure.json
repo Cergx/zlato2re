@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C623",
+  "closed_cycle": "RE-C623",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2828,
+  "review_baseline": 2828,
+  "reviewed_range": [2829, 2831],
+  "iteration_range": [2829, 2831],
+  "revision_ranges": {
+    "1": [2829, 2831]
+  },
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "completed_iterations": [2829, 2830, 2831],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "C623 ran the last timing slice on the G3 level leg - attach the writer watch before the load - and the route failed twice with no surviving structural explanation: 2829 attached before the load (READY, watch bound at the first entry hit) but the in-game reload was not delivered inside the 90 s window; 2830 armed a 150 s window, delivered the reload (world view after it) and recorded zero PUMPWRITE across combat entry, sheet reopen and reload; 2831's retained-log analysis refuted 2830's object-recreation reading (one ECX, 66703336, across all hits - the sheet object is a singleton), leaving the absent write unexplained between 'reload did not rebuild the watched list' and 'no load occurred'. The firing PUMPWRITE control never fired, no writer was captured, the replay gate was never reached, the conditional verified-equip leg was never triggered, and no port change was made: the word + level//4 rule is unchanged since 2800, correct at every level-20 point and contradicted below. Per the r1 close rule the cycle closes PARTIAL and this leg ends permanently absent a genuinely new evidence type (a statically identified appender anchor from a different structure than the closed C620/C621 routes, or the never-run verified-equip mutation route); a third timing attempt does not qualify. G3 remains PARTIAL.",
+  "accepted": [
+    "2829: pre-load attach executed - READY fired with the actor list and the pump watch bound at the first entry hit after the sheet opened (1 PUMPWATCH_BOUND, 0 PUMPWRITE in runs/re-2829/observer/hits.jsonl, independently re-counted); the in-game reload was not delivered inside the 90 s window (in-game picker rows unidentified by preview clock). Correctly recorded as a delivery failure, not a negative.",
+    "2830: 150 s armed window - READY, watch bound to obj+0x48; combat entry, sheet reopen and an in-process reload (picker row identified by preview clock 21:14 11.09.1125, world view after it) produced 0 PUMPWRITE over the window (independently re-counted in runs/re-2830/observer/hits.jsonl: PUMPWRITE 0, PUMPWATCH_BOUND 1). The record's object-recreation reading is superseded by 2831 and must not be cited.",
+    "2831: retained-log analysis - exactly one ECX value (66703336) across every PUMP hit of the 2830 window (independently verified: one distinct ecx in the retained log), so the sheet object is a singleton and did not change across the reload; the absent write means the reload did not rebuild the watched list or no load occurred - both unknown, recorded honestly.",
+    "All three starts (2829-2831) completed and counted; no failed, interrupted, unfinished or late-recorded starts; the fourth planned start is surrendered with the cycle, not transferred. No port change (rule unchanged since 2800)."
+  ],
+  "remaining": [
+    "BOUNDARY (leg closed): the appender, the exclusion check inside population, and every writer of the record array/count (+0x44/+0x48) stay unidentified. The per-record level requirement (req(76)=19, req(297)=20, req(6) in [5,10]) remains an unbound INFERENCE anchored in the C622 r1 population observation; no field, compare or writer is named, and the firing-control writer capture the r1 plan required never fired across 2829/2830. Reopening requires a genuinely new evidence type named in reviews/review-RE-C623-r1.md: (a) a statically identified appender anchor from a different structure than C620's formula space and C621's displacement/vtable censuses, or (b) the verified-equip in-process mutation route (equip proven by frame/save diff first) that C623 gated but never ran. A third pre-load attach or longer window does not qualify.",
+    "Port sheet-effect rule stays interim and contradicted below level 20 (word + level//4, unchanged since 2800): correct at every measured level-20 point, wrong at levels 4/10/15/18/19 on refs 6/76/297. The clothing load-time relocation gate (word + level//4 against the ac_con frames) is a separate measured check, unchanged and not implicated by any C623 evidence.",
+    "Bag-side con conjunct unresolved (word+5 vs displayed>=12 indistinguishable in the corpus); the conditional verified-equip leg that could have discriminated a worn-side-only binding was never triggered because the pre-load bind never proved too late. The 15:50 template-filter divergence changes no sheet value. The 4 ambiguous L19 join records cannot be attributed worn vs backpack by value.",
+    "Trigger time inside load stays a named boundary (2786/2790/2796 stand); leg (a) decided 2799 and leg (b) sheet-vacuous-unobservable stand as C619 closed them. Exemplar-based class model: packer code not recovered in C616; classes 9/15/17 and header 8 beyond 918 unmeasured; companion bindings read from no field; equip/use beyond the measured transfer/swap open.",
+    "Crafted level-4/level-19 saves are artificial, not admitted game states. PORT_ONLY on the port side. G3 remains PARTIAL; successor RE-C624/G2 takes the Journey uninterrupted-walk proof gap, not this leg."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C623-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C623-r1.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C623 only. Supported: pre-load attach reached READY and bound the watch before a reload (2829), an armed 150 s window with a delivered reload caught no write to the watched count (2830), and the sheet object is a single-address singleton across that window, refuting the recreation reading (2831). Limits: the timing route failed twice with no surviving explanation, the firing control never fired, no writer/appender/exclusion mechanism was bound, and the port is unchanged since 2800 (word + level//4, correct at level 20, contradicted below). No gameplay added. G3 stays PARTIAL; the level leg is closed as a boundary absent a new evidence type named in the review.",
+  "next_cycle": "RE-C624"
+}

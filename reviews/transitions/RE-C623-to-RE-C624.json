@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C623-to-RE-C624",
+  "closed_cycle": "RE-C623",
+  "next_cycle": "RE-C624",
+  "review_path": "reviews/review-RE-C623-r1.md",
+  "review_sha256": "f4f0887719e383215651982220a598767ccf25b46e263a35184f42e3180f6c2c",
+  "next_plan_sha256": "5e61ec609ac905ce053bf4ead6e813b6dd537516b1f84039da7a28667ff15298",
+  "global_plan_sha256": "2ed347fbf0e08cfbcab2c5a077df3c3c9f132cf7c231b5b747c45333fb245153",
+  "user_actions_sha256": "b69e844c0352978d4955c44847ad347757949bdd9ef302f7d36eb2a675165d53",
+  "reports_sha256": "111a3ecd9ab87eed79e129266f72c4bd204cedf1ad9a57d380fe1edcb5bfe4e8",
+  "closure_path": "reviews/archive/RE-C623/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C623/task-plan-r1.md",
+      "sha256": "e3f947ba5be66000a70eb659e6388d22402d627e131ac455480bf126d5e0a012"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C623/iteration-reports.md",
+      "sha256": "bb68072f3182aa2108df0aaefbd2f9f58da6c1e7a870f5c5156195567d535a31"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C623/closure.json",
+      "sha256": "76f30b1a6b57e17fed80af3dc54ebe75a8628b3e117ab30cd6073ebc9ed9f73e"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2829-2831 as executed and recorded within their stated scopes, corrections included; r1 outcome NOT met; close RE-C623 PARTIAL at revision 1 (3 unique starts 2829-2831, all completed; fourth planned start surrendered, nothing transferred) and select RE-C624/G2 (N=4 shortened, baseline/review baseline 2831). 2829: pre-load attach reached READY and bound the watch, but the in-game reload was not delivered inside the 90 s window (delivery failure, not a negative). 2830: 150 s armed window, reload delivered (world view after it), combat entry and sheet reopen - zero PUMPWRITE; its object-recreation reading is superseded. 2831: retained-log analysis - one ECX (66703336) across all hits, singleton, so the absent write means the reload did not rebuild the watched list or no load occurred (both unknown). The firing control never fired, no writer captured, replay gate never reached, conditional verified-equip leg never triggered, no port change (word + level//4 unchanged since 2800, correct at level 20, contradicted below). Per the r1 close rule the level leg ends permanently as a boundary absent a genuinely new evidence type named in the review (statically identified appender anchor from a different structure, or the never-run verified-equip mutation route).",
+  "recommended_state_alignment": "- Iteration: 2831 (unchanged header; it already equals the new review baseline 2831 that verify-transition requires).\n- Current NEXT: RE-C624 r1/G2 active (baseline 2831, review baseline 2831, N=4 shortened for the named risk, first possible start 2832; review due after 2835 or earlier on acceptance). RE-C623 closed PARTIAL at three starts (2829-2831): the pre-load timing route failed twice (2829 reload not delivered in the window after READY+bind; 2830 armed 150 s window, reload delivered, no PUMPWRITE) and 2831 refuted the object-recreation reading (singleton ECX 66703336); no writer captured, no mechanism bound, no port change - the word + level//4 rule unchanged since 2800 stays contradicted below level 20, and the level leg is closed as a boundary (reopening only on a new evidence type named in reviews/review-RE-C623-r1.md). RE-C624 closes the C599 proof gaps in single withdrawn production-panel runs: follow the same Journey walk after a refused click (no second Go) through arrival and page close with exactly-once steps, Diary rows equal across travel itself sampled before/mid/arrival/open/close, and the direct left-click route asserted to close page 5224 with independent Go-no-invocation proof, at both window sizes; fix a reproduced defect minimally in the same outcome. Offline PORT_ONLY; no native load planned. G2/G3 remain PARTIAL; C8 parked.\n- Remove/retire the now-stale RE-C623 bullets from the compact state body if compaction is performed, preserving Iteration 2829-2831 completion lines as history; do not alter the Iteration: 2831 header.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C623-to-RE-C624.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C623-to-RE-C624.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C623-r1.md",
+    "reviews/archive/RE-C623/closure.json",
+    "reviews/archive/RE-C623/task-plan-r1.md",
+    "reviews/archive/RE-C623/iteration-reports.md",
+    "reviews/transitions/RE-C623-to-RE-C624.json"
+  ],
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C624: the G3 level leg is closed - appender, exclusion compare and every +0x48 writer stay unidentified, the per-record requirement stays an unbound inference, and the shipped word + level//4 rule remains contradicted below level 20. Reopening requires a genuinely new evidence type named in reviews/review-RE-C623-r1.md (statically identified appender anchor from a different structure than the closed C620/C621 routes, or the never-run verified-equip mutation route); a third timing attempt does not qualify.",
+  "reviewer_verification": "Read-only workflow status (review_pending RE-C623, reason as assigned); evidence records 2829-2831 re-read; retained hit logs independently re-counted (runs/re-2830/observer/hits.jsonl: PUMPWRITE 0, PUMPWATCH_BOUND 1, exactly one distinct ecx value 66703336; runs/re-2829: PUMPWRITE 0, PUMPWATCH_BOUND 1); verbatim archives hashed and matched to the pre-reset live files (task-plan-r1 e3f947ba..., iteration-reports bb68072f...) before replacement; new REPORTS reset to the RE-C624 header only after the archives verified; python tools/validate_evidence.py after edits: 3897 files / 0 failures; status still review_pending (default applies the receipt)."
+}

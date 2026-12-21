@@ -1,6 +1,6 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2828
+# Autonomous RE global plan - 2026-12-21 - Iteration 2831
 
-**RE-C619 closed PARTIAL at the hard maximum (2799-2808): level-19 split closed req(76)=19 and req(297)=20 under the per-record inference with no field bound. RE-C620 closed PARTIAL at two starts (2809-2810): r1 tested parsed template fields, saved-side sub-dword alignments and single-feature formulas - negative in that scope; r2 completed the raw `items.pak` template bytes at byte/short/dword alignment and bounded two-feature formulas - negative again, zero survivors, so no candidate predicted a fourth record and no load was possible. No mechanism was bound and no port change was made in either revision: the rule shipped at 2800 matches every level-20 point and is contradicted below, and the per-record requirement stays an unbound inference. The r2 review closes the leg on the executed scopes, recording that the executed formula bounds are narrower than the r2 plan text. RE-C621 closed PARTIAL at eight starts (2811-2818): r1 classified the reload/manager/getter machinery, identified the admission predicate FUN_1400dec0 and proved its ctx is the sheet object; r2 bound the predicate's float globals (1.0/0.0, so sheet +0x3c is a float state) and the record container layout (+0x44 array, +0x48 count, +0x4c mask, stride 0x14), but the appender, the +0x2c/+0x30/+0x3c writers and the cache provider stay unidentified - the displacement censuses are not class-anchored and no static vtable dword run stores the getters. No classified path reproduces the retained readouts, no replay and no load ran, and no port change was made in either revision; the r2 review closes the cycle PARTIAL under its pre-committed hard close rule (qualifications: A3 not executed as a separate static slice; the retained 2815 log lists 459 hits for displacement 0x3c, not five). RE-C622 selects the new evidence type: runtime capture of the sheet object at modifier-manager entry across the level-4/19/20 points.**
+**RE-C622 closed PARTIAL at the hard maximum (2819-2828): r1 anchored the sheet object at manager entry, refuted its +0x2c-as-level reading (operands follow the save clock) and reproduced the per-record thresholds in the population (30 vs 20 records); r2 armed the writer watch correctly and caught no write in the sheet-display window. RE-C623 closed PARTIAL at three starts (2829-2831; the fourth surrendered): the last timing slice - attach before the load - failed twice (2829 reload not delivered in the window; 2830 armed 150 s window, reload delivered, zero PUMPWRITE) and 2831 refuted the object-recreation reading (singleton ECX 66703336), leaving the absent write unexplained and the firing control never fired. No writer captured, no mechanism bound, no port change since 2800; the word + level//4 rule matches every level-20 point and stays contradicted below. Per the r1 close rule the level leg ends as a boundary: no further slice without a genuinely new evidence type named in the C623 review (a statically identified appender anchor from a different structure, or the never-run verified-equip mutation route). RE-C624/G2 takes the playable spine: one uninterrupted calculated-Journey walk after a refused click, Diary continuity across travel, and direct-click page closure in single production runs.**
 [Review C621 r2](reviews/review-RE-C621-r2.md) · [C621 closure](reviews/archive/RE-C621/closure.json) · [C621 r2 final plan](reviews/archive/RE-C621/task-plan-r2.md) · [C621 r2 reports](reviews/archive/RE-C621/iteration-reports-r2.md) · [Review C621 r1](reviews/review-RE-C621-r1.md) · [C620 r2 review](reviews/review-RE-C620-r2.md) · [C620 closure](reviews/archive/RE-C620/closure.json) · [C620 r2 final plan](reviews/archive/RE-C620/task-plan-r2.md) · [C620 r2 reports](reviews/archive/RE-C620/iteration-reports-r2.md) · [Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
 2799's census over 24 saves: constitution failing 11
 (5 sheet-informative), passing 14 (4), dexterity failing
@@ -31,45 +31,45 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C623 r1/G3 - [attaching the writer watch before the load, capturing the record-list writer with a firing control, replaying, and correcting only a bound mechanism](AUTONOMOUS_RE_TASK_PLAN.md); the last timing slice on the level leg.**
-Cycle baseline/review baseline 2828, N=4 (shortened from
-the default 6 for the specific risk below), first possible
-start 2829. RE-C622 closed PARTIAL at the hard maximum
-(2819-2828): r1 anchored the sheet object at manager entry,
-proved its operands clock/phase (not level) and reproduced
-the per-record thresholds in the record-list population
-(count 30 at L20 vs 20 at L4/L19, gated rows exactly
-absent/present); r2 armed the writer watch correctly on
-the +0x48 count (PUMPWATCH_BOUND 66965552, ARM
-dr7_after=0xD00014 verified in the retained 2827 log) but
-captured no write in the sheet-display window - the list
-is populated at load, before the sheet is shown - and a
-drag mutation attempt equipped nothing (2828,
-inconclusive, not a negative). No writer captured, no
-mechanism bound, no port change in either revision: the
-word + level//4 rule is unchanged since 2800, correct at
-every level-20 point and contradicted below; the per-record
-requirement (req(76)=19, req(297)=20, req(6) in [5,10])
-stays an unbound inference and the native structure stays
-unidentified. This leg has consumed 30 starts across
-C619-C622 with no port change since 2800, so C623 is
-bounded to the one discriminator 2827 itself names:
-attach *before* the load so the watch is armed while the
-list is populated, bind-before-population proven by the
-count at bind vs the final count, a firing PUMPWRITE
-control required before any zero counts as evidence, one
-conditional verified-equip mutation only if the bind
-proves too late (equip gated on a frame/save diff, per
-2828), then classify/replay/correct only a bound mechanism
-with saved-view consumer acceptance at both sizes. Close
-rule: acceptance, a firing-control pre-load negative, or a
-bind-timing/control failure each close C623 at its review;
-a failed timing route ends this leg as a boundary - no
-further slice without a genuinely new evidence type named
-by the closing review. Interim port rule stays word +
-level//4, labelled contradicted below level 20. Runtime
-scope derives afresh from AGENTS.md and the live STATE
-mode at begin. C8 stays parked.
+**RE-C624 r1/G2 - [one uninterrupted calculated-Journey walk after a refused click, Diary continuity across travel, and direct-click page closure in single withdrawn production-panel runs](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline/review baseline 2831, N=4 (shortened from
+the default 6: the harness and three landed test shapes
+already exist, so the work is one continuous run plus at
+most one defect fix-and-rerun), first possible start 2832.
+RE-C623 closed PARTIAL at three starts (2829-2831, the
+fourth surrendered): the last timing slice on the G3 level
+leg attached the writer watch before the load and bound it
+(2829 READY), but the in-game reload was not delivered
+inside the window; a 150 s armed window with a delivered
+reload caught zero PUMPWRITE (2830); and retained-log
+analysis refuted the recreation reading - one ECX
+(66703336) across all hits, a singleton (2831). The firing
+control never fired, no writer was captured, the replay
+gate was never reached, the conditional verified-equip leg
+was never triggered, and no port change was made: the word
++ level//4 rule is unchanged since 2800, correct at every
+level-20 point and contradicted below. Per the r1 close
+rule the level leg ends as a boundary - no further slice
+without a genuinely new evidence type named in the C623
+review (a statically identified appender anchor from a
+different structure than the closed C620/C621 routes, or
+the never-run verified-equip mutation route); a third
+timing attempt does not qualify. G3 stays PARTIAL (leg
+closed; trigger time, bag con conjunct, exemplar class
+model and unmeasured classes unchanged). RE-C624 instead
+takes the C599 close review's named proof gap on the
+playable spine: no single run has yet followed the same
+Journey walk after a refused click through arrival and page
+close with exactly-once step execution, Diary rows compared
+across travel itself, and the direct left-click route's
+page closure asserted (2731-2733 sampled fragments across
+runs; joining runs is not proof). One continuous production
+run per gap at both window sizes, a minimal fix in the same
+outcome only if a defect is reproduced, early review on
+acceptance. Offline PORT_ONLY by design; runtime scope, if
+any native observation becomes necessary, derives afresh
+from AGENTS.md and the live STATE mode at begin. C8 stays
+parked.
 
 [One session](runs/night-autonomy-20261220/session.json), 2026-12-20
 00:24:17Z–09:24:17Z, never extended. No game, DXWnd, visible windows,
