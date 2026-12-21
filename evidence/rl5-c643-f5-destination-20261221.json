@@ -1,0 +1,26 @@
+{
+ "title": "RE-C643 audit: F5 writes slot0.sav from the loaded in-memory state, never from a slot file; the 2946 resave sweep captured no native resave",
+ "date": "2026-12-21",
+ "iteration": "Iteration2951",
+ "cycle": "RE-C643 r1/G3",
+ "audit_fact": "runs/re-2946/resave-*.sav are byte-identical to their variant inputs; locally checked: resave-v6b-6-76-L7.sav == v6b-6-76-L7.sav (56098ff5...) and resave-v7b-6-L7.sav == v7b-6-L7.sav (e0d871e1...)",
+ "native_experiment": {
+  "session": "tools/_native_menu_input.py launched the disposable runtime (pid 18504, hwnd 96994760); variant A = runs/re-2946/v6b-6-76-L7.sav staged as slot8.sav after GAME_WINDOW_READY",
+  "load_confirmation": "picker page II row2 showed A's header time 07:48 21.12.2026 and preview 'Случайная встреча'; after the load the native sheet read (8, 10, 20, 14, 7, 9, 11) with level 7 and xp 2100/2800 (runs/re-2951/frame-sheet.png, sheet-A2.json)",
+  "f5_with_sheet_open": "scan code 0x3F sent, no file in game/Saves changed",
+  "f5_with_sheet_closed": "slot0.sav changed 6c838fdb... -> 4170961c...; no other file changed",
+  "written_content_first_f5": "RAW group2 (worn) refs [6]; RAW group1 (bag) contains 76; life 46; xp 2100; sheet dwords [8, 8, 20, 13, 9, 7, 11]",
+  "variant_b": "B built from A: worn record 6 moved to the bag, life 111, xp 2999 (sha256 0b1c7420...; RAW worn [(15, 76)])",
+  "swap_and_save": "slot8.sav replaced by B; F5 again: slot0.sav changed 4170961c... -> b68a3cab...; slot8.sav untouched (still B)",
+  "written_content_second_f5": "RAW worn [(15, 6)]; life 48; xp 2100; 76 still in the bag; none of B's markers (worn 76, life 111, xp 2999) appear"
+ },
+ "conclusions": {
+  "destination": "F5 (quick save) writes runtime/disposable/work/game/Saves/slot0.sav; nothing else. It is swallowed while the sheet is open.",
+  "source": "the written file serializes the loaded in-memory hero, not any slot file on disk: swapping the source slot to B changed the written save not at all",
+  "previous_resaves": "invalid as native evidence - they are copies of the input variants, so the 2946 sweep read the variants themselves ('76 stays worn at every level', 'pool values identical across variants')",
+  "h_b": "H_b (container refusal) is UNRESOLVED: its earlier refutation came from the invalid sweep and is void; no new evidence about the modifier container was produced here",
+  "side_native_fact": "the native wear gate relocated item 76 from worn (group 2) to the bag (group 1) at load; the quicksave stores the post-gate groups. Not extended (0x08 research deferred by the operator)"
+ },
+ "cleanup": "WM_CLOSE posted, game/DXWnd exited after 11 s; automation.disposable.reset -> baseline_hashes_match true, external_writes false; the launcher job itself was killed by its 120 s background deadline so its own cleanup did not run - the reset was executed manually",
+ "state_integrity": {"recorded_at_iteration": 2951}
+}

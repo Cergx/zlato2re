@@ -138,3 +138,33 @@ run had only the vacuous control failing, the other 79 tests OK.
 The review's spell fact (no 0x08 in 144 rows of 97 spells) is recorded; further
 research of the bit is deferred per the instruction.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2951, "iteration_id": "Iteration2951", "cycle_id": "RE-C643", "started_utc": "2026-12-21T21:53:43.273913+00:00"} -->
+
+<!-- re-report {"iteration": 2951, "iteration_id": "Iteration2951", "cycle_id": "RE-C643", "outcome": "completed", "body_sha256": "cab28a20194a3bdf2e6c371c0b762fef67b7f991b9647e5d2d1a3c789b1ea27b"} -->
+RE-C643 audit, iteration 2951.
+
+Audit reproduced: the five runs/re-2946/resave-*.sav are byte-identical to
+their variant inputs (locally: resave-v6b == v6b, resave-v7b == v7b by
+SHA-256), so the 2946 resave sweep read the variants themselves and its
+conclusions ("76 stays worn at every level", "pool values identical across
+variants") describe the inputs, not the native.
+
+Discriminating native experiment (disposable runtime, pid 18504): variant A
+(v6b) staged at slot8, loaded through the picker (page II row2, header time
+07:48 21.12.2026), load confirmed by the native sheet readout (8,10,20,14,7,9,11)
+with level 7 / xp 2100. F5 with the sheet open wrote nothing (swallowed).
+F5 with the sheet closed wrote ONLY slot0.sav. Then slot8 was replaced by B
+(worn 6 moved to the bag, life 111, xp 2999): the next F5 wrote slot0 again
+with worn [(15,6)], life 48, xp 2100 - none of B's markers; slot8 untouched.
+
+Conclusion: F5 quick-saves to game/Saves/slot0.sav and the content is the
+loaded in-memory hero, never a re-read of a slot file. The previous resaves
+are input copies; H_b is unresolved again (its refutation is void). Side fact:
+the native wear gate relocated item 76 from worn to the bag at load (raw
+groups in the quicksave). No further 0x08 research (deferred).
+
+Cleanup: WM_CLOSE, processes exited; disposable.reset baseline_hashes_match
+true (the launcher job was killed by its 120 s background deadline, so its own
+cleanup did not run - the reset was done manually). No port change, no push.
+<!-- /re-report -->
