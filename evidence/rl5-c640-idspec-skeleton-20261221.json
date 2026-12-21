@@ -1,0 +1,24 @@
+{
+  "title": "RE-C640 r1 FUN_1404f980 skeleton (body [[1404f980, 1405063f]], runs/re-2918-ghidra-4f980.log): the first switch is on the IDSPEC id (param_3): 0/1/2 and 0x24-0x29 go to the common path D_0; 0x1f clamps via +0x14fc; 0x20, 0x21-0x23, 0x30, 0x31 have their own arms; 0x47 CLEARS the modifier count (param_2+0x14f4 = 0) and calls FUN_1400e020; 0x48 sets DAT_1407fb70+0x8c = 1; 0x4a-0x4d are summons. After the switch a param_3[2]&0x80 early-out leads to a SECOND switch on local_c4 - the next target for the requirement/level arm",
+  "date": "2026-12-21",
+  "iteration": "Iteration2918",
+  "cycle": "RE-C640 r1/G3",
+  "base_commit": "d5ca24bb42",
+  "prior": "reviews/review-RE-C639-r2.md",
+  "method": "CreateAndDump.java 0x1404f980 on srv_p3 (434-line log); arms read at lines 113-256",
+  "arm_map": {
+    "first_switch_operand": "param_3 (the IDSPEC id)",
+    "common_path": "case 0,1,2,0x24-0x29 -> switchD_1404fa7c_caseD_0",
+    "0x1f": "clamp using param_2+0x14fc, FUN_1400c280, FUN_14019674",
+    "0x47": "param_2+0x14f4 = 0 (CLEARS the modifier list) + FUN_1400e020(this_00, param_2+4); return 1",
+    "0x48": "DAT_1407fb70+0x8c = 1; return 1",
+    "0x4a-0x4d": "summon names + FUN_1405241c(...); return 1",
+    "post_switch": "if ((param_3[2] & 0x80U) != 0) return 0; then a second switch on local_c4"
+  },
+  "next": "read the second switch (on local_c4) - the remaining candidate site for the requirement/level comparison",
+  "limits": [
+    "No requirement/level arm bound yet.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2918}
+}
