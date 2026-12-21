@@ -1,0 +1,16 @@
+{
+  "title": "RE-C632 worn-side census limit: the save carries worn modifier rows only as (effect, amount) dword pairs (save_reader._load_hero_group_mods, '<Ii' stride 0x14), so the clock-gate bits 0x02/0x04/0x08 of a worn row are template/runtime-derived and not present in the save; together with the zero gate-bearing magic specials, no producer with a real consumer was found to append a clock-gated row",
+  "date": "2026-12-21",
+  "iteration": "Iteration2865",
+  "cycle": "RE-C632 r1",
+  "base_commit": "60d036fbbd",
+  "prior": "evidence/rl5-c632-gate-bit-census-20261221.json",
+  "sources": [
+    "replay/save_reader.py:318-338 (_load_hero_group_mods: rows are (effect, amount) '<Ii' pairs; worn = group 2)",
+    "replay/effect_rows.py _row_gate (0x02 phase 1.0, 0x04 phase 0.0, 0x08 hour window) pinned by tests/test_effect_rows.py test_clock_gated_status_rows"
+  ],
+  "finding": "Worn rows in the save expose only effect id and amount; the gated flag words live on runtime records built from templates, for which no census API was located. The magic side is censused (zero gate-bearing specials). Hence no real producer -> consumer pair with a clock-gated row was produced in this cycle's offline steps.",
+  "boundary": "Clock-gated rows at product level: no reached producer in the examined paths (magic analytic census zero; worn flags not save-visible and not censused). The model gate stays pinned by its test.",
+  "limits": ["A template-derived worn gate bit is not excluded - it cannot be read from the save and was not censused at runtime.", "No product-level clock-stage assertion was written."],
+  "state_integrity": {"recorded_at_iteration": 2865}
+}
