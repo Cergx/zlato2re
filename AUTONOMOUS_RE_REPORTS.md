@@ -28,3 +28,23 @@
   trigger time inside load still unobserved.
 - evidence/rl5-c615-weapon-dex-group-gate-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2786, "iteration_id": "Iteration2786", "cycle_id": "RE-C615", "started_utc": "2026-12-21T02:27:32.653940+00:00"} -->
+
+<!-- re-report {"iteration": 2786, "iteration_id": "Iteration2786", "cycle_id": "RE-C615", "outcome": "completed", "body_sha256": "6a71ffa86f50f7cbc06bd5f59dbc21c613a272403175cff8e2753051695f33bf"} -->
+## Iteration2786 (RE-C615 r1/G3): trigger-time membership bounded out
+
+- Bounded native session at sheet dword 8: probed every reachable panel with frame
+  evidence - the sheet (held-I or the HUD bag icon 24,608), the spellbook
+  (906,742), the ESC menu (41,742) and the close buttons. The sheet's item strip
+  has scroll handles but no group separation, and no tooltip names a group; no
+  inventory/backpack window exists among the probed panels.
+- Per the plan's stop rule the trigger-time question is closed as a boundary in
+  this cycle (no escalation to memory structure hunting or further UI archaeology).
+  Whether 297 is in the in-memory worn group between load and save stays
+  unobserved; the port relocates in memory at load, matching both end readouts.
+- No port change. Operational notes: the previous session's leftover owned
+  processes (verified by path) were terminated and a stuck dxwnd work copy moved
+  aside before the reset.
+- evidence/rl5-c615-trigger-time-boundary-20261221.json.
+<!-- /re-report -->

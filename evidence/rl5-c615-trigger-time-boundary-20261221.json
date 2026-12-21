@@ -1,0 +1,23 @@
+{
+  "title": "Trigger-time inventory membership is not readable from the native UI in one bounded session: the reachable panels are the sheet, spellbook and ESC menu only, with no group-separated backpack view",
+  "date": "2026-12-21",
+  "iteration": "Iteration2786",
+  "cycle": "RE-C615 r1/G3",
+  "base_commit": "84d36e0e5a",
+  "prior": "evidence/rl5-c615-weapon-dex-group-gate-20261221.json",
+  "reproduction": [
+    "runs/re-2786-sheetA.png, runs/re-2786-closed1.png, runs/re-2786-after-star.png",
+    "runs/game-command/b25f4d27-4095-4c5c-9a4a-c18132d94a73/frame-3.png",
+    "runs/game-command/d51c2799-a098-41f7-956b-79c302e3bb5a/frame-3.png",
+    "runs/game-command/11221721-be2d-4006-a38f-9eab977d4b1d/frame-3.png"
+  ],
+  "behavior": {
+    "fact": "Bounded native session at sheet dword 8 (loaded from the crafted save): the reachable panels were probed with frame evidence - the character sheet (held-I scan-code press, or the HUD bag icon at 24,608), the spellbook/miracle page (906,742), the ESC menu (41,742) and the close buttons (958,720 in the sheet, 978,742 on the map). The sheet's bottom item strip has left/right scroll handles but no group separation, and no tooltip read so far names a group; no inventory or backpack window was found. Per the plan's stop rule the trigger-time question is closed as a boundary in this cycle: no escalation to live-memory structure hunting or further UI archaeology.",
+    "confidence": "High that no backpack view was reached among the probed panels in this session; this is a bounded negative, not proof that the native UI has no such view."
+  },
+  "limits": "One bounded session, one load (dword 8; the differential dword 9 load was not needed once membership proved unreadable). Whether 297 is in the in-memory worn group between load and save stays unobserved; the port relocates in memory at load, which matches both measured end readouts. No port change from this stage.",
+  "state_integrity": {
+    "recorded_at_iteration": 2786
+  },
+  "port_only": true
+}
