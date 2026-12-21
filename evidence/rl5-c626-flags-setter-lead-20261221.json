@@ -1,0 +1,27 @@
+{
+  "title": "RE-C626 static continuation: the sheet-cluster flags setter found (0x14009b52-0x14009b82: reads the same settings gate, mask parameter, ORs into person+0xf8) but no world-table person carries bit 0x2000 (all four rows, 1670 fast samples) - the x1.1 branch object is a display-side person object whose flag source stays unbound",
+  "date": "2026-12-21",
+  "iteration": "Iteration2844",
+  "cycle": "RE-C626 r1/G3",
+  "base_commit": "0c19e8efec",
+  "prior": "evidence/rl5-c626-town-sheet-x1_1-20261221.json",
+  "reproduction": [
+    "awk over evidence/native-server-full-disassembly-20260916.txt at 0x14009b40-0x14009ba0 (the flags read-modify-write), 0x1400c0ac-0x1400c1f8 (capacity), 0x1400c3b0-0x1400c57b (AP)",
+    "python join of runs/re-2840/flags-crafted-dword7.json rows (all world-table persons' +0xf8 over 47 samples)"
+  ],
+  "behavior": {
+    "fact": "The setter at 0x14009b52 does: eax = settings[0x1407fc64]; if [+0x8c] != 0 then mask = 1 << (param & 0xff) else mask = param; edx = person+0xf8; if (edx & mask) == 0 then person+0xf8 = edx | mask (0x14009b7a-0x14009b7c). So bit 0x2000 can be set on a person object by this function with mask 0x2000, and in the normal (gate 0) mode the mask is the caller's immediate.",
+    "negative": "All four world-table person rows on the crafted-dword7 load: index 0 flags 153, index 1 (hero) 2001919289, indexes 2-3 flags 16 - bit 0x2000 clear in every row and every sample (1670 fast samples across two sessions). No world-table person carries the bit, so the capacity call's object with x1.1 is a display-side person object (or a copy) not reachable via the world table.",
+    "lead": "The setter's callers are not yet enumerated: CallersOf needs the function ENTRY, and the entry could not be derived offline from the flat disassembly (the region is switch-case code reached by indirect jumps; the last ret before 0x14009b41 is an early return). A Ghidra run with the function manager is the next static step."
+  },
+  "controls": [
+    "The capacity function's own read of +0xf8 is the anchor that the offset is meaningful; the setter reads the SAME settings global as the branch, which ties it to the same subsystem.",
+    "The hero row's flags value is stable across sessions, so the negative is not a transient."
+  ],
+  "limits": [
+    "Offset +0xf8 is shared across classes; the setter's class identity is inferred from the surrounding cluster, not proven by a vtable.",
+    "The display-side object carrying the flag was not located.",
+    "No port change; the port's no-flag capacity still disagrees with the native town sheet on crafted-dword7 (44.0 vs 40.0)."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2844}
+}
