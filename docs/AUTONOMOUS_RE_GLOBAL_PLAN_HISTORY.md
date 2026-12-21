@@ -1,3 +1,35 @@
+# 2026-12-21 - RE-C642 closed partial at nine starts; census found the sole eligible-alone candidate 207 but it is worn in no save, so four L15/L6 discriminator variants were crafted, hash-verified and pre-registered yet never loaded (owner-session gate) - successor RE-C643/G3 runs the four loads in the owner session and fixes only on a bound rule, no port change landed
+
+G3, baseline 2936. [Review r2](../reviews/review-RE-C642-r2.md) ·
+[Review r1](../reviews/review-RE-C642-r1.md) ·
+[Closure](../reviews/archive/RE-C642/closure.json) · [r2 final
+plan](../reviews/archive/RE-C642/task-plan-r2.md) · [reports](../reviews/archive/RE-C642/iteration-reports.md).
+Nine counted starts (2937-2942 r1 + 2943-2945 r2, all
+partial); one ceiling start surrendered under the r2 close rule,
+which pre-registered the r2 review as the close in every outcome.
+
+Proven this cycle: the prepared 2936 variants verify by sha256 and
+worn set (2937); the native driver interface is documented and no L4
+fixture exists in the battery (2938); the one native launch was
+refused before input by the owner-session gate, start recorded late
+and disclosed, gate never bypassed (2939); only refs 6 and 76 change
+displayed stats at L4 in the port, and the native applies neither
+(2940); the 2933 props[11] refutation is WITHDRAWN - props[11] as
+minimum hero level is VIABLE for 6 (7) and 76 (19), not proven
+(2941); H_a (per-item minimum level) and H_b (container refusal) both
+fit every retained point (2942); the census over 1199 templates finds
+exactly one props[11] <= 4 accessory with an observable row, 207
+(2943); but 207 is worn in none of 1993 scanned saves and cannot be
+placed by the supported route, so the branch is substituted with
+four crafted L15/L6 variants - v6-6-76-L15 and v7-6-L15 (2944),
+v8-76-L15 and v10-6-L6 pinning item 6's threshold at level 7 (2945) -
+all hash-verified and pre-registered, none loaded. No rule bound, no
+port change (hero_card.py `word + level // 4` unchanged); G3 and G4
+remain PARTIAL. RE-C643/G3 (baseline/review baseline 2945, N=6, first
+start 2946) executes the four loads in the owner session and
+implements only the implicated site on the bound rule with consumer
+acceptance.
+
 # 2026-12-21 - RE-C641 closed partial at nine starts; both ported gates refuted at the L4 divergence point, native applies zero worn rows at L4 while the port adds con+2/int+1/luck+2, props[11] level word refuted, and a 3-variant native discriminator pre-registered but not run - successor RE-C642/G3 runs the probe and fixes only on a bound rule, no port change landed
 
 G3, baseline 2927. [Review r2](../reviews/review-RE-C641-r2.md) ·

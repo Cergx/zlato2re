@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C642-to-RE-C643",
+  "closed_cycle": "RE-C642",
+  "next_cycle": "RE-C643",
+  "review_path": "reviews/review-RE-C642-r2.md",
+  "review_sha256": "ddca8470aff5cb4aa8146a7f50daf10d75763637a8b5174c808e2966c5145bdf",
+  "next_plan_sha256": "c9bca15456dad22df67e18b33294a9440e2474e9ec54b346364c79c2c3130b4d",
+  "global_plan_sha256": "2dc78d2edec22b11e92e0f93828cf2727f5bc94b67657f0e9b7472b2e8c47d07",
+  "user_actions_sha256": "7c88bf8e04f4345002edbd01834b3e0446de30a1c7e3952140bf67fda8a7efc3",
+  "reports_sha256": "12ffb6ef150e60986e26d0b4d5ef738f5b53143b6a84d32f816c9f7cbb0abe5e",
+  "closure_path": "reviews/archive/RE-C642/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C642/task-plan-r2.md",
+      "sha256": "8665b0820a2a1e3d54d1631a61e0caa8a542a98fcf823cb1e582c5b0ea7fb01f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C642/iteration-reports.md",
+      "sha256": "11b116b19166e2321215185c9a17853abdda33c654cd3b0662ef2eec69fb7f39",
+      "kind_note": "verbatim pre-reset active reports (2937-2945 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C642/closure.json",
+      "sha256": "ed8a1ad5923996e799c2fb2d360e6cd4bb7fd2b50dd4e6c91214b38b785f77ae"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2943-2945 as executed and recorded within their stated scopes, with qualifications (2943 census not a readout; 2944 L15 substitution for the unbuildable 207 branch accepted as justified deviation; 2945 evidence readback path corrected to runs/re-2944/, hashes reviewer-verified). Decide close_partial: RE-C642 closes PARTIAL at revision 2 (9 unique counted starts 2937-2942 r1 + 2943-2945 r2, all partial; one ceiling start surrendered under the r2 close rule, which pre-registered the r2 review as the close in every outcome). The offline legs are exhausted (census done, four discriminator variants crafted, hash-verified and pre-registered) but no native load ever ran - every load needs the owner session - so no rule is bound and no port change landed. Successor RE-C643/G3 (baseline/review baseline 2945, N=6, first start 2946) executes the four pre-registered loads in the owner session (v7 control + v6 discriminator first, then v8/v10 pins), binds H_a/H_b or the pre-registered third rule, and fixes only the implicated site on a bound rule reproducing all retained brackets. G3 PARTIAL; G4 PARTIAL untouched.",
+  "recommended_state_alignment": "- Iteration: 2945 (unchanged header; it already equals the new review baseline 2945 that verify-transition requires).\n- Current NEXT: RE-C642 closed PARTIAL at nine starts (2937-2942 r1 + 2943-2945 r2, all partial, one ceiling start surrendered; census found sole eligible-alone candidate 207 but it is worn in no save; four L15/L6 discriminator variants crafted, hash-verified and pre-registered, never loaded due to the owner-session gate; no port change); RE-C643/G3 active (baseline 2945, review baseline 2945, N=6, first possible start 2946, review due after 2951 or earlier on acceptance/boundary): (1) pre-begin owner-session check (mismatch consumes no start, launches nothing, gate never bypassed); (2) in the owner session execute the four pre-registered loads under their fixed 2944/2945 tables - v7-6-L15 control + v6-6-76-L15 discriminator first (v6 con10/luck7 -> H_a; v6 base with v7 applied -> H_b; both base -> third rule), then v8-76-L15 (luck 9 refutes H_a) and v10-6-L6 pins; (3) only on a bound rule reproducing all retained brackets, fix the implicated site with consumer acceptance (L4 base tuple, L19 where the rule speaks, L20 control, base slot1 unchanged). No prep-only starts, no 207-crafting by invented records, no formula fits. Port unchanged (hero_card.py both word + level // 4 sites). G3 PARTIAL, G4 PARTIAL untouched. Native leg needs the owner session 01a28f84 (operator transfer if different).",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C642-to-RE-C643.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C642-to-RE-C643.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C642 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C642",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C642-r2.md",
+    "reviews/review-RE-C642-r1.md",
+    "reviews/archive/RE-C642/closure.json",
+    "reviews/archive/RE-C642/task-plan-r2.md",
+    "reviews/archive/RE-C642/task-plan-r1.md",
+    "reviews/archive/RE-C642/iteration-reports.md",
+    "reviews/archive/RE-C642/iteration-reports-before-revision.md",
+    "reviews/transitions/RE-C642-to-RE-C643.json",
+    "reviews/transitions/RE-C642-r1-to-r2.json",
+    "evidence/rl5-c642-variants-verified-20261221.json",
+    "evidence/rl5-c642-native-leg-prep-20261221.json",
+    "evidence/rl5-c642-owner-gate-refused-20261221.json",
+    "evidence/rl5-c642-per-item-attribution-20261221.json",
+    "evidence/rl5-c642-props11-refutation-withdrawn-20261221.json",
+    "evidence/rl5-c642-rival-table-20261221.json",
+    "evidence/rl5-c642-census-207-20261221.json",
+    "evidence/rl5-c642-l15-discriminator-variants-20261221.json",
+    "evidence/rl5-c642-boundary-variants-20261221.json"
+  ],
+  "required_report_content": "C642, старты 2937–2945, закрыт частично (PARTIAL) на девяти стартах, все частичные, один потолочный старт сдан. Цель та же: объяснить, почему на уровне 4 игра не применяет носимые записи, а порт применяет. Достигнуто: подготовленные варианты сохранений проверены по хэшам; наблюдаемые на уровне 4 предметы сужены до двух (6 и 76); опровержение гипотезы о требуемом уровне в поле шаблона отозвано — гипотеза остаётся возможной, но не доказана; оба соперника (тот, где каждый предмет проверяется сам по себе по требуемому уровню, и тот, где один неподходящий предмет роняет весь набор) одинаково подходят ко всем сохранённым точкам; перепись всех шаблонов нашла единственного подходящего кандидата (207), но он не встречается ни в одном сохранении и не может быть туда помещён штатным способом, поэтому вместо него изготовлены и зарегистрированы четыре варианта для уровней 15 и 6 с заранее записанными предсказаниями. Не достигнуто: ни одна проверка в игре не состоялась — все они требуют сессии владельца, а исполнительная сессия другая, и проверка владения не обходилась. Правила не связаны, порт не менялся: на уровне 4 игра по-прежнему применяет ноль носимых записей, а порт добавляет выносливость +2, интеллект +1, удачу +2. Игровых новшеств нет. G3 и G4 остаются PARTIAL; преемник RE-C643 выполнит четыре зарегистрированные проверки в сессии владельца и исправит только ту проверку, которую укажет результат. Подробности: reviews/review-RE-C642-r2.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C643: (1) the L4 native exclusion mechanism is unbound (H_a per-item props[11] minimum level vs H_b container refusal vs the pre-registered third rule) - the four pre-registered loads (runs/re-2944/v6/v7/v8/v10) under their fixed 2944/2945 tables are the named discriminator, executable only in the owner session recorded in runs/opencode-control/owner.json (01a28f84 vs executing 01a29631; genuine user-only prerequisite only on session mismatch, pre-begin check consumes no start); the 207 branch is closed as unbuildable by the supported route; (2) product-level clock-gated worn rows parked per C633; (3) the 0x20 status-record branch parks per C630; (4) Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 parked per C628; capacity x1.1 branch parked per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617). G4 remains PARTIAL untouched by C642 (no calculator/combat scope).",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and verify_transition requirements in tools/re_workflow.py), AUTONOMOUS_RE_STATE.md header through Iteration 2945 and its sole NEXT (2943-2945 done lines), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C642 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2937-2945, archived verbatim to reviews/archive/RE-C642/iteration-reports.md, sha256 11b116b1..., byte-identical to pre-reset active file; final r2 plan archived to reviews/archive/RE-C642/task-plan-r2.md, sha256 8665b082...), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C642 r2, review pending, 3 of N=4 used), reviews/review-RE-C642-r1.md, the RE-C641-to-RE-C642 receipt/closure as format precedent, evidence 2943/2944/2945 in full, runs/re-2945-readback.json, and reviewer sha256 of all four variant saves in runs/re-2944/ (v6 d7e84792..., v7 c62d988b..., v8 1741f599..., v10 55bb5e37... - all match evidence/readback). Spot checks: replay/hero_card.py both 'word + level // 4' sites unchanged; runs/opencode-control/owner.json owner session 01a28f84 with STOP absent (reviewer-confirmed); python tools/re_workflow.py status returns review_pending for RE-C642 r2. Limits: reviewer did not re-run the census, variant crafting, any save computation, tests, game or builds, and did not re-read the retained 2801 sheet image; the parent runs checks after the owners finish."
+}

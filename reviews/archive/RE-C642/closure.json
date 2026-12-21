@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C642",
+  "closed_cycle": "RE-C642",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2936,
+  "review_baseline": 2945,
+  "iteration_range": [2937, 2945],
+  "revision_ranges": {
+    "1": [2937, 2942],
+    "2": [2943, 2945]
+  },
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "surrendered_ceiling_starts": 1,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2937, 2938, 2939, 2940, 2941, 2942, 2943, 2944, 2945],
+  "late_starts": [2939],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C642 closes PARTIAL at revision 2 with nine counted starts (2937-2942 r1 + 2943-2945 r2, all partial; one ceiling start surrendered under the r2 close rule, which pre-registered the r2 review as the close in every outcome and unused starts as surrendered at a boundary). r1 hash-verified the prepared variants, documented the native driver interface, launched the native leg once but was refused input by the owner-session gate before any readout (start recorded late, disclosed, counted), narrowed observable L4 refs to 6 and 76, WITHDREW the 2933 props[11] refutation (props[11] as minimum hero level viable, not proven), and showed H_a (per-item minimum level) and H_b (container refusal) both fit every retained point. r2 censused 1199 templates (exactly one props[11] <= 4 accessory with an observable row: 207, luck +1), found 207 worn in none of 1993 scanned saves and therefore not placeable by the supported route, and substituted four crafted, hash-verified, pre-registered L15/L6 discriminator variants (v6-6-76-L15, v7-6-L15, v8-76-L15, v10-6-L6 in runs/re-2944/). No native load ever ran - every load needs the owner session - so no rule is bound and no port change landed (hero_card.py 'word + level // 4' unchanged at both sites). Successor RE-C643/G3 executes the four pre-registered loads in the owner session and fixes only the implicated site on a bound rule.",
+  "accepted": [
+    "2937 (partial, r1 variant verification): v1-only-702 ed1c61f5, v2-only-76 036f3b25, v3-702-76 c6007dc7 match runs/re-2936/variants-readback.json by sha256 and worn set. evidence/rl5-c642-variants-verified-20261221.json.",
+    "2938 (partial, r1 interface documentation): native driver interface recorded (tools/_native_menu_input.py, VK steps, 1800 s hold, cleanup); no L4 fixture in the battery; run order v3 then v2 iff v3 base. Nothing launched. evidence/rl5-c642-native-leg-prep-20261221.json.",
+    "2939 (partial, r1 refused native leg, start recorded late and disclosed): disposable run launched but game_window refused all input - owner session 01a28f84 vs executing 01a29631; gate not bypassed, WM_CLOSE cleanup verified, baseline reset matched, no readout. evidence/rl5-c642-owner-gate-refused-20261221.json.",
+    "2940 (partial, r1 per-item attribution, port model): only refs 6 (con +2, dex +1) and 76 (index-5 stat +2) change displayed stats at L4 in the port; native L4 = base implies neither applied natively. evidence/rl5-c642-per-item-attribution-20261221.json.",
+    "2941 (partial, r1 correction): the 2933 props[11] refutation is WITHDRAWN (702's row changes no displayed stat in the port either); props[11] as minimum hero level viable for 6 (7) and 76 (19), not proven; 2933 evidence marked SUPERSEDED_PART. evidence/rl5-c642-props11-refutation-withdrawn-20261221.json.",
+    "2942 (partial, r1 rival table): H_a and H_b both fit every retained point; no retained point has props[11] <= level with an observable row. evidence/rl5-c642-rival-table-20261221.json.",
+    "2943 (partial, r2 census): over 1199 templates (46 accessories with rows) exactly one accessory has props[11] <= 4 AND a displayed-stat row: uid 207 (props[11] = 1, row (11, 1) = luck +1). Census only. evidence/rl5-c642-census-207-20261221.json.",
+    "2944 (partial, r2 L15 variants): 207 worn in none of 1993 scanned saves, not placeable by move_item; v6-6-76-L15 (d7e84792, worn [6,76]) and v7-6-L15 (c62d988b, worn [6]) crafted at level 15 with pre-registered H_a/H_b readouts (v6 con 10 luck 7 -> H_a; v6 base -> H_b; both base -> third rule). Reviewer sha256-verified. evidence/rl5-c642-l15-discriminator-variants-20261221.json.",
+    "2945 (partial, r2 boundary variants): v8-76-L15 (1741f599, H_a: base, luck 9 refutes H_a) and v10-6-L6 (55bb5e37, H_a: base) crafted; v7/v10 pin item 6's H_a threshold at level 7. Reviewer sha256-verified against runs/re-2944/ saves and runs/re-2945-readback.json. evidence/rl5-c642-boundary-variants-20261221.json."
+  ],
+  "remaining": [
+    "The L4 native exclusion mechanism is unbound: H_a (props[11] per-item minimum level) and H_b (container-level refusal) both fit every retained point, and no native readout of any prepared variant exists. The four pre-registered L15/L6 loads (v6/v7/v8/v10, runs/re-2944/) separate them under their fixed tables but need the owner session (owner.json 01a28f84 vs executing 01a29631); the gate was never bypassed and no start is consumed while the mismatch persists. The 207-alone branch is closed as unbuildable by the supported route (worn in no save; no invented records). The port L4 divergence stands measured (con+2/dex+1/luck+2) and unfixed.",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model (classes 9/15/17 and header 8 beyond 918 unmeasured); dexterity/attention failing records sheet-vacuous; RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C642).",
+    "Successor RE-C643/G3 (baseline/review baseline 2945, N=6): pre-begin owner-session check (mismatch consumes no start); execute the four pre-registered loads in the owner session (v7 control + v6 discriminator first, then v8/v10 pins; 2936 v2/v3 only if the L15 set binds nothing the fix needs); then implement only the implicated site on a rule reproducing all retained brackets with consumer acceptance. No prep-only starts, no formula fits, no invented records."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C642-r1.md",
+    "reviews/review-RE-C642-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C642-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C642-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C642 only (2937-2942 r1 + 2943-2945 r2, nine starts, all partial, one ceiling start surrendered). Supported: prepared variants hash-verified; observable L4 refs narrowed to 6 and 76; 2933 props[11] refutation withdrawn (H_a viable); census found exactly one eligible-alone candidate (207) but it is worn in no save; four L15/L6 discriminator variants crafted, hash-verified and pre-registered but never loaded (owner-session gate). Limits: no rule bound, no port change; H_a/H_b separation awaits the four native loads. G3 and G4 remain PARTIAL; successor RE-C643/G3 runs the loads in the owner session and fixes only on a bound rule.",
+  "next_cycle": "RE-C643"
+}
