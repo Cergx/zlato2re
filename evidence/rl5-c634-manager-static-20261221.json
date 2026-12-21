@@ -1,0 +1,21 @@
+{
+  "title": "RE-C634 static leg on the modifier manager FUN_14007fb0 (srv_p3 headless decompile, body [14007fb0, 1400888a]): it iterates a container (fields [0x11] base, [0x12] count, [0x13] byte table) and calls FUN_1400dec0(manager, record) once per record as the gate (nonzero = record processed); the predicate receives NO level argument, so any level-dependent exclusion must read level from manager or record fields, not from a parameter - and the whole function makes only four calls (FUN_1404c048 x2, FUN_1406aa40, FUN_1400dec0), so the requirement-word comparison is not inside it",
+  "date": "2026-12-21",
+  "iteration": "Iteration2873",
+  "cycle": "RE-C634 r1/G3",
+  "base_commit": "f0ab8de6c6",
+  "prior": "evidence/rl5-c634-port-vs-native-l4-20261221.json",
+  "method": "analyzeHeadless runs/pctdec-20261214/disposable-srv_p3-project srv_p3 -process Server.dll -readOnly -noanalysis -scriptPath tools/ghidra -postScript CreateAndDump.java 0x14007fb0 (log runs/re-2873-ghidra.log)",
+  "findings": {
+    "function": "FUN_14007fb0 body [[14007fb0, 1400888a]], stack frame ~0x2ca0",
+    "container_fields": {"0x11": "record array base", "0x12": "count compared against a loop bound", "0x13": "byte table indexed per record"},
+    "predicate_call": "iVar10 = FUN_1400dec0(in_stack_00002c78, (int)piVar9); if (iVar10 != 0) { ... process record ... }",
+    "calls_in_function": ["FUN_1404c048 x2", "FUN_1406aa40", "FUN_1400dec0", "self-recursion"]
+  },
+  "limits": [
+    "The sheet-effect gate (requirement word vs displayed stat, level-dependent) is NOT identified: the manager has no stat comparison and no level parameter.",
+    "Whether the 30 -> 20 record-count drop between L20 and L4 happens in this container is not shown here (population vs predicate effect still open).",
+    "One decompile only; no asm cross-check yet."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2873}
+}
