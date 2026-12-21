@@ -1,0 +1,21 @@
+{
+  "title": "RE-C637 r1 live retry after adding the I key: the launcher delivered all steps (GAME_WINDOW_READY, six actions executed, held-I step included) and the observer attached to the right pid, but ObservePump exited early with ZERO PUMP hits - no positive control (count-30) was observed, so the capture is INCONCLUSIVE (sheet not open at attach time or the point not reached), not a negative",
+  "date": "2026-12-21",
+  "iteration": "Iteration2892",
+  "cycle": "RE-C637 r1/G3",
+  "base_commit": "6884671078",
+  "prior": "evidence/rl5-c637-live-attempt-step-dialect-20261221.json",
+  "tool_change": "tools/_native_menu_input.py: added \"I\": 0x49 (VK) and \"I\": 0x17 (SCANCODE) - the launcher had no I key, which caused the KeyError steps in 2891; py_compile passes",
+  "attempt": {
+    "launcher": "all steps executed (GAME_WINDOW_READY pid 17960, step index 5 with a content change)",
+    "observer": "spawned with the re-2885 exe and the re-2821 points file; exited early 0 with no PUMP hits",
+    "capture_out": "runs/re-2891/capture.out"
+  },
+  "verdict": "INCONCLUSIVE - zero hits with no positive control cannot discriminate a timing miss from a wrong assumption",
+  "limits": [
+    "v0/v40 not captured.",
+    "Likely causes not separated: the sheet was not yet open at attach (18 s sleep), the held I was too short, or the picker row click did not load the slot.",
+    "The 30 -> 20 drop remains unexplained."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2892}
+}
