@@ -1,0 +1,21 @@
+{
+  "title": "RE-C616 r3 offline scan: worn ammo exists only beside its worn weapon (slots 4/5), no retained resave carries worn ammo, and class-5 742 is the attention candidate (requirement 10); three discriminating loads pre-registered before any native run",
+  "date": "2026-12-21",
+  "iteration": "Iteration2792",
+  "cycle": "RE-C616 r3/G3",
+  "base_commit": "7fff585c2d",
+  "prior": "evidence/rl5-c616-class3-class13-group-gate-20261221.json",
+  "reproduction": [
+    "PYTHONPATH=. python runs/re-2792-scan.py",
+    "scan output runs/re-2792-scan.json; pre-registration runs/re-2792/preregistration.json"
+  ],
+  "behavior": {
+    "fact": "Read-only scan of the ten Saves (authoritative root and the disposable base) and eleven retained resaves (runs/re-2783, re-2785, re-2788, re-2791, regen-watch 5516-*): worn header-10 records (10, 919) occur only in slots 4 and 5, always beside worn (3, 713); no retained resave contains worn ammo. Class-5 742 (attention requirement 10) is worn in slots 2/3/6 with sheet attention 13; class-16 155 is worn in slots 1/2 (attention requirement 1, no >1 word). Three crafted loads were written and pre-registered with per-hypothesis expected RAW groups before any native run: (a) slot4 with 713 moved to the backpack, 919 worn and sheet dexterity 0 - 919 worn means the ammo follows the weapon, 919 moved means header 10 has its own rule; (b) slot4 control at sheet dexterity 20; (c) slot2 with sheet attention 0 - 742 moved means attention gates class 5. The port predicts 919 worn in (a), both worn in (b) and 742 worn in (c).",
+    "confidence": "High for the scan facts (whole corpus, one parser). The probes are pre-registered, not yet run."
+  },
+  "limits": "The crafted placements are artificial. The attention probe changes only sheet attention; con/dex stay above their requirements in (c) so only attention can act. No native load was run in this iteration.",
+  "state_integrity": {
+    "recorded_at_iteration": 2792
+  },
+  "port_only": true
+}

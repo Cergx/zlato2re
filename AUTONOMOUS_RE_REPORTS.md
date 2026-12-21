@@ -101,3 +101,21 @@
   recorded native groups. test_save_corpus 25 OK, saved_gate OK, hero_card 17 OK.
 - evidence/rl5-c616-class3-class13-group-gate-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2792, "iteration_id": "Iteration2792", "cycle_id": "RE-C616", "started_utc": "2026-12-21T03:21:08.450155+00:00"} -->
+
+<!-- re-report {"iteration": 2792, "iteration_id": "Iteration2792", "cycle_id": "RE-C616", "outcome": "completed", "body_sha256": "a1eb028af1a8fa567d37935d0f53e87e9e1fb7592cc5537edc13eb543e7dad32"} -->
+## Iteration2792 (RE-C616 r3/G3): offline scan and pre-registration
+
+- Read-only scan of the ten Saves and eleven retained resaves: worn header-10
+  ammo (10, 919) occurs only in slots 4/5 beside worn (3, 713); no retained
+  resave carries worn ammo. Class-5 742 (attention requirement 10) is worn in
+  slots 2/3/6; class-16 155's attention word is 1.
+- Three crafted loads written and pre-registered with per-hypothesis RAW group
+  expectations before any native run: (a) slot4, 713 in the backpack, 919 worn,
+  dex 0; (b) slot4 dex-20 control; (c) slot2 attention 0. Port predictions:
+  919 worn in (a), both worn in (b), 742 worn in (c).
+- No native load this iteration; no port change. evidence/
+  rl5-c616-r3-offline-scan-preregistration-20261221.json,
+  runs/re-2792/preregistration.json.
+<!-- /re-report -->
