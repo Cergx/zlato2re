@@ -66,3 +66,23 @@
 - No port change in this iteration: no rule is validated across the points.
 - evidence/rl5-c619-additivity-leg-refuted-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2802, "iteration_id": "Iteration2802", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:08:25.324329+00:00"} -->
+
+<!-- re-report {"iteration": 2802, "iteration_id": "Iteration2802", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "a5838ef7fc5e9255ca52e8b54310972419031b3eac88356637114d3b1dfee77d"} -->
+## Iteration2802 (RE-C619 r2/G3): offline gate binding and L1 pre-registration
+
+- Tabulated every record-level native point: bag 297 applied at 2796/2797,
+  265/297/381 not at 2800, 297/381 not at 2801; worn 6/76 applied at level 20,
+  not at 2801 level 4.
+- Bag side: word+level//4 REFUTED (2801); group need REFUTED (297 at 2796);
+  word+5, displayed>=12 and need-level//4 all fit.
+- Worn side: every con-word candidate REFUTED - ref 76 (word 3) applied at
+  displayed 10 at level 20 and not at displayed 10 at level 4; ref 6 (word 13)
+  applied at displayed 12. A level-scoped mechanism is indicated but is refuted
+  on the bag side; its threshold is unbounded between 5 and 20.
+- Crafted runs/re-2802-crafted-L1.sav (con 11, level 4) and pre-registered its
+  four expected tuples (runs/re-2802/preregistration.json) to separate the bag
+  gate and the worn level question in one load.
+- evidence/rl5-c619-gate-binding-offline-20261221.json.
+<!-- /re-report -->

@@ -1,0 +1,20 @@
+{
+  "title": "Offline gate binding across every retained native point: no single gate fits both sides - the worn-side level-4 exclusions are not con-word based (ref 76 excluded at displayed 10 where it applied at level 20), and the bag gate is one of word+5, displayed>=12 or need-level//4",
+  "date": "2026-12-21",
+  "iteration": "Iteration2802",
+  "cycle": "RE-C619 r2",
+  "base_commit": "400a49c3a1",
+  "prior": "evidence/rl5-c619-additivity-leg-refuted-20261221.json",
+  "reproduction": [
+    "python runs/re-2802/binding.py",
+    "pre-registration: runs/re-2802/preregistration.json"
+  ],
+  "behavior": {
+    "fact": "Candidate gates were tested against every observed record-level native point (bag: 297 applied at 2796/2797, 265/297/381 not at 2800, 297/381 not at 2801; worn: refs 6 and 76 applied at level 20, not at 2801 level 4). Bag side: word+level//4 is refuted at 2801; the group-need gate is refuted at 2796/2797; word+5, displayed>=12 and need-level//4 all fit. Worn side: every con-word-based candidate is refuted (ref 6, word 13, applied at displayed 12; ref 76, word 3, applied at displayed 10 at level 20 but not at displayed 10 at level 4); a level-scoped gate fits the worn points but is refuted on the bag side. No single gate fits both sides, so the worn effect list's level-4 exclusions indicate a separate level-scoped mechanism.",
+    "confidence": "High for the mismatch table (every cell is an observed native readout or a pixel-exact port match). The level mechanism is an inference - the threshold is unbounded between 5 and 20."
+  },
+  "limits": "Offline only; no native session. The ac_con worn point is base slot1 at sheet con 6 (port pixel-exact match at level 20).",
+  "state_integrity": {
+    "recorded_at_iteration": 2802
+  }
+}
