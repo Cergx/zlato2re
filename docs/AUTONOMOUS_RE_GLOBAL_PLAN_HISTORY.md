@@ -1,3 +1,53 @@
+# 2026-12-21 - RE-C635 closed partial at six starts; the 51x35 caller-writer intersection is empty and the container is proven a sub-object at this+0x40 with its own vtable, but no vtable address resolves statically, so no decompile-bind or fix ran, no port change, successor RE-C636/G3 takes the runtime live-instance read
+
+G3, baseline 2876. [Review r2](../reviews/review-RE-C635-r2.md) ·
+[Review r1](../reviews/review-RE-C635-r1.md) ·
+[Closure](../reviews/archive/RE-C635/closure.json) · [r2 final
+plan](../reviews/archive/RE-C635/task-plan-r2.md) · [reports](../reviews/archive/RE-C635/iteration-reports.md).
+Six starts (2877-2882, all partial); no completed,
+failed, interrupted or unfinished iteration; the rest of
+the ceiling (four starts) is surrendered with the cycle,
+not transferred.
+
+Rivals and structure (2877-2880): the intersection of
+the modifier manager FUN_14007fb0's callers with the
+35 triple-field container writers is EMPTY (51 call
+sites in 42 caller functions - correcting 2876);
+FUN_14007fb0's thiscall prologue proves the container
+belongs to the caller-class object, and FUN_14007e20's
+dispatches (vtable+4(param_1), vtable+0xc(),
+vtable+0x10(this+0x40)) prove the container triple
+(this+0x44/+0x48/+0x4c) is the body of a sub-object at
+this+0x40 with its own vtable - the appender is a
+method of that sub-object class. Scan corrected
+(2881-2882): 2881's negative is SUPERSEDED (wrong
+pe_map tuple order; result and control invalid);
+2882 over .text+.text1 finds control 686 disp-0
+stores, 9 data-pointer stores to [reg+0x40], none
+with a code pointer at slot 0x10. Struct-copy and
+computed-pointer setter forms are not excluded, but
+no vtable address or slot target is named, so the
+decompile-bind leg had nothing to decompile and the
+fix leg was surrendered. No port change; the L4
+divergence (C634) stands shown but unbound; G3 and
+G4 remain PARTIAL (G4 untouched).
+
+Remaining for RE-C636/G3 (baseline/review baseline
+2882, N=4, shortened from 6 for the concrete shape
+and this gate's C619-C635 resistance): read
+[this+0x40] (and [this]) from the live sheet
+instance - retained C622/C623 dumps first, else one
+bounded native disposable session extending the
+C622 custom-point observer, same-hit container
+fields (count 30 at L20) as firing positive control,
+pointer normalised to a module RVA; decompile-bind
+the named slots (0x10 first, then 0x8/0xc/0x14)
+against the C621 container; fix the implicated
+hero_card site with L4/L20/L19 consumer acceptance
+only on a bound rule; one contingency retry start.
+At the C636 review the cycle closes in every
+outcome; no further static setter-form census.
+
 # 2026-12-21 - RE-C634 closed partial at seven starts; three rival families refuted and the L4 port divergence shown, but the population appender unlocated (candidate excluded qualified, 35 writers x 51 callers never intersected), no port change, successor RE-C635/G3 takes the one unrun intersection lead
 
 G3, baseline 2869. [Review r2](../reviews/review-RE-C634-r2.md) ·

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C635-to-RE-C636",
+  "closed_cycle": "RE-C635",
+  "next_cycle": "RE-C636",
+  "review_path": "reviews/review-RE-C635-r2.md",
+  "review_sha256": "f96f5efc6f9812a9cca9a631e015606e7909f670bd3944be343ef6dc5cd60a00",
+  "next_plan_sha256": "f0d6751afd1e9ff4554f358907aac6983c22bba56cb7c4a72126675e96086307",
+  "global_plan_sha256": "081726722226e34f3a62ae8cd8bdaad0b1159c224bcc60eccff38816ff2a9615",
+  "user_actions_sha256": "ba70e84ebb240617ee27bf21f2602a4b24eb684998ed00e70dfedb1a74699ece",
+  "reports_sha256": "c4ce3074dc404a3b5d8d89dc529fb135ec94c1a3380daaa18f2daa09fa85ffed",
+  "closure_path": "reviews/archive/RE-C635/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C635/task-plan-r2.md",
+      "sha256": "01a254b8db925b9b3cd4f5b11c5ea72f936fa41e1bbb5b08e287378aa477c872"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C635/iteration-reports.md",
+      "sha256": "a2786634033e10dfa3e65d3a040aba8709db5d2cc26d3e232ca3d9f7c9749727",
+      "kind_note": "verbatim pre-reset active reports (2877-2882)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C635/closure.json",
+      "sha256": "cd70eb45869355eaeb1ceaf9086da93a45695b85b76a8c95ff2f5b0e99bb7fde"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2880-2882 as executed and recorded within their stated scopes, with the 2881 supersession accepted. Decide close_partial: RE-C635 closes PARTIAL at revision 2 (6 unique starts: r1 2877-2879 partial, r2 2880-2882 partial; no completed, failed, interrupted or unfinished starts; the remaining four ceiling starts are surrendered with the cycle, not transferred). The r2 plan's pre-registered close rule fires in every outcome and its PARTIAL branch applies: 2880 proves the container a sub-object at this+0x40 with its own vtable, but the corrected 2882 scan (control 686; 9 data-pointer stores to [reg+0x40]; 0 with a code slot 0x10) names no vtable address or slot target, so the decompile-bind leg had nothing to decompile and the conditional fix was correctly surrendered. No port change. G3 stays PARTIAL; G4 stays PARTIAL unchanged. Successor RE-C636/G3 takes the sanctioned runtime reopen: read [this+0x40] from the live sheet instance the C622 capture binds.",
+  "recommended_state_alignment": "- Iteration: 2882 (unchanged header; it already equals the new review baseline 2882 that verify-transition requires).\n- Current NEXT: RE-C635 closed PARTIAL at six starts (2877-2882: r1 2877-2879 + r2 2880-2882, all partial, four ceiling starts surrendered); RE-C636 r1/G3 active (baseline 2882, review baseline 2882, N=4, first possible start 2883, review due after 2886 or earlier on acceptance/boundary): (1) runtime vtable read - retained C622/C623 dumps first for this+0x00/this+0x40 on a cross-checked hit (count 30 at L20), else one native disposable session extending the C622 custom-point observer (load base slot1 L20, sheet open, same-hit container fields as positive control, pointer normalised to a module RVA, slots 0x0-0x14 recorded); (2) decompile-bind the named slot targets (0x10 first, then 0x8/0xc/0x14) in srv_p3 against the C621 container (stride-0x14 append, +0x48 increment, +0x4c bits, requirement comparison operands/writers/level source); (3) conditional hero_card fix + L4/L20/L19 consumer acceptance only on a bound rule; (4) contingency retry only on material failure. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin. No port change in C635; the L4 divergence stands shown but unbound. G4 PARTIAL unchanged.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C635-to-RE-C636.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C635-to-RE-C636.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C635 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C635",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C635-r2.md",
+    "reviews/review-RE-C635-r1.md",
+    "reviews/archive/RE-C635/closure.json",
+    "reviews/archive/RE-C635/task-plan-r2.md",
+    "reviews/archive/RE-C635/iteration-reports.md",
+    "reviews/transitions/RE-C635-to-RE-C636.json",
+    "evidence/rl5-c635-caller-writer-intersection-20261221.json",
+    "evidence/rl5-c635-container-owner-leg-20261221.json",
+    "evidence/rl5-c635-container-provenance-20261221.json",
+    "evidence/rl5-c635-owner-subobject-20261221.json",
+    "evidence/rl5-c635-vtable-scan-negative-20261221.json",
+    "evidence/rl5-c635-vtable-scan-corrected-20261221.json"
+  ],
+  "required_report_content": "C635, старты 2877–2882, закрыт частично (PARTIAL). Цель: объяснить расхождение листа героя на низком уровне — на уровне 4 игра не применяет надетые и рюкзачные записи, которые порт применяет, хотя на уровне 20 оба совпадают. Итог: вызывающие функцию подсчёта записи не заполняют её список (пересечение пусто), сам список принадлежит под-объекту класса по адресу +0x40 со своей таблицей вызовов, но найти адрес этой таблицы статическим перебором кода не удалось — значит, и саму заполняющую функцию декомпилировать нечего, а правило отбора не связано. Порт не менялся. Следующий цикл прочитает адрес этой таблицы прямо из живой игры при открытом листе героя.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C636: (1) the level-4 worn-effect divergence is unbound (successor RE-C636/G3) - sub-object vtable address statically unknown, appender and comparison unlocated, 30->20 population drop unexplained; reopening beyond C636 only on a writer named by other runtime evidence or a population writer-watch with firing positive control; (2) product-level clock-gated worn rows parked per C633 rival (b); (3) the 0x20 re-apply branch parks per C630; (4) the Training cross-record tick stage stays unobservable per C629; (5) trigger_11 pedestrian edge PARKED per C628; (6) capacity x1.1 branch PARKED per C627 and not mixed into RE-C636.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2882, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C635 r2, AUTONOMOUS_RE_REPORTS.md (2877-2882), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C635 r2, review pending, reporting null) and python tools/re_workflow.py status (review_pending), reviews/review-RE-C635-r1.md, reviews/review-RE-C634-r2.md, the C634 closure/transition as format precedent, tools/re_workflow.py verify-transition requirements (lines 225-266), all three r2 evidence records (2880 dispatches and sub-object layout, 2881 superseded tuple order, 2882 counts 686/9/0 with supersession), evidence/rl5-c622-first-runtime-capture-20261221.json (live-instance capture basis for RE-C636 leg 1), and replay/hero_card.py word + level // 4 sites (lines 185 and 262, _gated_worn_mods and effect_source_mods). Archives copied verbatim before reset (task-plan-r2.md and iteration-reports.md hashes equal the pre-reset active files); REPORTS reset only after verified archives; this receipt written last with fresh sha256 of every bound file. No tests, builds or game run by the reviewer."
+}

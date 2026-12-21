@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C635",
+  "closed_cycle": "RE-C635",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2876,
+  "review_baseline": 2879,
+  "reviewed_range": [2877, 2882],
+  "iteration_range": [2877, 2882],
+  "revision_ranges": {
+    "1": [2877, 2879],
+    "2": [2880, 2882]
+  },
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2877, 2878, 2879, 2880, 2881, 2882],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C635 closes PARTIAL at revision 2 with six starts (2877-2879 r1 partial, 2880-2882 r2 partial; four ceiling starts surrendered with the cycle, not transferred). The r2 plan's pre-registered close rule fires in every outcome and its PARTIAL branch applies: 2880 proves the container triple is the body of a sub-object at this+0x40 with its own vtable (the appender is a method of that sub-object class, reached through vtable+0x10(this+0x40) in FUN_14007e20), but the vtable ADDRESS is unknown - the corrected 2882 scan over .text+.text1 (control 686 disp-0 stores; 9 data-pointer stores to [reg+0x40]; 0 with a code slot 0x10) names no candidate, so the decompile-bind leg had nothing to decompile and the conditional fix leg was correctly surrendered. 2881 is superseded by 2882 (wrong pe_map tuple order; its negative and 7-hit control are invalid). No port change landed in either revision; the L4 divergence stands shown but unbound (C634). G3 remains PARTIAL; G4 remains PARTIAL unchanged (this cycle never touched calculator/combat scope).",
+  "accepted": [
+    "2877 (partial, offline): caller-writer intersection EMPTY - FUN_14007fb0 has 51 call SITES in 42 distinct caller FUNCTIONS; intersected with the 35 triple-field container writers the result is empty. Correction accepted: 2876's '51 callers' counted call sites. evidence/rl5-c635-caller-writer-intersection-20261221.json.",
+    "2878 (partial, static, bounded): the 42 callers are one dense family of small methods (0x14009598-0x1400d6e0); sampled caller FUN_14009598 calls the manager with only (float expression, 0x19) visible and invokes FUN_14007e20(this, param_1) before it; FUN_14007e20's retained decompile is init-shaped (copy 0x47 dwords to this+0x50, dispatch vtable+0xc and vtable+0x10(this+0x40)) - a lead, not a bound appender. evidence/rl5-c635-container-owner-leg-20261221.json.",
+    "2879 (partial, static): FUN_14007fb0's prologue is a thiscall (push ecx; probe 0x2c8c; mov ecx,[esp+0x2c8c] restores this), so in_stack_00002c78 is a frame local derived from this - the container belongs to the caller-class object. evidence/rl5-c635-container-provenance-20261221.json.",
+    "2880 (partial, structural): FUN_14007e20's dispatches are vtable+4(param_1) returning a record pointer, vtable+0xc(), and vtable+0x10(this+0x40); the container triple [0x11]/[0x12]/[0x13] = this+0x44/+0x48/+0x4c is the body of a sub-object at this+0x40 with its own vtable at [this+0x40]. Vtable address unknown, so no slot target was named. evidence/rl5-c635-owner-subobject-20261221.json.",
+    "2881 (partial): SUPERSEDED by 2882 - wrong pe_map section tuple order; its 0-hit result over .text and its 7-hit disp-0 control are both invalid. Supersession disclosed in both records and accepted. evidence/rl5-c635-vtable-scan-negative-20261221.json.",
+    "2882 (partial, static, corrected, superseding 2881): pe_map sections are (name, vsize, sva, rsize, raw) with sva an RVA; re-scanning BOTH code sections (.text, .text1): positive control 686 disp-0 immediate stores; 9 stores of a data pointer to [reg+0x40]; NONE has a code pointer at slot 0x10. Struct-copy/computed-pointer forms not excluded. evidence/rl5-c635-vtable-scan-corrected-20261221.json."
+  ],
+  "remaining": [
+    "The level-4 worn-effect divergence stands unbound: port effective_stats applies worn/backpack rows at L4 that the native sheet excludes (shown in C634; native points L1/L4/L10/L15/L18/L19/L20 retained). The population appender (sub-object at sheet +0x40: vtable, +0x44 base, +0x48 count, +0x4c mask, stride 0x14) and its requirement/level comparison are unlocated; the 30->20 population drop (C622) is unexplained. The r2 reopening condition is met by runtime evidence: the live-instance read named in the C634 r2 / C635 r1 reviews - RE-C636/G3 reads [this+0x40] (and [this]) from the live sheet instance the C622 manager-entry capture already binds, with same-hit container fields (count 30 at L20) as firing positive control, then decompile-binds the named slots. No further static setter-form census reopens the gate.",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633 rival (b); the 0x20 re-apply branch stays model-pinned and PARKED per C630 (no admitted hero_spell producer can mint a 0x20 record); the Training cross-record tick stage stays unobservable per C629; the tick tail stays parked after C631; trigger_11 pedestrian edge PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time stays a named boundary (C617 stop rule); RL_24/P55/Diary (C8) and the retaliation route stay parked. G3 remains PARTIAL; G4 remains PARTIAL unchanged (this cycle never touched calculator/combat scope); G2 remains PARTIAL.",
+    "Successor RE-C636/G3 (baseline/review baseline 2882, N=4): runtime vtable read (retained C622/C623 dumps first, else one native disposable session with extended observer), decompile-bind of the named slots against the C621 container, conditional hero_card fix with L4/L20/L19 consumer acceptance only on a bound rule, one contingency retry start. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin; planned native sessions are leg 1's bounded read plus at most the contingency retry."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C635-r1.md",
+    "reviews/review-RE-C635-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C635-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C635-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C635 only (r1 2877-2879 + r2 2880-2882, six starts, all partial). Supported: caller-writer intersection empty, container proven to belong to the caller-class object and to be a sub-object at this+0x40 with its own vtable, corrected static scan (686-control) finds no vtable among 9 data-pointer stores to [reg+0x40]. Limits: vtable address and slot targets unknown statically, appender and comparison unbound, 30->20 drop unexplained, no port change. G3 and G4 remain PARTIAL; successor RE-C636/G3 reads the vtable pointer from the live sheet instance at runtime.",
+  "next_cycle": "RE-C636"
+}
