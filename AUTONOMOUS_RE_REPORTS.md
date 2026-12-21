@@ -37,3 +37,9 @@ Orchestration v3 with -u: the launcher runs (log shows steps 1 and 2) but NO GAM
 <!-- re-report {"iteration": 2902, "iteration_id": "Iteration2902", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "c6825d5a7969382468021a88a0bc199fa22c795faf36edf829d0af7029eb9682"} -->
 Observer attached to the right pid (18208 from the process list) but the point never fired: the hit log holds 53 ARM, 27 MASKWATCH_DEFERRED, DETACHED, END and PUMP_BOUNDED_END - ZERO PUMP hits, no MASKWATCH_BOUND - so the modifier-manager path did not execute: the sheet was not open despite three I presses after loading (likely still loading or an intro/dialogue consumed the input). The orchestration now reaches the observer correctly. Limits: zero hits without a control - inconclusive as to why; v0/v40 not read; 30->20 drop unexplained. No port change. evidence/rl5-c638-observer-attached-no-pump-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2904, "iteration_id": "Iteration2904", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:32:44.893631+00:00"} -->
+
+<!-- re-report {"iteration": 2904, "iteration_id": "Iteration2904", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "2dcb1018f549b2bfd543b53811f7cef1fabfd87d5537e81cb65e9227f1652f5c"} -->
+Slot-0x10 decompile: FUN_14050dd0 (owner vtable 0x140928c0 slot 0x10, body [14050dd0, 14050f9a]) does NOT touch the inline container fields +0x40/+0x44/+0x48/+0x4c at all - the dispatch FUN_14007e20 makes with this+0x40 is not the container's method (consistent with [this+0x40] holding a string pointer). The appender that fills base/count/table stays unbound; no named candidate from this leg. Limits: L4 divergence shown but unbound; 30->20 drop unexplained. No port change. evidence/rl5-c638-slot10-no-container-20261221.json.
+<!-- /re-report -->

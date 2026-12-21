@@ -1,0 +1,18 @@
+{
+  "title": "RE-C638 r2 slot-0x10 decompile: FUN_14050dd0 (owner vtable 0x140928c0 slot 0x10, body [[14050dd0, 14050f9a]]) does NOT touch the inline container fields +0x40/+0x44/+0x48/+0x4c at all - so the dispatch FUN_14007e20 makes with this+0x40 is not the container's method (consistent with [this+0x40] holding a string pointer); the appender that fills base/count/table stays unbound",
+  "date": "2026-12-21",
+  "iteration": "Iteration2904",
+  "cycle": "RE-C638 r2/G3",
+  "base_commit": "337b89832d",
+  "prior": "reviews/review-RE-C638-r1.md",
+  "method": "analyzeHeadless srv_p3 -process Server.dll -readOnly -noanalysis -postScript CreateAndDump.java 0x14050dd0 (runs/re-2904-ghidra.log); grep for the container offsets in the decompiled body",
+  "findings": {
+    "function": "FUN_14050dd0 body [[14050dd0, 14050f9a]]",
+    "container_offset_accesses": "none (0 matches for 0x40)/0x44)/0x48)/0x4c) reads or writes)"
+  },
+  "limits": [
+    "The appender is still unbound - no named candidate from this leg.",
+    "The L4 divergence stays shown but unbound; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2904}
+}
