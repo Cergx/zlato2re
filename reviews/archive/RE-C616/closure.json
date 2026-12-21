@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C616",
+  "closed_cycle": "RE-C616",
+  "final_revision": 4,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2786,
+  "review_baseline": 2794,
+  "reviewed_range": [2795, 2795],
+  "iteration_range": [2787, 2795],
+  "revision_ranges": {
+    "1": [2787, 2789],
+    "2": [2790, 2791],
+    "3": [2792, 2794],
+    "4": [2795, 2795]
+  },
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 1,
+  "completed_iterations": [2787, 2788, 2789, 2790, 2791, 2792, 2793, 2794, 2795],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "The group packer's measured class/stat scope is complete as far as native loads decide it, both measured companion follows are decided and carried in the port, and trigger time inside load remains the named boundary. 2787 enumerated all 1848 item templates (worn-observed >1 requirement stats: attention, constitution 11/12/14, dexterity 3/4). 2788 measured header 11 -> constitution (265 relocated at displayed 3; port gate extended). 2789-2790 completed the static route in both modules (BT_HERO writer FUN_14031b64 / loader FUN_1403210c identified; seven-offset census non-discriminating; no wear-check routine or comparator identified). 2791 measured header 3 -> dexterity (713 at displayed 1) and header 13 -> constitution (330 at displayed 5). 2792 scanned offline and pre-registered three loads. 2793 decided class 5 -> attention (742 returned at displayed 1) and header-10 ammo as following a header-3 relocation event (919 stays worn with 713 pre-bagged); the port gained both. 2794 refuted a general companion rule (header-4 relocation left 919/920/921 worn). 2795 decided the last residue: worn header-8 companion 918 follows class-5 742's relocation event (stays worn when 742 is pre-bagged; both worn at high attention) and the port gained the measured header-8-on-header-5 pair. The port's TOTAL worn losses equal native on every measured load. r4 acceptance was met at 1 of 2 starts; the tenth start (2796) was deliberately unspent and early review on acceptance requested closure per the r4 plan.",
+  "accepted": [
+    "2787: full wearable-class enumeration (1848 templates, 0 errors) intersected with worn-observed classes; probe candidates named (class 11 constitution, class 3 dexterity). evidence/rl5-c616-wearable-class-enumeration-20261221.json.",
+    "2788: header 11 gated by constitution natively (265 relocated at displayed constitution 3, resave 648421c9); port _group_requirement covers 11/12/14. test_save_corpus 25 OK, saved_gate OK, test_hero_card 17 OK. evidence/rl5-c616-class11-group-gate-20261221.json.",
+    "2789: static binding attempt bounded (BT_HERO magic, writer/loader paths; wear-check routine not identified; trigger time recorded as a boundary for the cycle). No product change. evidence/rl5-c616-bt-hero-paths-static-20261221.json.",
+    "2790: static completion negative in both modules (Server .inv parser only CMP-shaped reader; Client seven-offset census shared by hundreds of copy/display functions). No product change. evidence/rl5-c616-static-completion-negative-20261221.json.",
+    "2791: header 3 -> dexterity (713 relocated at displayed 1, ammo 919 followed) and header 13 -> constitution (330 relocated at displayed 5); port gate covers 11/12/13/14 and 3/4 with drop sets equal to native worn losses. evidence/rl5-c616-class3-class13-group-gate-20261221.json.",
+    "2792: offline scan of ten Saves and eleven resaves plus pre-registration of three discriminating loads with per-hypothesis RAW group expectations. No native load, no port change. evidence/rl5-c616-r3-offline-scan-preregistration-20261221.json.",
+    "2793: class 5 -> attention decided (742 returned at displayed 1, companion 918 followed); header 10 has no own rule and follows a header-3 relocation event only (919 stays worn with 713 pre-bagged). Port extended for both; fixture ammo_and_attention_probes. evidence/rl5-c616-ammo-follow-and-class5-attention-20261221.json.",
+    "2794: header-4 relocation does not move worn ammo (919/920/921 stay worn, 0379251d); the follow is header-3-specific and no generalisation is supported. No port change. evidence/rl5-c616-header4-ammo-negative-20261221.json.",
+    "2795: 918's follow is event-bound to 742's relocation (918 stays worn when 742 is pre-bagged at sheet attention 0, 649b9a1f; both worn at attention 20, 2045f721); port gains the measured header-8-on-header-5 follow, scope that pair only. Fixture d_918_event/e_control; test_save_corpus 25 OK, saved_gate OK, test_hero_card 17 OK. evidence/rl5-c616-918-event-bound-20261221.json.",
+    "r1-r3 intervals accepted at their reviews (reviews/review-RE-C616-r1.md, -r2.md, -r3.md); r4 acceptance met at 1 of 2 starts with the second start deliberately unspent."
+  ],
+  "remaining": [
+    "Relocation trigger time inside load: the port relocates gated records in memory at load (matching every measured end readout), but the native sheet at dword 8 applies the group-dropped 297's effect row after load while the written save holds it in the backpack (2783), so load-vs-save-pack timing and post-load worn effects stay unobserved. UI membership was bounded out (2786) and the static comparator hunt was negative (2790). Selected for RE-C617 via the sheet-effect fingerprint captured between load and save at a pre-registered disagreeing setting, with a stop rule against live-memory escalation, repeated static search and renewed UI hunting.",
+    "Exemplar-based class model: packer code not recovered in any revision; classes 11/12/13/14 -> constitution, 3/4 -> dexterity and 5 -> attention rest on measured exemplars per class, and class 16's attention reading rests on its sentinel word plus the class-5 measurement. Classes 9/15/17 and header 8 beyond the single 918 exemplar stay unmeasured; the two companion bindings are read from no save field.",
+    "Crafted sheet values are artificial, not admitted game states. PORT_ONLY hidden Tk on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C616-r1.md",
+    "reviews/review-RE-C616-r2.md",
+    "reviews/review-RE-C616-r3.md",
+    "reviews/review-RE-C616-r4.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C616-r1-to-r2.json",
+    "reviews/transitions/RE-C616-r2-to-r3.json",
+    "reviews/transitions/RE-C616-r3-to-r4.json"
+  ],
+  "review_path": "reviews/review-RE-C616-r4.md",
+  "task_plan_path": "reviews/archive/RE-C616/task-plan-r4.md",
+  "task_plan_sha256": "0b679cca62ee83d0b01b1d54ab1158aaf00a9c858f664757d358a57bf1707a3b",
+  "reports_path": "reviews/archive/RE-C616/iteration-reports.md",
+  "reports_sha256": "b2f9ccafd03b15147a8d05b0cd71fba846047385fcabf73de081292920140c2a",
+  "reporter_required": true,
+  "reporting_note": "RE-C616 only. Supported: the native group packer applies each measured class's own explicit requirement stat (11/12/13/14 constitution, 3/4 dexterity, 5 attention), worn header-10 ammo follows a header-3 relocation event only, worn header-8 companion 918 follows a header-5 relocation event only, and the port equals native TOTAL worn losses on every measured load. Limits: trigger time inside load unobserved (port relocates at load; native sheet applies a group-dropped record's effect after load at dword 8); class model exemplar-based with packer code unrecovered; classes 9/15/17 and header 8 beyond 918 unmeasured; companion bindings read from no field; crafted artificial sheet values; PORT_ONLY hidden Tk. G3 remains PARTIAL. Trigger-time discrimination is RE-C617.",
+  "next_cycle": "RE-C617"
+}

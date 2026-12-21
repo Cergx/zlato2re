@@ -1,3 +1,44 @@
+# 2026-12-21 - RE-C616 closed partial at nine starts; RE-C617 decides relocation timing
+
+G3, baseline 2786. [r4 review](../reviews/review-RE-C616-r4.md) 2795;
+[r1](../reviews/review-RE-C616-r1.md)/[r2](../reviews/review-RE-C616-r2.md)/[r3](../reviews/review-RE-C616-r3.md)
+reviews. [Reports](../reviews/archive/RE-C616/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C616/closure.json).
+Nine completed reports (2787-2795); no failed, interrupted or
+unfinished iteration. The tenth start (2796) was deliberately
+unspent: r4 acceptance was met in one start and the r4 plan
+mandated closure at this review.
+
+2787 enumerated all 1848 item templates: among worn-observed
+classes, >1 requirement stats are attention, constitution
+(11/12/14) and dexterity (3/4). 2788 measured header 11 ->
+constitution (265 relocated at displayed 3); 2789-2790 completed
+the static route in both modules (BT_HERO writer/loader paths
+identified; no wear-check routine, no comparator for trigger
+time). 2791 measured header 3 -> dexterity and header 13 ->
+constitution. 2792 scanned offline and pre-registered three
+loads; 2793 decided class 5 -> attention (742 at displayed 1)
+and the header-10 ammo follow as event-bound to a header-3
+relocation; 2794 refuted a general companion rule (header-4
+relocation left 919/920/921 worn). 2795 decided the last
+residue: 918 (header 8) stays worn when 742 is pre-bagged and
+both stay worn at high attention - it follows 742's relocation
+event, and the port carries the measured header-8-on-header-5
+pair. The port's TOTAL worn losses now equal native on every
+measured load.
+
+Remaining for RE-C617 (baseline/review baseline 2795, N=3):
+relocation trigger time - the port relocates gated records in
+memory at load, but the native sheet at dword 8 applies the
+group-dropped 297's effect after load (2783), so load-vs-
+save-pack timing and post-load worn effects are unobserved;
+decide by the sheet-effect fingerprint captured after load and
+before any save at a pre-registered disagreeing setting, with
+the conditional correction merged into the same pass. The
+class model stays exemplar-based (packer code not recovered)
+and classes 9/15/17 plus header-8 beyond 918 stay unmeasured.
+G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C615 closed partial at two starts; RE-C616 binds the wear checks to native code
 
 G3, baseline 2784. [r1 review](../reviews/review-RE-C615-r1.md) 2785-2786.
