@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C620",
+  "closed_cycle": "RE-C620",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2808,
+  "review_baseline": 2810,
+  "reviewed_range": [2810, 2810],
+  "iteration_range": [2809, 2810],
+  "revision_ranges": {
+    "1": [2809, 2809],
+    "2": [2810, 2810]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [2809, 2810],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "C620 completes the offline data hunt for a field or formula behind the per-record level requirement and binds nothing: 2809 (r1) tabulated parsed template fields, scanned saved records at sub-dword alignments and enumerated bounded single-feature formulas - negative in that scope, with raw template bytes and multi-feature formulas untested; 2810 (r2) scanned the whole .itm template record (155-byte common length) and the extracted native property words (76 bytes) of refs 6/76/297/265/381 at byte, short and dword alignment - zero bracketing positions - and enumerated bounded two-feature formulas over eleven features - zero survivors, so no candidate predicts a fourth record and no load was possible. No port change in either revision: the rule shipped at 2800 (word + level//4 in effect_source_mods, class-scoped worn gate) is unchanged, matches every level-20 point and is contradicted below. The r2 review closes the leg PARTIAL as a named boundary with one recorded qualification: the executed formula bounds (k in {2,3,5,10}, b in [-10,10], threshold fit) are narrower than the r2 plan text (k<=2000, b in [-20,20], all retained points), so closure rests on the executed negative plus the plan's fourth-record rule - remaining large-k fits to three thresholds would be spurious without a separable prediction - not on plan-bounds exhaustiveness.",
+  "accepted": [
+    "r1 (2809): parsed template fields tabulated, saved-side int8/int16 at every offset of the 0xc0 records and extras negative, bounded single-feature formulas floor((x+b)/k) over ten features (k<=2000, b in [-20,20]) negative against req(6) in [5,10], req(76)=19, req(297)=20; saved-rows vs template-rows rival refuted as a sole explanation by the level dependence; no load, no port change.",
+    "r2 (2810): raw .itm record and native property words scanned at byte/short/dword alignment over their common lengths - zero bracketing positions; two-feature formulas over eleven features (f1+f2+b, f1-f2+b, f2-f1+b, |f1-f2|+b, (f1+f2+b)//k for k in {2,3,5,10}, b in [-10,10]) - zero survivors; independently re-run by the r2 review (0 hits, 0 survivors).",
+    "Both starts (2809, 2810) completed and counted; no failed, interrupted, unfinished or late-recorded starts; no load, no port change, no reporter for the superseded r1 revision."
+  ],
+  "remaining": [
+    "Per-record level requirement stays an unbound INFERENCE: req(76)=19 and req(297)=20 are exact only conditional on that shape (req(6) still [5,10]); no field in raw template bytes, saved records at any alignment, parsed fields, or bounded single/two-feature formulas in the executed scopes explains the thresholds. The unexecuted large-k formula space (k>10 up to the plan's 2000, b beyond +-10) is recorded as unclaimed, not negative; by the fourth-record rule it cannot bind without a separable prediction.",
+    "Port sheet-effect rule stays interim and contradicted below level 20 (word + level//4 in effect_source_mods): correct at every measured level-20 point, wrong at levels 4/10/15/18/19 on refs 6/76/297. No candidate fitting all points exists to swap to. The clothing load-time relocation gate (word + level//4 against the ac_con frames) is a separate measured check, unchanged and not implicated.",
+    "Native structure behind the effect rule stays unidentified (PORT_ONLY inference). Identifying the native aggregation reader statically is selected for RE-C621 as a new evidence type; the data-hunt population (record bytes and exposed quantities) is not to be re-hunted.",
+    "Bag-side con conjunct unresolved: word+5 vs displayed>=12 remain indistinguishable from the corpus; a worn-side-only binding in a successor corrects the worn side only until discriminated.",
+    "Relocation trigger time inside load stays a named boundary by the RE-C617 stop rule (UI route bounded out 2786, static wear-check route negative 2790, sheet route non-discriminating 2796); not re-opened.",
+    "Exemplar-based class model: packer code not recovered in C616; classes 9/15/17 and header 8 beyond 918 stay unmeasured and out of scope; strength/wisdom/intellect classes never worn-observed; the two companion bindings are read from no field; equip/use beyond the measured transfer/swap remains open.",
+    "Leg (a) passing backpack wearables do not contribute (decided 2799) and leg (b) dexterity/attention failing backpack records sheet-vacuous in all 24 saves (unobservable boundary) are closed as in C619 r1.",
+    "Crafted sheet constitution/xp, file-edited placements and moved records are artificial, not admitted game states (no load occurred in C620). PORT_ONLY hidden-Tk sampling on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C620-r1.md",
+    "reviews/review-RE-C620-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C620-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C620-r2.md",
+  "task_plan_path": "reviews/archive/RE-C620/task-plan-r2.md",
+  "task_plan_sha256": "a1abaa6cbc8ba558ce25ba6a198c3ed1d5a879918602861c2282782f20b1c440",
+  "reports_path": "reviews/archive/RE-C620/iteration-reports-r2.md",
+  "reports_sha256": "ac88ebdda426809971e5db89830d343bdaea7f73dd9bab3074b5f78626ce6d3f",
+  "reporter_required": true,
+  "reporting_note": "RE-C620 only. Supported: the offline hunt for a field/formula behind the per-record level thresholds is negative in both executed revisions - 2809 parsed template fields, saved sub-dword alignments and single-feature formulas; 2810 the whole raw .itm record and native property words at every alignment and bounded two-feature formulas - with zero survivors and therefore no load and no port change; the shipped word+level//4 rule is unchanged since 2800 and matches level-20 points. Limits: per-record requirement (req(76)=19, req(297)=20, req(6) in [5,10]) stays an unbound inference and the executed formula bounds are narrower than the r2 plan text (k in {2,3,5,10}, b in [-10,10]); native effect-source structure unidentified; bag con conjunct unresolved; trigger time a named boundary; G3 PARTIAL. Successor RE-C621 identifies the native aggregation reader statically. No gameplay was added in C620.",
+  "next_cycle": "RE-C621"
+}

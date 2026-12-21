@@ -1,3 +1,57 @@
+# 2026-12-21 - RE-C620 closed partial at two starts; RE-C621 identifies the native aggregation reader statically
+
+G3, baseline 2808. [r2 review](../reviews/review-RE-C620-r2.md) ·
+[Closure](../reviews/archive/RE-C620/closure.json) · [r2 final
+plan](../reviews/archive/RE-C620/task-plan-r2.md) · [r2 reports](../reviews/archive/RE-C620/iteration-reports-r2.md).
+Two completed starts (2809-2810); no failed, interrupted or
+unfinished iteration; 2 of the 10-start ceiling used, the
+rest surrendered with the leg.
+
+2809 (r1) tested parsed template fields, saved-side
+int8/int16 at every offset of the 0xc0 records and extras,
+and bounded single-feature formulas floor((x+b)/k)
+(k<=2000, b in [-20,20]) against req(6) in [5,10],
+req(76)=19, req(297)=20 - negative in that scope, with raw
+template bytes and multi-feature formulas untested; the
+saved-rows vs template-rows rival is refuted as a sole
+explanation by the level dependence itself. 2810 (r2)
+completed those slices: the whole .itm template record
+(155-byte common length) and the extracted native property
+words (76 bytes) of refs 6/76/297/265/381 scanned signed
+at byte, short and dword alignment - zero bracketing
+positions - and bounded two-feature formulas over eleven
+features - zero survivors, so no candidate predicted a
+fourth record and no load was possible. The r2 review
+records plainly that the executed formula bounds
+(k in {2,3,5,10}, b in [-10,10], threshold fit) are
+narrower than the r2 plan text (k<=2000, b in [-20,20],
+every retained point), and closes on the executed
+negative plus the fourth-record rule, not on plan-bounds
+exhaustiveness; the unexecuted large-k space is unclaimed,
+not negative. No mechanism was bound and no port change
+was made in either revision: the rule shipped at 2800
+(word + level//4 in effect_source_mods, class-scoped worn
+gate) matches every level-20 point and is contradicted
+below; the per-record requirement stays an unbound
+inference and the native structure stays unidentified.
+
+Remaining for RE-C621 (baseline/review baseline 2810,
+N=4): identify the native aggregation reader by static
+evidence, anchored at the mapped FUN_14007fb0 /
+FUN_14050dd0 machinery, the sheet getter family via
+FUN_14007e20 and the 2789/2790 BT_HERO paths (reused, not
+re-searched as a wear check), classifying container and
+row sources and every level/con compare and offline-
+replaying candidates against every retained readout; at
+most one pre-registered discriminating load only if rival
+readings survive; correct the port only to a bound
+mechanism, with saved-view consumer acceptance at both
+sizes. Stop rule: a negative anchored census or a load
+contradicting every reading closes C621 PARTIAL as a
+boundary - no second static slice, no formula hunt, no
+level sweep, no re-hunt of the exhausted data population.
+Trigger time stays a named boundary. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C619 closed partial at the hard maximum; RE-C620 binds the level mechanism in template/sub-dword data
 
 G3, baseline 2798. [r3 review](../reviews/review-RE-C619-r3.md) ·

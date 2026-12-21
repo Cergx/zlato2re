@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C620-to-RE-C621",
+  "closed_cycle": "RE-C620",
+  "next_cycle": "RE-C621",
+  "review_path": "reviews/review-RE-C620-r2.md",
+  "review_sha256": "0f6d333f6f4852608a8150ade30690c0b3bfaaa467b2ea2e7ff37bef758b2f67",
+  "next_plan_sha256": "efb466e053e00e2df4b22a6329865cc1c3e176f723fd38228c17f53aca5d23ec",
+  "global_plan_sha256": "4ad22709bea299695e156856f257864b9d7253e23e06d316531849092b8b3c9e",
+  "user_actions_sha256": "1d2af313989439b1ebe5ff638e039b772603ba0b4ee4ca2aa03a8f1de81a3e24",
+  "reports_sha256": "ce2bba6170de3a43d3ce3af3eb1dc05961ccf121431681bae4ae31805784aeda",
+  "closure_path": "reviews/archive/RE-C620/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C620/task-plan-r2.md",
+      "sha256": "a1abaa6cbc8ba558ce25ba6a198c3ed1d5a879918602861c2282782f20b1c440"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C620/iteration-reports-r2.md",
+      "sha256": "ac88ebdda426809971e5db89830d343bdaea7f73dd9bab3074b5f78626ce6d3f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C620/closure.json",
+      "sha256": "4c5d257db683f167ad4d5c1fb1074f03db32df57b17602d9dabdee90f1f4af16"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2810 as executed in its stated scope; r2 outcome NOT met; close RE-C620 PARTIAL at two starts (2809-2810) and select RE-C621 (N=4, baseline/review baseline 2810): 2809 parsed template fields, saved sub-dword alignments and single-feature formulas negative; 2810 raw .itm record (155-byte common length) and native property words (76 bytes) at every alignment zero bracketing positions, bounded two-feature formulas zero survivors - no candidate predicts a fourth record, no load possible, no port change (word+level//4 unchanged since 2800, matches level-20 points, contradicted below; per-record req(76)=19, req(297)=20, req(6) in [5,10] stays an unbound inference). Recorded qualification: executed formula bounds (k in {2,3,5,10}, b in [-10,10]) are narrower than the r2 plan text (k<=2000, b in [-20,20]); closure rests on the executed negative plus the fourth-record rule, not plan-bounds exhaustiveness. C621 identifies the native aggregation reader statically (anchored at FUN_14007fb0/FUN_14050dd0, sheet getters via FUN_14007e20, 2789/2790 BT_HERO paths), at most one discriminating load if rivals survive, port correction only to a bound mechanism; stop rule closes C621 PARTIAL on a negative census with no second static slice, formula hunt or level sweep.",
+  "recommended_state_alignment": "- Iteration: 2810 (unchanged header; it already equals the new review baseline 2810 that verify-transition requires).\n- Current NEXT: RE-C621 r1/G3 active (baseline 2810, review baseline 2810, N=4, first possible start 2811; review due after 2814 or earlier on acceptance or the negative-census blocker). RE-C620 closed PARTIAL at two starts (2809-2810): 2809 hunt negative for parsed template fields, saved sub-dword alignments and single-feature formulas; 2810 raw template bytes at all alignments and bounded two-feature formulas negative (0 hits, 0 survivors, independently re-run by the r2 review); no load, no port change - the shipped word+level//4 rule is unchanged since 2800, matches level-20 points and is contradicted below; per-record req(76)=19, req(297)=20, req(6) in [5,10] stays an unbound inference; executed formula bounds narrower than the r2 plan text (k in {2,3,5,10}, b in [-10,10]), recorded in reviews/review-RE-C620-r2.md and reviews/archive/RE-C620/closure.json. C621: anchored static identification of the native aggregation reader first (FUN_14007fb0/FUN_14050dd0, sheet getters via FUN_14007e20, 2789/2790 BT_HERO paths reused), offline replay against every retained point; at most one pre-registered discriminating load only if rivals survive; correct only a bound mechanism with saved-view consumer acceptance at both sizes; negative census closes C621 PARTIAL at early review (no second static slice, no formula hunt, no level sweep). Trigger time, bag con conjunct and exemplar class model stay as bounded in the C621 plan.\n- After verify-transition and activate, dispatch one re-results-reporter for closed RE-C620 (archives reviews/archive/RE-C620/task-plan-r2.md and iteration-reports-r2.md, closure reviews/archive/RE-C620/closure.json, review reviews/review-RE-C620-r2.md), then reported --cycle RE-C620 before start 2811."
+}
