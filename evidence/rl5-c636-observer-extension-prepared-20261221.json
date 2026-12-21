@@ -1,0 +1,17 @@
+{
+  "title": "RE-C636 r1 observer extension prepared: runs/re-2884/ObservePump.cs is a verbatim copy of the C622 pump source with ONE edit - the PUMP dump block now also emits v0 = [obj] (owner vtable) and v40 = [obj+0x40] (sub-object vtable) beside the existing fields. No build or live run was made in this iteration",
+  "date": "2026-12-21",
+  "iteration": "Iteration2884",
+  "cycle": "RE-C636 r1/G3",
+  "base_commit": "63467714e6",
+  "prior": "evidence/rl5-c636-retained-dump-check-20261221.json",
+  "source": "runs/re-2820/ObservePump.cs (copied; the original is untouched)",
+  "edit": {"file": "runs/re-2884/ObservePump.cs", "line": 355, "added": "\"v0\",U(obj),\"v40\",U(obj+0x40),"},
+  "meaning": {"v0": "owner object's vtable pointer", "v40": "the sub-object's vtable pointer at this+0x40 (body: [0x40] vtable, [0x44] base, [0x48] count, [0x4c] table)"},
+  "limits": [
+    "Nothing was compiled or run; the values of v0/v40 are not captured yet.",
+    "The next step is the rebuild plus one bounded disposable session, then the RVA normalisation and the slot decompiles.",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2884}
+}
