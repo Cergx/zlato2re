@@ -1,0 +1,20 @@
+{
+  "title": "RE-C640 r2 consolidation: the port's worn model structurally drops the fields the level gate needs. save_reader.load_hero_worn_mods yields (kind, reference, ((effect, amount), ...)) only - flags and packed from the 0x14-byte native records are discarded at _load_hero_group_mods - and template rows are (effect, amount, flags, zero) with the fourth word asserted 0. So any native level-range gate (flags 0x08 + packed nibbles, FUN_1400dec0) can never fire on worn records in the port: the gate is not missing from a formula, it is unrepresentable in the worn data model. The fix leg is to retain flags/packed in _load_hero_group_mods and route worn records through modifier_eval.row_applicable",
+  "date": "2026-12-21",
+  "iteration": "Iteration2927",
+  "cycle": "RE-C640 r2/G3",
+  "base_commit": "1f1c34934a",
+  "prior": "evidence/rl5-c640-template-range-refuted-20261221.json",
+  "method": "reading replay/save_reader.py:336-342 (load_hero_worn_mods docstring and _load_hero_group_mods(world, 2)), replay/item_stats.py:43-61 (template row shape with the zero check) and replay/modifier_eval.py:4 (0x14-byte record layout [type, amount, flags, packed])",
+  "findings": {
+    "saved_worn_rows": "(effect, amount) pairs only - flags/packed dropped",
+    "template_rows": "(effect, amount, flags, zero) - packed cannot exist",
+    "consequence": "the level-range gate is structurally unrepresentable on worn records in the port"
+  },
+  "next": "retain flags/packed in _load_hero_group_mods, split template vs saved rows, route through row_applicable, pin with test_hero_card and a save-corpus case",
+  "limits": [
+    "The native gate on saved worn records is inferred from the predicate reading, not observed on a worn record in a trace.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2927}
+}
