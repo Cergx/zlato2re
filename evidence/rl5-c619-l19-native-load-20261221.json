@@ -1,0 +1,21 @@
+{
+  "title": "Level-19 load closes the brackets: ref 76 applies at level 19 (threshold 19) while bag record 297 does not (threshold 20); ref 6 stays in [5, 10]",
+  "date": "2026-12-21",
+  "iteration": "Iteration2808",
+  "cycle": "RE-C619 r3",
+  "base_commit": "50b25d7c44",
+  "prior": "evidence/rl5-c619-l18-native-load-20261221.json",
+  "reproduction": [
+    "save: runs/re-2808-crafted-L19.sav (runs/re-2788-resave-con1.sav with sheet constitution 10 and xp 18000)",
+    "pre-registration: runs/re-2808/preregistration.json",
+    "load from slot8 (picker page II row 2, preview clock 21:14 11.09.1125); frame runs/re-2808/sheet.png before any save"
+  ],
+  "behavior": {
+    "fact": "Native sheet at level 19 (sheet constitution 10): Сила 8, Телосложение 12, Ловкость 20, Внимание 14, Мудрость 9, Интеллект 9, Удача 11 - exactly the pre-registered '76 <= 19, 297 > 19' tuple. With the level-18 exclusion, req(76) = 19; with the level-19 exclusion, req(297) = 20. Ref 6 remains in [5, 10].",
+    "confidence": "High for the readout and the brackets. The per-record level requirement is an inference from the behaviour - no such field was found in the raw record (2805)."
+  },
+  "limits": "One native load. No port change; the mechanism stays unbound. The r3 review is due.",
+  "state_integrity": {
+    "recorded_at_iteration": 2808
+  }
+}

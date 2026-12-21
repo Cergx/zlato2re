@@ -172,3 +172,18 @@
 - No port change. The r3 review is due after 2808.
 - evidence/rl5-c619-l18-native-load-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2808, "iteration_id": "Iteration2808", "cycle_id": "RE-C619", "started_utc": "2026-12-21T05:39:55.352227+00:00"} -->
+
+<!-- re-report {"iteration": 2808, "iteration_id": "Iteration2808", "cycle_id": "RE-C619", "outcome": "completed", "body_sha256": "2243a22e11bb4868b985943a38d1afc26959f6b7edb4a434299d1fdcfb812d8e"} -->
+## Iteration2808 (RE-C619 r3/G3): the level-19 load closes the brackets
+
+- Loaded runs/re-2808-crafted-L19.sav (con 10, level 19) from slot8 (page II
+  row 2, preview clock verified); sheet before any save: Сила 8, Телосложение 12,
+  Ловкость 20, Внимание 14, Мудрость 9, Интеллект 9, Удача 11.
+- Exactly the pre-registered "76 <= 19, 297 > 19" tuple.
+- Closed: req(76) = 19, req(297) = 20 (from the level-18 exclusions and the
+  level-19 readout); req(6) remains in [5, 10].
+- No port change; the mechanism stays unbound as a field. The r3 review is due.
+- evidence/rl5-c619-l19-native-load-20261221.json.
+<!-- /re-report -->
