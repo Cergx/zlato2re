@@ -1,4 +1,22 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2927
+# Autonomous RE global plan - 2026-12-21 - Iteration 2931
+
+**RE-C641 r1 executed four starts (2928-2931, all partial; no port
+change): the saved worn rows of two L20 fixture saves carry packed = 0
+and no flag 0x08, so the level-range gate never fires on them; the
+con-gate term `word + level // 4` is inert at L20 and directionally
+opposite at low levels; the group gate has no level term; templates
+expose no level bracket. The r1 review corrected the boundary claim -
+the planned hand-computation over the retained crafted level saves
+(re-2801/2802/2804/2805/2807/2808, native L4 sheet retained in 2801)
+was substituted with L20 fixtures, so the pivot was evaluated at the
+wrong points, not exhausted. RE-C641 stays open as r2/G3
+(revise_approach; cycle baseline 2927 preserved, review baseline 2931,
+N=6 = the full remaining ceiling, first start 2932): hand-compute both
+gates over the crafted saves' produced rows at every retained point,
+then exactly one named discriminator only on a surviving material
+rival, then the implicated-site fix only on a bound rule with consumer
+acceptance. The r2 review closes the cycle in every outcome. G3
+PARTIAL; G4 PARTIAL untouched. [Review C641 r1](reviews/review-RE-C641-r1.md) · [C641 r1 final plan](reviews/archive/RE-C641/task-plan-r1.md) · [C641 r1 preserved reports](reviews/archive/RE-C641/iteration-reports-before-revision.md)
 
 **RE-C640 closed PARTIAL at ten starts (2918-2923 r1 + 2924-2927 r2, all
 partial; hard maximum reached): r1 read FUN_1404f980's arms with no
@@ -64,15 +82,18 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C641/G3 - [the level-4 worn-effect divergence, worn-model fix half: C640 closed PARTIAL at ten starts (2918-2923 r1 + 2924-2927 r2, all partial; hard maximum reached) - r1 found no hero-level comparison in the FUN_1404f980 arms read and censused 85 triple-field functions; r2 corrected 2922 (FUN_1400dec0 is the level-range gate already decoded in the port as row_applicable), refuted the template flags as its source (9 gated templates, zero level nibbles), and showed the port drops flags/packed at _load_hero_group_mods so the gate is unrepresentable on worn records; the summation site and required-level source stay unbound and no port change landed. C641 dumps the full saved 0x14 fields for refs 6/76/297/381 and hand-computes row_applicable at the retained points (4-bit nibbles cap at 15 vs the 19/20 thresholds - encoding checked before any fix is presupposed), then implements only the implicated site - retain flags/packed, split template vs saved rows, route through row_applicable, update every caller - with test_hero_card + save-corpus consumer acceptance; pivot in-plan to requirement words props[11..17] only on a refuted dump; one bounded native discriminator only if a material rival survives](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2927, review baseline 2927, N=6 (workflow default for a
-new ordinary interval), first possible start 2928. No re-tracing of the
-2918-2927 resolver/predicate/model chains, no new rival families beyond
-the named pivot, no formula fits, no use of the withdrawn 30->20
-premise. Runtime scope derives afresh from AGENTS.md and the live STATE
-mode at begin; no launch cap is inherited as policy. Review due after
-2933 or earlier on acceptance/boundary. G4 remains PARTIAL untouched by
-C637-C641 (no calculator/combat scope).
+**RE-C641/G3 r2 - [the level-4 worn-effect divergence, crafted-save computation half: C640 closed PARTIAL at ten starts (2918-2927 r1 + 2924-2927 r2, all partial; hard maximum reached) - r2 corrected 2922 (FUN_1400dec0 is the level-range gate already decoded in the port as row_applicable), refuted the template flags as its source (9 gated templates, zero level nibbles), and showed the port drops flags/packed at _load_hero_group_mods so the gate is unrepresentable on worn records. C641 r1 executed four starts (2928-2931, all partial, no port change): the dumped L20 worn rows carry packed = 0 / no 0x08 (level-range never fires there), the con term is inert at L20 and opposite at low levels, the group gate has no level term, and templates expose no bracket; the r1 review corrected the boundary claim - the planned computation over the retained crafted level saves (re-2801/2802/2804/2805/2807/2808) was substituted with L20 fixtures. C641 r2 hand-computes both gates (con word + level//4 and the group requirement, relocation vs sheet-effect paths kept separate) over the crafted saves' produced rows at L1/L4/L10/L15/L18/L19/L20 for worn 6/76 and backpack 297/381, then exactly one named discriminator (static sheet-summation arm or one bounded native session with a new pre-registered observable) only on a surviving material rival, then implements only the implicated site on a bound rule with test_hero_card + save-corpus consumer acceptance](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2927 preserved, review baseline 2931, N=6 (workflow
+default min(6, 10-4 counted starts) = the full remaining ceiling),
+first possible start 2932; starts 2928-2931 preserved verbatim, all
+partial. No re-tracing of the 2918-2931 resolver/predicate/model
+chains, no new rival families beyond the named legs, no formula fits,
+no use of the withdrawn 30->20 premise. Runtime scope derives afresh
+from AGENTS.md and the live STATE mode at begin; no launch cap is
+inherited as policy. Review due after 2937 or earlier on
+acceptance/boundary; the r2 review closes the cycle in every outcome
+at the hard maximum of ten counted starts. G4 remains PARTIAL
+untouched by C637-C641 (no calculator/combat scope).
 RE-C638 closed PARTIAL at ten counted starts (2897-2902
 r1 + 2904-2907 r2, all partial; disclosed outside-ledger
 2903 not counted; hard maximum reached): r1 proved the

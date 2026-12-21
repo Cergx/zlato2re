@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C641-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C641",
+  "next_cycle": "RE-C641",
+  "decision": "revise_approach",
+  "review_budget": 6,
+  "review_baseline": 2931,
+  "preserved_iterations": [2928, 2929, 2930, 2931],
+  "review_path": "reviews/review-RE-C641-r1.md",
+  "review_sha256": "1d5b430bc7207bf71528c3815d2a5d3e0e64357f0401dcaa675570f208403a5b",
+  "disposition_path": "reviews/archive/RE-C641/revision-r1-to-r2.json",
+  "disposition_sha256": "b84a34769a34d4e07c43d40cf53f678977df910bb2cc2101ae9db972063381d9",
+  "next_plan_sha256": "70fb3ff5b63fbeefe166734fd52cceab44c8444cceebd465dd16771a613f7093",
+  "global_plan_sha256": "d0a811474806f4e17311479732edc540abca8ef4c2b1e92360c0f36699207d0f",
+  "user_actions_sha256": "28bff6eeebcca0325cb205fc99faf2b91fb845904ef44a7a6519bff3e7e3caac",
+  "reports_sha256": "32129e00cb0be5027ae9db4101fc99abe60f3ec16bdb45d5e8fd12ab0b05273a",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C641/task-plan-r1.md", "sha256": "804d9ad97a81ddbd0ee2600c0572806f79e8d0d0b9b6c8f9dcb614a17c29353a"},
+    {"kind": "reports", "path": "reviews/archive/RE-C641/iteration-reports-before-revision.md", "sha256": "23e4adaf1d02710abf25eb5d78d602b5b716efcb930af6ede8672cea7f54fbea"},
+    {"kind": "closure", "path": "reviews/archive/RE-C641/revision-r1-to-r2.json", "sha256": "b84a34769a34d4e07c43d40cf53f678977df910bb2cc2101ae9db972063381d9"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2928-2931 as executed and recorded within their stated scopes, with qualifications (2928 covers only the two dumped L20 fixture saves sharing one worn set, not the crafted level saves the r1 plan named; 2930's L1 margin is a different-setup sweep, orientation only; 2931's template claim rests on load_item_stats(76)'s exposed keys and a depth-2 search). Decide revise_approach: RE-C641 does NOT close; it stays open as r2 with N=6 (full remaining ceiling, 10-4 counted), review baseline 2931, cycle baseline 2927 preserved, starts 2928-2931 preserved verbatim (all partial, no port change), no reporter, no close. The r1 boundary claim is corrected: the crafted level saves are retained (runs/re-2801-crafted-level4.sav, re-2802 L1, re-2804 L10, re-2805 L15, re-2807 L18, re-2808 L19; native L4 sheet retained in 2801), so the planned hand-computation is possible offline and the pivot was evaluated at the wrong points, not exhausted. Outcome unchanged (bind the level-dependent exclusion over the same produced rows, fix the implicated consumer only on a bound rule); target corrected to the crafted-save computation of both gates at every retained point, then one named discriminator only on a surviving material rival. G3 PARTIAL; G4 PARTIAL untouched. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2931 (unchanged header; it already equals the new review baseline 2931 that verify-revision requires).\n- Current NEXT: RE-C641 r2/G3 active (cycle baseline 2927 preserved, review baseline 2931, N=6, counted starts 2928-2931 preserved all partial, no port change; first possible start 2932; review due after 2937 or earlier on acceptance/boundary; cycle closes at the r2 review in every outcome at the hard maximum of ten): (1) hand-compute both gates (con 'word + level // 4' and the group requirement, relocation vs sheet-effect paths separate) over the produced rows of the retained crafted saves (re-2801 L4, re-2802 L1, re-2804 L10, re-2805 L15, re-2807 L18, re-2808 L19 + L20 base) at L1/L4/L10/L15/L18/L19/L20 for worn 6/76 and backpack 297/381 with exact _displayed_con and retained native tuples as controls, separating present-but-excluded from absent rows; (2) exactly one discriminating leg only on a named material rival (static FUN_140549a0/FUN_1404f980 arm read, or one bounded native session on the crafted L4 save with a new pre-registered observable beyond the retained 2801 sheet); (3) implement only the implicated site on a bound rule with failing-then-passing consumer acceptance (L4 native tuple, L19/L20 where the rule speaks, base unchanged) + save-corpus case. Port unchanged (hero_card.py:185,262). G3 PARTIAL, G4 PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C641-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C641-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself. No gate rule is bound yet - that is the r2 work, bounded to the crafted-save hand-computation of both gates, one conditional discriminator/static-arm leg, and the conditional fix. If r2 binds nothing the cycle closes PARTIAL at the r2 review (hard maximum) and the gate parks, reopening only on a level source named by other static/runtime evidence. Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; carrying boundaries (withdrawn 30->20 premise, capacity branch C627 parked, clock-gated template rows C633 parked, 0x20 branch C630 parked) block no r2 leg. No user action required; UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2931 and its sole NEXT (2928-2931 entries), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C641 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2928-2931), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C641, review pending, agent_id null), reviews/review-RE-C640-r2.md, the C640 r1-to-r2 receipt/disposition and C640 r2 plan as format precedent, tools/re_workflow.py verify_revision requirements (lines 283-337), and all four r1 evidence records. Independent checks: replay/modifier_eval.py:29-50 (row_applicable nibble decode); replay/hero_card.py:164-214,230-283 (con gate word + level//4, _group_requirement, effect_source_mods, _group_gated_worn_mods level-free); retained crafted save files runs/re-2801-crafted-level4.sav, re-2802-crafted-L1.sav, re-2804-crafted-L10.sav, re-2805-crafted-L15.sav, re-2807-crafted-L18.sav, re-2808-crafted-L19.sav (glob + sha256sum); evidence/rl5-c634-port-vs-native-l4-20261221.json (native L4 tuple = port base, effective_stats applies worn rows). Archives copied before replacement and hash-verified identical to sources; REPORTS diff vs archive is header-line only (CRLF preserved, entries verbatim). No tests, game, builds or Ghidra run by the reviewer; the parent runs checks after the owners finish."
+}
