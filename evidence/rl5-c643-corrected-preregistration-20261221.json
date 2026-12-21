@@ -1,0 +1,52 @@
+{
+ "title": "RE-C643: corrected pre-registration before native measurements - wisdom binding, three separated models, level-7 discriminator",
+ "date": "2026-12-21",
+ "iteration": "Iteration2946",
+ "cycle": "RE-C643 r1/G3",
+ "prior": [
+  "evidence/rl5-c642-l15-discriminator-variants-20261221.json",
+  "evidence/rl5-c642-variants-verified-20261221.json",
+  "runs/review-2838-2945/REVIEW.md"
+ ],
+ "corrections": {
+  "wisdom_not_luck": {
+   "wrong": "the earlier decision rules said 'luck 7/9' for the item-76 effect",
+   "correct": "the port tuple order is strength, constitution, dexterity, attention, intellect, WISDOM, luck (replay/hero_card.py stats keys); item 76 effect (11, 2) is +2 WISDOM (7 -> 9); luck stays 11 in every variant",
+   "evidence": "runs/review-2838-2945/REVIEW.md; hero_card stats key order"
+  },
+  "models_were_not_separated": {
+   "problem": "the recorded v6/v7/v10 predictions were computed with the worn-items-only model (load_hero_effect_mods patched to load_hero_worn_mods), while the real consumer hero_card also applies backpack records (refs 297; 381 for v10)",
+   "consequence": "the native hypotheses must be compared against BOTH port models, and a mismatch of the full card model is not by itself a mismatch of the worn model"
+  }
+ },
+ "models": {
+  "v6-6-76-L15": {"level": 15, "worn": [6, 76], "full_card": [8, 10, 20, 14, 11, 9, 11], "worn_only": [8, 10, 20, 14, 9, 9, 11]},
+  "v7-6-L15": {"level": 15, "worn": [6], "full_card": [8, 10, 20, 14, 11, 7, 11], "worn_only": [8, 10, 20, 14, 9, 7, 11]},
+  "v8-76-L15": {"level": 15, "worn": [76], "full_card": [8, 8, 20, 13, 9, 9, 11], "worn_only": [8, 8, 20, 13, 9, 9, 11]},
+  "v10-6-L6": {"level": 6, "worn": [6], "full_card": [8, 10, 22, 14, 11, 7, 11], "worn_only": [8, 10, 20, 14, 9, 7, 11]},
+  "v7b-6-L7": {"level": 7, "worn": [6], "full_card": [8, 10, 22, 14, 11, 7, 11], "worn_only": [8, 10, 20, 14, 9, 7, 11]},
+  "v6b-6-76-L7": {"level": 7, "worn": [6, 76], "full_card": [8, 10, 22, 14, 11, 9, 11], "worn_only": [8, 10, 20, 14, 9, 9, 11]}
+ },
+ "variant_sources": {
+  "v6-6-76-L15": "runs/re-2944/v6-6-76-L15.sav (sha256 d7e84792...)",
+  "v7-6-L15": "runs/re-2944/v7-6-L15.sav (sha256 c62d988b...)",
+  "v8-76-L15": "runs/re-2944/v8-76-L15.sav (sha256 1741f599...)",
+  "v10-6-L6": "runs/re-2944/v10-6-L6.sav (sha256 55bb5e37...)",
+  "v7b-6-L7": "runs/re-2946/v7b-6-L7.sav (built 2946: base runs/re-2801-crafted-level4.sav, worn stripped to [6], xp 2100 = T(7))",
+  "v6b-6-76-L7": "runs/re-2946/v6b-6-76-L7.sav (same base, worn [6, 76], xp 2100)"
+ },
+ "native_hypotheses": {
+  "H_a": "level requirement is the sheet props[11] (min level 7 for the gated worn rows): the 76 wisdom effect is present at level 15 AND at level 7, absent at level 6",
+  "H_b": "the container (not the level) refuses the gated rows: absent at every level",
+  "H_c": "a level threshold larger than 7 (7 < t <= 15): present at 15, absent at 7"
+ },
+ "discriminators": {
+  "level_7_pair": "v6b vs v7b at the SAME level 7: wisdom 9 vs 7 native -> H_a; equal wisdom -> H_b or H_c",
+  "level_15_pair": "v6 vs v7 at level 15: if the 76 effect is absent at 15 too, H_b wins; if present at 15 and absent at 7, H_c",
+  "level_6_control": "v10 at level 6 (item 6 only): reference point; item 6's rows may have their own gates, so 76 conclusions use only same-level pairs with/without 76"
+ },
+ "why_6_and_15_are_not_enough": "observing the effect at 15 and nothing at 6 bounds the threshold only to 7..15; the level-7 pair splits exactly 7 from 8..15",
+ "decision_rule": "read the seven native attribute values for each variant; compare the WISDOM field within same-level pairs; never fit the gate to the observations - a rule that needs per-save tuning is rejected",
+ "limit": "the native readout is one session; the base stats at level 7 differ from level 15, so cross-level comparisons are invalid except for presence/absence of the 76 delta inside a pair",
+ "state_integrity": {"recorded_at_iteration": 2946}
+}

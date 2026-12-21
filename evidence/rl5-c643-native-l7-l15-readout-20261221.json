@@ -1,0 +1,38 @@
+{
+ "title": "RE-C643 r1: native sheet readouts for the pre-registered variants - item 76's wisdom effect is absent at level 7 AND 15; the native sheet excludes backpack records",
+ "date": "2026-12-21",
+ "iteration": "Iteration2946",
+ "cycle": "RE-C643 r1/G3",
+ "prior": ["evidence/rl5-c643-corrected-preregistration-20261221.json", "runs/review-2838-2945/REVIEW.md"],
+ "method": "Disposable runtime (runtime/disposable/work) launched with tools/_native_menu_input.py --startup-center-clicks; variant .sav copied over game/Saves/slot0.sav AFTER launch; F9 quickload; I opens the hero sheet; runs/re-2946/sample_sheet.py reads DAT_121109A8+0x08/+0xC0 (seven computed attributes), owner sheet owner+0x5C0 and proxy DAT_12110EFC read-only (OpenProcess PROCESS_VM_READ + ReadProcessMemory; no debugger, no writes). Identity oracle: F5 quicksave -> read slot0.sav with the port.",
+ "identity_evidence": "v8 load proven by its distinct readout (8,8,20,13,...) vs v7 (8,10,20,14,...), and the resave oracle showed the v7 hero (worn [6]) while v7 was in slot0. v6/v6b loads are route-consistent but not resave-proven (their readouts equal v7's by construction of the no-effect hypothesis).",
+ "native_readouts": {
+  "v7-6-L15": [8, 10, 20, 14, 7, 9, 11],
+  "v6-6-76-L15": [8, 10, 20, 14, 7, 9, 11],
+  "v8-76-L15": [8, 8, 20, 13, 7, 9, 11],
+  "v6b-6-76-L7": [8, 10, 20, 14, 7, 9, 11],
+  "v7b-6-L7": [8, 10, 20, 14, 7, 9, 11]
+ },
+ "port_models": {
+  "v7-6-L15": {"worn_only": [8, 10, 20, 14, 9, 7, 11], "full_card": [8, 10, 20, 14, 11, 7, 11]},
+  "v6-6-76-L15": {"worn_only": [8, 10, 20, 14, 9, 9, 11], "full_card": [8, 10, 20, 14, 11, 9, 11]},
+  "v8-76-L15": {"worn_only": [8, 8, 20, 13, 9, 9, 11], "full_card": [8, 8, 20, 13, 9, 9, 11]},
+  "v6b-6-76-L7": {"worn_only": [8, 10, 20, 14, 9, 9, 11], "full_card": [8, 10, 22, 14, 11, 9, 11]},
+  "v7b-6-L7": {"worn_only": [8, 10, 20, 14, 9, 7, 11], "full_card": [8, 10, 22, 14, 11, 7, 11]}
+ },
+ "findings": {
+  "display_order": "the native sheet lists the six-lived attribute (wisdom, base 7) BEFORE intellect (base 9): v8 native (8,8,20,13,7,9,11) cannot be the port tuple order (int 9 cannot appear as 7 without a negative modifier); the port tuple is (str, con, dex, att, int, wis, luck), the native display is (str, con, dex, att, wis, int, luck). The audit's warning to re-bind by NAME applies.",
+  "item_76_effect_absent": "the +2 wisdom row of item 76 is absent natively at level 15 (v6 = v7) and at level 7 (v6b = v7b). H_a (min level = props[11] = exactly 7) is REFUTED by the level-7 pair; H_b (container refusal) and H_time (another row gate, e.g. the night bit) both remain.",
+  "backpack_records_not_in_native_sheet": "v7 native 6th value is 9 (= worn-only intellect 9), while the full hero_card model gives 11 (backpack ref 297 int+2). The native sheet therefore does NOT include backpack records, while the port consumer hero_card does - a genuine port-vs-native divergence independent of item 76.",
+  "clock_uncontrolled": "every disposable save lacks BT_INFO, so the session clock was not controlled and the row's non-level gate cannot be excluded; a night-clock save (BT_INFO injected or an original save) is the missing control."
+ },
+ "hypothesis_status": {
+  "H_a": "refuted (no 76 effect at level 7)",
+  "H_b": "open",
+  "H_time": "open - requires the clock control",
+  "port_backpack_divergence": "native readout supports worn-only, not full card"
+ },
+ "samples": "runs/re-2946/samples.json (every readout, including zeroed/closed-sheet states)",
+ "limits": "one session; identity of the v6/v6b loads inferred from the route; the I-toggle state is ambiguous per sample (kept both states in samples.json); the clock was not controlled.",
+ "state_integrity": {"recorded_at_iteration": 2946}
+}

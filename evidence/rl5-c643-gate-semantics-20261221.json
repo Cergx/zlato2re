@@ -1,0 +1,34 @@
+{
+ "title": "RE-C643 r1: the worn-row gate in FUN_1400dec0 is bit-typed - 0x02/0x04 are exact phase equalities (1.0/0.0), 0x08 is a level range; item 76's wisdom row (flags 0x41) carries NO gate bit",
+ "date": "2026-12-21",
+ "iteration": "Iteration2946",
+ "cycle": "RE-C643 r1/G3",
+ "prior": [
+  "evidence/rl5-c643-corrected-preregistration-20261221.json",
+  "evidence/rl5-c643-native-l7-l15-readout-20261221.json"
+ ],
+ "method": "Static read of evidence/native-server-full-disassembly-20260916.txt: FUN_1400dec0 (the only predicate called by the modifier manager FUN_14007fb0 at 0x1400815a) and the two float constants via tools/pe_map on authoritative Server.dll. Plus load_item_stats rows of items 6 and 76.",
+ "gate_semantics_proven": {
+  "ecx": "row flags dword (row+8)",
+  "bit_0x02": "actor+0x3C float must EQUAL 1.0 (constant 0x1408dc68 = 0000803f), else deny",
+  "bit_0x04": "actor+0x3C float must EQUAL 0.0 (constant 0x1408dc64 = 00000000), else deny",
+  "bit_0x08": "level RANGE: packed row+0xC nibbles as min/max level (and sub-level) against actor+0x2C/+0x30",
+  "bit_0x200": "always deny",
+  "note": "exact float equality (fcomps + fnstsw/sahf/je): a denormal or any nonzero phase fails bit 0x04"
+ },
+ "item_rows": {
+  "6": "no template rows (empty)",
+  "76": [[15, 50, "0x44"], [44, 25, "0x44"], [11, 2, "0x41"], [26, -30, "0x81"]]
+ },
+ "consequences": {
+  "76_wisdom_row_is_ungated": "the (11, +2) row has flags 0x41: bit 0x02/0x04/0x08/0x200 all clear, so the native gate admits it. The phase-gate explanation for its native absence does NOT apply to this row.",
+  "h_a_structurally_wrong": "there is no props[11] level compare in the worn-row predicate; the level gate is bit 0x08 with a nibble-packed range. H_a (min level = props[11]) has no native mechanism.",
+  "remaining_explanations": [
+   "H_b container refusal: the bracelet might not stay worn (paired/cursed cells), so its rows never enter the list - testable with the resave oracle (load v8, F5, read groups)",
+   "the row list of the worn record may differ from the template list the port reads"
+  ],
+  "port_side": "replay/hero_card._template_rows keeps only subtype-1 rows and drops the flags; effect_totals enters worn rows as flags 0x40. The port models the gate with _row_gate(flags, packed, phase, hour, minute) - its 0x02/0x04 semantics match the native bit meaning (exact equality), but the save view passes phase 0.0, which claims the knife-edge equality without a source."
+ },
+ "next": "resave oracle for v8: does 76 stay worn? If it returns to the backpack, H_b is bound. The port phase default is a separate, still-open decision.",
+ "state_integrity": {"recorded_at_iteration": 2946}
+}
