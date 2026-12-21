@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C620",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G3",
+  "baseline_iteration": 2808,
+  "review_baseline": 2809,
+  "review_budget": 2,
+  "next_iteration": 2810,
+  "review_by_iteration": 2812,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2811,
+  "preserved_iterations": [2809],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "late_recorded_starts": [],
+  "outcomes": {
+    "2809": "completed"
+  },
+  "iteration_range": [2809, 2809],
+  "cycle_started_iteration_ids": [2809],
+  "final_interval_iteration_ids": [2809],
+  "canonical_reports": [
+    {
+      "iteration": 2809,
+      "iteration_id": "Iteration2809",
+      "cycle_id": "RE-C620",
+      "outcome": "completed",
+      "body_sha256": "b8bcb12794853f65c0174f801a6bd1ff9ca21c8a5751f94aa319868d441c01b7"
+    }
+  ],
+  "review_path": "reviews/review-RE-C620-r1.md",
+  "review_sha256": "a2eec76809bb9ed13906557be8c23970da62d02ecdd928ab0f1730fc6574170a",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2808,
+  "superseded_review_budget": 4,
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C620/task-plan-r1.md",
+      "sha256": "6c266ee7c03ad3097fc9f2120feaeb8c5840dcd42c4c2da6740ee0358bc371c2"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C620/iteration-reports-r1.md",
+      "sha256": "791e2d8cfd59e88865aa623b05634a1cba9c2578b2ccef47a89274d0c031a311"
+    }
+  },
+  "outcome": "r1 executed its tested scope but its outcome is not met and the stop rule is not earned. 2809 completed the offline hunt for parsed template fields (tabulated), saved-side int8/int16 alignments at every offset of the 0xc0 records and extras (programmatic, negative), and bounded single-feature formulas floor((x+b)/k) over ten features with k<=2000, b in [-20,20] (programmatic, negative), against req(6) in [5,10], req(76)=19, req(297)=20; the saved-rows vs template-rows rival does not explain the split. No load and no port change: the shipped word+level//4 rule is unchanged since 2800, matches every level-20 point and is contradicted below. But r1 step (a) promised raw items.pak template records at byte/short/dword alignment, which hunt2.py never scanned (parsed fields only), and multi-feature formulas were not enumerated - limits the evidence record itself states. The negative is therefore scoped, not exhaustive.",
+  "budget_reason": "Same cycle, same outcome, revised approach. Closing now would certify an exhaustively negative hunt that was not run and would rename the identical missing slices as a new cycle to escape the interval; a concrete completion route exists that is not a level sweep or a repeated hunt: scan the raw template-record bytes at every alignment and enumerate bounded two-feature formulas against the exact thresholds and every retained point, then at most one pre-registered fourth-record load if survivors disagree about it, with correction only to a bound mechanism merged with consumer acceptance. r2 N=2 for the concrete risk that the completed hunt is again negative or yields only spurious fits no load can separate; review early on acceptance or on that stop-rule blocker, and on that blocker the leg closes as a named boundary at the r2 review instead of extending. Review baseline 2809 preserves the consumed start; no reporter and no closure for a superseded revision."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C620-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C620",
+  "next_cycle": "RE-C620",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 2809,
+  "preserved_iterations": [2809],
+  "review_path": "reviews/review-RE-C620-r1.md",
+  "review_sha256": "a2eec76809bb9ed13906557be8c23970da62d02ecdd928ab0f1730fc6574170a",
+  "disposition_path": "reviews/archive/RE-C620/revision-r1-to-r2.json",
+  "disposition_sha256": "feedbbdeb766085a64c1a658856c0578a0aa5fc5df53bf961f422da1ea979f7b",
+  "next_plan_sha256": "a1abaa6cbc8ba558ce25ba6a198c3ed1d5a879918602861c2282782f20b1c440",
+  "global_plan_sha256": "8a2e478fd3b6020498b0ddda7abef3c305a16f074c7d7f20023c0e8939a30c9b",
+  "user_actions_sha256": "d790e922434125686e215e3f0a8c817ad4b8c0359a5b296d2f95840d02f4b900",
+  "reports_sha256": "c46bfe13c6a70f55c6c124e006899c4349ed4fe6a7916d16281526c8bba49f75",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C620/task-plan-r1.md",
+      "sha256": "6c266ee7c03ad3097fc9f2120feaeb8c5840dcd42c4c2da6740ee0358bc371c2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C620/iteration-reports-r1.md",
+      "sha256": "791e2d8cfd59e88865aa623b05634a1cba9c2578b2ccef47a89274d0c031a311"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C620/revision-r1-to-r2.json",
+      "sha256": "feedbbdeb766085a64c1a658856c0578a0aa5fc5df53bf961f422da1ea979f7b"
+    }
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2809 as executed in its tested scope; r1 outcome NOT met and the stop rule NOT yet earned; revise_approach to RE-C620 r2 (N=2, review baseline 2809, start 2809 preserved, cycle open, no reporter). 2809: parsed template fields tabulated, saved-side int8/int16 at every offset negative, bounded single-feature formulas (ten features, k<=2000, b in [-20,20]) negative against req(6) in [5,10], req(76)=19, req(297)=20; saved-vs-template source rival refuted as a sole explanation; no load, no port change - the word+level//4 rule is unchanged since 2800, matches level-20 points and is contradicted below. Two promised slices were untested: raw items.pak template bytes at every alignment (hunt2.py scanned parsed fields only) and multi-feature formulas (evidence record states both limits), so the hunt is scoped-negative, not exhaustive. r2 completes exactly those slices offline (raw bytes, programmatic parsed-field bracket test, bounded two-feature formulas fitting all retained points; saved side not re-hunted per 2805+2809), then at most one pre-registered fourth-record load only if survivors disagree about it, then correction only to a bound mechanism with saved-view consumer acceptance at both sizes; if the completed hunt is negative or yields no separable candidate, the leg closes as a named boundary at the r2 review with no port change.",
+  "recommended_state_alignment": "- Iteration: 2809 (unchanged header; it already equals the new review baseline 2809 that verify-revision requires).\n- Current NEXT: RE-C620 r2/G3 active (baseline 2808 preserved, review baseline 2809, N=2, start 2809 preserved, first possible start 2810; review due after 2811 or earlier on acceptance or the stop-rule blocker). r1 ACCEPTED as executed in its tested scope but outcome NOT met per reviews/review-RE-C620-r1.md: 2809 hunt negative for parsed template fields, saved sub-dword alignments and single-feature formulas, with raw template bytes and multi-feature formulas untested; no load, no port change - the shipped word+level//4 rule is unchanged since 2800, matches level-20 points and is contradicted below, and the per-record level requirement stays an unbound inference with the native structure unidentified. r2 completes raw-byte and bounded two-feature slices offline first, at most one fourth-record load only if separable, correction only to a bound mechanism; on a negative completed hunt request early review to close the leg as a boundary. Apply reviews/transitions/RE-C620-r1-to-r2.json with verify-revision/revise (no reporter, no activation), then begin 2810."
+}

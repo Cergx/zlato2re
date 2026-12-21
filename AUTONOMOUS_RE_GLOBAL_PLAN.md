@@ -1,7 +1,7 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2808
+# Autonomous RE global plan - 2026-12-21 - Iteration 2809
 
-**RE-C619 closed PARTIAL at the hard maximum (2799-2808; r3 executed 2805-2808): the offline hunt found no dword field in the raw saved records bracketing the per-record thresholds and no record separating word+5 from displayed>=12; level-15/18 loads left refs 76/297 excluded and the level-19 load split them (76 applied, 297 not), closing req(76)=19 and req(297)=20 under the per-record inference (req(6) still [5,10]). No mechanism was bound and no port change was made in r3: the rule shipped at 2800 matches every level-20 point and is contradicted below. RE-C620 hunts the untested scope - template-side and sub-dword fields and formula candidates against the exact values, discriminated on a fourth record - instead of another level sweep.**
-[Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
+**RE-C619 closed PARTIAL at the hard maximum (2799-2808; r3 executed 2805-2808): the offline hunt found no dword field in the raw saved records bracketing the per-record thresholds and no record separating word+5 from displayed>=12; level-15/18 loads left refs 76/297 excluded and the level-19 load split them (76 applied, 297 not), closing req(76)=19 and req(297)=20 under the per-record inference (req(6) still [5,10]). No mechanism was bound and no port change was made in r3: the rule shipped at 2800 matches every level-20 point and is contradicted below. RE-C620 r1 (2809) tested parsed template fields, saved-side sub-dword alignments and single-feature formulas: negative in that scope, no load, no port change, and raw template bytes and multi-feature formulas untested; RE-C620 r2 (in-cycle revision, N=2, review baseline 2809) completes those slices, discriminated on a fourth record, instead of another level sweep.**
+[Review C620 r1](reviews/review-RE-C620-r1.md) · [C620 r1 final plan](reviews/archive/RE-C620/task-plan-r1.md) · [C620 r1 reports](reviews/archive/RE-C620/iteration-reports-r1.md) · [Review r3](reviews/review-RE-C619-r3.md) · [C619 closure](reviews/archive/RE-C619/closure.json) · [r3 final plan](reviews/archive/RE-C619/task-plan-r3.md) · [r3 reports](reviews/archive/RE-C619/iteration-reports.md) · [Review r2](reviews/review-RE-C619-r2.md) · [C618 closure](reviews/archive/RE-C618/closure.json).
 2799's census over 24 saves: constitution failing 11
 (5 sheet-informative), passing 14 (4), dexterity failing
 3 (0), passing 2 (0), attention failing 2 (0), other 1525
@@ -31,12 +31,13 @@ and header 8 beyond 918 unmeasured).
 
 ## Current strategy
 
-**RE-C620 r1/G3 - [binding the level mechanism in the untested data scope: template-side and sub-dword field hunt, formula candidates against the exact values, one fourth-record discriminating load, then correcting only a bound mechanism](AUTONOMOUS_RE_TASK_PLAN.md).**
-Cycle baseline 2808, review baseline 2808, N=4 (for the
-concrete risk that the completed hunt is exhaustively
-negative and no candidate separates a fourth record; review
-early on acceptance or the stop rule, unused starts not
-spent), first possible start 2809, hard maximum 10.
+**RE-C620 r2/G3 - [completing the hunt's untested slices (raw template bytes, bounded two-feature formulas), one fourth-record discriminating load if separable, then correcting only a bound mechanism](AUTONOMOUS_RE_TASK_PLAN.md).**
+Cycle baseline 2808 preserved, review baseline 2809, N=2
+(for the concrete risk that the completed hunt is again
+exhaustively negative or yields only fits no load can
+separate; review early on acceptance or the stop rule,
+unused starts not spent), first possible start 2810,
+start 2809 preserved, hard maximum 10.
 C619 closed PARTIAL at all 10 starts: r1 decided the
 passing-backpack leg and named the sheet-vacuous
 dexterity/attention leg a boundary; r2 refuted every sole
@@ -46,14 +47,21 @@ for word+5 vs displayed>=12, and its level-15/18/19 loads
 closed req(76)=19, req(297)=20 under the per-record
 inference (req(6) in [5,10]) with no field bound. The
 per-record level requirement stays an INFERENCE; the
-saved-vs-template source reading is a named rival. C620:
-offline first, no load before the hunt completes -
-template-side fields (raw items.pak records and exposed
-parsed stats, byte/short/dword), saved-side sub-dword
-alignments, and formula candidates fitting the exact
-values and every retained point at levels 4/10/15/18/19/20;
-a surviving candidate must predict a fourth record and
-disagree with rivals about it. At most one pre-registered
+saved-vs-template source reading is a named rival as a sole
+explanation (refuted by the level dependence in 2809).
+C620 r1 (2809, preserved): parsed template fields
+tabulated, saved-side int8/int16 at every offset, and
+single-feature formulas - all negative in that scope, no
+load, no port change; raw `items.pak` template bytes and
+multi-feature formulas were not tested. C620 r2: offline
+completion first, no load before it - raw template-record
+bytes at byte/short/dword alignment, a programmatic
+parsed-field bracket test, and bounded two-feature
+formulas floor((x+y+b)/k) / floor((x-y+b)/k) (k<=2000,
+b in [-20,20]) fitting the exact values and every retained
+point at levels 4/10/15/18/19/20; a surviving candidate
+must predict a fourth record and disagree with rivals
+about it. At most one pre-registered
 load on that record (or a source-cross staging); no
 further level-only sweep on refs 6/76/297. Correct the
 port only to a bound mechanism fitting all points - no
@@ -61,10 +69,12 @@ per-reference constants - with saved-view consumer
 acceptance at both sizes, base level-20 sheets unchanged;
 the clothing load-time relocation gate stays unchanged
 unless implicated. Stop rule: an exhaustively negative
-hunt or a load contradicting every reading ends the leg
-with no port change as a named boundary at the C620
-review (the data-hunt scope is then exhausted; a future
-attempt needs a new evidence type). Interim port rule
+completed hunt (raw and parsed template data, saved data
+at every alignment per 2805+2809, single-feature and
+bounded two-feature formulas) or a load contradicting
+every reading ends the leg with no port change as a named
+boundary at the r2 review (the data-hunt scope is then
+exhausted; a future attempt needs a new evidence type). Interim port rule
 stays (word + level//4), labelled contradicted below
 level 20. Runtime scope derives afresh from AGENTS.md and
 the live STATE mode at begin. C8 stays parked.
