@@ -1,0 +1,16 @@
+{
+  "title": "RE-C635 r1 provenance of the container pointer: FUN_14007fb0's prologue is a thiscall - push ecx; stack probe 0x2c8c; mov ecx,[esp+0x2c8c] restores this - so the decompiler's in_stack_00002c78 (frame offset 0x2c78, below the saved slot at 0x2c8c) is a frame LOCAL derived from this, not an extra stack argument: the container belongs to the caller-class object",
+  "date": "2026-12-21",
+  "iteration": "Iteration2879",
+  "cycle": "RE-C635 r1/G3",
+  "base_commit": "e3facd9fe1",
+  "prior": "evidence/rl5-c635-container-owner-leg-20261221.json",
+  "method": "capstone 32-bit decode of Server.dll at 0x14007fb0 via tools/pe_map PeImage.va2off (authoritative_zlato2 = ../zlato2game)",
+  "prologue": ["push ebp", "mov ebp, esp", "push -1", "push 0x14075074", "mov eax, fs:[0]", "push eax", "mov fs:[0], esp", "push ecx", "mov eax, 0x2c8c", "call 0x1406aa40", "mov ecx, [esp + 0x2c8c]"],
+  "conclusion": "thiscall: ECX (this) is saved by push ecx and restored after the 0x2c8c probe; the container-holding local sits at frame offset 0x2c78, inside the allocated frame, so it derives from this - the 42-caller class family owns the container.",
+  "limits": [
+    "Does not name the appender; the population site is still unbound.",
+    "The 30 -> 20 record-count drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2879}
+}
