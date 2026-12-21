@@ -1,0 +1,19 @@
+{
+  "title": "At the call site the modifier manager receives the sheet object itself as its hidden context (ECX=this, base value at [ESP], id at [ESP+4]), so the admission predicate compares the record's packed nibble window against sheet-object fields +0x2c/+0x30 (and flags against +0x3c)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2814",
+  "cycle": "RE-C621 r1",
+  "base_commit": "07084b80da",
+  "prior": "evidence/rl5-c621-modifier-predicate-anchor-20261221.json",
+  "reproduction": [
+    "ListingAt 0x1400d5a8: runs/re-2811/q-console-listing2.log"
+  ],
+  "behavior": {
+    "fact": "FUN_1400d5a8 (the displayed willpower getter, modifier id 8) loads its cached sheet dword +0x5c, pushes it as a float at [ESP], pushes id 8 at [ESP+4] and calls FUN_14007fb0 with ECX=this (the sheet object). The decompiler's hidden in_stack_00002c78 is therefore the sheet object itself, and FUN_1400dec0's ctx is that object: the predicate compares each record's packed 4-bit window (record+0xc) with sheet-object dwords +0x2c/+0x30 and checks flag bits against +0x3c. Since the window fields are 4-bit (0-15) while the inferred per-record thresholds are 19/20, either +0x2c/+0x30 hold scaled quantities or the level dependence lives outside this predicate.",
+    "confidence": "High for the call-site argument order and the ctx identity (raw listing). The meaning of +0x2c/+0x30/+0x3c remains unbound."
+  },
+  "limits": "No classified path yet reproduces the retained sheet readouts. The anchored census is negative so far in its executed scope; the C621 review is due after this start. No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2814
+  }
+}

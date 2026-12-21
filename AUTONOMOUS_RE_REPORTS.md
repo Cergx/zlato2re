@@ -55,3 +55,22 @@
 - No load, no port change.
 - evidence/rl5-c621-modifier-predicate-anchor-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2814, "iteration_id": "Iteration2814", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:10:18.994431+00:00"} -->
+
+<!-- re-report {"iteration": 2814, "iteration_id": "Iteration2814", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "5356ca9d4f7a3e3185def5c0b28d0ddeb2b369efa8c706cf5c8decaddd558bfe"} -->
+## Iteration2814 (RE-C621 r1/G3): the predicate's context is the sheet object
+
+- ListingAt FUN_1400d5a8 (willpower getter, id 8): PUSH float(cached +0x5c),
+  PUSH id 8, ECX=this, CALL FUN_14007fb0 - the hidden context is the sheet
+  object itself.
+- So FUN_1400dec0 compares the record's packed 4-bit window (record+0xc) with
+  sheet-object +0x2c/+0x30 and checks flags against +0x3c. With 4-bit window
+  fields against inferred thresholds 19/20, either those fields hold scaled
+  quantities or the level dependence lives outside this predicate - unbound.
+- No classified path reproduces the retained readouts yet; the anchored census
+  is negative so far in its executed scope. The C621 review is due after this
+  start.
+- No load, no port change.
+- evidence/rl5-c621-call-site-context-20261221.json.
+<!-- /re-report -->
