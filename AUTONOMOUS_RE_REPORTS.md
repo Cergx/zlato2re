@@ -1,3 +1,9 @@
 <!-- re-reports {"cycle_id":"RE-C638","revision":1,"review_baseline":2896,"N":6} -->
 
 # Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2897, "iteration_id": "Iteration2897", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:05:18.368687+00:00"} -->
+
+<!-- re-report {"iteration": 2897, "iteration_id": "Iteration2897", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "25f81805f52a68876a6bd9062c9acc7ca1a8e91325b918885f4c48453a19589a"} -->
+In-band click PROVES the picker route: clicking the row at (175,230) inside the text band, then the load button, produced real frame changes (index 3: 2533 colors/ratio 1.0 - load started; 4-5: 2793/2804), unlike the x=768 attempts (byte-identical). The observer still logged zero PUMP hits because the I steps landed during the loading screen (settle 6 s) - the sheet was never open at attach. A second attempt with I,I,I and settle 10 s failed to reach GAME_WINDOW_READY (launch hiccup, recorded). Limits: zero hits without control = inconclusive; v0/v40 uncaptured; 30->20 drop unexplained. No port change. evidence/rl5-c638-inband-click-proves-route-20261221.json.
+<!-- /re-report -->
