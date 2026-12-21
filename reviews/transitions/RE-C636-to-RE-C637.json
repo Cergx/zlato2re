@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C636-to-RE-C637",
+  "closed_cycle": "RE-C636",
+  "next_cycle": "RE-C637",
+  "review_path": "reviews/review-RE-C636-r2.md",
+  "review_sha256": "4b79b1ee5429cd928ef6cb083bf2670e14e2d46761647ef506ab0b6048c2a144",
+  "next_plan_sha256": "f88a5056858b3a854bd2503d79e7a1d39fc0273ac59842f65a90a181724c9d82",
+  "global_plan_sha256": "72a6cf45135ee899f7d5ddfe100974b3ad9408f681570ca6b69a5919e7403d68",
+  "user_actions_sha256": "8acd15685ae7a5f47062f972d6af981d61c910714e2c4e4a8fda4a108cc87ef8",
+  "reports_sha256": "1322a93a5076bea0f204b81c3f857dc2b08fd30faeb3319ce40410092522b626",
+  "closure_path": "reviews/archive/RE-C636/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C636/task-plan-r2.md",
+      "sha256": "d492c7756f6d9b51f0390dc6b644e813463f588e792f4b891c4bb007b83b0fb4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C636/iteration-reports.md",
+      "sha256": "f3d7958311bfbfeffe60c67ab6a33307b08a1c1a0ad9fcb65c09e5589142b59d",
+      "kind_note": "verbatim pre-reset active reports (2883-2890)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C636/closure.json",
+      "sha256": "42c6a843f057813c6f05de4b8451e6c10d46294db11b9d5429fca44dd56cb704"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2887-2890 as executed and recorded within their stated scopes. Decide close_partial: RE-C636 closes PARTIAL at revision 2 (8 unique starts: r1 2883-2886 + r2 2887-2890, all partial; no completed, failed, interrupted or unfinished starts; the remaining two ceiling starts are surrendered with the cycle, not transferred). The r2 plan's pre-registered close rule fires in every outcome and its PARTIAL branch applies, with one correction: the live vtable read was never attempted (zero live sessions in eight starts), not attempted-and-repelled - 2887 bound the offline candidate 0x14092ed8 (slot 0x10 = FUN_140358d4), 2888 refuted it (four-arg __thiscall vs the one-arg (this+0x40) dispatch; only a stack-local 0x44 access), 2889-2890 pinned the launcher CLI and picker recipe and named the staging orchestration as the remaining gap. No vtable RVA, slot target or appender was bound, no decompile-bind ran, the conditional fix leg was correctly surrendered, and no port change landed in either revision. Rejected: an in-cycle r3 on the two remaining ceiling starts, which cannot carry orchestration + live read + bind + conditional fix/acceptance + contingency. Successor RE-C637/G3 (N=6, baseline/review baseline 2890) delivers the orchestration and runs the live read through it in the same first start, then decompile-binds the named slots and fixes the implicated hero_card site only on a bound rule, with L4/L20/L19 consumer acceptance. G3 stays PARTIAL; G4 stays PARTIAL untouched (no calculator/combat scope in C636 or C637).",
+  "recommended_state_alignment": "- Iteration: 2890 (unchanged header; it already equals the new review baseline 2890 that verify-transition requires).\n- Current NEXT: RE-C636 closed PARTIAL at eight starts (2883-2890: r1 2883-2886 + r2 2887-2890, all partial, two ceiling starts surrendered); RE-C637 r1/G3 active (baseline 2890, review baseline 2890, N=6, first possible start 2891, review due after 2896 or earlier on acceptance/boundary): (1) orchestration + live vtable read in one start - scripted launcher segments with sleeps, base slot1 L20 save staged into Saves after GAME_WINDOW_READY (stale extras deleted), picker clicks verified against live frames, held-I sheet, concurrent attach runs/re-2886/capture.py with runs/re-2885/ObservePump.exe, same-hit count-30 positive control, v0/v40 normalised to RVAs plus slot dwords 0x0-0x14, WM_CLOSE close and verified reset (script/harness fixes inside the start); (2) materially changed live retry only if 2891 bound no vtable, else decompile-bind of the named slots vs the C621 container (0x10 first); (3) conditional hero_card fix + L4/L20/L19 acceptance only on a bound rule; (4) contingency/surrender, early review on the proven boundary. G4 PARTIAL untouched.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C636-to-RE-C637.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C636-to-RE-C637.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C636 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C636",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C636-r2.md",
+    "reviews/review-RE-C636-r1.md",
+    "reviews/archive/RE-C636/closure.json",
+    "reviews/archive/RE-C636/task-plan-r2.md",
+    "reviews/archive/RE-C636/iteration-reports.md",
+    "reviews/transitions/RE-C636-to-RE-C637.json",
+    "evidence/rl5-c636-retained-dump-check-20261221.json",
+    "evidence/rl5-c636-observer-extension-prepared-20261221.json",
+    "evidence/rl5-c636-observer-built-20261221.json",
+    "evidence/rl5-c636-capture-driver-prepared-20261221.json",
+    "evidence/rl5-c636-vtable-slot-bind-20261221.json",
+    "evidence/rl5-c636-slot-bind-refuted-20261221.json",
+    "evidence/rl5-c636-live-leg-scoped-20261221.json",
+    "evidence/rl5-c636-live-recipe-pinned-20261221.json"
+  ],
+  "required_report_content": "C636, старты 2883–2890, закрыт частично (PARTIAL). Цель: объяснить расхождение листа героя на низком уровне — на уровне 4 игра не применяет записи, которые порт применяет, хотя на уровне 20 оба совпадают. Итог: сохранённые записи не содержат адреса таблицы вызовов списка записей, поэтому адрес решили читать прямо из живой игры; наблюдатель и драйвер для этого собраны, офлайн-кандидат адреса опровергнут по сигнатуре функции, команды загрузчика и рецепт загрузки зафиксированы — но сама живая сессия за восемь стартов ни разу не состоялась: не хватало сценария, который вовремя подкладывает сохранение между кликами. Порт не менялся. Следующий цикл напишет этот сценарий и сразу проведёт живое чтение через него.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C637: (1) the level-4 worn-effect divergence is unbound (successor RE-C637/G3) - live vtable read never attempted in C636, appender and comparison unlocated, 30->20 population drop unexplained; reopening beyond C637 only on a writer named by other runtime evidence or a population writer-watch (C622-observer extension) with firing positive control; (2) product-level clock-gated worn rows parked per C633 rival (b); (3) the 0x20 re-apply branch parks per C630; (4) the Training cross-record tick stage stays unobservable per C629; (5) trigger_11 pedestrian edge PARKED per C628; (6) capacity x1.1 branch PARKED per C627 and not mixed into RE-C637.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2890, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C636 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2883-2890), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C636 r2, review pending, reporting null) and python tools/re_workflow.py status (review_pending), reviews/review-RE-C636-r1.md, the C635 r2 closure/transition as format precedent, tools/re_workflow.py verify_transition requirements (lines 225-271), all four r2 evidence records (2887 candidate table slots, 2888 arity/stack-local refutation, 2889 launcher CLI, 2890 pinned recipe and named orchestration gap), runs/re-2885/ObservePump.exe listing (51.5K), runs/re-2886/capture.py listing, tools/_native_menu_input.py:781 (--steps help tokens), and replay/hero_card.py 'word + level // 4' sites (lines 185, 262; port unchanged). Limit: the picker-navigation skill cited by 2890 is not resolvable in the reviewer session, so its coordinates are accepted as recorded and RE-C637 leg 1 re-verifies them against live picker frames. No Ghidra re-run, tests, game or builds by the reviewer; archives hash-verified byte-identical to their sources before the REPORTS reset, receipt written last."
+}

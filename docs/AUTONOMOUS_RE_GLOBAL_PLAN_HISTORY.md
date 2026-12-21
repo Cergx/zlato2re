@@ -1,3 +1,51 @@
+# 2026-12-21 - RE-C636 closed partial at eight starts; the offline vtable candidate 0x14092ed8 was bound then refuted by arity, the launcher CLI and picker recipe were pinned, but zero live sessions ran, so no vtable RVA or slot target was bound and no port change landed, successor RE-C637/G3 delivers the staging orchestration and runs the live read through it
+
+G3, baseline 2882. [Review r2](../reviews/review-RE-C636-r2.md) ·
+[Review r1](../reviews/review-RE-C636-r1.md) ·
+[Closure](../reviews/archive/RE-C636/closure.json) · [r2 final
+plan](../reviews/archive/RE-C636/task-plan-r2.md) · [reports](../reviews/archive/RE-C636/iteration-reports.md).
+Eight starts (2883-2890, all partial); no completed,
+failed, interrupted or unfinished iteration; the rest of
+the ceiling (two starts) is surrendered with the cycle,
+not transferred.
+
+Preparation and refutation (2883-2888): the retained C622
+dumps lack [this]/[this+0x40] (2883); a v0/v40 observer was
+extended and built (2884-2885) and a two-substitution capture
+driver prepared (2886). Offline, exactly one of the 35
+triple-field writers appears in a data table - FUN_140358d4
+at slot 0x10 of 0x14092ed8 (2887) - but the candidate is
+REFUTED: four __thiscall arguments against the one-argument
+(this+0x40) dispatch, and its only 0x44 access is a stack
+local (2888). The launcher CLI (2889) and picker recipe
+(2890) were then pinned; the named remaining gap is a
+scripted orchestration staging the save between launcher
+clicks before the concurrent attach. Zero live sessions ran
+in eight starts: no vtable RVA named, no decompile-bind, no
+fix; the L4 divergence stands shown but unbound and the
+30->20 drop unexplained. The r2 close rule's PARTIAL branch
+fires, corrected in the review: the live read was never
+attempted, not repelled. An in-cycle r3 was rejected - its
+two remaining ceiling starts cannot carry orchestration +
+live read + bind + conditional fix/acceptance + contingency.
+No port change; G3 and G4 remain PARTIAL (G4 untouched).
+
+Remaining for RE-C637/G3 (baseline/review baseline 2890,
+N=6, workflow default): deliver the staging orchestration
+and run the live v0/v40 read through it in the same first
+start (save staged after GAME_WINDOW_READY, picker clicks
+verified against live frames, concurrent attach, count-30
+same-hit control, RVA normalisation, WM_CLOSE, verified
+reset); one materially changed live retry if the first
+binds nothing; decompile-bind the named slots against the
+C621 container; fix the implicated hero_card site with
+L4/L20/L19 consumer acceptance only on a bound rule. If
+the live leg binds nothing after its retry or no slot
+appends, the gate parks (reopening only on a writer named
+by other runtime evidence or a population writer-watch with
+firing positive control); no further static setter-form
+census and no preparation-only starts.
+
 # 2026-12-21 - RE-C635 closed partial at six starts; the 51x35 caller-writer intersection is empty and the container is proven a sub-object at this+0x40 with its own vtable, but no vtable address resolves statically, so no decompile-bind or fix ran, no port change, successor RE-C636/G3 takes the runtime live-instance read
 
 G3, baseline 2876. [Review r2](../reviews/review-RE-C635-r2.md) ·

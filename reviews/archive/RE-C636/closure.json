@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C636",
+  "closed_cycle": "RE-C636",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2882,
+  "review_baseline": 2886,
+  "reviewed_range": [2883, 2890],
+  "iteration_range": [2883, 2890],
+  "revision_ranges": {
+    "1": [2883, 2886],
+    "2": [2887, 2890]
+  },
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2883, 2884, 2885, 2886, 2887, 2888, 2889, 2890],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "RE-C636 closes PARTIAL at revision 2 with eight starts (2883-2886 r1 preparation, 2887-2890 r2, all partial; two ceiling starts surrendered with the cycle, not transferred). The r2 plan's pre-registered close rule fires in every outcome and its PARTIAL branch applies, with one correction recorded in the review: the live vtable read was never attempted (zero live sessions in eight starts), not attempted-and-repelled. r1 proved the retained C622 dumps lack [this]/[this+0x40] (2883) and left a built v0/v40 observer (2884-2885) plus a prepared two-substitution capture driver (2886). r2 bound an offline vtable candidate 0x14092ed8 whose slot 0x10 is FUN_140358d4 (2887), then refuted it: FUN_140358d4 takes four arguments against the one-argument (this+0x40) dispatch and writes no container field on this, only a stack local (2888). r2 then pinned the launcher CLI (2889) and the picker recipe (2890); the remaining gap is a scripted orchestration staging the save between launcher clicks before the observer attach. No slot target was named by a live read, no decompile-bind ran, and the conditional fix leg was correctly surrendered. No port change in either revision; the L4 divergence stands shown but unbound and the 30->20 population drop unexplained.",
+  "accepted": [
+    "2883 (partial, retained-data check): the C622 hit log runs/re-2821/observer/hits.jsonl (4832 PUMP records) carries ecx, +0x2c/+0x30/+0x3c, count, array, mask and r0-r19 but NOT [this] or [this+0x40]; the sub-object vtable cannot be read from retained data, so the bounded disposable session is required. Positive control stands in the same log: count 30 at L20 vs 20 at L19. evidence/rl5-c636-retained-dump-check-20261221.json.",
+    "2884 (partial, preparation): runs/re-2884/ObservePump.cs is the C622 pump source copied verbatim (original untouched) plus one edit at the PUMP dump emitting v0=[obj] and v40=[obj+0x40]. evidence/rl5-c636-observer-extension-prepared-20261221.json.",
+    "2885 (partial, preparation): the extended source builds cleanly (csc Framework v4.0.30319, -platform:x86, absolute Windows paths) to runs/re-2885/ObservePump.exe (51.5K). evidence/rl5-c636-observer-built-20261221.json.",
+    "2886 (partial, preparation): runs/re-2886/capture.py is the C622 driver with exactly two substitutions (observer exe runs/re-2885/ObservePump.exe, output dir runs/re-2886/observer); points file and CLI unchanged. evidence/rl5-c636-capture-driver-prepared-20261221.json.",
+    "2887 (partial, offline): of the 35 triple-field container writers, exactly one (FUN_140358d4) appears as a dword in a data section - at 0x14092ee8 inside the .data1 table 0x14092ed8 (twelve code-pointer dwords), so slot 0x10 = FUN_140358d4. Recorded as a candidate only; the live instance was not read. evidence/rl5-c636-vtable-slot-bind-20261221.json.",
+    "2888 (partial, static refutation): the 0x14092ed8 candidate is refuted as the sheet sub-object's vtable - FUN_140358d4 is __thiscall with four arguments (this, param_1, param_2, param_3) against FUN_14007e20's one-argument (this+0x40) dispatch, and its only 0x44 access is a stack local (local_20 + 0x44 = 0). The 2887 intersection was coincidental. evidence/rl5-c636-slot-bind-refuted-20261221.json.",
+    "2889 (partial, scoping): the launcher CLI is bound - tools/_native_menu_input.py --steps takes KEY, SCAN:KEY, CLICK@x:y*count, BURST@x:y*15, HOVER@x:y, DOUBLE@x:y, with --interactive-seconds keeping the game alive for a concurrent attach. The live session was not executed. evidence/rl5-c636-live-leg-scoped-20261221.json.",
+    "2890 (partial, recipe pinned): picker coordinates (menu 760,240 / 175,720; page II rows pitch 88 at y=142/230/318/406/494/582; load button 618,693), post-launch save staging into runtime/disposable/work/game/Saves after GAME_WINDOW_READY with stale extras deleted, held-I sheet open, WM_CLOSE close pinned from the project picker-navigation measurements. Remaining gap: a scripted orchestration staging the save between launcher clicks before the attach. evidence/rl5-c636-live-recipe-pinned-20261221.json."
+  ],
+  "remaining": [
+    "The level-4 worn-effect divergence stands unbound: port effective_stats applies worn/backpack rows at L4 that the native sheet excludes (shown in C634; native points L1/L4/L10/L15/L18/L19/L20 retained). The population appender (sub-object at sheet +0x40: vtable, +0x44 base, +0x48 count, +0x4c mask, stride 0x14) and its requirement/level comparison are unlocated; the 30->20 population drop (C622) is unexplained. The live sheet-instance vtable read has never been attempted (zero sessions in C636); preparation is complete (observer built, driver prepared, launcher CLI and picker recipe pinned), and the missing piece is the staging orchestration joining launcher segments, save staging and the concurrent attach.",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633 rival (b); the 0x20 re-apply branch stays model-pinned and PARKED per C630 (no admitted hero_spell producer can mint a 0x20 record); the Training cross-record tick stage stays unobservable per C629; the tick tail stays parked after C631; trigger_11 pedestrian edge PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time stays a named boundary (C617 stop rule); RL_24/P55/Diary (C8) and the retaliation route stay parked. G3 remains PARTIAL; G4 remains PARTIAL unchanged (this cycle never touched calculator/combat scope); G2 remains PARTIAL.",
+    "Successor RE-C637/G3 (baseline/review baseline 2890, N=6, workflow default): deliver the staging orchestration and run the live v0/v40 read through it in the same first start (same-hit count-30 positive control, pointers normalised to RVAs, slot dwords 0x0-0x14), decompile-bind the named slots against the C621 container, then fix the implicated hero_card site with L4/L20/L19 consumer acceptance only on a bound rule; one materially changed live retry and one contingency sequenced in the plan. If the live leg binds nothing after its retry, or no named slot appends, the fix is surrendered, review is requested early on the proven boundary, and the gate parks (reopening only on a writer named by other runtime evidence or a population writer-watch with firing positive control). Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C636-r1.md",
+    "reviews/review-RE-C636-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C636-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C636-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C636 only (r1 2883-2886 + r2 2887-2890, eight starts, all partial). Supported: retained C622 dumps lack [this]/[this+0x40]; a v0/v40 observer is built and a capture driver prepared; the offline vtable candidate 0x14092ed8 (slot 0x10 = FUN_140358d4) is refuted by arity and stack-local field access; the launcher CLI and picker recipe are pinned, with the staging orchestration as the named remaining gap. Limits: zero live sessions ran, v0/v40 uncaptured, appender and comparison unbound, 30->20 drop unexplained, no port change. G3 and G4 remain PARTIAL; successor RE-C637/G3 delivers the orchestration and runs the live read.",
+  "next_cycle": "RE-C637"
+}
