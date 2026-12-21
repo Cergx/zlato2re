@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C618-to-RE-C619",
+  "closed_cycle": "RE-C618",
+  "next_cycle": "RE-C619",
+  "review_path": "reviews/review-RE-C618-r1.md",
+  "review_sha256": "02cb750efc71d230c53f0722f14b125e14d26b7e5199c4f3b13bb6391a090cce",
+  "next_plan_sha256": "d30c3a6b8824cb9b670fb35fad6c49f0219a1fd2d88e56f8bf65fdfbe0335f20",
+  "global_plan_sha256": "11136985b640c64d245d45d4d9de2f1d743936f9a59941ab46687a41cd750717",
+  "user_actions_sha256": "07def298b715d7c6b11744b5c4b289800d0c83b9da564caf6d4c06e62e65f5f0",
+  "reports_sha256": "4af1c2476fcc0c12da2aac4b8fd2f3b66cae4a69fa70b8ad7c63f84fdbb0f2ff",
+  "closure_path": "reviews/archive/RE-C618/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C618/task-plan-r1.md",
+      "sha256": "14f25cd000a88fbb03a5e260ff7d22b3614b27dd87ed5a214cd0c87eaf83bde4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C618/iteration-reports.md",
+      "sha256": "4a837a30538f78a3673092119ce493cab82e1df031bc0573c9bd15d6b5d6b08c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C618/closure.json",
+      "sha256": "a25fe5172d1e887cf35abda2cca0c3f219756b1a7c8123780e0197ed1578d9ca"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2798 (unchanged header; it already equals the new review baseline 2798 that verify-transition requires).\n- Current NEXT: RE-C619 r1/G3 active (baseline 2798, review baseline 2798, N=3, first possible start 2799; review due when the third start above 2798 is consumed, at the latest after 2801, or earlier on acceptance or the stop-rule blocker). RE-C618 closed PARTIAL at two starts (2797-2798): 297's record is semantically identical worn vs natively packed (no per-record field), a file-bagged 297 still contributes int+2 (sheet intelligence 11, no load-time worn snapshot), and wholesale all-owned is refuted by retained frames; the port now aggregates sheet effects from one shared source (worn plus backpack records failing their group requirement) for hero_card, the saved view/totals and the turn priorities, with executed acceptance on the control resave and unchanged base sheets. The rule is a PORT_ONLY inference measured only on clothing 297; its scope over the dexterity/attention families, passing backpack wearables and multiple failing records is selected for RE-C619 (offline population census first, pre-registered native legs only where live, correction only where contradicted; no structure hunt, trigger time not re-opened). G3 remains PARTIAL. C8 stays parked.\n- After verify-transition/activate, dispatch one re-results-reporter for RE-C618 only (inputs: reviews/archive/RE-C618/task-plan-r1.md, reviews/archive/RE-C618/iteration-reports.md, reviews/archive/RE-C618/closure.json, reviews/review-RE-C618-r1.md), then begin 2799 under RE-C619. No reporter for any in-cycle revision (none occurred)."
+}

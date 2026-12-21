@@ -1,3 +1,51 @@
+# 2026-12-21 - RE-C618 closed partial at two starts; RE-C619 validates the effect-source rule's scope
+
+G3, baseline 2796. [r1 review](../reviews/review-RE-C618-r1.md) 2797-2798.
+[Reports](../reviews/archive/RE-C618/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C618/closure.json).
+Two completed reports (2797, 2798); no failed, interrupted or
+unfinished iteration. The third (contingent) r1 start was
+deliberately unspent on acceptance.
+
+2797 discriminated the native sheet effect list's source
+offline first: 297's 0xc0 record is semantically identical
+worn vs natively packed (runtime pointer dwords only - no
+per-record field), and the pre-registered probe with 297
+placed in the backpack by file edit alone (never worn in
+that file) still read intelligence 11 at sheet con 8, with
+the resave keeping it bagged - refuting both a per-record
+flag and a load-time worn snapshot. Wholesale all-owned is
+refuted by the retained base frames (effect 0 +30, 5 +70,
+23 +50 on base slot1). The fitting rule - worn records
+plus backpack records failing their class-bound group
+requirement - predicted no change at every retained point
+and exactly 297's int+2 at the control and the probe.
+2798 implemented it as one shared source
+(`save_reader.load_hero_effect_mods`) for `hero_card()`
+and `input_play.read_save_state` (saved view, totals,
+turn priorities), with executed acceptance on a working
+copy of the control resave (intelligence 11, totals equal
+an independent hero_card call, priority the same stored
+value), base sheets unchanged and 116 targeted tests OK
+at both window sizes. The rule is a PORT_ONLY inference:
+measured base is clothing 297; the dexterity/attention
+families, passing backpack wearables and multiple
+failing records are unmeasured extrapolations of the
+code, and the native structure is unidentified.
+
+Remaining for RE-C619 (baseline/review baseline 2798, N=3):
+validate the fitted rule's scope - offline population
+census across corpus/resaves with retained sheets first
+(naming denominators), pre-registered native legs only
+where a live ambiguity remains (passing bagged 297;
+failing bagged dexterity/attention record with a
+sheet-visible row; two failing records only if still
+live), port correction only where contradicted. No
+structure hunt, no debugger/static/UI reopening, trigger
+time stays a named boundary. Classes 9/15/17 and header
+8 beyond 918 stay unmeasured and out of scope. G3
+remains PARTIAL.
+
 # 2026-12-21 - RE-C617 closed partial at one start; RE-C618 identifies the sheet effect source
 
 G3, baseline 2795. [r1 review](../reviews/review-RE-C617-r1.md) 2796.

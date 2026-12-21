@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C618",
+  "closed_cycle": "RE-C618",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2796,
+  "review_baseline": 2796,
+  "reviewed_range": [2797, 2798],
+  "iteration_range": [2797, 2798],
+  "revision_ranges": {
+    "1": [2797, 2798]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [2797, 2798],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "The sheet effect list's source is discriminated as far as the retained and new points can discriminate it, and the port aggregates from that one source for every consumer. Offline census: 297's 0xc0 record is semantically identical worn vs natively packed (runtime pointer dwords only; no per-record field - that hypothesis is refuted). Pre-registered probe: 297 placed in the backpack by file edit alone (never worn in that file) still contributes int+2 (native sheet int 11 at sheet con 8, resave keeps it bagged), refuting a load-time worn snapshot; wholesale all-owned is refuted by the retained base frames. The fitting rule - worn records plus backpack records failing their class-bound group requirement - is implemented as save_reader.load_hero_effect_mods / hero_card.effect_source_mods and consumed by hero_card() and input_play.read_save_state (saved view, saved_effect_totals, turn priorities). Acceptance executed on a working copy of the control resave: intelligence 11 / constitution 12 (native frame values), totals equal to an independent hero_card call, priority input the same stored value; base slot1 effective stats unchanged; targeted battery 116 tests OK at both window sizes. The rule remains a PORT_ONLY inference: its measured base is clothing 297, and its scope over the dexterity/attention families, passing backpack wearables and multiple failing records is unmeasured - selected for RE-C619 scope validation, not a structure hunt.",
+  "accepted": [
+    "2797: offline census (297 record semantically identical worn vs native-packed; per-record field refuted) and pre-registered native probe (file-bagged 297 at sheet con 8 reads int 11/dex 20/con 12; resave keeps 297 bagged 9/125, 7ba8ce24); wholesale all-owned refuted by retained base frames; narrow failing-backpack rule fits every retained and new point. evidence/rl5-c618-effect-source-census-and-probe-20261221.json.",
+    "2798: one shared effect source (save_reader.load_hero_effect_mods = worn plus failing backpack records) consumed by hero_card() and input_play.read_save_state; saved-view acceptance on a working copy of the control resave shows intelligence 11, totals equal to an independent hero_card call, priority input the same stored value; base slot1 effective stats unchanged; targeted battery 116 tests OK (hero_card 17, save_corpus 25, training_wear 63 at 1024x768, training_tryon 11 at 1280x720). evidence/rl5-c618-effect-source-port-correction-20261221.json.",
+    "r1 acceptance met at 2 of 3 starts; the contingent third start (separated correction or second discriminating setting) is unspent by decision on acceptance, not failure."
+  ],
+  "remaining": [
+    "Effect-source rule scope unvalidated beyond clothing 297: failing backpack contribution is unmeasured for the dexterity (3/4) and attention (5) families, a passing backpack wearable's non-contribution is unmeasured natively, and multiple failing backpack records are untested; the native data structure behind the rule is unidentified (PORT_ONLY inference, no structure hunt without a consumer-visible discrepancy). Selected for RE-C619: offline population census first, pre-registered native legs only where live ambiguity remains, port correction only where contradicted.",
+    "Relocation trigger time inside load remains a named boundary by the RE-C617 stop rule: in-memory worn membership between load and save stays unobserved (UI route bounded out 2786, static route negative 2790, sheet route non-discriminating 2796). Not re-opened in RE-C619.",
+    "Exemplar-based class model: packer code not recovered; classes 11/12/13/14 -> constitution, 3/4 -> dexterity and 5 -> attention rest on measured exemplars, class 16's attention reading on its sentinel word plus the class-5 measurement. Classes 9/15/17 and header 8 beyond the single 918 exemplar stay unmeasured; the two companion bindings are read from no save field.",
+    "Crafted sheet values and file-edited placements are artificial, not admitted game states. PORT_ONLY hidden-Tk sampling on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C618-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C618-r1.md",
+  "task_plan_path": "reviews/archive/RE-C618/task-plan-r1.md",
+  "task_plan_sha256": "14f25cd000a88fbb03a5e260ff7d22b3614b27dd87ed5a214cd0c87eaf83bde4",
+  "reports_path": "reviews/archive/RE-C618/iteration-reports.md",
+  "reports_sha256": "4a837a30538f78a3673092119ce493cab82e1df031bc0573c9bd15d6b5d6b08c",
+  "reporter_required": true,
+  "reporting_note": "RE-C618 only. Supported: the native sheet effect list is not the current worn group and not wholesale all-owned; the fitted rule worn-plus-failing-backpack reproduces every retained and new native point, and the port now uses that one source for hero_card, the saved view/totals and the turn priorities, with executed consumer acceptance (control resave intelligence 11) and unchanged base sheets. Limits: the rule is a PORT_ONLY inference from clothing 297 (native structure unidentified); scope over dexterity/attention families, passing backpack wearables and multiple failing records unmeasured (RE-C619); trigger time a named boundary (RE-C617 stop rule); class model exemplar-based with packer code unrecovered; classes 9/15/17 and header 8 beyond 918 unmeasured. G3 remains PARTIAL.",
+  "next_cycle": "RE-C619"
+}
