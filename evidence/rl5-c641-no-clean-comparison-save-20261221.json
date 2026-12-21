@@ -1,0 +1,20 @@
+{
+  "title": "RE-C641 r2: no clean disk-origin comparison save exists - the two native disk saves (fixtures/native-saves/2005-post-close.sav, 2006-post-close-midwrite.sav) are level 1 with an EMPTY worn set, and the L20 fixture is runtime-origin (heap pointers in the record header). The crafted L4 save's header words beyond the port-read fields are not clean integers either (0x02020202-style repeated bytes on ref 233), so the owner-record layout is opaque to the port: it reads only off+8 (kind), off+0xa8 (reference) and the row block at extras. A header-field hunt needs a bound record layout first",
+  "date": "2026-12-21",
+  "iteration": "Iteration2935",
+  "cycle": "RE-C641 r2/G3",
+  "base_commit": "e5efe2a124",
+  "prior": "evidence/rl5-c641-header-zebra-contaminated-20261221.json",
+  "method": "script over fixtures/native-saves/*.sav: load_world -> parse_hero_core + load_hero_worn_mods (level and worn refs); plus re-reading the 2934 header values (0x02020202 pattern)",
+  "findings": {
+    "native_disk_saves": {"2005-post-close.sav": "level 1, worn []", "2006-post-close-midwrite.sav": "level 1, worn []"},
+    "L4_crafted_header": "contains 0x02020202-style repeated bytes - not integer fields",
+    "port_read_fields": ["off+8 kind", "off+0xa8 reference", "extras row block"]
+  },
+  "next": "either bind the owner-record layout, or prepare the one native discriminator (crafted save with one failing and one passing accessory + preregistration) which the r2 plan allows only for a surviving material rival",
+  "limits": [
+    "Header-field semantics not bound.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2935}
+}
