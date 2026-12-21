@@ -1,0 +1,21 @@
+{
+  "title": "The custom-point observer is extended with a writer-watch mode (PUMP_WATCH_FIELD): after the first entry hit it arms a data write watchpoint on a sheet-object field and dumps the writer PC and new value, with the pump-specific identity check skipped; rebuilt and pre-registered for field +0x48",
+  "date": "2026-12-21",
+  "iteration": "Iteration2825",
+  "cycle": "RE-C622 r2",
+  "base_commit": "4fe679309e",
+  "prior": "evidence/rl5-c622-record-join-20261221.json",
+  "reproduction": [
+    "runs/re-2820/ObservePump.cs patched (WatchField field, PUMP_WATCH_FIELD env parse, PUMPWATCH_BOUND note + Arm in the PUMP branch, actor identity check only when watchActor != 0, PUMPWRITE tag)",
+    "csc /platform:x86 -> runs/re-2820/ObservePump.exe (52736 bytes)",
+    "pre-registration: runs/re-2825/preregistration.json"
+  ],
+  "behavior": {
+    "fact": "Writer-watch mode added to the observer: at the first FUN_14007fb0 entry hit it binds watchAddr = ECX + WatchField, notes PUMPWATCH_BOUND, re-arms the thread with slot 1 as a dword write watchpoint (the existing WatchDr7Bits path), and on a write it resolves the writer PC and records the new value; the mask-watch-specific actor identity check is skipped when watchActor is 0 and the line is tagged PUMPWRITE. The positive control is a write to the watched dword producing a PUMPWRITE line; no such line in the window is a completed-negative writer-watch. Field +0x48 (the record count) is pre-registered first.",
+    "confidence": "High that the build succeeds and the mode is wired as the stock watch machinery is; the live firing is not yet tested."
+  },
+  "limits": "No game run in this iteration. The watch's firing (positive control) or its absence (completed negative) is measured next.",
+  "state_integrity": {
+    "recorded_at_iteration": 2825
+  }
+}

@@ -109,3 +109,20 @@
   changes no sheet value. No port change.
 - evidence/rl5-c622-record-join-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2825, "iteration_id": "Iteration2825", "cycle_id": "RE-C622", "started_utc": "2026-12-21T07:04:54.367478+00:00"} -->
+
+<!-- re-report {"iteration": 2825, "iteration_id": "Iteration2825", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "8a11ae95706832ca523ca3d61c96386e4b7df73b7131a02575654051ac030a6a"} -->
+## Iteration2825 (RE-C622 r2/G3): writer-watch mode built
+
+- runs/re-2820/ObservePump.cs extended: PUMP_WATCH_FIELD env, at the first entry
+  hit bind watchAddr = ECX + field, note PUMPWATCH_BOUND, re-arm slot 1 as a
+  dword write watchpoint, dump the writer PC and new value as PUMPWRITE; the
+  mask-watch actor identity check applies only when watchActor != 0.
+- Rebuilt runs/re-2820/ObservePump.exe (52736 bytes).
+- Pre-registered (runs/re-2825/preregistration.json): field +0x48 first; a write
+  to the watched dword must produce a PUMPWRITE line (positive control); no
+  line in the window is a completed-negative writer-watch.
+- No game run in this iteration; the live control follows.
+- evidence/rl5-c622-writer-watch-built-20261221.json.
+<!-- /re-report -->
