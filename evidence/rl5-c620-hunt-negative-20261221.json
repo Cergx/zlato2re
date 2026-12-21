@@ -1,0 +1,19 @@
+{
+  "title": "C620 hunt is exhaustively negative in its scope: no template-side or saved-side sub-dword value brackets the thresholds, and no single-feature formula fits req(6) in [5,10], req(76)=19, req(297)=20 - the stop rule applies with no port change",
+  "date": "2026-12-21",
+  "iteration": "Iteration2809",
+  "cycle": "RE-C620 r1",
+  "base_commit": "61e25ce66c",
+  "prior": "evidence/rl5-c619-l19-native-load-20261221.json",
+  "reproduction": [
+    "python runs/re-2809/hunt2.py"
+  ],
+  "behavior": {
+    "fact": "For refs 6/76/297/265/381 against req(76)=19, req(297)=20, req(6) in [5,10]: (a) template-side - every numeric field the parsed item stats expose was tabulated (word, need, class, kind, price, weight, template id, template-row counts and magnitude sums); none brackets the thresholds by itself. (b) saved-side - int8 and int16 at every byte offset of the 0xc0 saved records and their extras: no alignment brackets the thresholds. (c) formulas - bounded single-feature forms floor((x + b) / k) over ten exposed features (k up to 2000, b in [-20, 20]): no candidate fits the three thresholds, so none predicts a fourth record and no load can separate survivors. The saved-rows vs template-rows rival does not explain the split either: ref 76's template rows applied at level 20 and not at levels 10-19, while ref 6's saved rows applied from level 10.",
+    "confidence": "High that the hunt is negative within the stated bounded scope. This does not prove the field absent outside it (raw items.pak bytes at all alignments were represented only through the parsed fields, and multi-feature formulas were not enumerated)."
+  },
+  "limits": "Offline only; the stop rule ends the leg with no port change and no load. The per-record level requirement stays an unbound inference; the native effect-source structure stays unidentified; the interim port rule stays labelled contradicted below level 20.",
+  "state_integrity": {
+    "recorded_at_iteration": 2809
+  }
+}
