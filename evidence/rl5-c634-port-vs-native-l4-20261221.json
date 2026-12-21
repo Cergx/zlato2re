@@ -1,0 +1,31 @@
+{
+  "title": "RE-C634 port-vs-native at the level-4 point: hero_card on runs/re-2801-crafted-level4.sav returns base stats (8, 8, 20, 13, 9, 7, 11) - exactly the native sheet tuple (2801) - while effective_stats applies worn rows (8, 10, 22, 14, 11, 9, 11): a shown divergence, so the conditional-fix leg is triggered and the port's sheet-effect gate (word + level // 4) is the refuted level-scaled rival",
+  "date": "2026-12-21",
+  "iteration": "Iteration2872",
+  "cycle": "RE-C634 r1/G3",
+  "base_commit": "2580aa7547",
+  "prior": "evidence/rl5-c634-clock-constant-20261221.json",
+  "method": "replay.save_reader.load_world(buffer) then replay.hero_card.hero_card(world); native tuple from the retained frame evidence of runs/re-2801",
+  "results": {
+    "L4": {
+      "native_sheet": [8, 8, 20, 13, 9, 7, 11],
+      "port_base_stats": [8, 8, 20, 13, 9, 7, 11],
+      "port_effective_stats": [8, 10, 22, 14, 11, 9, 11],
+      "divergence": "the native sheet equals the port base - no worn effect applied at level 4 - while the port applies several"
+    },
+    "L19": {
+      "port_base_stats": [8, 10, 20, 13, 9, 7, 11],
+      "port_effective_stats": [8, 12, 20, 14, 11, 9, 11]
+    }
+  },
+  "code_basis": {
+    "gate": "replay/hero_card.py effect_source_mods - backpack records pass when _displayed_con >= word + level // 4",
+    "rival_status": "word + level // 4 is the level-scaled rival the retained points REFUTED (word+level//4 satisfies the arithmetic at level 4 yet the native excludes the rows)"
+  },
+  "limits": [
+    "Shows the divergence, not the native rule: the replacement rule is not yet bound (the static leg must identify the gate).",
+    "Per-record attribution (which ref produces which delta) is in the C619 evidence, not re-measured here.",
+    "No port change in this iteration."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2872}
+}

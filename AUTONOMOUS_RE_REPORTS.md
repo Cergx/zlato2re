@@ -13,3 +13,9 @@ Rejoin table of the retained level points (offline, start recorded late - disclo
 <!-- re-report {"iteration": 2871, "iteration_id": "Iteration2871", "cycle_id": "RE-C634", "outcome": "partial", "body_sha256": "64bfd43393c2a9324822342f12e5035bba1c8670973b83e584a249cb23ba7cbd"} -->
 Clock rival refuted for the level points: all seven retained level saves carry the identical BT_INFO clock 1125-09-11 21:14 (save_reader.load_world + load_info_clock), so the phase operands cannot explain the level-dependent application of refs 76 (from 19) and 297/381 (from 20). The worn-vs-backpack split survives; the level remains the only variable. Limits: refutes the clock reading for the sheet-effect gate only (the modifier-manager predicate still reads clock operands for runtime records), and does not identify the gate function. No port change. evidence/rl5-c634-clock-constant-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2872, "iteration_id": "Iteration2872", "cycle_id": "RE-C634", "started_utc": "2026-12-21T13:50:02.933011+00:00"} -->
+
+<!-- re-report {"iteration": 2872, "iteration_id": "Iteration2872", "cycle_id": "RE-C634", "outcome": "partial", "body_sha256": "528affbee89ae649346485ae90ff9b156a0c874bd6157680ba7d58b013e4e65f"} -->
+Port-vs-native at the level-4 point (shown divergence): hero_card on runs/re-2801-crafted-level4.sav returns base stats (8, 8, 20, 13, 9, 7, 11) - exactly the native sheet tuple - while effective_stats applies worn rows (8, 10, 22, 14, 11, 9, 11). The port's sheet-effect gate (effect_source_mods: word + level // 4) is the level-scaled rival the retained points refuted. The conditional-fix leg is triggered, but the replacement rule is not bound yet - the static leg must identify the native gate first. Limits: divergence only, no per-record re-attribution, no port change. evidence/rl5-c634-port-vs-native-l4-20261221.json.
+<!-- /re-report -->
