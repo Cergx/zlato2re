@@ -21,3 +21,22 @@
 - No port change.
 - evidence/rl5-c623-preload-attach-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2830, "iteration_id": "Iteration2830", "cycle_id": "RE-C623", "started_utc": "2026-12-21T07:43:02.274111+00:00"} -->
+
+<!-- re-report {"iteration": 2830, "iteration_id": "Iteration2830", "cycle_id": "RE-C623", "outcome": "completed", "body_sha256": "b13624a785bb48aafa0643d7382ead6f71e6c3419706ba43914a04a04002a800"} -->
+## Iteration2830 (RE-C623 r1/G3): armed window - no write
+
+- Pre-load attach with a 150 s window: READY, the pump watch bound to obj+0x48.
+- Triggers while armed: combat entry (Space), sheet reopen, and an in-process
+  reload of the same save (in-game picker page I row 2 identified by its preview
+  clock 21:14 11.09.1125; the world view after it shows the load happened).
+- 0 PUMPWRITE over 168340 events. If a load recreates the sheet object at a new
+  address, an address-bound watch can never catch the new population - the
+  timing route would be structurally blocked (inference, object address not
+  compared before/after).
+- The capture driver hit its bash deadline; the observer finished on its own
+  (END/DETACHED) and the guest died after detach as recorded.
+- No port change.
+- evidence/rl5-c623-armed-window-no-write-20261221.json.
+<!-- /re-report -->

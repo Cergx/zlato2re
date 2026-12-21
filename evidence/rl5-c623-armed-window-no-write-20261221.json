@@ -1,0 +1,22 @@
+{
+  "title": "Pre-load attach with a 150 s armed window: no write to the record count followed combat entry, sheet reopening or an in-process reload of the same save - and the reload observation suggests the sheet object is recreated per load, so an address-bound watch cannot catch a load-time population",
+  "date": "2026-12-21",
+  "iteration": "Iteration2830",
+  "cycle": "RE-C623 r1",
+  "base_commit": "21c968f798",
+  "prior": "evidence/rl5-c623-preload-attach-20261221.json",
+  "reproduction": [
+    "observer attached before the load with PUMP_WATCH_FIELD=72 for a 150 s window (runs/re-2830/capture.py)",
+    "L4 loaded from the main-menu picker during the attach; sheet opened (held I); sheet closed; Space; sheet reopened",
+    "in-game load picker: page I row 2 identified by its preview clock 21:14 11.09.1125 and reloaded",
+    "hit log: runs/re-2830/observer/hits.jsonl (READY, PUMPWATCH_BOUND, 84170 PUMP_RET, END at 150026 ms, 0 PUMPWRITE)"
+  ],
+  "behavior": {
+    "fact": "The observer reached READY, the pump watch bound to obj+0x48, and over 150 s (168340 events) no PUMPWRITE line appeared despite combat entry, reopening the sheet and an in-process reload of the same save. The reload frame shows the world view after it, so a load did occur. Interpretation: if the load recreates the sheet object at a new address, the watch bound to the old object can never fire for the new population - an address-bound writer watch is structurally unable to catch a load-time write of a recreated object. The capture driver was killed by its bash deadline but the observer finished on its own (END, DETACHED) and the guest died after detach as recorded.",
+    "confidence": "High that no write to the watched dword occurred. The object-recreation reading is an inference consistent with the absence; it was not verified by comparing the object address before and after the reload."
+  },
+  "limits": "The writer remains unidentified. The timing route has failed twice (2829 reload not delivered; 2830 reload delivered, no write) with a structural candidate explanation. No port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2830
+  }
+}
