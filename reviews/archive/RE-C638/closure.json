@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C638",
+  "closed_cycle": "RE-C638",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2896,
+  "review_baseline": 2907,
+  "reviewed_range": [2897, 2907],
+  "iteration_range": [2897, 2907],
+  "revision_ranges": {
+    "1": [2897, 2902],
+    "2": [2904, 2907]
+  },
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2897, 2898, 2899, 2900, 2901, 2902, 2904, 2905, 2906, 2907],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [2903],
+  "outcome": "RE-C638 closes PARTIAL at revision 2 with ten counted starts (2897-2902 r1 + 2904-2907 r2, all partial; disclosed outside-ledger 2903 not counted; hard maximum reached, no ceiling starts surrendered). The r1 review kept the cycle open for the unattempted decompile-bind; r2 executed it. The recorded 2904 conclusion (FUN_14050dd0 never touches the container) and the 2905/2906 inferences built on it (filler not virtual / load-time direct writer; gate parks pending a firing writer-watch) are CORRECTED by the r2 review's independent re-read of the retained decompile: FUN_14050dd0 appends stride-0x14 records into the inline container through its dispatch argument param_1 = this+0x40 (param_1+4/+8/+0xc = owner +0x44/+0x48/+0x4c), so the population appender is bound statically (pending successor re-verification in srv_p3), while the downstream requirement/level comparison that excludes ref 76 at L4 stays unbound and no port change landed. 2907 independently confirms ref 76's row IS populated at L4 (count 20, r14 15:50) yet excluded downstream - population rival refuted for 76. The r2 close rule's PARTIAL branch fires; G3 and G4 remain PARTIAL (G4 untouched).",
+  "accepted": [
+    "2897 (partial, picker-route proof): the in-band row click (175,230) plus load button changed frames (2533/1.0, 2793/2804) unlike the byte-identical x=768 attempts; observer zero PUMP hits because I landed during loading. evidence/rl5-c638-inband-click-proves-route-20261221.json.",
+    "2898 (partial, launch focus): launch blocked by foreground ownership, no input delivered, no process left. evidence/rl5-c638-launch-focus-blocked-20261221.json.",
+    "2899 (partial, orchestration bug): launch delivered all steps but live_capture.py raised TypeError so the observer never ran. evidence/rl5-c638-orchestration-typeerror-20261221.json.",
+    "2900 (partial, buffering): no GAME_WINDOW_READY in redirected log within 90 s; buffering vs launch failure not separated. evidence/rl5-c638-orchestration-buffering-20261221.json.",
+    "2901 (partial, readiness line absent): even with -u no readiness line reaches the redirected log; pid must come from the process list. evidence/rl5-c638-readiness-line-absent-20261221.json.",
+    "2902 (partial, observer attached): pid from process list works (18208) but ZERO PUMP hits - sheet never open despite three I presses. evidence/rl5-c638-observer-attached-no-pump-20261221.json.",
+    "2903 (disclosed outside the ledger, not counted): live capture SUCCEEDED (8979 PUMP hits, SPACE,SPACE + I x4, settle 15); owner vtable 0x140928c0, slot 0x10 = 0x14050dd0; [this+0x40] is a string area - correcting 2880 (no sub-object; container inline). evidence/rl5-c638-vtable-captured-20261221.json.",
+    "2904 (partial, slot-0x10 decompile executed): FUN_14050dd0 body [14050dd0, 14050f9a] contains no owner-relative +0x40/+0x44/+0x48/+0x4c accesses (reviewer-confirmed grep result). Its recorded conclusion 'not the container method' is SUPERSEDED by the r2 review correction: the decompile appends stride-0x14 records via param_1+4/+8/+0xc with param_1 = this+0x40 (2880 dispatch form), i.e. into owner +0x44/+0x48/+0x4c. runs/re-2904-ghidra.log retained. evidence/rl5-c638-slot10-no-container-20261221.json.",
+    "2905 (partial, owner-vtable census executed): none of the first 40 dwords of 0x140928c0 is a direct triple-field writer; table ends in string data (reviewer re-read Server.dll dwords: slots 0x0-0x24 match 2903, code to 0x58, dword 23 zero, strings from 0x60). The inference 'filler is not virtual / direct load-time writer' is WITHDRAWN: FUN_14050dd0 (dword 4) writes via the param_1 alias and was never in the intersected writer set. evidence/rl5-c638-owner-vtable-census-20261221.json.",
+    "2906 (partial, boundary synthesis): recorded legs-exhausted with no port change; its load-time-writer characterization and writer-watch reopen condition are superseded by the correction (writer now named statically; reopening predicate bind does not need a firing watch). evidence/rl5-c638-boundary-park-20261221.json.",
+    "2907 (partial, runtime discriminator): captured L4 list (count 20) contains ref 76's row 15:50 (r14 = 15:50:68:0:-1, reviewer-confirmed at hits.jsonl line 55) while the native sheet excludes its effect - exclusion downstream of population for 76; population rival REFUTED for 76 (contrast C622's 297 absent at L19). evidence/rl5-c638-ref76-row-present-20261221.json."
+  ],
+  "remaining": [
+    "The downstream requirement/level comparison is unbound: where ref 76 is excluded at L4 despite its populated row, which refs are instead absent at population (297 at L19 per C622; the 30->20 composition change between L20 and L4/L19), the source-list provenance and 0x20/with-word skip branch semantics of FUN_14050dd0, and the consumer predicate operands/writers/level source (manager FUN_14007fb0 / FUN_1400dec0; C621 sheet +0x2c/+0x30/+0x3c) all remain open. The L4 port divergence stands shown but unbound (port effective (8,10,22,14,11,9,11) vs native/base (8,8,20,13,9,7,11), C634); replay/hero_card.py unchanged (word + level // 4 at lines 185, 262).",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630 (the source-record 0x20 test inside FUN_14050dd0 is a different site and does not reopen it); Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C638).",
+    "Successor RE-C639/G3 (baseline/review baseline 2907, N=6, workflow default): re-verify and fully characterize FUN_14050dd0 in srv_p3 (dispatch argument, source provenance, skip branch, count/mask semantics); bind the downstream consumer comparison (FUN_14007fb0/FUN_1400dec0 operands, writers, level source) hand-computed at retained L1/L4/L10/L15/L18/L19/L20 points; one conditional native discriminator only if static legs leave a material rival (F9-reload writer-watch or same-session L20/L4 captures, demoted from lead because the appender is now bound); fix the implicated hero_card site only on a bound rule with L4/L20/L19 consumer acceptance. No further static setter-form census."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C638-r1.md",
+    "reviews/review-RE-C638-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C638-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C638-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C638 only (2897-2902 + 2904-2907, ten starts, all partial; 2903 disclosed outside the ledger). Supported: the picker select/load route is proven (in-band click); a live capture bound the owner vtable 0x140928c0 slot 0x10 = FUN_14050dd0 and corrected the sub-object premise (container inline); the r2 review correction binds FUN_14050dd0 as the population appender (stride-0x14 appends via param_1 = this+0x40 into +0x44/+0x48/+0x4c) contrary to the recorded 2904-2906 conclusions, and a captured L4 list proves ref 76's row is populated yet excluded downstream. Limits: downstream requirement/level comparison unbound, 30->20 composition unexplained, no port change. G3 and G4 remain PARTIAL; successor RE-C639/G3 binds the downstream predicate.",
+  "next_cycle": "RE-C639"
+}

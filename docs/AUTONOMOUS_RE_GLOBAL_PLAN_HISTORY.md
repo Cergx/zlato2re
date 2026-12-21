@@ -1,3 +1,50 @@
+# 2026-12-21 - RE-C638 closed partial at ten starts; the picker route and live vtable capture were proven (r1), the slot-0x10 decompile was executed (r2) but read through an owner-relative grep that missed the param_1 alias - the r2 review correction binds FUN_14050dd0 as the population appender into the inline container and a captured L4 list proves ref 76 is populated yet excluded downstream, so the comparison stays unbound, no port change landed, successor RE-C639/G3 binds the downstream predicate
+
+G3, baseline 2896. [Review r2](../reviews/review-RE-C638-r2.md) ·
+[Review r1](../reviews/review-RE-C638-r1.md) ·
+[Closure](../reviews/archive/RE-C638/closure.json) · [r2 final
+plan](../reviews/archive/RE-C638/task-plan-r2.md) · [reports](../reviews/archive/RE-C638/iteration-reports.md).
+Ten counted starts (2897-2902 r1 + 2904-2907 r2, all
+partial; disclosed outside-ledger 2903 not counted); the
+hard maximum is reached, no ceiling starts surrendered.
+
+Proven this cycle: the in-band picker click (175,230)
+selects and loads (2897), successive orchestration layers
+were fixed inside their starts (2898-2902), and a disclosed
+live capture bound the owner vtable 0x140928c0 with slot
+0x10 = FUN_14050dd0, correcting 2880 (container inline,
+[this+0x40] a string area). Correction (r2 review,
+reviewer re-read of runs/re-2904-ghidra.log and the 2880
+dispatch form): FUN_14050dd0 appends stride-0x14 records
+via param_1 = this+0x40 (param_1+4/+8/+0xc = owner
++0x44/+0x48/+0x4c, FUN_14058654 grow, source-record 0x20
+skip branch), so the recorded 2904 "never touches the
+container", 2905 "not virtual / load-time writer" and 2906
+boundary conclusions are superseded in substance (their
+executed scopes stand). Discriminator (2907): the captured
+L4 list (count 20) contains ref 76's row 15:50 while the
+native sheet excludes it - for 76 the exclusion is
+downstream of population. The downstream
+requirement/level comparison, the 30->20 composition
+change (297 absent at L19 per C622) and the FUN_14050dd0
+source provenance remain unbound; no port change
+(hero_card word + level // 4 sites unchanged); G3 and G4
+remain PARTIAL (G4 untouched).
+
+Remaining for RE-C639/G3 (baseline/review baseline 2907,
+N=6, workflow default): re-verify and characterize
+FUN_14050dd0 in srv_p3 (dispatch argument, source
+provenance via DAT_14088dc4/this+0x14, skip branch,
+count/mask semantics); bind the downstream consumer
+comparison (FUN_14007fb0/FUN_1400dec0 operands, writers,
+level source) hand-computed at retained
+L1/L4/L10/L15/L18/L19/L20 points; one conditional native
+discriminator only if a material rival remains (F9-reload
+writer-watch demoted from lead - the appender it would
+catch is now bound); fix the implicated hero_card site
+only on a bound rule with L4/L20/L19 consumer acceptance.
+No further static setter-form census.
+
 # 2026-12-21 - RE-C637 closed partial at six starts; the staging orchestration was delivered and self-cleans and the launcher gained the I key, but repeated live attempts never loaded the picker slot (load click and ENTER pixel-identical no-ops, row geometry verified within 1 px, x=768 outside the text band the prime suspect), so v0/v40 were never captured and no port change landed, successor RE-C638/G3 proves the picker select/load route (in-band click) and runs the live read through it
 
 G3, baseline 2890. [Review](../reviews/review-RE-C637.md) ·

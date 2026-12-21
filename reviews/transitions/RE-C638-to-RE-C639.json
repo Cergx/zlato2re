@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C638-to-RE-C639",
+  "closed_cycle": "RE-C638",
+  "next_cycle": "RE-C639",
+  "review_path": "reviews/review-RE-C638-r2.md",
+  "review_sha256": "04b49c25af94a176fdb15509a2cac446e75cdd32f514d6641b8acfb2e3001931",
+  "next_plan_sha256": "69a26e126b4b1dd8ab20c65c4b54a481910e5bdbacf37e418474d5b82c7624be",
+  "global_plan_sha256": "9fd93d90beb954d47fbb63a992eaa54d80bc4f29b8f40d79f4545c0d59a6e814",
+  "user_actions_sha256": "e2b0a4a60031927e5def882974cc362994a34a5d22784e32390bfa98ae73586e",
+  "reports_sha256": "0bf717f774be4520bcb8249269e209e10643711552809f1e98010e07733aef0d",
+  "closure_path": "reviews/archive/RE-C638/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C638/task-plan-r2.md",
+      "sha256": "9f29bc508045ca3de30ac2443c3b911c99d872c4b6bcfe6f7cf8bd43effd5fe8"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C638/iteration-reports.md",
+      "sha256": "ee412036ed7064ce60609145c6aae6063779911c63dad758345ebbceedb9f0a3",
+      "kind_note": "verbatim pre-reset active reports (2897-2907 counted; 2903 disclosed outside the ledger)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C638/closure.json",
+      "sha256": "173ae31b7a87861692a30731c3cfc6727c92573cb1f9ab17ec723636371eaf37"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2904-2907 as executed and recorded within their stated scopes, with a material CORRECTION to the conclusions drawn in 2904-2906. Decide close_partial: RE-C638 closes PARTIAL at revision 2 (10 unique counted starts 2897-2902 + 2904-2907, all partial; disclosed outside-ledger 2903 not counted; hard maximum reached). The r2 plan pre-registered this review as the close in every outcome and its PARTIAL branch fires: the downstream requirement/level comparison remains unbound and no port change landed. Correction (reviewer re-read of runs/re-2904-ghidra.log + the 2880 dispatch form): FUN_14050dd0 appends stride-0x14 records through param_1 = this+0x40 into owner +0x44/+0x48/+0x4c - the population appender is bound statically, contrary to the recorded 2904 'never touches the container', 2905 'not virtual/load-time writer' and 2906 boundary conclusions (executed scopes stand; conclusions superseded). 2907 confirms ref 76's row is populated at L4 (count 20, r14 15:50) yet excluded downstream. G3 stays PARTIAL; G4 stays PARTIAL untouched. Successor RE-C639/G3 binds the downstream predicate (F9 writer-watch demoted to contingent discriminator).",
+  "recommended_state_alignment": "- Iteration: 2907 (unchanged header; it already equals the new review baseline 2907 that verify-transition requires).\n- Current NEXT: RE-C638 closed PARTIAL at ten starts (2897-2902 + 2904-2907, all partial, hard maximum reached; 2903 disclosed outside the ledger); RE-C639 r1/G3 active (baseline 2907, review baseline 2907, N=6, first possible start 2908, review due after 2913 or earlier on acceptance/boundary): (1) re-verify/characterize FUN_14050dd0 in srv_p3 (dispatch argument, DAT_14088dc4/this+0x14 source provenance, 0x20 skip branch, count/mask semantics); (2) bind the downstream consumer comparison (FUN_14007fb0/FUN_1400dec0 operands, writers, level source) hand-computed at retained L1/L4/L10/L15/L18/L19/L20 points, separating population-excluded refs (297@L19, 30->20) from downstream-excluded (76@L4 present); (3) conditional native discriminator only if a material rival remains (F9 writer-watch armed before load or same-session L20/L4 captures; runtime scope derived afresh); (4) fix the implicated hero_card site only on a bound rule with L4 (8,8,20,13,9,7,11)/L20/L19 (8,12,20,14,9,9,11) consumer acceptance. Standing authorization at begin; no inherited launch cap. No port change in C638. G4 PARTIAL untouched.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C638-to-RE-C639.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C638-to-RE-C639.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C638 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C638",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C638-r2.md",
+    "reviews/archive/RE-C638/closure.json",
+    "reviews/archive/RE-C638/task-plan-r2.md",
+    "reviews/archive/RE-C638/iteration-reports.md",
+    "reviews/transitions/RE-C638-to-RE-C639.json",
+    "evidence/rl5-c638-inband-click-proves-route-20261221.json",
+    "evidence/rl5-c638-launch-focus-blocked-20261221.json",
+    "evidence/rl5-c638-orchestration-typeerror-20261221.json",
+    "evidence/rl5-c638-orchestration-buffering-20261221.json",
+    "evidence/rl5-c638-readiness-line-absent-20261221.json",
+    "evidence/rl5-c638-observer-attached-no-pump-20261221.json",
+    "evidence/rl5-c638-vtable-captured-20261221.json",
+    "evidence/rl5-c638-slot10-no-container-20261221.json",
+    "evidence/rl5-c638-owner-vtable-census-20261221.json",
+    "evidence/rl5-c638-boundary-park-20261221.json",
+    "evidence/rl5-c638-ref76-row-present-20261221.json"
+  ],
+  "required_report_content": "C638, старты 2897–2907, закрыт частично (PARTIAL) на установленном максимуме в десять стартов. Цель: объяснить расхождение листа героя на низком уровне — на уровне 4 игра не применяет записи, которые порт применяет, хотя на уровне 20 оба совпадают. Достигнуто: загрузка сохранения через клик внутри строки работает, в живой игре прочитан адрес функции заполнения списка, а при перепроверке разбора выяснилось, что именно эта функция список и заполняет; записанный в журнале вывод о ней исправлен. Также доказано: на уровне 4 запись нужного предмета в список попадает, но не применяется — отсекает её место позже. Осталось: найти это место и правило сравнения с уровнем; порт не менялся. Следующий цикл перепроверит функцию заполнения и найдёт правило отсечения.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C639: (1) the downstream requirement/level comparison is unbound (successor RE-C639/G3) - where ref 76 is excluded at L4 despite its populated row, population-excluded refs (297 at L19; 30->20 composition), FUN_14050dd0 source provenance and skip-branch semantics, and FUN_1400dec0 operands/writers/level source remain open; (2) product-level clock-gated worn rows parked per C633 rival (b); (3) the 0x20 status-record branch parks per C630 (the source-record 0x20 test inside FUN_14050dd0 is a different site); (4) Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627, not mixed into this divergence; relocation trigger-time named boundary (C617); RL_24/P55/Diary (C8) parked. G3 and G4 remain PARTIAL.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2907 and its sole NEXT, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C638 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2897-2907), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C638 r2, review pending), reviews/review-RE-C638-r1.md, the C637 closure/transition as format precedent, tools/re_workflow.py verify_transition requirements (lines 225-271), and all four r2 evidence records (2904 slot decompile, 2905 vtable census, 2906 boundary, 2907 ref76 discriminator) plus the 2903 disclosed capture and the 2880 dispatch record. Independent spot checks by the reviewer: runs/re-2904-ghidra.log re-read in full - zero owner-relative +0x40/+0x44/+0x48/+0x4c accesses (grep result real) but param_1+4/+8/+0xc stride-0x14 append loop with FUN_14058654 grow call and 0x20 skip branch present; first PUMP record of runs/re-2886/observer/hits.jsonl (line 55) matches 2907 (count 20, r14 15:50:68:0:-1; 8979 PUMP-tag census corroborates 2903); owner-vtable dwords re-read from runtime/disposable/base/game/Server.dll via section-aware VA mapping - slots 0x0-0x24 match the 2903 record exactly (slot 0x10 = 0x14050dd0), code pointers to 0x58, dword 23 zero, string data from 0x60 (0x2e304c5f at 0x9c), intersection with the published 20-writer head empty; replay/hero_card.py word + level // 4 sites at lines 185/262 confirm no port change. Limits: no Ghidra re-run by the reviewer (retained logs re-read; param_1 = this+0x40 rests on the retained 2880 dispatch form, to be re-verified in srv_p3 as C639 start 2908); the 2905 full-35 intersection accepted from its recorded method. No tests, game or builds run; parent runs checks."
+}
