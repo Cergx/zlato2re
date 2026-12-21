@@ -1,0 +1,20 @@
+{
+  "title": "RE-C642 r1: the 2933 refutation of 'props[11] = required level' is WITHDRAWN as non-decisive. 702's template row (1, 4) does not change any of the seven displayed stats in the port either (2940: ref 702 delta 0), so native strength 8 cannot refute the hypothesis. Reconciling runs/re-2801 (native L4 sheet = Сила 8, Телосложение 8, Ловкость 20, Внимание 13, Мудрость 7, Интеллект 9, Удача 11 = base for all seven), the only observably contributing worn refs are 6 (props[11] = 7) and 76 (props[11] = 19): both exceed level 4 and are <= 20, so props[11] as a minimum hero level fits L4 (excluded) and L20 (applied, the port matches the native there). The hypothesis stays VIABLE, not proven - the decisive test is the native single-item load",
+  "date": "2026-12-21",
+  "iteration": "Iteration2941",
+  "cycle": "RE-C642 r1/G3",
+  "base_commit": "08342a4e7c",
+  "prior": "evidence/rl5-c641-prop-words-20261221.json",
+  "method": "re-reading runs/re-2801/preregistration.json and iteration-report.md (native L4 sheet values) against evidence/rl5-c642-per-item-attribution-20261221.json",
+  "correction": {
+    "2933_claim": "props[11] level hypothesis refuted because 702 has props[11] = 1 yet its row is absent natively",
+    "withdrawn_because": "702's row changes no displayed stat in the port either, so its absence natively is not evidence",
+    "status": "props[11] = min-level remains viable: 6 -> 7, 76 -> 19, both > 4 and <= 20"
+  },
+  "next": "native single-item load (v2-only-76) when ownership is available decides it; alternatively a variant with an item whose props[11] <= 4 and whose row changes a displayed stat",
+  "limits": [
+    "Hypothesis fits three points but is not proven; other rules could fit them too.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2941}
+}

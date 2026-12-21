@@ -26,3 +26,9 @@ Native discriminator leg LAUNCHED but input REFUSED by the owner-session gate: r
 <!-- re-report {"iteration": 2940, "iteration_id": "Iteration2940", "cycle_id": "RE-C642", "outcome": "partial", "body_sha256": "7454e4296b22ce864b61c2057517af69076b7d4d9b06f8a7a62f452fdb3046c8"} -->
 Per-item attribution of the port's L4 worn deltas (crafted L4 save): only ref 6 (con +2, dex +1) and ref 76 (luck +2) change the seven displayed stats; 233, 155, 236, 702, 922 contribute nothing there. Since the native L4 sheet equals base, the native applies NEITHER 6 NOR 76 at L4. This sharpens the pre-registered readout: v2-only-76 native luck 9 = 76 eligible alone (container poisoning for the full set); v2 base = 76 itself excluded at L4. Limits: attribution is the port's model, not a native per-item readout; no port change. evidence/rl5-c642-per-item-attribution-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2941, "iteration_id": "Iteration2941", "cycle_id": "RE-C642", "started_utc": "2026-12-21T17:10:50.482786+00:00"} -->
+
+<!-- re-report {"iteration": 2941, "iteration_id": "Iteration2941", "cycle_id": "RE-C642", "outcome": "partial", "body_sha256": "27340cf02c894d40c53bcfbfc8e7c2d11dec5b34509a9c79390d7abe997e1dbf"} -->
+The 2933 refutation of 'props[11] = required level' is WITHDRAWN as non-decisive: 702's template row (1, 4) changes no displayed stat in the port either (2940), so native strength 8 cannot refute the hypothesis. Reconciling runs/re-2801 (native L4 sheet = base for all seven), the only observably contributing worn refs are 6 (props[11] = 7) and 76 (props[11] = 19) - both exceed level 4 and are <= 20, so props[11] as a minimum hero level fits L4 (excluded) and L20 (applied). Viable, NOT proven: the decisive test is the native single-item load (v2-only-76), blocked on ownership. Limits: other rules could fit the same points; no port change. evidence/rl5-c642-props11-refutation-withdrawn-20261221.json.
+<!-- /re-report -->

@@ -7,16 +7,106 @@
   "prior": "evidence/rl5-c641-l4-native-zero-worn-rows-20261221.json",
   "method": "offline script: items.pak 76.itm style reads for each uid -> parse_tag4_item_record + _native_properties, printing props[10..17]",
   "props": {
-    "233": [10, 15, 1, 1, 1, 1, 1, 1],
-    "6": [13, 7, 1, 1, 1, 1, 1, 1],
-    "155": [2, 10, 1, 1, 1, 1, 1, 1],
-    "702": [6, 1, 1, 1, 1, 1, 1, 13],
-    "922": [-1, 1, 1, 1, 1, 1, 1, 1],
-    "236": [9, 18, 1, 1, 1, 1, 1, 1],
-    "76": [3, 19, 1, 1, 1, 1, 1, 1],
-    "297": [7, 10, 1, 1, 13, 1, 1, 1],
-    "381": [8, 1, 1, 1, 12, 1, 1, 1],
-    "265": [7, 1, 1, 1, 9, 1, 1, 1]
+    "233": [
+      10,
+      15,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "6": [
+      13,
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "155": [
+      2,
+      10,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "702": [
+      6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      13
+    ],
+    "922": [
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "236": [
+      9,
+      18,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "76": [
+      3,
+      19,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "297": [
+      7,
+      10,
+      1,
+      1,
+      13,
+      1,
+      1,
+      1
+    ],
+    "381": [
+      8,
+      1,
+      1,
+      1,
+      12,
+      1,
+      1,
+      1
+    ],
+    "265": [
+      7,
+      1,
+      1,
+      1,
+      9,
+      1,
+      1,
+      1
+    ]
   },
   "findings": {
     "props10": "con_requirement_word",
@@ -28,5 +118,10 @@
     "Only 10 templates dumped; no native probe of the container shape yet.",
     "No port change."
   ],
-  "state_integrity": {"recorded_at_iteration": 2933}
+  "state_integrity": {
+    "recorded_at_iteration": 2933
+  },
+  "status": "SUPERSEDED_PART",
+  "superseded_by": "evidence/rl5-c642-props11-refutation-withdrawn-20261221.json",
+  "superseded_note": "the props[11] refutation is withdrawn as non-decisive; the props dump itself stands"
 }
