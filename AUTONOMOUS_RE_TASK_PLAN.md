@@ -1,130 +1,168 @@
-<!-- re-plan {"cycle_id":"RE-C643","revision":1,"status":"active","type":"product integration: execute the four pre-registered native L15/L6 worn-exclusion loads (v7 control + v6 H_a/H_b discriminator first, then v8/v10 threshold pins) in the owner session, bind per-item vs container-level exclusion or record the proven boundary, then implement only the implicated site on a bound rule - RE-C642 closed PARTIAL at nine counted starts (2937-2942 r1 + 2943-2945 r2, all partial, one ceiling start surrendered under its r2 close rule): variants hash-verified, native leg refused by the owner-session gate before any readout, observable L4 refs narrowed to 6/76, props[11] refutation withdrawn (H_a viable), census found exactly one eligible-alone candidate (207) but worn in no save and unplaceable by the supported route, and four L15/L6 discriminator variants were crafted, hash-verified and pre-registered (runs/re-2944/) but never loaded. No port change.","global_milestone":"G3","baseline_iteration":2945,"review_baseline":2945,"N":6,"latest_review":"reviews/review-RE-C642-r2.md"} -->
-# RE-C643/G3 r1 - The level-4 worn-effect divergence, native half in the owner session: execute the four pre-registered L15/L6 loads under their fixed tables, then fix only the implicated site on a bound rule
+<!-- re-plan {"cycle_id":"RE-C643","revision":2,"status":"active","type":"product integration: bind the class-15 accessory placement rule at its boundaries (76 at levels 18/19, 6 at level 6, attention-20 separation) through the proven F5 oracle in one bundled iteration, then land only the fenced relocation-path fix on an exact table bind, with the sheet-effect layer as a contingent leg - RE-C643 r1 executed six counted starts (2946-2951): ownership corrected, pre-registration corrected, the 0x08 gate ported and edge-corrected with all consumers aligned (inert on real data), the 2946 resave sweep invalidated as input copies, and 2951 proved the F5 oracle and measured item 76 relocated worn->bag at L7 while 6 stayed worn. No placement rule bound and no placement fix landed; the boundary cells are unattempted, not exhausted, so the cycle stays open as r2.","global_milestone":"G3","baseline_iteration":2945,"review_baseline":2951,"N":4,"latest_review":"reviews/review-RE-C643-r1.md"} -->
+# RE-C643/G3 r2 - The accessory placement gate: one bundled V1-V7 boundary iteration through the proven F5 oracle, then the fenced relocation fix only on an exact bind
 
-[Review C642 r2](reviews/review-RE-C642-r2.md) · [Review C642 r1](reviews/review-RE-C642-r1.md) · [C642 closure](reviews/archive/RE-C642/closure.json) · [C642 r2 final plan](reviews/archive/RE-C642/task-plan-r2.md) · [C642 reports](reviews/archive/RE-C642/iteration-reports.md) · [2944 L15 variants](evidence/rl5-c642-l15-discriminator-variants-20261221.json) · [2945 boundary variants](evidence/rl5-c642-boundary-variants-20261221.json) · [2942 rival table](evidence/rl5-c642-rival-table-20261221.json) · [Hero card](replay/hero_card.py) · [Save reader](replay/save_reader.py) · [Item stats](replay/item_stats.py)
+[Review C643 r1](reviews/review-RE-C643-r1.md) · [Review C642 r2](reviews/review-RE-C642-r2.md) · [C642 closure](reviews/archive/RE-C642/closure.json) · [C643 r1 final plan](reviews/archive/RE-C643/task-plan-r1.md) · [C643 r1 preserved reports](reviews/archive/RE-C643/iteration-reports-before-revision.md) · [Revision disposition](reviews/archive/RE-C643/revision-r1-to-r2.json) · [2951 F5 oracle](evidence/rl5-c643-f5-destination-20261221.json) · [2942 rival table](evidence/rl5-c642-rival-table-20261221.json) · [2946 corrected pre-registration](evidence/rl5-c643-corrected-preregistration-20261221.json) · [r2 package](docs/RE-C643-r2-plan-20261221.md) · [Hero card](replay/hero_card.py) · [Save reader](replay/save_reader.py) · [Item stats](replay/item_stats.py)
 
-**RE-C642 closed PARTIAL at revision 2 with nine counted starts
-(2937-2942 r1 + 2943-2945 r2, all partial; one ceiling start
-surrendered under the r2 close rule, which pre-registered the r2
-review as the close in every outcome).** r1 verified the 2936
-variants, documented the native driver interface, launched the
-native leg once but `game_window` refused all input - owner session
-`01a28f84-…` in `runs/opencode-control/owner.json` vs executing
-session `01a29631-…` (start recorded late, disclosed, counted; gate
-never bypassed), narrowed the observable L4 refs to 6 and 76,
-WITHDREW the 2933 props[11] refutation (props[11] as minimum hero
-level VIABLE for 6: 7 and 76: 19, not proven), and showed H_a
-(per-item minimum level = props[11]) and H_b (container-level
-refusal) both fit every retained point. r2 censused all 1199 item
-templates: exactly one accessory has props[11] <= 4 AND an
-observable row (207, props[11] = 1, luck +1) - but 207 is worn in
-none of 1993 scanned saves and cannot be placed by the supported
-`move_item` route, so the 207 branch is closed as unbuildable without
-invented records and was substituted with four crafted L15/L6
-variants (`runs/re-2944/`): v6-6-76-L15 (d7e84792…, worn [6, 76]),
-v7-6-L15 (c62d988b…, worn [6]), v8-76-L15 (1741f599…, worn [76]),
-v10-6-L6 (55bb5e37…, worn [6]), all hash-verified with readouts
-pre-registered in 2944/2945. No native load has ever run; no port
-change landed (`hero_card.py` `word + level // 4` unchanged at both
-sites). The 0x20 status-record branch stays PARKED per C630;
-Training cross-record stage unobservable per C629; tick tail parked
-after C631; trigger_11 PARKED per C628; capacity branch PARKED per
-C627, not mixed in; product-level clock-gated template rows PARKED
-per C633. G3 and G4 remain PARTIAL (G4 untouched: no
-calculator/combat scope).
+**RE-C643 r1 executed six counted starts (2946-2951: partial, partial,
+research-only, completed, completed, completed).** 2946 corrected
+ownership to the executing session and the pre-registration (wisdom,
+not luck; full-card vs worn-only models), took L7/L15 sheet readouts,
+and proved the gate-bit semantics statically - but its resave sweep
+is INVALID (the five `runs/re-2946/resave-*.sav` are byte-identical to
+their variant inputs, so "76 stays worn", "pool values identical" and
+its H_b refutation are void). 2947 ported the 0x08 row gate to its
+native packed level-range semantics; 2949 un-inverted its edges to
+the native lexicographic range (0 mismatches over the full domain
+after correction) and reverted the unproven sheet-level passing; 2950
+aligned the four remaining consumers to the unknown (0,0) words with a
+control proven red under narrow reintroduction. The fix is correct
+and inert on real data (no packaged template or fixture save carries
+a 0x08 row). 2948's vtable attempt failed (research-only; starts in
+2948 and 2950 recorded late, disclosed, counted normally). 2951
+proved the F5 oracle: quick-save writes `game/Saves/slot0.sav` from
+the loaded in-memory hero (A/B swap with three markers; F5 swallowed
+with the sheet open), and in that proven route measured the native
+wear gate relocating item 76 (kind 15) worn->bag at load at hero
+level 7 while item 6 stayed worn. The port keeps [6, 76]
+(`_group_requirement` has no class-15 rule; reviewer-confirmed). No
+placement rule is bound: H_a (class-15 minimum hero level =
+props[11]) fits the placement points that exist (L7 keep-6/bag-76;
+retained slot1 at L20 wears both), and the attention rival
+(props[11] as attention requirement, its settled meaning for other
+classes) fits the same points. The r1 review accepts the interval
+with these qualifications and keeps the cycle open as r2: the
+boundary cells were never run with a proven oracle, so the probe is
+unattempted, not exhausted. The 0x20 status-record branch stays
+PARKED per C630; Training cross-record stage unobservable per C629;
+tick tail parked after C631; trigger_11 PARKED per C628; capacity
+branch PARKED per C627, not mixed in; product-level clock-gated
+template rows PARKED per C633. G3 and G4 remain PARTIAL (G4
+untouched: no calculator/combat scope).
 
 ## Outcome
 
-Execute the four pre-registered native loads in the owner session
-under their fixed 2944/2945 tables, bind per-item vs container-level
-exclusion (or the pre-registered third rule, or record the proven
-boundary), then - only on a bound rule reproducing every retained
-point it speaks to - implement the implicated site with consumer
-acceptance in the same outcome. N=6 (workflow default min(6, 10) for
-a fresh cycle); cycle baseline 2945 preserved, review baseline
-2945. One coherent outcome; no prep-only starts (variant hashes
-re-verified inside the first load's start against
-`runs/re-2944/variants-readback.json` and
-`runs/re-2945-readback.json`); no re-tracing of the 2918-2945 static
-chains; no new rival families beyond H_a/H_b and the pre-registered
-third rule; no formula fits; no invented records (no 207-crafting);
-no use of the withdrawn 30->20 premise; the relocation gate
-(`_group_gated_worn_mods`) is not conflated with sheet-effect
-application - the verdict must say which path (relocation vs
-sheet-effect) the bound rule governs.
+Bind the class-15 placement rule - which word (minimum hero level or
+attention requirement) and which boundary values - by one bundled
+native iteration (V1-V7) through the proven 2951 F5 oracle, then, only
+on an exact table bind, land the fenced relocation-path port fix with
+consumer acceptance in the same start. A contingent effect-layer leg
+follows only if placement bound and landed. N=4 (workflow default
+min(6, 10-6 counted starts) = the full remaining ceiling); cycle
+baseline 2945 preserved, review baseline 2951. One coherent outcome;
+no prep-only starts; no 0x08 work (operator-deferred, complete);
+no new rival families beyond the named table; no formula fits; no
+invented records; no use of the withdrawn 30->20 premise or of the
+2946 resaves; placement (groups) and sheet-effects are never
+conflated - an absent sheet effect is not placement evidence, and
+the L15 "76 effect" readouts measure the effect layer, not placement.
 
 - **Pre-begin gate (consumes no start).** Before `begin`, re-read
   STATE mode, STOP, owner and workflow status, and confirm the
   executing session id equals `session_id` in
-  `runs/opencode-control/owner.json`. On mismatch: do not `begin`, do
-  not launch, consume no start; the ownership transfer is the one
-  named external dependency (USER_ACTIONS) and work pauses at the
-  pending gate - never bypass the gate and never substitute
-  launcher-direct steps for the owner-gated input route. Runtime
-  scope derives afresh from AGENTS.md and the live STATE mode at
-  begin; no inherited launch cap or offline-only limit is carried as
-  policy.
-- **Native leg (owner session only, fixed tables).** Re-verify the
-  four variant hashes inside the first load's start. Run the prepared
-  loads through the proven recipe (pid from the process list, in-band
-  picker click (175,230), SPACE,SPACE intro dismissal, I x4 with
-  settle 15 s, sheet-open verified against a gameplay frame before
-  relying on hits, full seven-stat tuple recorded per variant, clean
-  detach, WM_CLOSE of owned processes only, verified reset to
-  baseline), in this order: v7-6-L15 (control) and v6-6-76-L15
-  (discriminator) first, then v8-76-L15 and v10-6-L6 (threshold
-  pins). Decide ONLY by the pre-registered tables, on tuple values
-  (base (8, 8, 20, 13, 9, 7, 11)): v6 = (8,10,20,14,9,7,11) -> H_a
-  (6 applied at 15, 76 excluded at 15); v6 = base with v7 applied ->
-  H_b (76 poisons the set); v6 base with v7 also base -> third rule
-  (6 itself excluded at L15); v8 luck 9 -> H_a refuted for 76 at L15;
-  v10 applied -> props[11] threshold refuted for 6 (v7/v10 pin level
-  7 only under the H_a readouts). The 2936 L4 loads (v3-702-76, then
-  v2-only-76 iff v3 base) run only if the L15 set binds nothing the
-  fix needs. A delivery failure is recorded as such and retried only
-  after a material method change inside the same outcome.
-- **Conditional implementation (only on a bound rule).** A rule binds
-  only if it reproduces every retained point it speaks to over the
-  same produced rows: full L4 set = base, the four variant tuples as
-  read, worn 76 from 19, worn 6 threshold as pinned by v7/v10,
-  backpack 297/381 from 20 on their own path, L20 all applied. Then
-  fix the implicated site only (per-item: the sheet-effect gate in
-  `effect_source_mods`, and the worn path in
-  `_gated_worn_mods`/`effective_stats` only if the bound rule
-  implicates it; container: the worn-set application point the
-  readout implicates; `_group_gated_worn_mods` untouched unless the
-  checks are proven identical; retain flags/packed in
-  `_load_hero_group_mods` only if a bound consumer needs the fields,
-  migrating every caller of any changed tuple shape in the same pass
-  - no shim), pinned by a failing-then-passing consumer test
-  asserting the native tuples at L4 (8, 8, 20, 13, 9, 7, 11), L19
-  (8, 12, 20, 14, 9, 9, 11) where the rule speaks, the L20 inclusion
-  control, and base slot1 unchanged, plus a save-corpus case. Hand
-  computation over the produced rows is the basis; port output is the
-  cross-check. Missing assertions are completed in this same pass.
-  If the readouts bind no rule reproducing all retained points, no
-  formula change lands.
+  `runs/opencode-control/owner.json` (corrected to the executing
+  session in 2946). On mismatch: do not `begin`, do not launch,
+  consume no start; the ownership transfer is the one named external
+  dependency (USER_ACTIONS) and work pauses at the pending gate -
+  never bypass the gate and never substitute launcher-direct steps
+  for the owner-gated input route. Runtime scope derives afresh from
+  AGENTS.md and the live STATE mode at begin; no inherited launch cap
+  or offline-only limit is carried as policy.
+- **Bundled placement leg (ONE start, first start 2952).** Craft
+  V1-V7 from A (`runs/re-2946/v6b-6-76-L7.sav`, worn [6, 76], hero
+  level 7 / xp 2100) with `NativeSave`, xp via `level_threshold`
+  (T(6) = 1500, T(18) = 15300, T(19) = 17100), and re-read each crafted
+  file before loading (intended level/xp, worn set, and for V6 the
+  intended core attention). Per variant, the proven 2951 route:
+  launch disposable -> stage slot8 after GAME_WINDOW_READY -> picker
+  page II row 2 load -> confirm the sheet LEVEL matches the intended
+  variant (and, for V6, displayed attention 20) -> close the sheet ->
+  F5 -> copy `slot0.sav` -> provenance gate (output sha256 differs
+  from the variant input and from the previous variant's output) ->
+  read RAW groups via `_load_hero_owner_items` (never the port's
+  relocated view) -> WM_CLOSE -> verified reset. A cell whose sheet
+  level/attention mismatches intent, or whose F5 provenance fails, is
+  INVALID - recorded as a delivery failure, not evidence - and is
+  repeated inside the same start only after a material method change;
+  otherwise it defers to a contingency start. A deviant but valid
+  cell is repeated as a FRESH load inside the same start before the
+  analysis concludes. Two F5 presses of one load are not two loads.
+
+  | Variant | Content | H_a (min level = props[11]) | Attention rival |
+  |---|---|---|---|
+  | V1 | A at level 18 | 6 worn, 76 bag | same (attn 14) |
+  | V2 | A at level 19 | both worn | 76 bag (14 < 19) |
+  | V3 | 76 only at level 7 | 76 bag | same |
+  | V4 | [76, 6] order at level 7 | 76 bag, 6 worn | same |
+  | V5 | A again, NEW load | repeat of 2951: [6], 76 bag | same |
+  | V6 | A at level 7, attention 20 | 76 bag (level 7 < 19) | 76 worn (20 >= 19) |
+  | V7 | item 6 only at level 6 | 6 bag (6 < 7) | 6 worn (14 >= 7) |
+
+  **Decision rule (fixed before loading):** H_a is confirmed only if
+  exactly V1 = (6 worn, 76 bag), V2 = both worn, V3 = 76 bag,
+  V4 = (76 bag, 6 worn), V5 = repeat of 2951, V6 = 76 bag, V7 = 6 bag.
+  The attention rival is decided by the same table (its three
+  separating cells are V2, V6, V7); a mixed outcome (e.g. V2 both worn
+  but V6 76 worn) binds neither pure rule - analyse after the deviant
+  repeats, and no port change lands unless a stated rule then
+  reproduces every placement point (L7 keep-6/bag-76, slot1 L20 both
+  worn, and all valid V-cells). V3/V4 exclude alone/order interaction;
+  V5 proves the bundled route reproduces 2951 under a fresh load.
+- **Conditional placement fix (same start, only on an exact bind).**
+  Fenced to the relocation path: `replay/item_stats.py` exposes the
+  class-15 word from the ONE parser (accessories expose no
+  requirement words today); `hero_card._group_gated_worn_mods` gains
+  the hero level - supplied by `save_reader._relocate_wear_gate` via
+  `xp_to_level(core['xp'])` - as an explicit class-15 branch. It is
+  NOT squeezed into the `_group_requirement` (stat, need) tuple and
+  NOT routed through `effect_source_mods`: sheet-effect inclusion for
+  class-15 records is unchanged by this leg. Consumers of the worn
+  set through `load_hero_inventory` inherit the corrected placement.
+  Acceptance in the same start: a discriminating control that is RED
+  today (class-15 dropped at L7 and L18, kept at L19, item 6 dropped
+  at L6) turned green by the fix, exercised through direct calls so
+  `_relocate_wear_gate`'s fail-open exception wrapper cannot mask
+  rule errors; non-change pins (L20/slot1 both worn, base slot1
+  unchanged, sheet-effect totals for A unchanged by the placement
+  fix); `test_hero_card`, `test_save_corpus`, `test_item_stats` green.
+  If `attention` binds instead of minimum level, the same fence
+  applies with the attention word (displayed attention vs the bound
+  threshold) - otherwise no fix.
+- **Contingent effect-layer leg (later start, only if the placement
+  rule bound and its fix landed).** Pre-register, inside that start
+  and before any load, the variants that decide whether a
+  load-relocated/bagged class-15 record (and failing backpack records
+  generally) contributes sheet effects, joining the retained
+  contradictions (2797 failing-297 contributes; 2800 multi-fail
+  worn-only; 2951 L7 bagged 76 absent while the port applies it).
+  Only then may `hero_card`'s effect path change, with the same
+  consumer acceptance discipline. If placement does not bind, this
+  leg does not run and its starts are surrendered at the boundary
+  review.
 
 ## Work
 
-1. Pre-begin gate (above) at every start of this cycle: owner
+1. Pre-begin gate (above) at every start of this revision: owner
    session confirmed before `begin`; mismatch consumes no start and
    launches nothing.
-2. Native leg (four loads above; 2936 L4 loads only on their named
-   condition); conditional implementation with consumer acceptance;
-   contingency (material-change completion only, e.g. a
-   changed-method retry of a recorded failed delivery). Script,
-   harness and in-session fixes live inside the start that uses them.
-   Legs may span starts when the probe/implementation requires it;
-   starts are not quotas per question, and the variant loads are one
-   leg of one outcome, not separate objectives. No prep-only starts
-   and no offline-substitute starts while the owner-session leg is
-   pending.
-3. Early review on acceptance, on the proven boundary (the four
-   loads exhausted without a bind), or on an owner-session delivery
-   failure with no material method change left; in any case after
-   the sixth start above 2945 (2951). Unused starts are surrendered
-   at acceptance/boundary.
+2. Start 2952 (bundled): craft + re-read V1-V7, run the placement leg
+   under the fixed table, analysis, and - only on an exact bind - the
+   fenced placement fix with acceptance. Contingent effect-layer leg
+   on a subsequent start only on its named condition. Contingency
+   starts: material-change completion only (a deferred invalid cell,
+   a deviant-cell repeat that could not finish in 2952, a fix
+   completion). Script, harness and in-session fixes live inside the
+   start that uses them. Legs may span starts when the
+   probe/implementation requires it; starts are not quotas per
+   question, and the variant loads are one leg of one outcome, not
+   separate objectives. No prep-only starts and no offline-substitute
+   starts while the native leg is pending.
+3. Early review on acceptance (placement bound + fix landed, effect
+   leg answered or its boundary recorded), on the proven boundary
+   (the table exhausted without a bind), or on a delivery failure
+   with no material method change left; in any case after the fourth
+   start above 2951 (2955, the tenth counted start) - the r2 review
+   closes the cycle in every outcome at the hard maximum. Unused
+   starts are surrendered at acceptance/boundary.
 
 ## Verification and limits
 
@@ -133,20 +171,22 @@ application, template join), `python tests/test_save_corpus.py` (the
 crafted-fixture sheet/gate pins), `python tests/test_item_stats.py`
 (template rows and words), plus `python tools/validate_evidence.py`
 and workflow status for the probe evidence. Crafted-variant readouts
-claim only the native sheet behaviour of those retained saves at
-their levels; they do not by themselves prove fresh-hero parity, and
-no parity claim is made for levels the probe does not read. The
-withdrawn 30->20 composition premise supports nothing. Limits
-carried stand: relocation trigger-time stays a named boundary (C617
-stop rule - effect application is not relocation timing);
-exemplar-based class model (classes 9/15/17 and header 8 beyond 918
-unmeasured); dexterity/attention failing records remain
-sheet-vacuous; the capacity branch stays PARKED per C627 and is not
-this divergence; product-level clock-gated template rows stay PARKED
-per C633; the 0x20 status-record branch stays PARKED per C630; the
-Training cross-record stage stays unobservable per C629; the tick
-tail stays parked after C631; trigger_11 stays PARKED per C628. G3
-remains PARTIAL after this cycle in every outcome short of a bound
+claim only the native placement of those retained saves at their
+levels/attention; they do not by themselves prove fresh-hero parity,
+and no parity claim is made for levels or classes the probe does not
+read (header 17 accessories share the parser branch but are
+unmeasured here). The withdrawn 30->20 composition premise and the
+2946 resaves support nothing. Limits carried stand: relocation
+trigger-time stays a named boundary (C617 stop rule - effect
+application is not relocation timing); exemplar-based class model
+(classes 9/15/17 and header 8 beyond 918 unmeasured); dexterity/
+attention failing records remain sheet-vacuous on the effect layer;
+the capacity branch stays PARKED per C627 and is not this question;
+product-level clock-gated template rows stay PARKED per C633; the
+0x20 status-record branch stays PARKED per C630; the Training
+cross-record stage stays unobservable per C629; the tick tail stays
+parked after C631; trigger_11 stays PARKED per C628. G3 remains
+PARTIAL after this cycle in every outcome short of a bound placement
 rule landed with consumer acceptance; G4 remains PARTIAL untouched
 (connected progression and ending open; this cycle does not touch
 calculator/combat scope); G2 remains PARTIAL with trigger_11 parked.
@@ -159,29 +199,32 @@ changes.
 
 Cycle baseline **2945** (RE-C642 closed PARTIAL at nine counted
 starts, 2937-2945, all partial; one ceiling start surrendered).
-Review baseline **2945** (factual STATE high-water covered by the
-C642 r2 review). N = **6** (workflow default for a fresh cycle).
-First possible start **2946**; review due when the sixth start above
-2945 is consumed (2951) or earlier on acceptance/boundary. Cycle
-hard maximum 10 unique starts.
+Review baseline **2951** (factual STATE high-water covered by the
+C643 r1 review). N = **4** (workflow default min(6, 10-6 counted
+starts), the full remaining ceiling). Preserved counted starts
+2946-2951 (partial, partial, research-only, completed, completed,
+completed; late starts in 2948/2950 disclosed in their reports).
+First possible start **2952**; review due when the fourth start
+above 2951 is consumed (2955) or earlier on acceptance/boundary.
+Cycle hard maximum 10 unique starts; the r2 review closes the cycle
+in every outcome.
 
 ## Close rule
 
-COMPLETED only if the four loads (or their named condition) bind a
-rule - per-item exclusion, container-level refusal, or the
-pre-registered third rule as read - reproducing every retained
-bracket the rule speaks to over the same produced rows (worn 6
-threshold as pinned, worn 76 from 19, backpack 297/381 from 20), and
-the port consumer reproduces the hand rule at the named level points
-(L4 exclusion, L19/L20 inclusion where the rule speaks, base sheet
-unchanged), with the implicated-site fix landed if a shown
-divergence over the same produced rows required it. PARTIAL
-otherwise - the four loads exhausted without a bind, or the only
-route forward is beyond them - level dependence then stays a named
-boundary with the variant readouts and the computed margins recorded,
-and the gate parks (reopening only on a level source named by other
-static/runtime evidence). No rival families beyond the named legs,
-no invented records, no formula fits, capacity branch not mixed in.
+COMPLETED only if the V1-V7 table (or its deviant repeats) binds a
+stated placement rule - per-item minimum level, attention
+requirement, or a rule the valid cells jointly name - reproducing
+every placement point it speaks to over the raw groups (L7 keep-6/
+bag-76, slot1 L20 both worn, all valid V-cells), the fenced port fix
+lands with consumer acceptance at the named points (L6/L7/L18 drop,
+L19 keep, L20 non-change), and the contingent effect leg is either
+answered or its boundary recorded with the retained contradictions
+joined. PARTIAL otherwise - the table exhausted without a bind, or
+the only route forward is beyond it - placement then stays a named
+boundary with the variant readouts recorded, and the gate parks
+(reopening only on a word source named by other static/runtime
+evidence). No rival families beyond the named table, no invented
+records, no formula fits, capacity branch not mixed in, no 0x08 work.
 
 Count failed and interrupted starts against the hard maximum. Repair
 local problems and pivot within scope. Stop immediately for safety,

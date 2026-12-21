@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C643-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C643",
+  "next_cycle": "RE-C643",
+  "decision": "revise_approach",
+  "review_budget": 4,
+  "review_baseline": 2951,
+  "preserved_iterations": [2946, 2947, 2948, 2949, 2950, 2951],
+  "review_path": "reviews/review-RE-C643-r1.md",
+  "review_sha256": "db7c821f2c9e9a7d6ffd3fe04b883a52addb2ae4a766341d23bb0a558b21cb7a",
+  "disposition_path": "reviews/archive/RE-C643/revision-r1-to-r2.json",
+  "disposition_sha256": "0dbaa5dccfb37c101e284ae1a33df68d3415008f92db822b960030dd116419c1",
+  "next_plan_sha256": "d9c92ff26e6386668d6917a8e01f1bd2795652258386d501d6d90bfd6daf52c1",
+  "global_plan_sha256": "7189e1fc5e4e4734f36b5ccbcdee7b2339e22fb35e9a7120d5fb544478e45295",
+  "user_actions_sha256": "7591317149c699abc847185416e3431411b52061ded6a301089ae3568f78a123",
+  "reports_sha256": "ccaed1abb5b899379aad666a109d0f66d5426218c8991a199c56289bd293cb24",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C643/task-plan-r1.md", "sha256": "c9bca15456dad22df67e18b33294a9440e2474e9ec54b346364c79c2c3130b4d"},
+    {"kind": "reports", "path": "reviews/archive/RE-C643/iteration-reports-before-revision.md", "sha256": "a9b3604351819451c26277d0c5e90cdaa23dfc8e7415dd32baf270b03f34c875"},
+    {"kind": "closure", "path": "reviews/archive/RE-C643/revision-r1-to-r2.json", "sha256": "0dbaa5dccfb37c101e284ae1a33df68d3415008f92db822b960030dd116419c1"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2946-2951 as executed within stated scopes, with qualifications (2946 resave sweep INVALID - input copies, its H_b refutation void; sheet readouts stand as effect readouts only. 2947/2949/2950: 0x08 gate ported, edge-corrected, consumers aligned - correct and inert on real data. 2948 research-only vtable failure, late starts in 2948/2950 disclosed. 2951: F5 oracle proven and 76 relocated worn->bag at L7 measured). Decide revise_approach: RE-C643 does NOT close; it stays open as r2 with N=4 (full remaining ceiling, 10-6 counted), review baseline 2951, cycle baseline 2945 preserved, starts 2946-2951 preserved verbatim, no reporter, no close. The boundary cells (76 at 18/19, 6 at 6, attention 20) never ran with a proven oracle, so the probe is unattempted, not exhausted; r2 runs ONE bundled V1-V7 start through the proven F5 oracle under its fixed table, lands only the fenced relocation-path fix on an exact bind, fences the effect layer as a contingent leg, forbids 0x08/prep-only work, and closes at the hard maximum at the r2 review in every outcome.",
+  "recommended_state_alignment": "- Iteration: 2951 (unchanged header; it already equals the new review baseline 2951 that verify-revision requires).\n- Current NEXT: RE-C643 r2/G3 active (cycle baseline 2945 preserved, review baseline 2951, N=4 = full remaining ceiling, counted starts 2946-2951 preserved: partial, partial, research-only, completed, completed, completed; first possible start 2952; review due after 2955 or earlier on acceptance/boundary; the r2 review closes the cycle in every outcome at the hard maximum of ten): (0) pre-begin gate - executing session id equals owner.json session_id (01a29631-a674-713f-b973-51fb33ade9af) BEFORE begin; on mismatch do not begin, do not launch, consume no start; (1) start 2952 ONE bundled start: craft V1-V7 from A (xp T(6)=1500/T(18)=15300/T(19)=17100; V6 attention 20), run each through the proven 2951 F5 route with provenance gates (sheet level - and V6 displayed attention - confirmed before F5; F5 sha differs from input and previous variant; raw groups via _load_hero_owner_items), decide only by the fixed table (H_a iff V1 6w/76b, V2 both worn, V3 76 bag, V4 76 bag+6 worn, V5 fresh repeat of 2951, V6 76 bag, V7 6 bag; attention rival separates at V2/V6/V7), repeat deviant valid cells fresh in the same start, invalid cells are no evidence; (2) only on an exact bind, the fenced placement fix in the same start (item_stats exposes the class-15 word; _group_gated_worn_mods gains hero level from _relocate_wear_gate as an explicit class-15 branch, NOT via _group_requirement tuple and NOT via effect_source_mods) with red-today discriminating control + L20/slot1 non-change pins; (3) contingent effect-layer leg on a later start only if placement bound and landed (pre-register inside that start). No 0x08 work, no prep-only starts. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C643-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C643-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "No blocker for the revision. The r2 native leg must execute in the session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af, corrected in 2946; STOP absent). If the executing session differs at begin, the pre-begin gate consumes no start and launches nothing; ownership transfer is then the one named external dependency and the gate must never be bypassed. UA-C023-ATTACH stays deferred and optional; no other blocker.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2951 and its sole NEXT (2946-2951 entries), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C643 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2946-2951), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C643, review pending), runs/opencode-control/owner.json (owner corrected to 01a29631..., STOP absent), reviews/review-RE-C642-r1.md and the C642 r1-to-r2 receipt/disposition as format precedent, docs/RE-C643-r2-plan-20261221.md in full, evidence rl5-c643-f5-destination / rl5-c642-rival-table / rl5-c643-corrected-preregistration in full, tools/re_workflow.py verify_revision requirements, and replay/save_reader.py (_relocate_wear_gate, _load_hero_owner_items), replay/hero_card.py (_group_requirement, _group_gated_worn_mods), replay/item_stats.py, replay/xp_level.py. Independent checks: archives byte-identical to pre-revision plan/reports (matching sha256 pairs); _group_requirement returns None for header 15 and _group_gated_worn_mods is stat-vs-need only with no level input; item_stats builds requirements only for damage templates; XP thresholds T(6)=1500/T(7)=2100/T(18)=15300/T(19)=17100 confirmed from T(n)=50n(n-1). Did not recount the 100-template census, re-run hashing/tests/game/builds. Ran python tools/validate_evidence.py after finalizing owner files: evidence files 4018, failures 0."
+}
