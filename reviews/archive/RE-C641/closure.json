@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C641",
+  "closed_cycle": "RE-C641",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2927,
+  "review_baseline": 2936,
+  "iteration_range": [2928, 2936],
+  "revision_ranges": {
+    "1": [2928, 2931],
+    "2": [2932, 2936]
+  },
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "surrendered_ceiling_starts": 1,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2928, 2929, 2930, 2931, 2932, 2933, 2934, 2935, 2936],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C641 closes PARTIAL at revision 2 with nine counted starts (2928-2931 r1 + 2932-2936 r2, all partial; one ceiling start surrendered under the r2 close rule, which pre-registered this review as the close in every outcome). r1 dumped the saved worn rows of two L20 fixtures (packed=0, no flag 0x08 - the level-range gate never fires there; ref 76 refused at every level by condition 0x04), showed the port-only con term 'word + level // 4' inert at L20 and directionally opposite at low levels, showed the group gate has no level term (L20 margins 2/3), and showed load_item_stats(76) exposes no level bracket; the r1 review corrected the boundary claim (the planned crafted-save computation had been substituted with L20 fixtures) and revised the approach in-cycle to r2. r2 then executed that computation at the divergence point: MEASURED on runs/re-2801-crafted-level4.sav, the native L4 sheet equals the raw base stats (8,8,20,13,9,7,11) - zero worn rows applied - while the port adds con+2/int+1/luck+2 and all three ported gates pass; dumped props[10]=con word and props[14]=group con need for 10 templates and refuted props[11] as the required-level word (702: props[11]=1 yet absent at L4; 297/381 contradict their backpack brackets); closed the owner-header route as contaminated with no clean disk-origin comparison save; and crafted, verified and pre-registered a 3-variant native discriminator (v1-only-702 / v2-only-76 / v3-702-76, runs/re-2936/) with a fixed decision table - NOT run. No port change landed (hero_card.py 'word + level // 4' unchanged); the L4 exclusion mechanism (per-item vs container-level vs another owner property) stays unbound and the gate parks with the exclusion table, the computed margins and the ready probe recorded. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C641).",
+  "accepted": [
+    "2928 (partial, r1 saved-field dump): all 15 worn accessory rows in rl5-viewer-slot1.sav / ilon-turn-slot1.sav have packed=0 and no flags bit 0x08; row_applicable is level-invariant there; ref 76's 0x44 rows are refused at every level by condition bit 0x04. evidence/rl5-c641-saved-worn-rows-dump-20261221.json.",
+    "2929 (partial, r1 con-gate term): 'word + level // 4' inert at L20 on refs 297/381 (margins 8/7 vs max term 5) and raises the requirement at low levels - opposite to the L4 divergence; the retained 2801 L4 point (7+1/8+1 <= displayed con 10 yet excluded) refutes it as the explanation too. evidence/rl5-c641-con-gate-level-term-20261221.json.",
+    "2930 (partial, r1 group gate): the group gate carries no level term; L20 margins 297 = 2, 381 = 3; level dependence through it could only enter via displayed stats. evidence/rl5-c641-group-gate-margins-20261221.json.",
+    "2931 (partial, r1 template exposure, bounded): load_item_stats(76) exposes no level-bracket field; one template's exposed keys only. evidence/rl5-c641-no-template-bracket-20261221.json.",
+    "2932 (partial, r2 L4 measurement): on runs/re-2801-crafted-level4.sav the native L4 sheet (8,8,20,13,9,7,11) equals the raw base stats - zero worn rows applied natively - while the port effective_stats gives (8,10,20,14,9,9,11); all three ported gates pass at L4. Native values quoted from the retained 2801 read. evidence/rl5-c641-l4-native-zero-worn-rows-20261221.json.",
+    "2933 (partial, r2 prop words): props[10]=con word, props[14]=group con need over 10 templates; 'props[11]=required level' refuted as a universal word (702 props[11]=1 yet its row absent at L4; 297 props[11]=10 vs bracket from 20; 381 props[11]=1 vs from 20), though it coincides for 76 (=19) and 6 (=7). evidence/rl5-c641-prop-words-20261221.json.",
+    "2934 (partial, r2 header zebra, bounded negative): L4-vs-L20 owner-header comparison contaminated (L20 fixture holds runtime heap pointers, crafted L4 is disk-origin integers); no level-correlated header field. evidence/rl5-c641-header-zebra-contaminated-20261221.json.",
+    "2935 (partial, r2 comparison-save absence, bounded negative): no clean disk-origin comparison save (native disk saves are L1 with empty worn set; L20 fixture runtime-origin; crafted L4 header beyond port-read fields opaque). evidence/rl5-c641-no-clean-comparison-save-20261221.json.",
+    "2936 (partial, r2 discriminator preparation): 3 variants crafted from the L4 save and verified by re-read (runs/re-2936/, sha256 ed1c61f5 / 036f3b25 / c6007dc7), port predictions fixed, decision table pre-registered (v2 luck 9 + v3 base -> container poisoning H2; v3 luck 9 -> per-item H1; v2 base -> 76 alone ineligible). NOT run natively. evidence/rl5-c641-preregistered-l4-discriminator-20261221.json."
+  ],
+  "remaining": [
+    "The L4 native exclusion mechanism is unbound: per-item exclusion, container-level refusal (one ineligible record drops the whole worn set), and another owner property remain live shapes, separated only by running the pre-registered 3-variant probe (runs/re-2936/) under its fixed decision table. No field reproduces every bracket (worn 6 from [5,10], worn 76 from 19, backpack 297/381 from 20); props[11] coincides for 76/6 but is refuted universally. The port L4 divergence stands measured (con+2/int+1/luck+2) and unfixed hero_card.py 'word + level // 4' sites unchanged.",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model (classes 9/15/17 and header 8 beyond 918 unmeasured); dexterity/attention failing records sheet-vacuous; RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched.",
+    "Successor RE-C642/G3 (baseline/review baseline 2936, N=6, workflow default): run the pre-registered probe as the first leg (one native load per variant, sheet readout per variant, decide by the fixed table, never by eyeballing); only on the v2-base branch craft the one additional eligible-alone variant the table names; then implement only the implicated site on the bound rule with consumer acceptance at L4/L19/L20 and base slot1 unchanged. No re-preparation of the 2936 variants, no re-tracing of the 2918-2936 chains, no formula fits."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C641-r1.md",
+    "reviews/review-RE-C641-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C641-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C641-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C641 only (2928-2931 r1 + 2932-2936 r2, nine starts, all partial). Supported: the level-range gate never fires on the dumped worn rows; the con term is inert/opposite; the group gate is level-free; MEASURED at L4 the native applies zero worn rows while the port adds con+2/int+1/luck+2; props[10]/props[14] bound and props[11] as level word refuted; a 3-variant native discriminator crafted, verified and pre-registered but not run. Limits: no rule bound, no port change; the exclusion mechanism stays unbound. G3 and G4 remain PARTIAL; successor RE-C642/G3 runs the prepared probe and fixes only on a bound rule.",
+  "next_cycle": "RE-C642"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C641-to-RE-C642",
+  "closed_cycle": "RE-C641",
+  "next_cycle": "RE-C642",
+  "review_path": "reviews/review-RE-C641-r2.md",
+  "review_sha256": "d37d4a53741fa9d0b281738e0d93636870bfc4c03be4de977e42e5b7eba717de",
+  "next_plan_sha256": "cf704b70cfb5a4fe79ec50d92e2edf4f1df9fa9442d673f79b172c94f3005e62",
+  "global_plan_sha256": "4a93741c425ce39fd109bf6138f2c5de4e2a552f6a7f18afa67570d1b76257ef",
+  "user_actions_sha256": "86dd7d2a6811aec30d0f009c6b8f5976f4c178726b7dc4f75cb097923c607a6a",
+  "reports_sha256": "b41787b3b5f89d1717d967eb117b2f93e6bc72bf594e31f21fb55f37acc31067",
+  "closure_path": "reviews/archive/RE-C641/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C641/task-plan-r2.md",
+      "sha256": "70fb3ff5b63fbeefe166734fd52cceab44c8444cceebd465dd16771a613f7093"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C641/iteration-reports.md",
+      "sha256": "d061ded39fbbf7266d9bd6c65c91fac2ffa39a01b0202a5085c84263e40d0630",
+      "kind_note": "verbatim pre-reset active reports (2928-2936 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C641/closure.json",
+      "sha256": "4ad995ab5b51723a285b336d1a4323610924a3976daccabbc9a6ff31752bcee5"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2928-2936 as executed and recorded within their stated scopes, with qualifications (2932 native values quoted from the retained 2801 read; 2933 covers 10 templates; 2934/2935 bounded negatives; 2936 preparation only, not run). Decide close_partial: RE-C641 closes PARTIAL at revision 2 (9 unique counted starts 2928-2931 r1 + 2932-2936 r2, all partial; one ceiling start surrendered under the r2 close rule, which pre-registered this review as the close in every outcome). Both ported gates were evaluated at the divergence points and refuted, no rule was bound, and no port change landed. The remaining discriminator is prepared, verified and pre-registered (runs/re-2936/v1-v3) but not run; successor RE-C642/G3 (baseline/review baseline 2936, N=6, first start 2937) runs it as its first leg and fixes only the implicated site on a bound rule. G3 PARTIAL; G4 PARTIAL untouched. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2936 (unchanged header; it already equals the new review baseline 2936 that verify-transition requires).\n- Current NEXT: RE-C641 closed PARTIAL at nine starts (2928-2931 r1 + 2932-2936 r2, all partial, one ceiling start surrendered; both ported gates refuted at L4, native applies zero worn rows at L4, props[11] level word refuted, 3-variant discriminator pre-registered not run; no port change); RE-C642/G3 active (baseline 2936, review baseline 2936, N=6, first possible start 2937, review due after 2942 or earlier on acceptance/boundary): (1) verify runs/re-2936/ variant hashes and run one native load per variant (v1-only-702 / v2-only-76 / v3-702-76), sheet readout per variant, decide ONLY by the fixed 2936 table (v2 luck 9 + v3 base -> container poisoning H2; v3 luck 9 -> per-item H1; v2 base -> 76 alone ineligible at L4); (2) only on the v2-base branch, craft the one additional eligible-alone variant the table names and read it natively; (3) implement only the implicated site on a bound rule with consumer acceptance at L4 (8,8,20,13,9,7,11), L19/L20 where the rule speaks, base slot1 unchanged. Runtime scope derives afresh from AGENTS.md/live STATE mode at begin; no re-preparation, no formula fits. evidence/rl5-c641-preregistered-l4-discriminator-20261221.json.\n- Keep: standing authorization/mode/STOP/owner text; parked neighbours (C627 capacity, C628 trigger_11, C629 Training cross-record, C630 0x20, C631 tick tail, C633 clock-gated template rows); G3 PARTIAL, G4 PARTIAL untouched.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C641-to-RE-C642.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C641-to-RE-C642.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C641 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C641",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C641-r2.md",
+    "reviews/archive/RE-C641/closure.json",
+    "reviews/archive/RE-C641/task-plan-r2.md",
+    "reviews/archive/RE-C641/iteration-reports.md",
+    "reviews/transitions/RE-C641-to-RE-C642.json",
+    "evidence/rl5-c641-saved-worn-rows-dump-20261221.json",
+    "evidence/rl5-c641-con-gate-level-term-20261221.json",
+    "evidence/rl5-c641-group-gate-margins-20261221.json",
+    "evidence/rl5-c641-no-template-bracket-20261221.json",
+    "evidence/rl5-c641-l4-native-zero-worn-rows-20261221.json",
+    "evidence/rl5-c641-prop-words-20261221.json",
+    "evidence/rl5-c641-header-zebra-contaminated-20261221.json",
+    "evidence/rl5-c641-no-clean-comparison-save-20261221.json",
+    "evidence/rl5-c641-preregistered-l4-discriminator-20261221.json"
+  ],
+  "required_report_content": "C641, старты 2928–2936, закрыт частично (PARTIAL) на девяти стартах, все частичные. Цель та же: объяснить, почему на уровне 4 игра не применяет носимые записи, а порт применяет. Достигнуто: обе известные проверки требований опровергнуты в точке расхождения — проверка диапазона уровней на сохранённых записях не срабатывает (поля пустые), добавка уровня к требованию действует в обратную сторону, групповая проверка от уровня не зависит; измерено на сохранённой игре уровня 4, что игра применяет ноль носимых записей (лист равен базовым характеристикам), а порт добавляет выносливость +2, интеллект +1, удачу +2, и все три его проверки проходят; слова требований шаблона сопоставлены (props[10] и props[14]), гипотеза об уровне в props[11] опровергнута как общее правило. Подготовлено, но не запущено: три пробных сохранения (только вещь 702, только 76, обе вместе) с заранее записанной таблицей решений. Порт не менялся. Ограничение: механизм исключения на уровне 4 не установлен — отдельная вещь это или весь набор целиком, решит проверка из трёх сохранений в следующем цикле. G3 и G4 остаются PARTIAL; преемник RE-C642/G3 запускает подготовленную проверку и исправляет порт только по доказанному правилу.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C642: (1) the L4 native exclusion mechanism is unbound (per-item vs container-level vs another owner property) - the prepared runs/re-2936/ probe under its fixed decision table is the named discriminator, with the eligible-alone branch variant only on the v2-base readout; props[11] coincides for 76/6 but is refuted universally and must not be fitted further; (2) product-level clock-gated worn rows parked per C633; (3) the 0x20 status-record branch parks per C630; (4) Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 parked per C628; capacity x1.1 branch parked per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model limits stand. G4 remains PARTIAL untouched.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. verify_transition requirements in tools/re_workflow.py:225-270), AUTONOMOUS_RE_STATE.md header through Iteration 2936 and its sole NEXT (2928-2936 done lines), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C641 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2928-2936, archived verbatim to reviews/archive/RE-C641/iteration-reports.md, sha256 d061ded3..., byte-identical to pre-reset active file; final r2 plan archived to reviews/archive/RE-C641/task-plan-r2.md, sha256 70fb3ff5...), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C641 r2, review pending), reviews/review-RE-C641-r1.md, the RE-C640-to-RE-C641 transition receipt and RE-C640 closure as format precedent, and the 2932/2933/2936 evidence records (runs/re-2936/ variant sha256 recomputed and matching v1 ed1c61f5 / v2 036f3b25 / v3 c6007dc7). Reviewer spot checks: replay/hero_card.py con gate (word + level // 4 at both sites), _group_requirement/_group_gated_worn_mods (no level term), effect_source_mods. Limits: no dumps/gates recomputed, retained 2801 sheet image not re-read, no tests/game/builds run; parent runs checks after owners finish."
+}

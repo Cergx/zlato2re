@@ -1,3 +1,38 @@
+# 2026-12-21 - RE-C641 closed partial at nine starts; both ported gates refuted at the L4 divergence point, native applies zero worn rows at L4 while the port adds con+2/int+1/luck+2, props[11] level word refuted, and a 3-variant native discriminator pre-registered but not run - successor RE-C642/G3 runs the probe and fixes only on a bound rule, no port change landed
+
+G3, baseline 2927. [Review r2](../reviews/review-RE-C641-r2.md) ·
+[Review r1](../reviews/review-RE-C641-r1.md) ·
+[Closure](../reviews/archive/RE-C641/closure.json) · [r2 final
+plan](../reviews/archive/RE-C641/task-plan-r2.md) · [reports](../reviews/archive/RE-C641/iteration-reports.md).
+Nine counted starts (2928-2931 r1 + 2932-2936 r2, all
+partial); one ceiling start surrendered under the r2 close rule.
+
+Proven this cycle: the level-range gate never fires on the dumped
+L20 worn rows (packed = 0, no flag 0x08; 2928); the port-only con
+term `word + level // 4` is inert at L20 and directionally opposite
+at low levels, and the retained 2801 L4 point refutes it as the L4
+explanation (2929); the group gate has no level term (L20 margins
+2/3; 2930); MEASURED on the crafted L4 save, the native sheet
+equals the raw base stats - zero worn rows applied - while the port
+adds con+2/int+1/luck+2 and all three ported gates pass, so the
+exclusion is outside every gate the port models (2932); props[10]
+is the con word and props[14] the group con need over 10 templates,
+and props[11] as required level is refuted universally (702 = 1 yet
+absent at L4; 297/381 contradict their brackets) though it
+coincides for 76/6 (2933); the owner-header zebra is contaminated
+and no clean disk-origin comparison save exists (2934-2935). Prepared
+but not run: a 3-variant native discriminator (v1-only-702 /
+v2-only-76 / v3-702-76 in runs/re-2936/, hashes verified) with a
+fixed decision table - H2 container poisoning if v2 shows luck 9
+and v3 base, H1 per-item if v3 shows luck 9, v2 base meaning 76
+alone is ineligible at L4 (2936). No rule bound, no port change
+(hero_card.py `word + level // 4` unchanged); G3 and G4 remain
+PARTIAL. RE-C642/G3 (baseline/review baseline 2936, N=6, first start
+2937) runs the prepared probe as its first leg and implements only
+the implicated site on the bound rule with consumer acceptance.
+
+---
+
 # 2026-12-21 - RE-C640 closed partial at ten starts; FUN_1400dec0 corrected to the level-range gate the port already decodes, template flags refuted as its source, and the port's worn model shown to drop flags/packed so the gate is unrepresentable on worn records - summation and required-level source stay unbound, no port change landed, successor RE-C641/G3 dumps the saved fields and implements the implicated fix
 
 G3, baseline 2917. [Review r2](../reviews/review-RE-C640-r2.md) ·

@@ -1,4 +1,19 @@
-# Autonomous RE global plan - 2026-12-21 - Iteration 2931
+# Autonomous RE global plan - 2026-12-21 - Iteration 2936
+
+**RE-C641 closed PARTIAL at revision 2 with nine counted starts
+(2928-2931 r1 + 2932-2936 r2, all partial; one ceiling start
+surrendered): r1 dumped the L20 worn rows (packed = 0, no 0x08 - the
+level-range gate never fires), showed the con term inert/opposite and
+the group gate level-free; r2 MEASURED at L4 that the native applies
+zero worn rows while the port adds con+2/int+1/luck+2 with all ported
+gates passing, bound props[10]/props[14] and refuted props[11] as the
+level word, closed the header route as contaminated, and crafted,
+verified and pre-registered a 3-variant native discriminator
+(runs/re-2936/) that was NOT run. No rule bound, no port change;
+successor RE-C642/G3 (baseline/review baseline 2936, N=6, first start
+2937) runs the prepared probe under its fixed decision table and
+fixes only the implicated site on a bound rule. G3 PARTIAL; G4
+PARTIAL untouched. [Review C641 r2](reviews/review-RE-C641-r2.md) · [Review C641 r1](reviews/review-RE-C641-r1.md) · [C641 closure](reviews/archive/RE-C641/closure.json) · [C641 r2 final plan](reviews/archive/RE-C641/task-plan-r2.md) · [C641 reports](reviews/archive/RE-C641/iteration-reports.md)
 
 **RE-C641 r1 executed four starts (2928-2931, all partial; no port
 change): the saved worn rows of two L20 fixture saves carry packed = 0
@@ -81,6 +96,8 @@ unidentified, exemplar-based class model, classes 9/15/17
 and header 8 beyond 918 unmeasured).
 
 ## Current strategy
+
+**RE-C642/G3 is the active successor (see the C641 close paragraph at the top): run the pre-registered 3-variant native discriminator (runs/re-2936/, decision table fixed in evidence/rl5-c641-preregistered-l4-discriminator-20261221.json), then implement only the implicated site on the bound rule with consumer acceptance. Baseline/review baseline 2936, N=6, first start 2937. C641 closed PARTIAL at nine starts (2928-2936, all partial, one ceiling start surrendered): both ported gates refuted at L4, native applies zero worn rows at L4 while the port adds con+2/int+1/luck+2, props[11] level word refuted universally, header route contaminated. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin. G4 remains PARTIAL untouched.**
 
 **RE-C641/G3 r2 - [the level-4 worn-effect divergence, crafted-save computation half: C640 closed PARTIAL at ten starts (2918-2927 r1 + 2924-2927 r2, all partial; hard maximum reached) - r2 corrected 2922 (FUN_1400dec0 is the level-range gate already decoded in the port as row_applicable), refuted the template flags as its source (9 gated templates, zero level nibbles), and showed the port drops flags/packed at _load_hero_group_mods so the gate is unrepresentable on worn records. C641 r1 executed four starts (2928-2931, all partial, no port change): the dumped L20 worn rows carry packed = 0 / no 0x08 (level-range never fires there), the con term is inert at L20 and opposite at low levels, the group gate has no level term, and templates expose no bracket; the r1 review corrected the boundary claim - the planned computation over the retained crafted level saves (re-2801/2802/2804/2805/2807/2808) was substituted with L20 fixtures. C641 r2 hand-computes both gates (con word + level//4 and the group requirement, relocation vs sheet-effect paths kept separate) over the crafted saves' produced rows at L1/L4/L10/L15/L18/L19/L20 for worn 6/76 and backpack 297/381, then exactly one named discriminator (static sheet-summation arm or one bounded native session with a new pre-registered observable) only on a surviving material rival, then implements only the implicated site on a bound rule with test_hero_card + save-corpus consumer acceptance](AUTONOMOUS_RE_TASK_PLAN.md).**
 Cycle baseline 2927 preserved, review baseline 2931, N=6 (workflow
