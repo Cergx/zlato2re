@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C613",
+  "closed_cycle": "RE-C613",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2779,
+  "review_baseline": 2780,
+  "reviewed_range": [2780, 2781],
+  "iteration_range": [2780, 2781],
+  "revision_ranges": {
+    "1": [2780, 2780],
+    "2": [2781, 2781]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "completed_iterations": [2780, 2781],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "Load-time wear-gate relocation implemented and the dword-8 contradiction pinned and bounded. 2780: load_hero_inventory relocates gated clothing to the backpack in memory (worn order; wallet/worn delegate; file never rewritten; admitted control 10 worn / 124 backpack), crafted frames at sheet dword 1 = 7/9 match the retained native re-saves ([297,381], []) but at dword 8 the port appends [381] while the native re-save appended [297] - an open contradiction, qualified by the r1 review. 2781 (r2 acceptance, met): the relocation test names both sides at dword 8 so either moving fails loudly, and a bound test records the port inputs on the retained dword-8 save (level 20 via xp_to_level, 10 worn records, displayed constitution 12 for both candidates, requirement words (True,7)/(True,8), offset level//4=5, port drop set [381]) against the ac_con_remeasure con-12 point (297 worn / 381 dropped; its three threshold frames exist and sha256-match the fixture - visual identification) and the direct native re-save (297 appended, 381 worn, counts 9/125 at constitution 12). The retained data cannot discriminate which experiment is wrong; the swapped-words attribution (297>=13, 381>=12) fits the three destination frames but stays a hypothesis; gate, template words and relocation unchanged. The deciding measurement is a new native load/save at displayed 12 with the pair distinguishable (RE-C614). One accounting defect preserved verbatim: the 2781 finish recorded 2780's report body once (wrong --body file); REPORTS retains the original with an explicit correction section carrying the correct 2781 report.",
+  "accepted": [
+    "2780: in-memory load-time relocation (gated clothing appended to the backpack in worn order, wallet/worn delegate, file untouched), admitted control unchanged (10/124), crafted dword 7/9 frames exactly matching the native re-saves, one-pass == sequential on this save, saved-view gated test following the native relocation. test_save_corpus 24 OK, saved_gate 1 OK (24 s), saved_sheet 1, worn_effect_detail 1, pair_swap 1, transfer_persists 1, test_hero_card 17, test_effect_rows 35, test_combat_sim 136.",
+    "2781: r2 acceptance met - the dword-8 contradiction is first-class in the tests (port [381] and native [297] both named; dword 7 [297,381] and 9 [] exact) and the attribution is bounded from retained data (port inputs level 20 / 10 worn / displayed 12/12 / words 7/8 / offset 5; ac_con_remeasure con-12 frames exist and hash-match, visual; direct re-save opposite; retained data cannot discriminate). No gate change. test_save_corpus 25 OK, test_hero_card OK, saved_gate 1 OK (26 s). Validator 3847 files, 0 failures."
+  ],
+  "remaining": [
+    "Native parity at displayed constitution 12 is unresolved: the port appends 381 while the retained native re-save appended 297, and the ac_con_remeasure frame set (the ported rule's source) says the opposite of that save at the same displayed 12. The gate may relocate the wrong reference at con 12. Selected as the successor outcome RE-C614: a single native load of the crafted dword-8 save observed both as a sheet-frame numeric fingerprint and as a menu-save group read on the same load, then the minimal correction and consumer acceptance.",
+    "PORT_ONLY value-level hidden Tk on the port side; the native re-saves are untracked under runs/; the trigger time inside load is unknown; the ac_con_remeasure attribution is visual; the crafted frames are artificial copies; one-pass vs sequential evaluation indistinguishable on this save. G3 remains PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C613-r1.md",
+    "reviews/review-RE-C613-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C613-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C613-r2.md",
+  "task_plan_path": "reviews/archive/RE-C613/task-plan-r2.md",
+  "task_plan_sha256": "09506928bee07939a454d4371003bc3091b39d534d4832f6029ce7aec7917d0f",
+  "reports_path": "reviews/archive/RE-C613/iteration-reports.md",
+  "reports_sha256": "ff1efc983392d5c4675ac4c49ce1911a50cd93b7e0c7d19d44ee58722dc953d2",
+  "reporter_required": true,
+  "reporting_note": "RE-C613 only. Supported: the load-time relocation in memory with the admitted control unchanged, crafted dword 7/9 frames matching the native re-saves, the dword-8 contradiction pinned as a first-class test naming both sides, and the attribution bounded from retained data (retained data cannot discriminate). Limits: at displayed constitution 12 the port may relocate the wrong reference; trigger time unknown; frame attribution visual; native re-saves untracked under runs/; PORT_ONLY hidden Tk. G3 remains PARTIAL. The deciding native measurement is RE-C614.",
+  "next_cycle": "RE-C614"
+}

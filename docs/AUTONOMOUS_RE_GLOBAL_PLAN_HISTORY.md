@@ -1,3 +1,53 @@
+# 2026-12-21 - RE-C613 closed partial at two starts; RE-C614 native discrimination at constitution 12
+
+G3, baseline 2779. [r1 review](../reviews/review-RE-C613-r1.md) 2780,
+[r2 review](../reviews/review-RE-C613-r2.md) 2781.
+[Reports](../reviews/archive/RE-C613/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C613/closure.json).
+Two completed reports (2780, 2781); no failed, interrupted or unfinished
+iteration. One accounting defect preserved verbatim: the 2781 finish
+recorded 2780's report body once (wrong `--body` file); the archived
+REPORTS keeps that original with an explicit correction section carrying
+the correct 2781 report.
+
+2780: `load_hero_inventory` applies the load-time constitution gate in
+memory - failing clothing leaves the worn group and is appended to the
+backpack group in worn order, `load_hero_wallet`/`load_hero_worn` delegate,
+the save file is never rewritten, admitted control unchanged (10 worn /
+124 backpack). Crafted frames at sheet dword 1 = 7/8/9 give appended
+`[297,381]`, `[381]`, `[]`; the first and third match the retained native
+re-saves, at dword 8 the port moves 381 while the native moved 297. The
+saved view's gated test follows the native relocation; sheet, totals and
+priority assertions stay.
+
+2781 (r2, acceptance met): the contradiction is first-class in the tests -
+the relocation test names both sides at dword 8 (port `[381]`, native
+re-save `[297]`, no skip/xfail/loosening) - and the attribution is bounded
+from retained data: on the retained dword-8 save the port sees level 20,
+10 worn records, displayed constitution 12 for both candidates, words
+(297: 7, 381: 8), offset `level//4 = 5`. Against that, the
+`ac_con_remeasure` con-12 point (three threshold frames exist and
+sha256-match; identification visual) has 297 worn / 381 dropped, while the
+direct native re-save is a file read with the opposite split (297 appended,
+381 worn, 9/125 at constitution 12). The retained data cannot discriminate
+which experiment is wrong; the swapped-words attribution (297>=13,
+381>=12) fits the three destination frames but stays a hypothesis; gate,
+template words and relocation unchanged.
+
+PORT_ONLY value-level hidden Tk on the port side; native re-saves untracked
+under runs/; trigger time inside load unknown; crafted frames artificial.
+G3 remains PARTIAL.
+
+RE-C614 r1/G3, baseline and review baseline 2781, N=4: one native load of
+the crafted sheet-dword-8 save in the disposable runtime, observed both
+ways on the same load - sheet-frame numeric fingerprint (displayed
+con/dex/int, resists, AC, LIFE) and a menu-save read back by ordered
+groups, dword 7/9 controls if the route allows - then the minimal gate
+correction if indicated (or the destination record marked superseded),
+the relocation test re-pinned to the single native expectation, and the
+saved_gate/hero_card consumers verified in the same pass. Runtime scope
+derived afresh from AGENTS.md and the live STATE mode at begin.
+
 # 2026-12-21 - RE-C612 completed at two starts; RE-C613 load-time wear-gate relocation
 
 G3, offline PORT_ONLY, baseline 2777. [r2 review](../reviews/review-RE-C612-r2.md) 2779.

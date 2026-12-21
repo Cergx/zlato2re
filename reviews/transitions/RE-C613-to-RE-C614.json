@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C613-to-RE-C614",
+  "closed_cycle": "RE-C613",
+  "next_cycle": "RE-C614",
+  "review_path": "reviews/review-RE-C613-r2.md",
+  "review_sha256": "1748f4069b661e42618ea4cd70d94dae2b78a6e4503f3d393d07a7999dd21b9e",
+  "next_plan_sha256": "894c2b588d2074e2db8ec7c13a6f730994c776c3b41a6dd1e93597480a0613af",
+  "global_plan_sha256": "b9869757423661f6136b0cfc1a176884d4e164efec816bf95b41e39c862d8472",
+  "user_actions_sha256": "5092651d487dadffe73de7880f2b94723148bf14657cba0c8cf26feac0b7d187",
+  "reports_sha256": "66f3f9a9dec0e491c2493e1b216df1dcbbf81f335acca28d059fb2a14ac2fe0d",
+  "closure_path": "reviews/archive/RE-C613/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C613/task-plan-r2.md",
+      "sha256": "09506928bee07939a454d4371003bc3091b39d534d4832f6029ce7aec7917d0f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C613/iteration-reports.md",
+      "sha256": "ff1efc983392d5c4675ac4c49ce1911a50cd93b7e0c7d19d44ee58722dc953d2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C613/closure.json",
+      "sha256": "b291d71dd644873b3a941c81ab77dfeeda428faa10c1c04605d935382f712ff9"
+    }
+  ],
+  "reporter_required": true,
+  "recommended_state_alignment": "- Iteration: 2781 (bump the header from 2780; the 2781 bullet is already appended below it - verify-transition requires the header to equal the new review baseline 2781).\n- Current NEXT: RE-C614 r1/G3 active (baseline 2781, review baseline 2781, N=4, first possible start 2782; review due when the fourth start above 2781 is consumed, at the latest after 2785, or earlier on acceptance). RE-C613 closed PARTIAL at two starts (2780, 2781): r1 landed the in-memory load-time relocation (gated clothing appended to the backpack in worn order, file untouched, control 10/124; crafted dword 7/9 match the native re-saves) and r2 met its acceptance - the dword-8 contradiction is pinned in the tests naming both sides (port [381], native re-save [297]) and the attribution is bounded from retained data (level 20, 10 worn, displayed 12/12, words 7/8, offset 5; ac frames hash-match, visual; retained data cannot discriminate; gate unchanged). At displayed con 12 the port may relocate the wrong reference. RE-C614 makes one native load of the crafted dword-8 save in the disposable runtime and observes the same load both ways (sheet-frame numeric fingerprint, then menu-save read back by ordered groups; dword 7/9 controls if the route allows), then the minimal gate correction if indicated or the destination record marked superseded, the relocation test re-pinned to the single native expectation, and saved_gate/hero_card consumers verified in the same pass. Runtime scope derived afresh from AGENTS.md and the live STATE mode at begin, not inherited from r2's offline-only limit. One preserved accounting defect: the 2781 finish recorded 2780's report body once; the archived REPORTS keeps the original with an explicit correction section. G3 remains PARTIAL."
+}

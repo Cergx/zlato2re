@@ -1,94 +1,127 @@
-<!-- re-plan {"cycle_id":"RE-C613","revision":2,"status":"active","type":"offline PORT_ONLY RL_5 load-time wear-gate contradiction pinning","global_milestone":"G3","baseline_iteration":2779,"review_baseline":2780,"N":3,"latest_review":"reviews/review-RE-C613-r1.md","cycle_hard_max":10,"next_iteration":2781,"review_by_iteration":2783,"review_by_exclusive":true,"review_due_after_iteration":2782,"operator_loop_command_required":true,"authorized_game_sessions":0,"planned_game_sessions":0,"game_sessions_max":0,"game_launch_allowed":false,"game_launches_max":0} -->
-# RE-C613 r2/G3 - The dword-8 contradiction is pinned and bounded offline; the gate stays
+<!-- re-plan {"cycle_id":"RE-C614","revision":1,"status":"active","type":"native discriminating measurement + load-time wear-gate correction + consumer acceptance","global_milestone":"G3","baseline_iteration":2781,"review_baseline":2781,"N":4,"latest_review":"reviews/review-RE-C613-r2.md","cycle_hard_max":10,"next_iteration":2782,"review_by_iteration":2785,"review_by_exclusive":true,"review_due_after_iteration":2784,"operator_loop_command_required":true,"authorized_game_sessions":4,"planned_game_sessions":2,"game_sessions_max":4,"game_launch_allowed":true,"game_launches_max":12} -->
+# RE-C614 r1/G3 - One native load at displayed constitution 12 decides 297 vs 381
 
-[Review r1](reviews/review-RE-C613-r1.md) · [r1 plan](reviews/archive/RE-C613/task-plan-r1.md) · [r1 reports](reviews/archive/RE-C613/iteration-reports-r1.md) · [revision record](reviews/archive/RE-C613/revision-r1-to-r2.json)
+[Review r2](reviews/review-RE-C613-r2.md) · [C613 closure](reviews/archive/RE-C613/closure.json) · [C613 r2 plan](reviews/archive/RE-C613/task-plan-r2.md) · [C613 reports](reviews/archive/RE-C613/iteration-reports.md)
 
-**r1 was qualified at one start (2780).** The load path now relocates gated
-clothing to the backpack in memory (worn order, wallet/worn delegate, file
-untouched) and the admitted control is unchanged. Two of the three pinned
-native re-saves match. At sheet dword 1 = 8 the port appends 381 while the
-native re-save appended 297, and the ported rule's source (the
-`ac_con_remeasure` frame set) says the opposite of that native save at the
-same displayed constitution 12. The contradiction is real and open; the r1
-acceptance - all three native re-saves - is not met.
+**RE-C613 closed PARTIAL at two starts (2780, 2781).** The load path relocates
+gated clothing to the backpack in memory (worn order, wallet/worn delegate,
+file untouched; admitted control 10 worn / 124 backpack) and crafted frames
+at sheet dword 1 = 7/9 match the retained native re-saves (`[297, 381]`,
+`[]`). At dword 8 the port appends 381 while the retained native re-save
+appended 297, and the `ac_con_remeasure` frame set - the ported rule's
+source - says the opposite of that save at the same displayed constitution
+12. r2 pinned both sides in the tests and bounded the attribution: the
+retained data cannot discriminate which experiment is wrong. At displayed
+12 the port may relocate the wrong reference. That is the defect this
+cycle decides and, if needed, fixes.
 
 ## The contradiction
 
 | observation | input | 297 | 381 |
 | --- | --- | --- | --- |
-| native re-save (direct group read) | dword 8, displayed con 12 | backpack | worn |
+| native re-save (direct group read) | sheet dword 8, displayed con 12 | backpack | worn |
 | native frame (visual paper doll) | sheet 8, displayed con 12 | worn | dropped |
 | port `_gated_worn_mods` (words 297:7, 381:8, offset 5) | displayed con 12 | kept | dropped |
 
-The three destination frames together fit 297 requiring 13 and 381 requiring
-12 exactly (11: both drop; 12: only 297 drops; 13: none), i.e. the swapped
-assignment. That is an attribution hypothesis from three points, not a
-measured requirement, and no gate change follows from it.
+The three destination frames together fit 297 requiring 13 and 381
+requiring 12 exactly (11: both drop; 12: only 297 drops; 13: none) - the
+swapped assignment. That stays a hypothesis from three points until a
+native measurement decides it. Alternative explanations the same-load
+observation separates: the destination experiment's staging/trigger, or a
+native-internal trigger time (relocation evaluated at a moment when the
+displayed constitution differs from the sheet frame's).
 
 ## Outcome
 
-One bounded offline item, no gate change, no save rewrite:
+One coherent pass - native discrimination, minimal correction, consumer
+acceptance:
 
-- **The contradiction is first-class in the test.** The focused hidden test
-  asserts the three native observations against the load path by ordered
-  groups (kind, reference, amount): dword 7 -> `[297, 381]` and dword 9 ->
-  `[]`. At dword 8 it asserts BOTH values explicitly - the port's `[381]` and
-  the native `[297]` - so the known disagreement is named and fails loudly if
-  either side moves. No skip, xfail or loosened comparison.
-- **The attribution is bounded from retained data only.** Compute what the
-  port actually sees on the retained dword-8 save (level, worn set, displayed
-  con) and compare it with the `ac_con_remeasure` con-12 point's recorded
-  inputs; verify which retained frame artifacts exist and hash to the fixture.
-  Record either a proved misattribution with its artifact, or the honest bound
-  that the retained data cannot discriminate and the exact new native
-  measurement that would decide.
-- **The gate is unchanged.** `_gated_worn_mods`, the template words and the
-  relocation behavior stay as measured; the port's own output is never
-  re-pinned as native.
-- **The r1 work stays green.** The relocation test and the saved view's gated
-  test keep their assertions (control, ordered groups, sheet/totals/priority);
-  only the dword-8 expectation becomes the pinned contradiction.
+- **One native load, both observations on the same load.** Stage the
+  crafted sheet-dword-1 = 8 save (the admitted slot1 fixture via
+  `NativeSave.set_sheet_dword(1, 8)`, staged under `runs/<id>/` into the
+  disposable runtime), load it natively, then (a) open the sheet and
+  record the numeric fingerprint - displayed con/dex/int, resists, AC,
+  LIFE - which distinguishes 297's int+2 row (effect 9) from 381's dex+2
+  row (effect 10) and resist intrinsics, not only the paper doll; and
+  (b) menu-save without reloading and read the re-saved file back by
+  ordered groups (kind, reference, amount): appended refs and worn set.
+  Dword 7/9 controls in the same session if the route allows.
+- **Decide, then correct minimally.** If both observations agree the port
+  is wrong, fix the gate at its source (requirement-word assignment,
+  effect/stat mapping, or offset - whichever the pair plus the retained
+  7/9 points actually implicate; the 380/371 level points must still fit).
+  If both agree the port is right, record the retained destination
+  observation as superseded by this same-load measurement and leave the
+  gate unchanged. If the two observations on the same load disagree,
+  that itself decides trigger-time: record the fingerprint and the file
+  split, and correct the port to the file outcome the native save
+  produces (the load path's consumer-visible result), bounding the
+  frame-side difference explicitly.
+- **Tests re-pinned to the single native expectation.** The relocation
+  test's dword-8 branch becomes the measured native value (no named
+  contradiction branch remains); the bound test is retired or rewritten
+  to the deciding observation. Port output is never re-pinned as native
+  without the native record beside it.
+- **Consumers verified in the same pass.** The saved view's gated test
+  and the sheet/totals/priority assertions stay green on the corrected
+  (or confirmed) gate; test_hero_card and test_effect_rows run if the
+  gate reader or effect mapping changes.
 
 ## Work
 
-1. Read the three destination observations, the `ac_con_remeasure` threshold
-   points and `worn_gating_rule`, `replay/hero_card.py:_gated_worn_mods` and
-   the focused tests. Write the dword-8 expected-contradiction assertion first.
-2. Compute from the retained dword-8 save the actual level, worn set and
-   displayed con the port uses, and compare them with the recorded con-12
-   point inputs. Record numbers, not assumptions.
-3. Check the retained `ac_con_remeasure` frames and their hashes where present;
-   an identification that is visual stays labelled visual.
-4. Record in evidence which hypothesis the retained data supports, which it
-   does not, and the exact measurement that would decide. Do not change the
-   gate.
-5. Keep the focused checks green.
+1. Re-read the r2 review, both fixtures (`ac_con_remeasure.json`,
+   `slot1_equipment_destination.json`), `_gated_worn_mods` and the two
+   tests. Recheck STATE mode, STOP, owner and workflow status at `begin`;
+   stage the dword-8 save (and 7/9 controls) under `runs/<id>/`.
+2. Native same-load discrimination in the disposable runtime: sheet-frame
+   numeric fingerprint first, then menu-save and direct ordered group
+   read of the re-saved file. Record numbers and hashes, not only the
+   visual doll. Clean up owned processes; keep artifacts under
+   `runs/<id>/`.
+3. Apply the minimal correction the observation indicates (or record the
+   confirmed gate / superseded destination record), and re-pin the tests
+   to the single native expectation with the deciding record cited.
+4. Run the focused checks (below) and record in evidence which native
+   observation decided, what changed in the port (or that nothing did),
+   and the remaining limits.
 
 ## Verification and limits
 
-Focused checks: `python tests/test_skirmish_viewer_path.py -k saved_gate`,
-`python tests/test_save_corpus.py`, `python tests/test_hero_card.py`; run
-`tests/test_effect_rows.py` only if the gate reader changes (it should not).
+Focused checks: `python tests/test_save_corpus.py`,
+`python tests/test_skirmish_viewer_path.py -k saved_gate`,
+`python tests/test_hero_card.py`; `tests/test_effect_rows.py` if the gate
+reader or effect mapping changes.
 
-PORT_ONLY, value-level hidden Tk sampling; the three native re-saves are
-untracked under `runs/`; the trigger time inside load is unknown; no new native
-run; the `ac_con_remeasure` attribution is visual; the crafted copy is
-artificial. G3 remains PARTIAL.
+Native observations are from the disposable runtime on a crafted copy;
+the crafted sheet is artificial, not an admitted game state. The frame
+fingerprint is numeric; any purely visual identification stays labelled
+visual. PORT_ONLY hidden-Tk sampling on the port side. G3 remains PARTIAL
+until the corrected relocation matches the deciding native record and the
+consumers stay green.
 
-Withdraw root and children before updates. No game, DXWnd, runtime changes,
-visible windows, focus, dialogs, audio, desktop probes, input or capture, gate
-bypass, legacy access or push. Protect immutable inputs and unrelated changes.
-No game data, PNGs, dumps or saves in commits.
+Withdraw root and children before updates. Runtime mutations only under
+`runtime/disposable/work`; staged saves and run artifacts only under
+`runs/<id>/`. Verify focus on the disposable game window before any input;
+never input to another window. No authoritative or legacy writes, no
+visible-window work outside the disposable game, no legacy access, no
+push, no game data/PNGs/saves in commits. Protect unrelated changes.
+
+Runtime scope is derived afresh from `AGENTS.md` and the live STATE mode
+at `begin` (standing authorization), not inherited from RE-C613 r2's
+offline-only session limit; the game-session counts above are a work
+estimate, not the authorization. If the live mode at `begin` forbids the
+native route, record the blocker and pivot to the useful offline residue
+rather than launching anyway. Stop immediately for safety, STOP or a pause.
 
 ## Accounting
 
-Cycle baseline **2779**; review baseline **2780** (the factual STATE
-high-water). One start consumed (2780) of the hard maximum 10; nine remain.
-N = **3** - a shorter interval for this concrete risk: the item ends once the
-contradiction is pinned and the attribution bounded, and another start is not
-useful without a new native measurement. First possible start **2781**; review
-due when the third start above 2780 is consumed (2783) or earlier on
-acceptance.
+Cycle baseline **2781**; review baseline **2781** (the factual STATE
+high-water). Zero starts consumed in this cycle; hard maximum 10.
+N = **4** - a shorter interval for this concrete risk: one start for the
+native discrimination, one for the correction, one for consumer
+acceptance, and one contingency for a failed native staging route.
+First possible start **2782**; review due when the fourth start above 2781
+is consumed (2785) or earlier on acceptance.
 
 Count failed and interrupted starts against the hard maximum. These are
 dependencies, not a quota. Repair local problems and pivot within scope. Stop
