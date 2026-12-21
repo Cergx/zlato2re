@@ -1,0 +1,25 @@
+{
+  "title": "RE-C628 offline geometry reproduced exactly: from the fresh L1_3 entrance (3354,643) the port's void-mask walk reaches 2652 positions, NONE inside the trigger_11 mask frame (rectangle -1,2933 72x96; active bbox 0,2935..69,3027) or its 480 px neighbourhood; the nearest reachable point is (2670,1195) at 3145 px and all active lattice points are blocked for the sprite-frame footprint (x-73 < 0 at the west edge). Rivals for the one native session are pre-registered.",
+  "date": "2026-12-21",
+  "iteration": "Iteration2852",
+  "cycle": "RE-C628 r1/G2",
+  "base_commit": "9952cddf7e",
+  "prior": "reviews/review-RE-C627.md",
+  "preregistration": "runs/re-2852/preregistration.json",
+  "reproduction": ["python runs/re-2852/geometry.py (offline; levels.pak L1_3 scene, 8-dir BFS at 12 px under Player.blocked from (3354,643); native_trigger_domain for tg_exit_L1_2.scr)"],
+  "behavior": {
+    "fact": "reachable 2652; inside the mask frame 0; in the 480 px neighbourhood 0; nearest (2670,1195) at 3145.0 px; active points passing the footprint 0; active bbox [0,2935,69,3027]; rectangle [-1,2933,72,96].",
+    "port_rules": "The activation domain is a client-map-pixel point test (strict interior + mask index), independent of the Player anchor; the Player cannot reach the domain and its footprint at the west edge is always blocked (x - 73 < 0).",
+    "rivals_pre_registered": "a) feet walkability predicts the actor enters (furthest x < 72) and the transition fires on foot; b) sprite-frame stop predicts the actor stops at x >= 73 and only cursor activation fires; c) cursor-only domain predicts activation purely from the cursor point."
+  },
+  "controls": [
+    "The retained decisive numbers are reproduced exactly by an independent script (2652, 0, 0, (2670,1195), 0 active points passing).",
+    "The mask decode matches the existing exit-point test's points: (28,2935) active, (0,2935) transparent, (28,2933) boundary."
+  ],
+  "limits": [
+    "Two auxiliary counts differ from the retained text (34 vs 33 lattice active points; 1751 vs 891 unblocked neighbourhood positions) - lattice or neighbourhood definition variants; neither changes the decisive facts.",
+    "The native session has not run; the rivals are predictions only.",
+    "The port walk uses the void-mask contract, not the native collision bitfield (Player.native is opt-in and unused by the walk)."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2852}
+}
