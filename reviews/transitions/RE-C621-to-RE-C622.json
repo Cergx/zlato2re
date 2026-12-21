@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C621-to-RE-C622",
+  "closed_cycle": "RE-C621",
+  "next_cycle": "RE-C622",
+  "review_path": "reviews/review-RE-C621-r2.md",
+  "review_sha256": "3479b46401cc1d64dca118696d4e186967dc5672fb3aa16b747565bb6ad271e0",
+  "next_plan_sha256": "4d732250e8a4644862c84d958a71107e7b56a521c51a55a990e345ab1e642e12",
+  "global_plan_sha256": "fad89a54d450b8bd5010ce30aec81e0fffb8e989258f40ae999281ac830e7e92",
+  "user_actions_sha256": "6e3fae882d9320a0b529b6e52cf4792eb4166db76de78fc1fd3cce30c64f85ef",
+  "reports_sha256": "e8f6fcd8e80ec977b3a668611bded6808f7f92f8916f02a0417950d60040b464",
+  "closure_path": "reviews/archive/RE-C621/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C621/task-plan-r2.md",
+      "sha256": "be472ff075b189c503c760fd12a2b95cb7bd64bc8b7ea735a77ccc8dc219b82e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C621/iteration-reports-r2.md",
+      "sha256": "73cad26299d10c0060207181e929a4e2d78bd31aee87296d01ee11ea97ec8378"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C621/closure.json",
+      "sha256": "95137376b8b0e926b628d1a54f682c164f2d6728d8faf0a9c25b38bdbb869f42"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2815-2818 as executed in their stated scopes; r2 outcome NOT met; close RE-C621 PARTIAL at eight starts (2811-2818, 2 ceiling starts surrendered) and select RE-C622 (N=6, baseline/review baseline 2818): r2 bound the predicate float globals (1.0/0.0; sheet +0x3c is a float state) and the record container layout (+0x44 array, +0x48 count, +0x4c mask, stride 0x14), but the appender, +0x2c/+0x30/+0x3c writers and cache provider stay unidentified - displacement censuses are not class-anchored and no static vtable dword run stores the getters; no classified path reproduces the retained readouts, no replay, no load, no port change (word+level//4 unchanged since 2800, matches level-20 points, contradicted below; per-record req(76)=19, req(297)=20, req(6) in [5,10] stays an unbound inference). Qualifications: A3 not executed as a separate static slice; retained 2815 log lists 459 hits for displacement 0x3c (summaries said five); 2818 scan script not retained (firing control stated). RE-C622 is runtime capture at FUN_14007fb0 entry across level-20/4/19 as a new evidence type, not a third census slice; its completed-negative capture or failed anchor closes the leg PARTIAL with no further method slice.",
+  "recommended_state_alignment": "- Iteration: 2818 (unchanged header; it already equals the new review baseline 2818 that verify-transition requires).\n- Current NEXT: RE-C622 r1/G3 active (baseline 2818, review baseline 2818, N=6, first possible start 2819; review due after 2824 or earlier on acceptance or the completed-negative capture blocker). RE-C621 closed PARTIAL at eight starts (2811-2818): the static census identified FUN_1400dec0 and its sheet-object ctx, bound the float globals 1.0/0.0 and the container layout (+0x44/+0x48/+0x4c, stride 0x14), but the appender, +0x2c/+0x30/+0x3c writers and cache provider stay unbound (displacement censuses not class-anchored; no static vtable dword run); no replay, no load, no port change - word+level//4 unchanged since 2800, matches level-20 points, contradicted below; per-record req(76)=19/req(297)=20 unbound inference, native structure unidentified. C622 captures the sheet object at FUN_14007fb0 entry across L20/L4/L19, joins records to worn/backpack/status, watches anchored writers only if discriminating, replays against every retained point, and corrects only a bound mechanism with saved-view acceptance at both sizes; a completed-negative capture or failed anchor closes C622 PARTIAL with no further method slice. Trigger-time, bag-conjunct and classes 9/15/17 boundaries stand. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin.\n- After verify-transition + activate succeed, dispatch one fresh re-results-reporter for RE-C621 (closed cycle) with a fresh parent-sampled recorded_utc, then reported --cycle RE-C621; reporter inputs: reviews/review-RE-C621-r2.md, reviews/archive/RE-C621/closure.json, task-plan-r2.md, iteration-reports-r2.md (8 starts, no gameplay added, port unchanged)."
+}

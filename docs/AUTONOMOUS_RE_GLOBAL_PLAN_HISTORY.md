@@ -1,3 +1,57 @@
+# 2026-12-21 - RE-C621 closed partial at eight starts; RE-C622 captures the sheet object at runtime
+
+G3, baseline 2810. [r2 review](../reviews/review-RE-C621-r2.md) ·
+[Closure](../reviews/archive/RE-C621/closure.json) · [r2 final
+plan](../reviews/archive/RE-C621/task-plan-r2.md) · [r2 reports](../reviews/archive/RE-C621/iteration-reports-r2.md).
+Eight completed starts (2811-2818); no failed, interrupted or
+unfinished iteration; 2 of the 10-start ceiling surrendered
+with the cycle, not transferred.
+
+r1 (2811-2814) classified the sheet cache reload
+FUN_14007e20, the status merge FUN_14050dd0, the modifier
+manager FUN_14007fb0 and the displayed-constitution getter,
+identified the per-record admission predicate FUN_1400dec0
+(flag bits at record+8; packed nibble window at record+0xc
+against ctx+0x2c/+0x30; bit 0x200 rejects) and proved its
+ctx is the sheet object itself. r2 (2815-2818) bound the
+predicate's float globals (_DAT_1408dc68=1.0f,
+_DAT_1408dc64=0.0f, so sheet +0x3c is a float state) and the
+record container layout (sheet +0x44 array, +0x48 count,
++0x4c mask, stride 0x14, record[0]=modifier id), but the
+appender, the +0x2c/+0x30/+0x3c writers and the FUN_14007e20
+cache provider stay unidentified: the displacement censuses
+are not class-anchored (peak hit FUN_1400ffd4 dereferences
++0x48 as a pointer - another class) and the nineteen getter
+addresses occur zero times as dwords in all three modules
+under a firing positive control. No classified path
+reproduces the retained readouts, no offline replay ran, no
+load ran, and no port change was made in either revision:
+the rule shipped at 2800 (word + level//4) matches every
+level-20 point and stays contradicted below; the per-record
+requirement stays an unbound inference and the native
+structure stays unidentified. Recorded qualifications: A3
+was not executed as a separate static slice (its vtable
+route is the route found negative), and the retained 2815
+log lists 459 hits for displacement 0x3c where summaries
+said five - the census is non-discriminating at scale.
+
+Remaining for RE-C622 (baseline/review baseline 2818,
+N=6): runtime capture as a new evidence type, not a third
+census slice - anchor the sheet object at FUN_14007fb0
+entry on disposable base slot1 with a positive control,
+capture +0x2c/+0x30/+0x3c, the record array and mask on
+base level-20, crafted level-4 and level-19 split saves,
+join records to the same save's worn/backpack/status lists,
+hardware-write-watch the anchored object only if captures
+discriminate; offline-replay any candidate against every
+retained readout; correct the port only to a bound
+mechanism with saved-view consumer acceptance at both
+sizes. Stop rule: a completed runtime capture binding
+nothing, or a failed anchor/watch after bounded harness
+repair, closes C622 PARTIAL as a boundary - no further
+method slice on this leg without a new evidence type.
+Trigger time stays a named boundary. G3 remains PARTIAL.
+
 # 2026-12-21 - RE-C620 closed partial at two starts; RE-C621 identifies the native aggregation reader statically
 
 G3, baseline 2808. [r2 review](../reviews/review-RE-C620-r2.md) ·

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C621",
+  "closed_cycle": "RE-C621",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2810,
+  "review_baseline": 2814,
+  "reviewed_range": [2815, 2818],
+  "iteration_range": [2811, 2818],
+  "revision_ranges": {
+    "1": [2811, 2814],
+    "2": [2815, 2818]
+  },
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "completed_iterations": [2811, 2812, 2813, 2814, 2815, 2816, 2817, 2818],
+  "research_only_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outcome": "C621 runs the anchored static census for the level leg across two revisions and binds structure but no mechanism: r1 (2811-2814) classified the sheet cache reload, status merge, modifier manager and constitution getter, identified the admission predicate FUN_1400dec0 and proved its context is the sheet object itself; r2 (2815-2818) bound the predicate's float globals (1.0/0.0, so +0x3c is a float state) and the record container layout (sheet +0x44 array, +0x48 count, +0x4c mask, stride 0x14, record[0]=id), but the appender, the +0x2c/+0x30/+0x3c writers and the FUN_14007e20 cache provider stay unidentified - the displacement censuses are not class-anchored (peak hit FUN_1400ffd4 is another class) and the getter addresses occur zero times as dwords in all three modules under a firing control. No classified path reproduces the retained readouts, no offline replay ran, no load ran, and no port change was made: the word+level//4 rule is unchanged since 2800, matches every level-20 point and stays contradicted below level 20. The r2 revision pre-committed close PARTIAL in every outcome with no third census slice; two ceiling starts are surrendered, not transferred. Qualification recorded in the r2 review: A3 was not executed as a separate slice (its static vtable route is the route found negative), and the retained 2815 log lists 459 displacement hits for 0x3c (summary text said five stack refs) - the census is non-discriminating at scale either way.",
+  "accepted": [
+    "r1 (2811-2814): FUN_14007e20 sheet cache reload, FUN_14050dd0 status merge (not worn/backpack), FUN_14007fb0 modifier manager and FUN_1400d610 displayed-constitution getter classified; predicate FUN_1400dec0 identified (flag bits at record+8, packed nibble window at record+0xc against ctx+0x2c/+0x30, bit 0x200 rejects) and its ctx proved to be the sheet object itself. Outcome not met; revised in-cycle to r2, no reporter for the superseded r1 revision.",
+    "r2 2815: _DAT_1408dc68=1.0f and _DAT_1408dc64=0.0f - flag bits 2/4 require sheet +0x3c to equal them, so +0x3c is a float state, not a level; FindDispRefs 0x3c census not sheet-anchored (retained log: 459 hits, none class-anchored).",
+    "r2 2816: record container bound - +0x44 array base, +0x48 count, +0x4c active mask, stride 0x14, record[0]=modifier id, admitted via FUN_1400dec0; appender not identified (FUN_140017e0 write-shaped hits look like a generic container helper).",
+    "r2 2817: 0x2c/0x30 census not class-anchored (FUN_1400ffd4 dereferences +0x48 as a pointer while the sheet +0x48 is a count); [INFERENCE] the 4-bit window cannot reject above 15, so another condition must exclude 76/297 at levels 15/18/19.",
+    "r2 2818: nineteen getter addresses occur zero times as dwords in Server.dll, Client.dll and GoldenLand.exe with firing positive control 0x1408dc68 - no static vtable stores them (scan script not retained; accepted within stated scope).",
+    "All eight starts (2811-2818) completed and counted; no failed, interrupted, unfinished or late-recorded starts; no load, no port change in either revision."
+  ],
+  "remaining": [
+    "Per-record level requirement stays an unbound INFERENCE: req(76)=19 and req(297)=20 are exact only conditional on that shape (req(6) still [5,10]); no field, formula or classified static path in the executed scopes explains the thresholds.",
+    "Port sheet-effect rule stays interim and contradicted below level 20 (word + level//4 in effect_source_mods): correct at every measured level-20 point, wrong at levels 4/10/15/18/19 on refs 6/76/297. No candidate fitting all points exists to swap to. The clothing load-time relocation gate (word + level//4 against the ac_con frames) is a separate measured check, unchanged and not implicated.",
+    "Native structure behind the effect rule stays unidentified (PORT_ONLY inference): predicate, getter, ctx identity, float globals and container layout are PROVEN_STATIC structure, not shown to be the worn-item aggregation input. The appender, +0x2c/+0x30/+0x3c writers and the FUN_14007e20 cache provider are unidentified; A3 was not executed as a separate static slice. RE-C622 selects runtime capture at manager entry as the new evidence type; the static census routes executed here are not to be repeated.",
+    "Bag-side con conjunct unresolved: word+5 vs displayed>=12 remain indistinguishable from the corpus; a worn-side-only binding in a successor corrects the worn side only until discriminated.",
+    "Relocation trigger time inside load stays a named boundary by the RE-C617 stop rule (UI route bounded out 2786, static wear-check route negative 2790, sheet route non-discriminating 2796); not re-opened.",
+    "Exemplar-based class model: packer code not recovered in C616; classes 9/15/17 and header 8 beyond 918 stay unmeasured and out of scope; strength/wisdom/intellect classes never worn-observed; the two companion bindings are read from no field; equip/use beyond the measured transfer/swap remains open.",
+    "Leg (a) passing backpack wearables do not contribute (decided 2799) and leg (b) dexterity/attention failing backpack records sheet-vacuous in all 24 saves (unobservable boundary) are closed as in C619 r1.",
+    "Crafted sheet constitution/xp, file-edited placements and moved records are artificial, not admitted game states (no load occurred in C621). PORT_ONLY hidden-Tk sampling on the port side. G3 remains PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C621-r1.md",
+    "reviews/review-RE-C621-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C621-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C621-r2.md",
+  "review_sha256": "3479b46401cc1d64dca118696d4e186967dc5672fb3aa16b747565bb6ad271e0",
+  "task_plan_path": "reviews/archive/RE-C621/task-plan-r2.md",
+  "task_plan_sha256": "be472ff075b189c503c760fd12a2b95cb7bd64bc8b7ea735a77ccc8dc219b82e",
+  "reports_path": "reviews/archive/RE-C621/iteration-reports-r2.md",
+  "reports_sha256": "73cad26299d10c0060207181e929a4e2d78bd31aee87296d01ee11ea97ec8378",
+  "reporter_required": true,
+  "reporting_note": "RE-C621 only. Supported: the anchored static census identified the modifier admission predicate FUN_1400dec0, proved its context is the sheet object, bound its float globals (1.0/0.0) and the record container layout (+0x44/+0x48/+0x4c, stride 0x14), and found the executed static routes to the appender and operand writers non-discriminating (non-anchored displacement censuses; no static vtable dword run). Limits: no classified path reproduces the retained readouts and no offline replay ran, so the per-record level requirement (req(76)=19, req(297)=20, req(6) in [5,10]) stays an unbound inference and the shipped word+level//4 port rule remains contradicted below level 20; A3 not executed as a separate static slice. No gameplay added, no load ran, port unchanged.",
+  "next_cycle": "RE-C622"
+}

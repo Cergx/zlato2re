@@ -16,5 +16,14 @@
   "limits": "A1 is incomplete: +0x2c/+0x30 operands and the writers of +0x3c stay unbound; A2 (appender) and A3 (provider) are not started; the replay gate is not reached. No load, no port change.",
   "state_integrity": {
     "recorded_at_iteration": 2815
-  }
+  },
+  "corrections": [
+    {
+      "field": "behavior.fact",
+      "claim": "five references to displacement 0x3c",
+      "superseded_by": "the retained census log lists 459 hits for displacement 0x3c; the five were only the tail read",
+      "source": "reviews/review-RE-C621-r2.md",
+      "effect": "the census is inconclusive rather than nearly-empty; the conclusion (not class-anchored) is unchanged"
+    }
+  ]
 }
