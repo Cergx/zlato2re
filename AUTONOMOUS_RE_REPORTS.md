@@ -25,3 +25,9 @@ Observer extension BUILDS: csc (Framework v4.0.30319, C# 5) -platform:x86 compil
 <!-- re-report {"iteration": 2886, "iteration_id": "Iteration2886", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "e38a1f2a61f09f94aca03a64be3f4a81095dafe3ff1f64040a246efdd48e281e"} -->
 Capture driver prepared: runs/re-2886/capture.py = the C622 driver with exactly two substitutions - the observer exe runs/re-2885/ObservePump.exe (the v0/v40 build) and the output dir runs/re-2886/observer; the points file (14007fb0 558BEC6AFF68) and the <pid> <seconds> CLI are unchanged (diff shows only 2 lines). No game launched in this iteration: the live session is the next stage and the C622 launch recipe must be re-read first. Limits: v0/v40 not captured; 30->20 drop unexplained. No port change. evidence/rl5-c636-capture-driver-prepared-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2887, "iteration_id": "Iteration2887", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:34:38.616458+00:00"} -->
+
+<!-- re-report {"iteration": 2887, "iteration_id": "Iteration2887", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "b8dcdfbdeef76795355c1072a97575e6a65410334d9a509ddfd24cf3f02ca576"} -->
+Offline bind (r2 first leg, static half): of the 35 triple-field container writers exactly one (FUN_140358d4) is table-referenced - at 0x14092ee8 inside the .data1 table 0x14092ed8, whose twelve dwords are ALL code pointers - so slot 0x10 = FUN_140358d4, exactly the slot FUN_14007e20 dispatches with this+0x40. The sub-object vtable is a strong CANDIDATE 0x14092ed8 (no other writer is table-referenced in .rdata/.data/.data1). Limits: the live instance was not read, so the table is not proven to be the sub-object's; FUN_140358d4's body is not yet decompiled; the 30->20 drop remains unexplained. No port change. evidence/rl5-c636-vtable-slot-bind-20261221.json.
+<!-- /re-report -->

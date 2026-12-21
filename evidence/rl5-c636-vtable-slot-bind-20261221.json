@@ -1,0 +1,17 @@
+{
+  "title": "RE-C636 r2 offline bind: of the 35 triple-field container writers, exactly one (FUN_140358d4) appears in a data section - at 0x14092ee8 inside the .data1 table 0x14092ed8, whose twelve dwords are ALL code pointers, so slot 0x10 = FUN_140358d4 - exactly the slot FUN_14007e20 dispatches with this+0x40. The sub-object's vtable is therefore a strong candidate 0x14092ed8; no other writer is table-referenced anywhere (.rdata/.data/.data1 searched)",
+  "date": "2026-12-21",
+  "iteration": "Iteration2887",
+  "cycle": "RE-C636 r2/G3",
+  "base_commit": "90629b1565",
+  "prior": "reviews/review-RE-C636-r1.md",
+  "method": "offline: writer set recomputed from the 2874/2875 census logs; dword-aligned scan of .rdata/.data/.data1 for those addresses; table neighbourhood read via pe_map",
+  "table_0x14092ed8": ["+0x00 0x1405d1b0", "+0x04 0x140294a0", "+0x08 0x14037d58", "+0x0c 0x14037fa0", "+0x10 0x140358d4", "+0x14 0x14036258", "+0x18 0x14030a90", "+0x1c 0x1402b840", "+0x20 0x14025cf4", "+0x24 0x14026510", "+0x28 0x1402ddf8", "+0x2c 0x1402ded8"],
+  "why_it_matters": "FUN_140358d4 is one of the 35 functions that store +0x48 and touch +0x44/+0x4c - the container triple - and it sits at the vtable slot the owner dispatches with this+0x40, so it is the appender/population candidate the last cycles hunted.",
+  "limits": [
+    "Candidate only: the live sheet instance's vtable was not read (no live session), so the table is not proven to be the sub-object's vtable.",
+    "FUN_140358d4's body was not decompiled in this iteration - the container semantics and the level dependence are unconfirmed.",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2887}
+}
