@@ -19,3 +19,20 @@
   FUN_1403210c (loader), FUN_1401ec40 (worn serializer).
 - No load, no port change. evidence/rl5-c621-anchored-census-first-pass-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2812, "iteration_id": "Iteration2812", "cycle_id": "RE-C621", "started_utc": "2026-12-21T06:06:56.319361+00:00"} -->
+
+<!-- re-report {"iteration": 2812, "iteration_id": "Iteration2812", "cycle_id": "RE-C621", "outcome": "completed", "body_sha256": "f36ed37800638f61884c96fd0af345541068ef0ebc610bd324f2a55e8ca06f0d"} -->
+## Iteration2812 (RE-C621 r1/G3): constitution getter anchors the aggregation
+
+- FUN_1400d610 = displayed-constitution getter: cached sheet dword this+0x54
+  (from FUN_14007e20's 0x47-dword cache) + modifier id 7 via FUN_14007fb0,
+  rounded and clamped to DAT_1407fb64+0x8c. The aggregation is therefore the
+  modifier manager's id-filtered record set.
+- FUN_1403210c (save loader, Saves/slot_%d.sav) and FUN_1401ec40 (serializer of
+  this+0x4c/0x658/0x1528 fields) are not aggregation readers on this reading.
+- Still unlocated: which container (worn, backpack, or other) populates the
+  modifier records. Next: CallersOf FUN_14007fb0 and the record source.
+- No load, no port change.
+- evidence/rl5-c621-constitution-getter-anchor-20261221.json.
+<!-- /re-report -->

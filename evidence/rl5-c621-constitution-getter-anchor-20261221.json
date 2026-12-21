@@ -1,0 +1,20 @@
+{
+  "title": "Second anchored pass: FUN_1400d610 is the displayed-constitution getter (cached sheet dword this+0x54 plus modifier id 7 through FUN_14007fb0, clamped to DAT_1407fb64+0x8c), which anchors the aggregation on the modifier manager; the worn/backpack-to-modifier population is still unlocated",
+  "date": "2026-12-21",
+  "iteration": "Iteration2812",
+  "cycle": "RE-C621 r1",
+  "base_commit": "eb52b82b86",
+  "prior": "evidence/rl5-c621-anchored-census-first-pass-20261221.json",
+  "reproduction": [
+    "analyzeHeadless on runs/pctdec-20261214/disposable-srv_p3-project with CreateAndDump.java per address",
+    "logs: runs/re-2811/q-console-0x1400d610.log, q-console-0x1403210c.log, q-console-0x1401ec40.log"
+  ],
+  "behavior": {
+    "fact": "FUN_1400d610: reloads the sheet cache when param_1 differs from this+0x14 (FUN_14007e20), takes the cached dword this+0x54 (constitution, the second of the 0x47 cached sheet dwords), adds modifier id 7 through FUN_14007fb0, rounds with FUN_1400619c and clamps to DAT_1407fb64+0x8c - the displayed constitution getter. That anchors the sheet aggregation on the modifier manager FUN_14007fb0, whose records are filtered by id from a caller-passed structure. FUN_1403210c is the save-file loader (Saves/slot_%d.sav, 0x104-byte read, stream helpers) and FUN_1401ec40 a serializer writing this+0x4c, several dwords, a 0x20 block at this+0x658 and this+0x1528 - neither is an aggregation reader on this reading.",
+    "confidence": "High for the getter identification (direct decompilation: id 7 = constitution matches the port's _EFFECT_STAT and the clamp global). The modifier population path is not yet identified - no reader has been shown to consume the worn or backpack containers."
+  },
+  "limits": "Anchored census in progress; the stop rule is not reached. No load, no port change.",
+  "state_integrity": {
+    "recorded_at_iteration": 2812
+  }
+}
