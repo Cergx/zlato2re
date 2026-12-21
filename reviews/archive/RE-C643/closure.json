@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C643",
+  "closed_cycle": "RE-C643",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G3",
+  "baseline_iteration": 2945,
+  "review_baseline": 2953,
+  "iteration_range": [2946, 2953],
+  "revision_ranges": {
+    "1": [2946, 2951],
+    "2": [2952, 2953]
+  },
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "surrendered_ceiling_starts": 2,
+  "completed_iterations": [2949, 2950, 2951, 2952, 2953],
+  "research_only_iterations": [2948],
+  "partial_iterations": [2946, 2947],
+  "late_starts": [2948, 2950],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C643 closes COMPLETED at revision 2 with eight counted starts (2946-2951 r1 + 2952-2953 r2; two ceiling starts surrendered on acceptance under the r2 plan, which pre-registered this review on acceptance and the close in every outcome). r1 corrected ownership and the pre-registration, ported the 0x08 gate to its native packed level-range semantics, edge-corrected and consumer-aligned it (correct and inert on real data), invalidated the 2946 resave sweep as input copies, and proved the F5 oracle (slot0 from loaded memory; sheet-open F5 swallowed) while measuring item 76 relocated worn->bag at L7. r2 bound the class-15 placement rule through the proven oracle: placement = per-item minimum hero level = props[11] (76: 19, relocated at L18 and kept at L19; 6: 7, relocated at L6 and kept at L7; attention 20 refuted; alone/order/pair do not change it), and landed the fenced relocation-path fix with consumer acceptance (item_stats min_level for header 15, hero_card explicit class-15 branch, save_reader xp_to_level; control red under narrow reintroduction then green; test_hero_card 18, test_item_stats 7, test_save_corpus 25 OK). The contingent effect leg recorded its boundary: bagged class-15 and failing backpack records contributed no sheet effect in every r2 cell, the simple post-gate-worn-only rule fits all r2 cells but is contradicted by the retained 2797 point which did not reproduce twice, so the effect path is unchanged and the boundary stands with the contradiction joined. The r2 close rule's COMPLETED branch is met element by element; G3 as a milestone remains PARTIAL; G4 remains PARTIAL untouched.",
+  "accepted": [
+    "2946 (partial, r1): ownership corrected to the executing session, pre-registration corrected (wisdom not luck; full-card vs worn-only models), native L7/L15 sheet readouts; its resave sweep is INVALID (byte-identical input copies) and supports nothing. evidence/rl5-c643-corrected-preregistration-20261221.json.",
+    "2947 (partial, r1): the 0x08 row gate ported to its native packed level-range semantics (FUN_1400dec0), hour/minute renamed to level/sublevel at all consumers then current.",
+    "2948 (research-only, r1, start recorded late and disclosed): sheet-class vtable bind failed; boundary recorded, no port change.",
+    "2949 (completed, r1 corrective): 0x08 edges un-inverted to the native lexicographic range (0 mismatches over the full domain after correction); unproven sheet-level passing reverted; inert on real data (no 0x08 row in packaged templates or fixture saves).",
+    "2950 (completed, r1, start recorded late and disclosed): the four remaining consumer sites aligned to the explicit unknown container words, control proven red under narrow reintroduction then green.",
+    "2951 (completed, r1 audit): F5 destination/source proven by the A/B swap (quick-save writes slot0.sav from the loaded in-memory hero; F5 swallowed with the sheet open); native wear gate measured relocating item 76 worn->bag at L7 while 6 stayed worn. evidence/rl5-c643-f5-destination-20261221.json.",
+    "2952 (completed, r2 placement leg): V1-V7 all valid through the proven F5 oracle (fresh load per cell, sheet level confirmed, slot0 checked against its state immediately before each F5, provenance gate on every resave). Class-15 placement binds as MINIMUM HERO LEVEL = props[11]: 76 (word 19) relocated at L18 and kept at L19; 6 (word 7) relocated at L6 and kept at L7; attention 20 at L7 does not keep 76; alone/order/pair do not change it. Fenced fix landed with acceptance: load_hero_inventory(A) worn [6] with 76 bagged, hero_card(A) unchanged, slot1 L20 keeps both; control RED under narrow reintroduction (set() != {76}) then green; test_hero_card 18 OK, test_item_stats 7 OK, test_save_corpus 25 OK. evidence/rl5-c643-r2-class15-placement-bind-20261221.json.",
+    "2953 (completed, r2 effect leg): E1/E2/E3 pre-registered before loading. Native readouts: bagged 76 gives no sheet effect even at L20; failing backpack 297 gives no int+2 at displayed con 12 (repeated as a fresh load: the retained 2797 point did not reproduce); displayed con 3 gives nothing (the 2800 control). The simple post-gate-worn-only rule fits every r2 cell but one retained point contradicts it, so it is NOT exactly bound; hero_card effect path unchanged, boundary recorded with the contradiction joined. Measured A divergence stays: port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11). evidence/rl5-c643-r2-effect-leg-boundary-20261221.json."
+  ],
+  "remaining": [
+    "The sheet-effect inclusion rule for records that do not stay worn is unbound: every r2 cell (2952 V-cells, 2953 E1-E3) shows no contribution from bagged class-15 records or failing backpack 297, fitting 'effects only from records worn after the placement gate', but the retained 2797 point (297 moved worn->backpack by file edit on its L20 base still contributes int+2 at displayed con 12) contradicts it and did not reproduce on the A-derived E2 base twice. What distinguishes the 2797 configuration (base save, carried worn set, bagged origin, displayed-con point) is the named discriminator for successor RE-C644. The port A divergence stands measured and unfixed (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)).",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model (classes 9/15/17 and header 8 beyond 918 unmeasured; header 17 shares the class-15 parser branch but is unmeasured natively); dexterity/attention failing records sheet-vacuous on the effect layer; RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C643).",
+    "Successor RE-C644/G3 (baseline/review baseline 2953, N=6): audit the retained 2797 probe offline, craft single-factor variants against the 2953 E2 configuration, pre-register the table, run fresh native loads through the proven route in the owner session, and land the fenced hero_card effect-path fix only on an exact bind reproducing every retained point, with consumer acceptance. No prep-only starts, no formula fits, no invented records, no placement-path changes."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C643-r1.md",
+    "reviews/review-RE-C643-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C643-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C643-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C643 only (2946-2951 r1 + 2952-2953 r2, eight starts: partial, partial, research-only, completed, completed, completed, completed, completed; two ceiling starts surrendered on acceptance). Supported: the 0x08 gate ported edge-correct and inert on real data; the F5 oracle proven; the class-15 placement rule bound as minimum hero level = props[11] (76 at 19, 6 at 7; attention refuted) with the fenced relocation fix landed and consumer-accepted. Limits: the sheet-effect inclusion rule for bagged/failing records is not exactly bound (every r2 cell fits worn-only, the retained 2797 point contradicts it and did not reproduce), so the port A divergence (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11) stands; effect path unchanged. G3 and G4 remain PARTIAL; successor RE-C644/G3 binds the effect rule.",
+  "next_cycle": "RE-C644"
+}

@@ -1,3 +1,56 @@
+# 2026-12-21 - RE-C643 closed completed at eight starts; the class-15 placement rule bound as minimum hero level = props[11] through the proven F5 oracle and the fenced relocation fix landed with consumer acceptance, while the contingent effect leg recorded its boundary (the retained 2797 point contradicts the worn-only rule and did not reproduce) - successor RE-C644/G3 binds the sheet-effect inclusion rule with single-factor fresh-load discriminators
+
+G3, baseline 2945. [Review r2](../reviews/review-RE-C643-r2.md) ·
+[Review r1](../reviews/review-RE-C643-r1.md) ·
+[Closure](../reviews/archive/RE-C643/closure.json) · [r2 final
+plan](../reviews/archive/RE-C643/task-plan-r2.md) · [reports](../reviews/archive/RE-C643/iteration-reports.md).
+Eight counted starts (2946-2951 r1 + 2952-2953 r2: partial,
+partial, research-only, completed, completed, completed,
+completed, completed); two ceiling starts surrendered on
+acceptance under the r2 close rule, which pre-registered the r2
+review on acceptance and the close in every outcome. The r2 close
+rule's COMPLETED branch is met element by element.
+
+Proven this cycle: ownership corrected to the executing session
+and the pre-registration corrected (wisdom, model separation)
+(2946); the 0x08 row gate ported to its native packed
+level-range semantics, edge-corrected to the lexicographic range
+and aligned at every consumer - correct and inert on real data
+(2947/2949/2950); the sheet-class vtable bind failed,
+research-only, late starts in 2948/2950 disclosed (2948); the
+F5 oracle proven by A/B swap - quick-save writes slot0.sav from
+the loaded in-memory hero, F5 swallowed with the sheet open -
+and item 76 measured relocated worn->bag at L7 with 6 kept
+(2951); the 2946 resave sweep invalidated as byte-identical
+input copies. r2: V1-V7 all valid through the proven oracle
+(fresh load per cell, sheet level confirmed, slot0 checked
+against its state immediately before each F5, provenance gate
+on every resave) bind class-15 placement as MINIMUM HERO LEVEL
+= props[11] - 76 (word 19) relocated at L18 and kept at L19, 6
+(word 7) relocated at L6 and kept at L7, attention 20 at L7
+refuted, alone/order/pair irrelevant (2952) - and the fenced
+relocation fix landed in the same start (item_stats min_level
+for header 15, hero_card explicit class-15 branch, save_reader
+xp_to_level), control RED under narrow reintroduction then
+green, test_hero_card 18 / test_item_stats 7 / test_save_corpus
+25 OK, load_hero_inventory(A) worn [6] with 76 bagged. The
+contingent effect leg (2953), pre-registered E1/E2/E3 before
+loading, measured no sheet effect from bagged 76 even at L20,
+none from failing backpack 297 at displayed con 12 (repeated
+as a fresh load: the retained 2797 point did not reproduce),
+none at con 3; the post-gate-worn-only rule fits every r2 cell
+but one retained point contradicts it, so it is not exactly
+bound, hero_card's effect path is unchanged, and the measured
+A divergence stands (port (8,10,22,14,11,9,11) vs native
+(8,10,20,14,9,7,11)). G3 remains PARTIAL as a milestone; G4
+remains PARTIAL untouched. RE-C644/G3 (baseline/review baseline
+2953, N=6, first start 2954) audits the retained 2797 probe
+offline inside its first start, crafts single-factor variants
+against the 2953 E2 configuration, pre-registers the table,
+runs fresh native loads through the proven route, and lands
+the fenced effect-path fix only on an exact bind reproducing
+every retained point, with consumer acceptance.
+
 # 2026-12-21 - RE-C642 closed partial at nine starts; census found the sole eligible-alone candidate 207 but it is worn in no save, so four L15/L6 discriminator variants were crafted, hash-verified and pre-registered yet never loaded (owner-session gate) - successor RE-C643/G3 runs the four loads in the owner session and fixes only on a bound rule, no port change landed
 
 G3, baseline 2936. [Review r2](../reviews/review-RE-C642-r2.md) ·

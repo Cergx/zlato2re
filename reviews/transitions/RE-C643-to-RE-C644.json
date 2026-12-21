@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C643-to-RE-C644",
+  "closed_cycle": "RE-C643",
+  "next_cycle": "RE-C644",
+  "review_path": "reviews/review-RE-C643-r2.md",
+  "review_sha256": "783bed51ab9b9c2d9170d2c7b484a999b2c72b7663de54a61b46ce4085af5388",
+  "next_plan_sha256": "e386afec839dfd0821c1ec30cf4531de35993d7bc8910c8f4fd248662e453524",
+  "global_plan_sha256": "8a198273a05acaa23ba2a45ecaa6e821655dc75e63f852338b257d3eec416798",
+  "user_actions_sha256": "856959bddd640e58201e4327b4fb0046ddb8c762e13528e8608ae9a79d971924",
+  "reports_sha256": "6d0beadd14cb4efc99dbf345cb71a6ca1b79c13004173bde9cf5ca2d4a4f5fc1",
+  "closure_path": "reviews/archive/RE-C643/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C643/task-plan-r2.md",
+      "sha256": "d9c92ff26e6386668d6917a8e01f1bd2795652258386d501d6d90bfd6daf52c1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C643/iteration-reports.md",
+      "sha256": "12616cdb6ea4e2d2e1b01f7c55cf774123e16ffabaa14f7c6fa6e1902e5e5ff3",
+      "kind_note": "verbatim pre-reset active reports (2946-2953 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C643/closure.json",
+      "sha256": "5af27f761d67b5e1897c6c77d93b38ee0f96faf02bc2a64fc6760314c9ff2bcf"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2952-2953 as executed and recorded within their stated scopes, with qualifications (2952 V1-V7 all valid through the proven F5 oracle: fresh load per cell, sheet level confirmed, slot0 checked against its state immediately before each F5, provenance gate on every resave; the class-15 placement rule binds as MINIMUM HERO LEVEL = props[11] - 76 word 19 relocated at L18 and kept at L19, 6 word 7 relocated at L6 and kept at L7, attention 20 refuted, alone/order/pair irrelevant - and the fenced relocation fix landed in the same start behind a control RED under narrow reintroduction then green, test_hero_card 18 OK, test_item_stats 7 OK, test_save_corpus 25 OK, load_hero_inventory(A) worn [6] with 76 bagged. 2953 pre-registered E1/E2/E3 before loading and correctly left the effect path unchanged: bagged 76 nothing at L20, failing backpack 297 nothing at displayed con 12 repeated fresh so the retained 2797 point did not reproduce, con 3 nothing; the worn-only rule fits every r2 cell but is contradicted by that one retained point, hence not exactly bound). Decide close_completed: RE-C643 closes COMPLETED at revision 2 (eight unique counted starts 2946-2951 r1 + 2952-2953 r2 - partial, partial, research-only, completed, completed, completed, completed, completed; two ceiling starts surrendered on acceptance under the r2 plan, which pre-registered this review on acceptance and the close in every outcome). The r2 close rule's COMPLETED branch is met element by element: the V-table binds placement reproducing every placement point over the raw groups, the fenced fix landed with consumer acceptance at the named points (L6/L7/L18 drop, L19 keep, L20 non-change), and the effect leg's boundary is recorded with the retained contradictions joined. An in-cycle r3 was rejected: placement is closed, and the effect-inclusion rule is a new coherent outcome for successor RE-C644/G3 (baseline/review baseline 2953, N=6, first start 2954), not the two ceiling starts left here. G3 as a milestone remains PARTIAL (the measured A divergence stands: port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11), effect path unchanged); G4 remains PARTIAL untouched.",
+  "recommended_state_alignment": "- Iteration: 2953 (unchanged header; it already equals the new review baseline 2953 that verify-transition requires).\n- Current NEXT: RE-C643 closed COMPLETED at revision 2 (eight counted starts 2946-2953; two ceiling starts surrendered on acceptance; class-15 placement bound as minimum hero level = props[11] and the fenced relocation fix landed with consumer acceptance in 2952; effect leg at its recorded boundary in 2953 - the retained 2797 point contradicts the worn-only rule and did not reproduce, effect path unchanged, A divergence stands); RE-C644/G3 active (baseline 2953, review baseline 2953, N=6, first possible start 2954, review due after 2959 or earlier on acceptance/boundary): (0) pre-begin owner-session gate (mismatch consumes no start, launches nothing, gate never bypassed); (1) first start bundled: audit the retained 2797 probe offline (runs/re-2797/), craft single-factor variants against the 2953 E2 configuration (base save / carried worn set, file-bagged vs load-relocated origin of 297, displayed-con point), pre-register the decision table before any load, run each variant as a fresh load through the proven route, repeat any deviant-but-valid cell as a fresh load inside the start; (2) only on an exact bind reproducing every retained point (2797 as reproduced or explicitly withdrawn with the separating factor named, 2800, 2801, 2952 V-cells, 2953 E1-E3, slot1 L20), land the fenced hero_card effect-path fix with consumer acceptance (A port tuple becomes native (8,10,20,14,9,7,11); slot1 L20 and V2 worn-76 wisdom 9 unchanged). No placement-path changes, no prep-only starts, no formula fits, capacity branch not mixed in. G3 PARTIAL; G4 PARTIAL untouched. Evidence: evidence/rl5-c643-r2-class15-placement-bind-20261221.json, evidence/rl5-c643-r2-effect-leg-boundary-20261221.json.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C643-to-RE-C644.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C643-to-RE-C644.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C643 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C643",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C643-r2.md",
+    "reviews/review-RE-C643-r1.md",
+    "reviews/archive/RE-C643/closure.json",
+    "reviews/archive/RE-C643/task-plan-r2.md",
+    "reviews/archive/RE-C643/task-plan-r1.md",
+    "reviews/archive/RE-C643/iteration-reports.md",
+    "reviews/archive/RE-C643/iteration-reports-before-revision.md",
+    "reviews/archive/RE-C643/revision-r1-to-r2.json",
+    "reviews/transitions/RE-C643-to-RE-C644.json",
+    "reviews/transitions/RE-C643-r1-to-r2.json",
+    "evidence/rl5-c643-r2-class15-placement-bind-20261221.json",
+    "evidence/rl5-c643-r2-effect-leg-boundary-20261221.json",
+    "evidence/rl5-c643-f5-destination-20261221.json",
+    "evidence/rl5-c643-corrected-preregistration-20261221.json",
+    "evidence/rl5-c618-effect-source-census-and-probe-20261221.json"
+  ],
+  "required_report_content": "C643, старты 2946–2953, закрыт полностью (COMPLETED) на восьми стартах, два потолочных старта сданы по принятию результата. Цель: выяснить, почему на низких уровнях игра не применяет носимые предметы, а порт применяет. Достигнуто: доказано, как игра сохраняет загруженное состояние (F5 пишет slot0), и на семи проверках в игре установлено правило размещения аксессуаров: предмет уходит в сумку при загрузке, если уровень героя ниже порога из шаблона предмета (76 — ниже 19, предмет 6 — ниже 7; проверка вниманием опровергнута); порт исправлен ровно на этом пути перемещения, проверка краснела при умышленной поломке и зеленела после, тесты карточки героя, шаблонов предметов и корпуса сохранений проходят, предмет 76 на 7 уровне теперь в сумке, а на 20 оба остаются надетыми. Граница: должны ли ушедшие в сумку или не подходящие по требованию предметы влиять на характеристики — во всех новых проверках не влияют, но одна старая запись противоречит и не повторилась, поэтому влияние на листе героя не меняли; расхождение на контрольном сохранении осталось (порт выше натуры на три характеристики). G3 и G4 остаются частичными; следующий цикл C644/G3 выясняет это правило влияния одиночными проверками. Новых игровых маршрутов не добавлено сверх исправленного размещения; подробная проверка — по ссылке на review C643 r2.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C644: (1) the sheet-effect inclusion rule for records that do not stay worn is unbound - every r2 cell fits post-gate-worn-only, the retained 2797 point contradicts it and did not reproduce on the E2 base twice; the named discriminator is the 2797 offline audit plus single-factor fresh-load variants (base/worn set, bagged origin, displayed-con point), executable only in the owner session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af; STOP absent; genuine user-only prerequisite only on session mismatch, pre-begin check consumes no start); the port A divergence stands (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)). (2) product-level clock-gated worn rows parked per C633; (3) the 0x20 status-record branch parks per C630; (4) Training cross-record stage unobservable per C629; (5) tick tail parked after C631; (6) trigger_11 PARKED per C628; (7) capacity x1.1 branch PARKED per C627; (8) relocation trigger-time named boundary (C617); (9) exemplar-based class model (header 17 unmeasured natively); (10) RL_24/P55/Diary (C8) and retaliation route parked. G3 PARTIAL; G4 PARTIAL untouched.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and verify_transition requirements in tools/re_workflow.py), AUTONOMOUS_RE_STATE.md header through Iteration 2953 and its sole NEXT (2952/2953 done lines), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C643 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2946-2953, archived verbatim to reviews/archive/RE-C643/iteration-reports.md, sha256 12616cdb..., byte-identical to pre-reset active file; final r2 plan archived to reviews/archive/RE-C643/task-plan-r2.md, sha256 d9c92ff2..., byte-identical), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C643 r2, N=4, review pending on acceptance, counted 2946-2953), runs/opencode-control/owner.json (owner 01a29631..., STOP absent), reviews/review-RE-C643-r1.md and the C642-to-C643 receipt/closure as format precedent, both 2952/2953 evidence files in full and the 2797 evidence (evidence/rl5-c618-effect-source-census-and-probe-20261221.json), and the 2952 code diff (commit 03880f4fb5: item_stats min_level for header 15, hero_card explicit class-15 branch with _group_requirement still None, save_reader xp_to_level supply, test_load_time_class15_min_level_gate). Ran python tools/validate_evidence.py (4020 files, 0 failures) and sha256sum over every written file; REPORTS reset only after the verified archives, receipt written last. Limits: reviewer did not recount V-cell provenance hashes, re-run tests, game or builds; parent verifies with verify-transition/activate after all owners finish."
+}
