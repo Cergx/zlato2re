@@ -39,6 +39,8 @@ class TestAutonomousProfile(unittest.TestCase):
     def test_profile_inherits_operator_roles_including_changes(self):
         overlay = (Path(ROOT) / omp_loop.PROFILE).read_text(encoding="utf-8")
         self.assertNotIn("modelRoles:", overlay)
+        self.assertNotIn("advisor:", overlay)
+        self.assertNotIn("autolearn:", overlay)
         settings = self.settings()
         roles = settings["modelRoles"]["value"]
         first = omp_loop.verify_profile(settings)
@@ -70,11 +72,11 @@ class TestAutonomousProfile(unittest.TestCase):
                 self.assertEqual(call.call_args.kwargs["env"][omp_loop.SESSION_ENV], sid)
                 self.assertEqual(omp_loop.read_record(control / "primary.json"),
                                  {"session_id": sid, "pid": 654})
-                self.assertIn("--no-tools", command)
-                self.assertIn("--offline", command)
-                allowed = command[command.index("--tools")+1].split(",")
-                self.assertIn("bash", allowed)
-                self.assertFalse({"web_search", "task", "eval", "find"} & set(allowed))
+                for override in ("--no-tools", "--tools", "--offline", "--no-extensions"):
+                    self.assertNotIn(override, command)
+                instructions = command[command.index("--append-system-prompt")+1]
+                self.assertNotIn("No external searches", instructions)
+                self.assertIn("current task", instructions)
                 self.assertNotIn("--model", command)
                 with self.assertRaisesRegex(RuntimeError, "reservation"):
                     omp_loop.main()
@@ -138,7 +140,11 @@ class TestAutonomousProfile(unittest.TestCase):
                     self.assertEqual(bridge.main(), 0)
                 command = launch.call_args.args[0]
                 self.assertEqual(bridge.invoked_role(command), role)
-                self.assertIn("--offline", command)
+                self.assertNotIn("--offline", command)
+                self.assertIn("--tools", command)
+                self.assertEqual("discriminating native measurement" in
+                                 (root / command[-1][1:]).read_text(encoding="utf-8"),
+                                 name == "re-strategist")
                 self.assertEqual(command.count("--config"), 2)
                 start = command.index("--config")
                 self.assertEqual(command[start:start+4], check.call_args.args[0])
@@ -169,6 +175,13 @@ class TestStrategistContext(unittest.TestCase):
         self.assertEqual(bridge.skill_options("re-results-reporter", ""), [])
         self.assertEqual(bridge.skill_options("re-strategist", ""),
                          ["--skills", ",".join(bridge.REVIEW_SKILLS)])
+
+    def test_night_session_is_only_selected_explicitly(self):
+        skill = "zlato2re-offline-night-session"
+        for brief, requested in (("Plan a live observation", False),
+                                 ("Recover skill://" + skill, True)):
+            selection = bridge.skill_options("re-strategist", brief)
+            self.assertEqual(skill in selection[1].split(","), requested)
 
 
 class TestSpecialistRoleVerification(unittest.TestCase):

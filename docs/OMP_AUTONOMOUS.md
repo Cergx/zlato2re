@@ -21,8 +21,9 @@ model override. Each independent specialist process reads the current saved
 mapping for its named role at dispatch. A temporary selection in the primary
 session stays local to that session. Automatic model fallback, context
 promotion, quota waiting and retries are disabled. The former bridge retry
-environment overrides no longer apply. The OMP `--offline` option limits
-auxiliary providers, but the selected provider still needs network access.
+environment overrides no longer apply. The primary inherits OMP's configured
+tools, extensions, advisor and autolearn settings. Bounded specialists keep
+their own tool lists and no-recursion rules.
 Do not silently re-dispatch after quota errors. Preserve pending work, verify
 whether there is a usable completed result, respect retry-after and stop
 continuation on a provider blocker. Agents must preserve the operator's routes.
@@ -33,9 +34,18 @@ The interactive launcher requests soft context compaction at 160,000 tokens
 with 20,000 recent tokens retained. This is a trigger and can be exceeded.
 After compaction, refresh the compact STATE header, workflow status, current
 plan and any unfinished start before resuming the same task. Keep large logs
-in runs and read focused ranges. The primary's tool list excludes web_search,
-task, find and eval. Never fetch URLs through read or the shell. The provider
-still uses the network.
+in runs and read focused ranges. Use web research for a concrete question
+about the current task. Keep queries generic and keep private project files,
+game data, saves, traces and credentials out of external searches.
+
+Game access follows AGENTS.md, the live STATE mode and the scope of the
+current experiment. Use the verified disposable runtime and check process
+and window identity before input. A hidden Tk test, a retained-data check
+and an observation in the original game answer different questions. Pick
+the evidence that resolves the current question and record its limits.
+Apply the scope rules in docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md at planning
+and review. The previous night session's deadline and runtime restrictions
+expired with that session.
 
 Each native prompt covers at most one new RE iteration. Finish its checks,
 accounting and owned commit, then return a short result (iteration, player
@@ -104,7 +114,7 @@ pending; never substitute the current primary or a native subagent.
 Use OMP's built-in syntax in the selected interactive session:
 
 ```text
-/loop По AGENTS.md и docs/OMP_AUTONOMOUS.md выполни один этап по STATE и плану, кратко отчитайся и заверши ответ. Сам пополняй задачи для игрока. Только офлайн, скрытый Tk, без запуска игры и push.
+/loop По AGENTS.md и docs/OMP_AUTONOMOUS.md выполни один этап по STATE и плану, кратко отчитайся и заверши ответ. Сам выбирай и пополняй задачи для игрока. Без push.
 ```
 
 `/loop <prompt>` starts OMP's built-in interactive loop; bare `/loop` toggles it.

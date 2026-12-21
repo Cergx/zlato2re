@@ -12,19 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "tools/omp_loop.yml"
 CONTROL = Path("runs/opencode-control")
 SESSION_ENV = "ZLATO2RE_OMP_PRIMARY"
-TOOLS = "read,edit,write,bash,grep,glob,wait,todo"
 INSTRUCTIONS = (
     "Follow docs/OMP_AUTONOMOUS.md. One /loop prompt = one milestone. "
     "Verify the current owner against runs/opencode-control/primary.json. "
     "After one finish or one recovery/review/reporting handoff, end this response "
     "with a short result and next step. Never begin again in this response. "
-    "The native loop supplies the next prompt. No external searches or URL reads."
+    "The native loop supplies the next prompt. Use AGENTS.md and the current STATE "
+    "for disposable game access. Scope any web research to the current task. "
+    "Never carry expired session restrictions into new plans."
 )
 COMPACTION = {"compaction.enabled": True, "compaction.midTurnEnabled": True,
               "compaction.thresholdTokens": 160000, "compaction.keepRecentTokens": 20000,
               "compaction.methodOrder": ["soft"]}
 DISABLED = ("contextPromotion.enabled", "compaction.modelThresholdsEnabled",
-            "advisor.enabled", "autolearn.enabled", "retry.modelFallback",
+            "retry.modelFallback",
             "retry.rateLimitWalksChain", "retry.usageAwareFallback",
             "retry.waitForUsageReset")
 
@@ -122,7 +123,7 @@ def launch(config):
     sid = str(uuid.uuid4())
     directory = control / "primary-sessions" / sid
     binding = control / "primary.json"
-    command = ["omp", *config, "--offline", "--no-tools", "--tools", TOOLS,
+    command = ["omp", *config,
                "--session-id", sid, "--session-dir", str(directory),
                "--append-system-prompt", INSTRUCTIONS]
     handle = binding.open("x", encoding="utf-8")

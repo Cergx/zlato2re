@@ -9,10 +9,6 @@ compaction:
   thresholdTokens: 160000
   keepRecentTokens: 20000
   methodOrder: [soft]
-advisor:
-  enabled: false
-autolearn:
-  enabled: false
 retry:
   modelFallback: false
   rateLimitWalksChain: false

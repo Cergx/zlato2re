@@ -11,6 +11,25 @@ verification, cleanup, commit and report. Setup/reviews/reporting are not RE sta
 STATE is factual authority and contains the only Current NEXT; plans define outcomes.
 The current session's execution todos contain current-iteration work only.
 
+## Scope of the next experiment
+
+At every review and plan revision, read the current operator instructions,
+AGENTS.md and the live STATE mode. Choose the simplest observation that
+distinguishes the remaining hypotheses. State the reason for any narrower
+method or launch limit and where it ends. A planned count estimates work.
+It does not set the operator's authorization. Never inherit a night-session
+deadline, a fixture's zero launches, an old skill's session rules or a
+hidden-window test's limits as project policy. Keep historical receipts intact.
+
+When a retained comparison leaves a material contradiction, identify the
+native observation that would discriminate. If the current item excludes
+that observation, finish the comparison, report its limits and request early
+review on acceptance or scope invalidation. The strategist should schedule
+the measurement in the next eligible revision or successor under standing
+runtime authority. If a concrete blocker remains, record it and choose a
+useful alternative. Avoid repetitive tests of the same model. Keep STOP,
+ownership, protected inputs, focus checks, cleanup and evidence accounting.
+
 ## Ownership after bootstrap
 
 | Surface | Writer |

@@ -22,14 +22,13 @@ AGENTS = {
 
 # OMP's --skills takes glob patterns. Only pass literal names from the
 # assignment, never globs or arbitrary text from a review brief.
-# Retain the full set actually consulted across the nine C597–C599 reviews.
+# Keep lifecycle skills available. Session-specific skills require a named brief.
 REVIEW_SKILLS = (
     "zlato2re-in-cycle-plan-revision",
     "zlato2re-cycle-close-gates",
     "zlato2re-cycle-transition-gate",
     "zlato2re-workflow-gate-ordering",
     "zlato2re-claim-verification-discipline",
-    "zlato2re-offline-night-session",
     "surgical-edit-boundary-verify",
     "zlato2re-scope-joined-consumer-before-cycle",
     "zlato2re-save-record-instance",
@@ -174,6 +173,9 @@ def specialist_prompt(agent, role, assignment, specialist_body):
             "Prepare the chosen revision or closure and successor, archives and ready "
             "receipt per workflow. For recovery, complete only the missing work. "
             "Leave activation, STATE and reporting to their owners. "
+            "Derive runtime scope afresh from AGENTS.md, live STATE and current operator "
+            "instructions. Do not copy launch caps or offline restrictions from earlier "
+            "sessions. Plan a discriminating native measurement when needed. "
         )
     return (
         "You are executing the exact existing project specialist definition below, as the specialist itself. "
@@ -218,8 +220,7 @@ def main() -> int:
     overlay = assert_writable_target(session_dir / "bounded-config.yml")
     overlay.write_text(
         "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
-        "prewalk:\n  enabled: false\n  auto: 'off'\n"
-        "autolearn:\n  enabled: false\n", encoding="utf-8")
+        "prewalk:\n  enabled: false\n  auto: 'off'\n", encoding="utf-8")
     config = ["--config", overlay.relative_to(ROOT).as_posix(), "--config", PROFILE]
     role_route_snapshot = configured_role_route(checked_routes(config), role)
     lock = run_dir / f"{args.agent}.lock"
@@ -241,7 +242,7 @@ def main() -> int:
         "omp", "-p", "--model", role, "--tools", runtime_tools, "--mode", "json",
         *skills,
         "--session-dir", session_dir.relative_to(ROOT).as_posix(),
-        "--no-title", "--no-prewalk", "--offline", *config,
+        "--no-title", "--no-prewalk", *config,
         "--max-time", f"{args.timeout}s", f"@{prompt_file}",
     ]
     record = {

@@ -12,6 +12,11 @@ Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;
 do not assume project instructions were auto-injected into this task child. Read
 AUTONOMOUS_RE_STATE.md (active summary/NEXT), LOOP, active plans/reports/status and
 assigned review/evidence paths. Read each mandatory source once per revision.
+Apply "Scope of the next experiment" in the cycle workflow. Derive each
+successor's runtime scope from current authority. Treat expired session
+instructions, zero-launch counts and hidden test conditions as local to
+their original work. Where saved evidence conflicts, plan a discriminating
+native observation if authorized and feasible. Explain any concrete blocker.
 Use focused ranges for implementation and evidence. Reopen for changed content,
 contradictory claims or verification of edits. Independently check the key result.
 
