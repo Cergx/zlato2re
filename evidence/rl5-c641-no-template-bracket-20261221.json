@@ -1,0 +1,22 @@
+{
+  "title": "RE-C641 r1: item templates carry NO level bracket field - load_item_stats(76) exposes only header, requirements, con_requirement_word (3), dex_requirement, damage, ap_cost, price, weight and template_mods; there is no min/max level property. So the level brackets seen earlier cannot come from template metadata, and without a native low-level save the L4 hand-computation is not possible from retained data - the honest branch is to park the L4 bracket explanation with the bound gate margins",
+  "date": "2026-12-21",
+  "iteration": "Iteration2931",
+  "cycle": "RE-C641 r1/G3",
+  "base_commit": "4511ac7ebe",
+  "prior": "evidence/rl5-c641-group-gate-margins-20261221.json",
+  "method": "script printing every key/value of replay.item_stats.load_item_stats(76); plus a bounded fd search for an L4 hero-sheet capture under runs/ and tests/fixtures (depth 2) - only unrelated map-level files found",
+  "findings": {
+    "template_keys": ["ap_cost", "attack_distance", "con_requirement_word", "damage", "dex_requirement", "header", "hit_chance", "price", "requirements", "template_id", "template_mods", "uid", "weight_units"],
+    "level_bracket_field": "absent",
+    "con_requirement_word_76": 3,
+    "L4_capture_found": false
+  },
+  "conclusion": "no retained low-level data; park the L4 explanation with the bound margins (modifier predicate exonerated, con-gate term inert, group gate level-free)",
+  "next": "request the r1 review at this boundary (earlier review permitted on a boundary) and let it decide close or a new leg",
+  "limits": [
+    "The fd search was depth 2; a deeper retained capture is possible but not established.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2931}
+}
