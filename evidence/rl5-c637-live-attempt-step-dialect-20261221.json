@@ -1,0 +1,20 @@
+{
+  "title": "RE-C637 r1 live attempt, self-cleaned twice: the orchestration runs (launch, reset, GAME_WINDOW_READY wait, finally taskkill of the tree) but the launcher's step dialect rejected both 'KEY:I' and a bare 'I' (KeyError from its step table) - no capture was made; the dialect must be read from the parser before the next run",
+  "date": "2026-12-21",
+  "iteration": "Iteration2891",
+  "cycle": "RE-C637 r1/G3",
+  "base_commit": "0d14d6efa9",
+  "prior": "reviews/review-RE-C636-r2.md",
+  "method": "runs/re-2891/live_capture.py (orchestration: start tools/_native_menu_input.py with --steps/--interactive-seconds, wait GAME_WINDOW_READY, stage the save, attach runs/re-2886/capture.py, finally taskkill the launcher tree); two runs, logs runs/re-2891/launcher.log",
+  "attempts": [
+    {"steps": "CLICK@760:240,CLICK@175:720,CLICK@768:230,CLICK@618:693,KEY:I", "error": "KeyError: 'KEY:I'"},
+    {"steps": "CLICK@760:240,CLICK@175:720,CLICK@768:230,CLICK@618:693,I", "error": "KeyError: 'I'"}
+  ],
+  "cleanup": "both runs ended in the finally block - the launcher tree was terminated; no game left running",
+  "limits": [
+    "No v0/v40 captured; no capture.out with PUMP data.",
+    "The step dialect (how a held key is expressed) is unknown - the next run must read the parser's step table first.",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2891}
+}
