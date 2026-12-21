@@ -1,0 +1,24 @@
+{
+  "title": "RE-C642 r2: a buildable H_a-vs-H_b discriminator without 207 - no save among 1993 scanned contains worn 207, so it cannot be placed by move_item; instead two L15 variants were crafted from runs/re-2801-crafted-level4.sav (xp set to 10500 = level 15 via sheet_dword 8): v6-6-76-L15 (sha d7e84792…, worn [6, 76], port (8,10,20,14,9,9,11)) and v7-6-L15 (sha c62d988b…, worn [6], port (8,10,20,14,9,7,11)). Pre-registered at L15: H_a (props[11] min level) predicts v6 native con 10/dex 14/luck 7 (6 applied since 7 <= 15, 76 excluded since 19 > 15) and v7 con 10/dex 14; H_b (container) predicts v6 = base (8,8,20,13,9,7,11) if 76 poisons the set and v7 con 10/dex 14",
+  "date": "2026-12-21",
+  "iteration": "Iteration2944",
+  "cycle": "RE-C642 r2/G3",
+  "base_commit": "9a18e6f22d",
+  "prior": "evidence/rl5-c642-census-207-20261221.json",
+  "method": "script over every .sav in the repo and work tree (1993 loaded) for worn ref 207; then NativeSave from the crafted L4 save: move_item(2, index, ref) for unwanted refs, set_sheet_dword(8, 10500), rebuild, re-read (level, worn, effective_stats)",
+  "variants": {
+    "v6-6-76-L15": {"sha256_prefix": "d7e84792", "level": 15, "worn": [6, 76], "port_prediction": [8, 10, 20, 14, 9, 9, 11]},
+    "v7-6-L15": {"sha256_prefix": "c62d988b", "level": 15, "worn": [6], "port_prediction": [8, 10, 20, 14, 9, 7, 11]}
+  },
+  "expected_readouts": {
+    "v6": "H_a: (8,10,20,14,9,7,11). H_b: (8,8,20,13,9,7,11)",
+    "v7": "both: (8,10,20,14,9,7,11) - the control"
+  },
+  "decision_rule": "v6 con 10 with luck 7 -> H_a; v6 base -> H_b; v6 base with v7 also base -> a third rule (6 itself excluded at L15)",
+  "next": "native loads of v6 and v7 still need the owner session (owner.json 01a28f84 vs this session 01a29631)",
+  "limits": [
+    "No native readout; the xp edit does not change stored sheet stats by design.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2944}
+}
