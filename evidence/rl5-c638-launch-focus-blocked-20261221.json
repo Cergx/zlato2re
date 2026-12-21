@@ -1,0 +1,16 @@
+{
+  "title": "RE-C638 r1 launch blocked by foreground ownership: the launcher's second and third attempts fail before GAME_WINDOW_READY with 'RuntimeError: could not focus GX-Class HWND 13960666; foreground is HWND 131822' - the game window exists but cannot be focused while another window owns the foreground. The first 2897 attempt (same steps minus repeated I) had launched fine",
+  "date": "2026-12-21",
+  "iteration": "Iteration2898",
+  "cycle": "RE-C638 r1/G3",
+  "base_commit": "79294d6084",
+  "prior": "evidence/rl5-c638-inband-click-proves-route-20261221.json",
+  "method": "runs/re-2891/live_capture.py rerun with STEPS=...,CLICK@618:693,I,I,I and settle 10 s; the launcher log runs/re-2891/launcher.log records the focus RuntimeError; a process check afterwards shows no game/DXWnd process left (the finally cleaned up)",
+  "error": "RuntimeError: could not focus GX-Class HWND 13960666; foreground is HWND 131822",
+  "policy_note": "AGENTS.md: request focus for the verified disposable game window and retry at short intervals while the action is useful; check that focus reached that window; never replay an input whose outcome is unknown (here no input was delivered)",
+  "limits": [
+    "No capture; the sheet timing fix (I after loading) is still untried.",
+    "v0/v40 not captured; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2898}
+}
