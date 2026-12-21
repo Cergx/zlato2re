@@ -1,0 +1,25 @@
+{
+  "title": "RE-C631 in-fight expiry removal witnessed: with the tick observer, 12 admitted hero_spell fights remove a timed record at a round-end whole-list tick, and dark_imbecility (seed 1, 7 rounds, victory) is the first with a hand-checkable walk - [ (73,5,0x450,1s), (73,5,0x450,2s) ] at elapsed 1 becomes [ (73,5,0x450,1s) ]: index 0 (1 s) expires and is removed, the shifted record (2 s) is processed fully to 1 s, matching the model's pinned wrapped-path case",
+  "date": "2026-12-21",
+  "iteration": "Iteration2862",
+  "cycle": "RE-C631 r1",
+  "base_commit": "38499fea74",
+  "prior": "evidence/rl5-c631-whole-list-tick-observed-20261221.json",
+  "reproduction": [
+    "python inline: spy on replay.effect_rows.tick_timed_durations (logging calls where the output list shrinks), run simulate_battle(seed, hero_spell=name) over all admitted entries at seeds 1-2 with replay.combat_sim; the spy is restored afterwards"
+  ],
+  "behavior": {
+    "fact": "12 entries produce at least one in-fight expiry removal (dark_fireeye, dark_imbecility, dark_partial_stone, elem_brick_wall, gods_pop_wind, lght_blindess, lght_dispellmagic, lght_lightspeed, ...). dark_imbecility seed 1: at one round-end tick the list [(73,5,1104,256)] + [(73,5,1104,512)] becomes [(73,5,1104,256)] - the first record (1 s) expires and is removed, the shifted second record (2 s) is processed fully to 1 s.",
+    "hand_check": "Documented walk at elapsed 1 on [(0x10, 1 s), (0x10, 2 s)]: i=0 expires -> removed -> the wrapped re-read skips the garbage and processes the shifted record fully: 2-1 = 1 s. The observed output equals the hand walk.",
+    "note": "The earlier gods_ice_blood fight had no removal only because its records start at 3 s and the fight ends at round 6; other entries reach the expiry stage."
+  },
+  "controls": [
+    "The observer returns the original function's output, so the consumer's result is unmodified.",
+    "The hand walk is written from the documented native walk, and the model's pinned wrapped-path test is the cross-check."
+  ],
+  "limits": [
+    "The stage is observed through the spy, not yet asserted at named truncation stages (max_rounds = tick-1 and tick) in a product test.",
+    "The record list's provenance per append was not individually computed."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2862}
+}
