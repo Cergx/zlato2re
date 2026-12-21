@@ -1,0 +1,20 @@
+{
+  "title": "RE-C642 r1 rival-verdict table for the L4 worn exclusion over all retained native points: H_a 'per-item minimum hero level = props[11]' and H_b 'container-level refusal (one failing record drops the whole worn set)' BOTH fit every retained point, and no offline discriminator exists. Points: (1) runs/re-2801 L4 full worn set - native applies nothing: H_a predicts nothing because every observable item has props[11] > 4 (6 -> 7, 76 -> 19) and H_b predicts nothing because 6 and 76 fail; (2) the L20 fixture - native applies everything: H_a all props[11] <= 20, H_b no failures; (3) runs/re-2797 (297 alone in the backpack, props[11] = 10, level 20) - applied under both. No retained point has an item whose props[11] <= level AND whose row changes a displayed stat, which is exactly what would separate H_a from H_b",
+  "date": "2026-12-21",
+  "iteration": "Iteration2942",
+  "cycle": "RE-C642 r1/G3",
+  "base_commit": "b791bbf4c6",
+  "prior": "evidence/rl5-c642-props11-refutation-withdrawn-20261221.json",
+  "method": "joining runs/re-2801 records, the L20 fixture readouts, the 2797 probe note and the props dump (233, 6, 155, 702, 922, 236, 76, 297, 381, 265)",
+  "rivals": {
+    "H_a_props11_min_level": "fits all three points",
+    "H_b_container_refusal": "fits all three points"
+  },
+  "discriminator_needed": "a native single-item load of an item with props[11] <= 4 and an observable row (e.g. 76 alone at L4: props[11] = 19 > 4 -> both predict nothing; better an item with props[11] <= 4). The prepared v3-702-76 (702 props[11] = 1, no observable row) cannot separate them; a 6-alone variant (props[11] = 7 > 4) shows nothing under H_a only if excluded alone",
+  "next": "r2 review is due at N=6; then under ownership run a single-item load that separates H_a from H_b",
+  "limits": [
+    "Both rivals survive; neither is bound.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2942}
+}
