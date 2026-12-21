@@ -19,3 +19,9 @@ Observer extension prepared: runs/re-2884/ObservePump.cs is a verbatim copy of t
 <!-- re-report {"iteration": 2885, "iteration_id": "Iteration2885", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "84f022303a8c9b36c20bb13061958db611137d0f9414caaf9cfe09e1aee88413"} -->
 Observer extension BUILDS: csc (Framework v4.0.30319, C# 5) -platform:x86 compiles runs/re-2884/ObservePump.cs with no errors into runs/re-2885/ObservePump.exe (51.5K, same size class as C622's build). Gotchas recorded: through bash the //platform form is rejected (use -platform), and relative paths were mangled (absolute Windows paths work). No live run in this iteration - the bounded disposable session capturing v0/v40 is the next step. Limits: v0/v40 not captured; 30->20 drop unexplained. No port change. evidence/rl5-c636-observer-built-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2886, "iteration_id": "Iteration2886", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:30:43.814570+00:00"} -->
+
+<!-- re-report {"iteration": 2886, "iteration_id": "Iteration2886", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "e38a1f2a61f09f94aca03a64be3f4a81095dafe3ff1f64040a246efdd48e281e"} -->
+Capture driver prepared: runs/re-2886/capture.py = the C622 driver with exactly two substitutions - the observer exe runs/re-2885/ObservePump.exe (the v0/v40 build) and the output dir runs/re-2886/observer; the points file (14007fb0 558BEC6AFF68) and the <pid> <seconds> CLI are unchanged (diff shows only 2 lines). No game launched in this iteration: the live session is the next stage and the C622 launch recipe must be re-read first. Limits: v0/v40 not captured; 30->20 drop unexplained. No port change. evidence/rl5-c636-capture-driver-prepared-20261221.json.
+<!-- /re-report -->
