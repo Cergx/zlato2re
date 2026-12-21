@@ -1,3 +1,60 @@
+# 2026-12-21 - RE-C626 closed partial at six starts; town sheet refutes the combat-context reading, level rival refuted, mask input traced to script-driven participant state, RE-C627 joins the runtime mask
+
+G3, baseline 2842. [r1 review](../reviews/review-RE-C626.md) ·
+[Closure](../reviews/archive/RE-C626/closure.json) · [r1 final
+plan](../reviews/archive/RE-C626/task-plan-r1.md) · [r1 reports](../reviews/archive/RE-C626/iteration-reports.md).
+Six starts (2843-2848, all partial); no failed, interrupted
+or unfinished iteration; the four remaining ceiling starts
+are surrendered with the cycle, not transferred.
+
+Town sheet read (2843, crafted-dword7): AP 32/36,
+capacity 44.0 - the x1.1 value in town, so the C625
+combat-context reading is withdrawn (it was an inference
+from actor sampling) and R_skill6 / the settings-gate
+rivals fall with the frame. The port's no-flag 40.0/36/28
+does not match this native town sheet. Static steps
+follow the input: the sheet-cluster person+0xf8 setter
+(2844; no world-table person carries 0x2000 in 1670
+samples - display-side object), its sole caller and the
+runtime mask table 0x14089740 element 0 filled from
+type-0x16 item records (2845), the OR into the first
+active participant and the +0x18 item-list filler
+FUN_14038fa8 (2847), and finally the CScript evaluator
+family as the filler's callers (2848) - script-driven
+participant state, not a simple save stat.
+
+Level-edit read (2846, second and final native read):
+crafted-dword7 with only the XP dword lowered 19389 ->
+900 (level 4) still shows x1.1 (37.8 = native con 9 base
+34.4 x 1.1), refuting the level rival; the input is a
+save/runtime value the XP edit did not change (caveat:
+the edit also clamps stats). Port 38.4/AP max 38 vs
+native 37.8/32 on that save is the C619/C623 worn-effect
+gate, not this branch.
+
+The cycle closes PARTIAL, not completed: no
+port-available input was bound (which script command sets
+the mask, the item-list object's identity, whether any
+item carries 0x2000, and the runtime mask value were
+never observed) and no port change landed. Remaining
+ceiling starts were surrendered rather than extending:
+the next step is a different method (runtime join), planned
+as a successor outcome. No new gameplay route was added.
+
+Remaining for RE-C627/G3 (baseline/review baseline 2848,
+N=6): identify the evaluator dispatch to the script
+command/state filling mask table element 0, check
+crafted-dword7's items/templates offline for type-0x16
+masks, then one pre-registered sheet-open native read of
+the runtime mask table and first-participant flags; fix
+the sheet surface only on a port-available input
+reproducing every retained point. Final attempt on this
+edge: a partial close without that input parks the branch
+as a named boundary, with no third successor absent new
+positive evidence. The G3 level leg stays closed as a
+boundary per C623; trigger time stands. G3 remains
+PARTIAL.
+
 # 2026-12-21 - RE-C625 closed partial at five starts; capacity branch bound to sheet-context state, runtime AP identity met, RE-C626 separates town vs combat sheet
 
 G3, baseline 2837. [r1 review](../reviews/review-RE-C625-r1.md) ·

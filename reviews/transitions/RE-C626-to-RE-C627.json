@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C626-to-RE-C627",
+  "closed_cycle": "RE-C626",
+  "next_cycle": "RE-C627",
+  "review_path": "reviews/review-RE-C626.md",
+  "review_sha256": "f274630964b95aedb1fa37602a6f3c6dd453e55ff2b6f7f545dae6be8fa932f0",
+  "next_plan_sha256": "6ae8d073d09bde67271ed66316021790a78e59732fa4739831232e7cf25ff3a3",
+  "global_plan_sha256": "07e3129d945a63c9d9bea13062568387d92fe2f1bb159e334b2f860d3c46ab57",
+  "user_actions_sha256": "61c49f7614a32718b0139249e02428dec24aee29f00eb4567a830f069ce8733d",
+  "reports_sha256": "41c8a229e8dfad8a6def0d697b6b3674d802c5768712a6696f4c7f4835368694",
+  "closure_path": "reviews/archive/RE-C626/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C626/task-plan-r1.md",
+      "sha256": "510eadb0469b630b795290286f49001b69b87da991922dc6d2bc1f1354d27028"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C626/iteration-reports.md",
+      "sha256": "c702fae816369326db7096d2f6451b19e0d5ff620cc029dfbd431484a4db54f2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C626/closure.json",
+      "sha256": "8d45c75c123d26bfda7b321d216351c54e9e536903356e75c8590a74528ef96f"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2843-2848 as executed and recorded within their stated scopes, corrections included. Decide close_partial: RE-C626 closes PARTIAL at revision 1 (6 unique starts 2843-2848, all partial; no failed, interrupted or unfinished starts; the four remaining ceiling starts surrendered, not transferred). The direct town-sheet read on crafted-dword7 (2843) shows the x1.1 capacity in town (44.0, AP 32/36), withdrawing the C625 combat-context reading; the XP-edit read (2846, level 4) still shows x1.1, refuting the level rival; static tracing (2844-2845, 2847-2848) follows the input to script-driven participant state via the CScript evaluator family. No port-available input was bound (script command, item-list object, runtime mask value unobserved) and no port change landed, so the plan's COMPLETED rule is not met and PARTIAL is prescribed. Extending the same cycle was rejected: the remaining join is a different method (runtime-first), planned as successor RE-C627/G3 (N=6, baseline/review baseline 2848), the final attempt on this edge - a partial close there parks the branch with no third successor absent new positive evidence. The level-4 worn-effect divergence stays the C619/C623 boundary. G3 stays PARTIAL. No user action required.",
+  "recommended_state_alignment": "- Iteration: 2848 (unchanged header; it already equals the new review baseline 2848 that verify-transition requires).\n- Current NEXT: RE-C627 r1/G3 active (baseline 2848, review baseline 2848, N=6, first possible start 2849; review due after 2854 or earlier on acceptance/boundary). RE-C626 closed PARTIAL at six starts (2843-2848, four ceiling starts surrendered): town sheet on crafted-dword7 shows x1.1 (44.0, AP 32/36) so the combat-context reading is withdrawn, the XP-edit read (level 4) refutes the level rival, and the branch input is traced to script-driven participant state (CScript evaluator -> mask filler -> runtime mask table -> first active participant) with no port-available input bound and no port change; port capacity on crafted-dword7 stays 40.0 vs native town 44.0. RE-C627 joins the runtime mask first (evaluator dispatch + item-list identity + one pre-registered sheet-open native read) and fixes the sheet surface only on a bound port-available input reproducing every retained point; it is the final attempt on this edge - a partial close parks the branch, no third successor without new positive evidence. The level-4 worn-effect divergence (port 27/38 vs native 20/32, never mixed) stays the C619/C623 boundary. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C626-to-RE-C627.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C626-to-RE-C627.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C626.md",
+    "reviews/archive/RE-C626/closure.json",
+    "reviews/archive/RE-C626/task-plan-r1.md",
+    "reviews/archive/RE-C626/iteration-reports.md",
+    "reviews/transitions/RE-C626-to-RE-C627.json",
+    "evidence/rl5-c626-town-sheet-x1_1-20261221.json",
+    "evidence/rl5-c626-flags-setter-lead-20261221.json",
+    "evidence/rl5-c626-setter-caller-mask-table-20261221.json",
+    "evidence/rl5-c626-level-edit-x1_1-stays-20261221.json",
+    "evidence/rl5-c626-participant-mask-chain-20261221.json",
+    "evidence/rl5-c626-mask-filler-callers-20261221.json"
+  ],
+  "required_report_content": "RE-C626, starts 2843-2848, closed PARTIAL. Goal: separate town-sheet from combat-sheet capacity on the same crafted saves and fix the sheet surface only on a bound rule. Concrete result: the direct town-sheet read on crafted-dword7 shows the x1.1 capacity in town (44.0, AP 32/36), withdrawing the earlier combat-context reading - the port's town values (40.0/36/28) do not match this native sheet; a second read with the XP dword lowered to level 4 still shows x1.1, refuting the level rival; static tracing then follows the branch input to script-driven participant state (setter -> runtime mask table -> first active participant -> CScript evaluator family). Main limitation: no port-available input was bound (which script command sets the mask, and its runtime value, were never read), so no port formula changed; the level-4 difference remains the older worn-effect boundary. No new gameplay was added. G3 stays PARTIAL; successor RE-C627 takes the runtime mask join and the conditional fix as the final attempt on this edge. Details: reviews/review-RE-C626.md.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C627: (1) the x1.1 branch input is script-driven participant state with no port-available input bound - script command, +0x18 item-list object, any item carrying mask 0x2000, and the runtime mask value all unobserved; port capacity on crafted-dword7 stays 40.0 vs native town 44.0. RE-C627 is the final attempt on this edge: a partial close there parks the branch, no third successor absent new positive evidence. (2) Level-4 worn-effect divergence (operator pair port 27/38 vs native 20/32, never mixed) remains the C619/C623 boundary with its reopening conditions unchanged; the 2846 level-edit read carries the stat-clamp caveat. Also for default: the pending review for RE-C626 is already recorded in reviews/workflow-status.json (end-of-budget review after six starts); activation clears it.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2848, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C626 r1, AUTONOMOUS_RE_REPORTS.md (2843-2848), AUTONOMOUS_RE_USER_ACTIONS.md and reviews/workflow-status.json; ran python tools/re_workflow.py status (RE-C626, review pending end-of-budget after six starts, no reporting pending). Independently re-read all six evidence files (rl5-c626-town-sheet, flags-setter-lead, setter-caller-mask-table, level-edit, participant-mask-chain, mask-filler-callers) and verified the port capacity site statically (replay/hero_card.py derived_stats capacity_max ~line 507 and _encumbrance ~line 666; no port change in this cycle). Archived the verbatim RE-C626 r1 plan and active reports before any replacement (hashes equal to the live files at archive time), verified closure consistency (cycle/status/range/counts against archived accounting: starts = reports = 2843-2848, archived baseline 2842), reconciled GLOBAL_PLAN and prepended the dated history entry, wrote RE-C627 r1 (baseline/review baseline 2848, N=6) and refreshed USER_ACTIONS, hashed review/closure/archives/plan/global/user-actions, reset REPORTS to the empty RE-C627 header last among owner files, re-hashed the reset reports file, and wrote this receipt last. No STATE, RESULTS_RU, implementation or evidence edits; no tests/builds/games run (parent verifies after all owners finish)."
+}
