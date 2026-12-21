@@ -25,3 +25,9 @@ Launch retry succeeded but the capture did not run: runs/20261221T151159.507154Z
 <!-- re-report {"iteration": 2900, "iteration_id": "Iteration2900", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "c82b0084fdff25290bcb43969bc96e793cbe54939172a8c15b96f71c538f7c58"} -->
 Orchestration v2 ran and self-cleaned but detected no GAME_WINDOW_READY within 90 s: with the launcher stdout redirected to a FILE, Python buffers it, so the readiness line may not reach the log while the process runs - the fix needs an unbuffered launcher (-u). Whether the launch itself also failed is not separated. No capture; no PUMP lines. Limits: v0/v40 not read; 30->20 drop unexplained. No port change. evidence/rl5-c638-orchestration-buffering-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2901, "iteration_id": "Iteration2901", "cycle_id": "RE-C638", "started_utc": "2026-12-21T15:19:08.847947+00:00"} -->
+
+<!-- re-report {"iteration": 2901, "iteration_id": "Iteration2901", "cycle_id": "RE-C638", "outcome": "partial", "body_sha256": "1a643e855e8d2be6982810188c28f2dc3661ed4cbdcdb896d962c161d2a0b02c"} -->
+Orchestration v3 with -u: the launcher runs (log shows steps 1 and 2) but NO GAME_WINDOW_READY line reaches the redirected log (grep finds none), so the pid cannot be taken from stdout in this path; the 90 s poll deadline expired and the finally killed the tree. Alternatives: read the pid from the run manifest or the game process list. Limits: no capture; v0/v40 not read; event-print conditions unexamined (context budget); 30->20 drop unexplained. No port change. evidence/rl5-c638-readiness-line-absent-20261221.json.
+<!-- /re-report -->

@@ -1,0 +1,17 @@
+{
+  "title": "RE-C638 r1 orchestration v3 with '-u': the launcher runs (its log shows step index 1 and 2 progressing) but NO GAME_WINDOW_READY line is written to the redirected log at all (grep finds none), so the pid cannot be taken from stdout - the readiness print does not reach a redirected stream in this path; the poll deadline (90 s) then expired and the finally killed the tree",
+  "date": "2026-12-21",
+  "iteration": "Iteration2901",
+  "cycle": "RE-C638 r1/G3",
+  "base_commit": "15c19b7663",
+  "prior": "evidence/rl5-c638-orchestration-buffering-20261221.json",
+  "method": "runs/re-2900/live_capture.py with sys.executable '-u' added; the launcher log runs/re-2900/launcher.log",
+  "observation": "launcher.log contains step records (index 1 at monotonic 50.664, index 2 at 61.45) but no GAME_WINDOW_READY line",
+  "conclusion": "the readiness event cannot be used as the pid source under redirection; alternatives: read the pid from the run manifest (runs/<ts>-input-<hex>/manifest.json) or from the game process list after launch",
+  "limits": [
+    "No capture; v0/v40 not read.",
+    "Whether the event is printed only under certain conditions was not examined (context budget).",
+    "The 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2901}
+}
