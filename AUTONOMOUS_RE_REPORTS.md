@@ -37,3 +37,9 @@ Offline bind (r2 first leg, static half): of the 35 triple-field container write
 <!-- re-report {"iteration": 2888, "iteration_id": "Iteration2888", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "7c211d7729ed52e1f82d753962a50b2b46e969defd980c3c175e975796560896"} -->
 Slot-0x10 bind check REFUTES the 0x14092ed8 candidate: FUN_140358d4 (body [140358d4, 14036255]) is __thiscall with FOUR arguments (this, param_1, param_2, param_3) while FUN_14007e20's dispatch passes exactly ONE (this+0x40); its only 0x44 access is a stack local (local_20 + 0x44 = 0), not a container write on this. The 2887 intersection was coincidental. Limits: the live sheet instance's vtable is still unread - the bounded disposable session is the only remaining route; the 30->20 drop remains unexplained. No port change. evidence/rl5-c636-slot-bind-refuted-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2889, "iteration_id": "Iteration2889", "cycle_id": "RE-C636", "started_utc": "2026-12-21T14:37:14.545261+00:00"} -->
+
+<!-- re-report {"iteration": 2889, "iteration_id": "Iteration2889", "cycle_id": "RE-C636", "outcome": "partial", "body_sha256": "1eb93d673c2b46d63eddedce3661e138e762115e5c9c4c543bbc54462655c566"} -->
+Live-leg scoping: the launcher CLI is bound - tools/_native_menu_input.py --steps takes comma-separated KEY, SCAN:KEY, CLICK@x:y*count, BURST@x:y*15, HOVER@x:y, DOUBLE@x:y, with --interactive-seconds keeping the game alive for a concurrent observer attach. The live session itself was NOT executed: the exact picker click coordinates for slot1 at L20 and the attach timing inside the interactive window are not pinned in this cycle. Ready: the extended observer exe, the driver, the CLI contract. Limits: no game launched (a half-run could leave the WOW64 guest alive, which the project forbids); v0/v40 uncaptured; 30->20 drop unexplained. No port change. evidence/rl5-c636-live-leg-scoped-20261221.json.
+<!-- /re-report -->

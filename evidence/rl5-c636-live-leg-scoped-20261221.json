@@ -1,0 +1,16 @@
+{
+  "title": "RE-C636 r2 live leg scoping: the launcher CLI is bound - tools/_native_menu_input.py --steps takes comma-separated KEY, SCAN:KEY, CLICK@x:y*count, BURST@x:y*15, HOVER@x:y, DOUBLE@x:y, with --interactive-seconds keeping the game alive for a concurrent observer attach. The live session itself was NOT executed: the exact picker click coordinates for slot1 at L20 and the attach timing inside the interactive window are not yet pinned in this cycle",
+  "date": "2026-12-21",
+  "iteration": "Iteration2889",
+  "cycle": "RE-C636 r2/G3",
+  "base_commit": "bb971b830f",
+  "prior": "evidence/rl5-c636-slot-bind-refuted-20261221.json",
+  "method": "reading the argparse block of tools/_native_menu_input.py (--steps help) and the C622 method note (cold launch, stage the save to slot8 after GAME_WINDOW_READY, load via the picker page II row 2, open the sheet with a held I, attach the observer, capture, detach via stop.request, close via WM_CLOSE)",
+  "ready": ["the extended observer exe (runs/re-2885/ObservePump.exe)", "the driver (runs/re-2886/capture.py)", "the launcher CLI contract"],
+  "missing": ["the exact picker click coordinates for slot1 at L20 in this runtime", "the attach timing inside the --interactive-seconds window"],
+  "limits": [
+    "No game was launched in this iteration - a half-run could leave the WOW64 guest alive, which the project forbids.",
+    "The v0/v40 values remain uncaptured; the 30 -> 20 drop remains unexplained; no port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2889}
+}
