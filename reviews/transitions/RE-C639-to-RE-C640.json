@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C639-to-RE-C640",
+  "closed_cycle": "RE-C639",
+  "next_cycle": "RE-C640",
+  "review_path": "reviews/review-RE-C639-r2.md",
+  "review_sha256": "be63b9d51bce1845f575b7293aae74d653f4bec5314a8b7f3ec732549d3b7f80",
+  "next_plan_sha256": "ea8055a4d9b7f1247aa078a178ca2427c255899caeded515c80ddc97c03ca372",
+  "global_plan_sha256": "3cebb9afc630d9635653e35539f2c48b1ad9521f8185c78e4bee5ec96062121c",
+  "user_actions_sha256": "c09d81409439a7b518135bd441a29c09f735cfdb74d02c80ec2d83638dbe7244",
+  "reports_sha256": "f01345b54e84ef7f60b9f87550e49d68667bf3f00ff258c013a4ba5027615b95",
+  "closure_path": "reviews/archive/RE-C639/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C639/task-plan-r2.md",
+      "sha256": "60f8a40ac917fc0521a876a0288a8da116bfd25de7bcdb96e1063d6f32fd6601"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C639/iteration-reports.md",
+      "sha256": "976f2b6de1570bde69056db7d8296dbd6454f6fbfb3732679ad29082c6655c17",
+      "kind_note": "verbatim pre-reset active reports (2908-2917 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C639/closure.json",
+      "sha256": "eef42bfd3840e073676e073043ce01c7dea3f954ff8b4ddb93ee18d3597998ec"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2914-2917 as executed and recorded within their stated scopes, with qualifications (2914 retained-log scope and the unexecuted FUN_14007fb0/FUN_1400dec0 leg, 2915 inferred registry-object type, 2916 store-filtered census scope, 2917 other-caller scopes). Decide close_partial: RE-C639 closes PARTIAL at revision 2 (10 unique counted starts 2908-2913 + 2914-2917, all partial; hard maximum reached). The r2 plan pre-registered this review as the close in every outcome and its PARTIAL branch fires: the FUN_1404f980 IDSPEC requirement/level arm is not isolated, the per-record required-level source is unbound, and no port change landed. r2 traced the chain to the gate: FUN_14050dd0 is a gate-less copy/merge from a registry object's +0x110c list, FUN_1401792c is a gate-less bounded appender, and FUN_140549a0 appends only when FUN_1404f980 returns 0. Successor RE-C640/G3 (baseline/review baseline 2917, N=6, first start 2918) isolates that arm and binds its operands/source, fixing the implicated hero_card site only on a bound rule. G3 stays PARTIAL; G4 stays PARTIAL untouched (no calculator/combat scope). No user action required.",
+  "recommended_state_alignment": "- Iteration: 2917 (unchanged header; it already equals the new review baseline 2917 that verify-transition requires).\n- Current NEXT: RE-C639 closed PARTIAL at ten starts (2908-2913 r1 + 2914-2917 r2, all partial, hard maximum reached); RE-C640/G3 active (baseline 2917, review baseline 2917, N=6, first possible start 2918, review due after 2923 or earlier on acceptance/boundary): (1) isolate the FUN_1404f980 requirement/level arm in a fresh srv_p3 decompile (arms by entry shape, hero-level and required-level operands and writers named, other FUN_1401792c callers separated by scope), hand-computed at retained L1/L4/L10/L15/L18/L19/L20 points with the exact _displayed_con; (2) bind the required-level source against the 19/20/<=5 controls (76 from 19, 297/381 from 20, worn 6 from [5,10]); (3) conditional fix at the implicated hero_card site with L4 (8,8,20,13,9,7,11) / L19 (8,12,20,14,9,9,11) / L20 inclusion / base slot1 consumer acceptance, only on a bound rule - or one bounded native discriminator if a material rival survives; (4) contingency only. Port unchanged (hero_card.py word + level // 4 at lines 185, 262). G4 PARTIAL untouched. Runtime scope derives afresh from AGENTS.md and the live STATE mode at begin; no inherited launch cap.\n- Keep the factual Iteration 2914-2917 entries in STATE history (they are archived verbatim in reviews/archive/RE-C639/iteration-reports.md); do not rewrite them.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C639-to-RE-C640.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C639-to-RE-C640.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C639 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C639",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C639-r2.md",
+    "reviews/archive/RE-C639/closure.json",
+    "reviews/archive/RE-C639/task-plan-r2.md",
+    "reviews/archive/RE-C639/iteration-reports.md",
+    "reviews/transitions/RE-C639-to-RE-C640.json",
+    "evidence/rl5-c639-appender-reverified-20261221.json",
+    "evidence/rl5-c639-group-requirement-refuted-20261221.json",
+    "evidence/rl5-c639-level-division-family-refuted-20261221.json",
+    "evidence/rl5-c639-record-identity-20261221.json",
+    "evidence/rl5-c639-count-control-corrected-20261221.json",
+    "evidence/rl5-c639-count-audit-20261221.json",
+    "evidence/rl5-c639-appender-characterized-20261221.json",
+    "evidence/rl5-c639-source-object-20261221.json",
+    "evidence/rl5-c639-count-writers-20261221.json",
+    "evidence/rl5-c639-filter-chain-20261221.json"
+  ],
+  "required_report_content": "C639, старты 2908–2917, закрыт частично (PARTIAL) на установленном максимуме в десять стартов. Цель: объяснить расхождение листа героя на низком уровне — на уровне 4 игра не применяет записи, которые порт применяет, хотя на уровне 20 оба совпадают. Достигнуто: путь записей прослежен до решающей проверки: заполняющая функция только копирует готовый список без проверки уровня, обычный добавляющий код тоже без проверки, а пропускает записи в список только одна функция-разрешатель. Два правила отсечения опровергнуты, прежняя цифра «30 записей на уровне 20» отозвана. Осталось: выделить внутри разрешателя саму проверку требуемого уровня и место, где он хранится; порт не менялся. Следующий цикл берёт именно эту проверку.",
+  "unresolved_blocker": "None for the closure itself. Carried boundaries, not blockers for RE-C640: (1) the FUN_1404f980 requirement/level arm is unisolated and the per-record required-level source is unbound (successor RE-C640/G3); the FUN_14007fb0/FUN_1400dec0 leg and the exact _displayed_con recomputation run only if the decompiles implicate them; (2) product-level clock-gated worn rows parked per C633; (3) the 0x20 status-record branch parks per C630 (the source-record 0x20 skip in FUN_14050dd0 and the 0x400 flag OR in FUN_140549a0 are different sites); (4) Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627, not mixed into this divergence; relocation trigger-time named boundary (C617); RL_24/P55/Diary (C8) and retaliation route parked. Runtime scope for any conditional discriminator derives afresh from AGENTS.md and the live STATE mode at begin. No user action required; UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole), AUTONOMOUS_RE_STATE.md header through Iteration 2917 and its sole NEXT, AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C639 r2 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2908-2917), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C639 r2, review pending), reviews/review-RE-C639-r1.md, the C639 r1-to-r2 receipt/disposition and the C638 closure/transition as format precedent, tools/re_workflow.py verify_transition requirements, and all four r2 evidence records. Independent spot checks: runs/re-2916-ghidra-1792c.log in full (gate-less bounded appender: count < 0x32 and < capacity +0x14f8, five-dword copy, no comparison); runs/re-2917-ghidra-549a0.log lines 140-185 (stride-0x18 table loop at param_1+0x4cc4/+0x4cc8, FUN_1404f980 call, append only when its return is 0); replay/hero_card.py lines 160-270 (word + level // 4 sites at 185 and 262 confirm no port change); archive copies of the r2 plan and REPORTS verified byte-identical to the live files by cmp and sha256 (60f8a40a... / 976f2b6d...) before the REPORTS reset; GLOBAL_PLAN_HISTORY prepend is additions-only in git diff --numstat. Limits: the reviewer did not re-run Ghidra or the 2916 census (retained logs re-read; census accepted for its named FindDispRefs scope); no tests, game or builds run by the reviewer; the parent runs verify-transition/activate and checks after the owners finish."
+}

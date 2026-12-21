@@ -1,3 +1,47 @@
+# 2026-12-21 - RE-C639 closed partial at ten starts; the appender chain was traced to the FUN_1404f980 accept/reject gate (gate-less copy/merge and gate-less bounded appender proven), but the specific IDSPEC requirement/level arm and the per-record required-level source stay unbound, no port change landed, successor RE-C640/G3 isolates that arm
+
+G3, baseline 2907. [Review r2](../reviews/review-RE-C639-r2.md) ·
+[Review r1](../reviews/review-RE-C639-r1.md) ·
+[Closure](../reviews/archive/RE-C639/closure.json) · [r2 final
+plan](../reviews/archive/RE-C639/task-plan-r2.md) · [reports](../reviews/archive/RE-C639/iteration-reports.md).
+Ten counted starts (2908-2913 r1 + 2914-2917 r2, all
+partial); the hard maximum is reached, no ceiling starts
+surrendered.
+
+Proven this cycle: FUN_14050dd0 is a gate-less copy/merge
+from a registry object's modifier list (+0x110c, count
++0x14f4, stride 0x14, skip flag 0x20) into the sheet
+container - the source is table[this+0x14] of DAT_14088dc4
+(2914-2915); the +0x14f4 stores sit in 7 functions and
+FUN_1401792c is a plain bounded appender (cap 0x32,
+capacity +0x14f8) with no comparison (2916); FUN_140549a0's
+table loop (param_1+0x4cc4, stride 0x18) appends only when
+FUN_1404f980 returns 0, so the accept/reject gate for that
+chain is the IDSPEC resolver (2917). Refuted in r1: the
+level-independent group requirement for ref 76 and the
+whole word + level // k family; the C622 30-at-L20 premise
+is withdrawn (205109 retained PUMP records, count always
+20). Unbound: the FUN_1404f980 arm comparing
+requirement/level, the per-record required-level source
+(19 for 76, 20 for 297/381, <=5 for worn 6), the
+FUN_14007fb0/FUN_1400dec0 leg and the exact
+_displayed_con recomputation. No port change (hero_card
+word + level // 4 sites unchanged); G3 and G4 remain
+PARTIAL (G4 untouched).
+
+Remaining for RE-C640/G3 (baseline/review baseline 2917,
+N=6, workflow default): fresh srv_p3 FUN_1404f980
+decompile isolating the requirement/level arm (hero-level
+and required-level operands named, other FUN_1401792c
+callers separated by scope), hand-computed at retained
+L1/L4/L10/L15/L18/L19/L20 points with the exact
+_displayed_con; bind the required-level source against the
+19/20/<=5 controls; fix the implicated hero_card site
+only on a bound rule with L4/L19/L20 consumer acceptance;
+one bounded native discriminator only if a material rival
+survives the static legs. No re-tracing of the
+2914-2917 chain.
+
 # 2026-12-21 - RE-C638 closed partial at ten starts; the picker route and live vtable capture were proven (r1), the slot-0x10 decompile was executed (r2) but read through an owner-relative grep that missed the param_1 alias - the r2 review correction binds FUN_14050dd0 as the population appender into the inline container and a captured L4 list proves ref 76 is populated yet excluded downstream, so the comparison stays unbound, no port change landed, successor RE-C639/G3 binds the downstream predicate
 
 G3, baseline 2896. [Review r2](../reviews/review-RE-C638-r2.md) ·

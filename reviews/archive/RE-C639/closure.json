@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C639",
+  "closed_cycle": "RE-C639",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2907,
+  "review_baseline": 2917,
+  "reviewed_range": [2908, 2917],
+  "iteration_range": [2908, 2917],
+  "revision_ranges": {
+    "1": [2908, 2913],
+    "2": [2914, 2917]
+  },
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 0,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2908, 2909, 2910, 2911, 2912, 2913, 2914, 2915, 2916, 2917],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C639 closes PARTIAL at revision 2 with ten counted starts (2908-2913 r1 + 2914-2917 r2, all partial; hard maximum reached, no ceiling starts surrendered). r1 re-verified FUN_14050dd0 as the population appender through param_1, refuted the level-independent group requirement for ref 76 and the whole word + level // k family, showed the 15:50 row level-invariant in captured first records, and withdrew the C622 30-at-L20 premise (205109 retained PUMP records, count always 20). r2 characterized FUN_14050dd0 as a gate-less copy/merge from a registry object's +0x110c list (source table[index] via this+0x14 / DAT_14088dc4), censused the +0x14f4 writers, showed FUN_1401792c is a gate-less bounded appender, and located the accept/reject gate for that chain in FUN_1404f980's return inside FUN_140549a0's table loop. The specific IDSPEC arm with the requirement/level comparison is not isolated, the per-record required-level source is unbound, the FUN_14007fb0/FUN_1400dec0 leg and the exact _displayed_con recomputation never ran, and no port change landed (hero_card.py word + level // 4 sites unchanged). G3 and G4 remain PARTIAL (G4 untouched).",
+  "accepted": [
+    "2908 (partial, r1 appender re-verified): FUN_14050dd0 accesses the container through param_1 (retained-log lines 95/101/120/122/124); the 2904 conclusion stays withdrawn. evidence/rl5-c639-appender-reverified-20261221.json.",
+    "2909 (partial, r1 group-requirement refuted for ref 76): displayed constitution constant 12 on L10-L19 while the native applies 76 only from 19; exact _displayed_con recomputation still owed. evidence/rl5-c639-group-requirement-refuted-20261221.json.",
+    "2910 (partial, r1 level-division family refuted): no single k>=2 flips at both prime 19 and 20; a direct per-record level threshold survives. evidence/rl5-c639-level-division-family-refuted-20261221.json.",
+    "2911 (partial, r1 record identity): the 15:50 row is identical in the first PUMP record of every retained capture parsed. evidence/rl5-c639-record-identity-20261221.json.",
+    "2912-2913 (partial, r1 count correction and audit): one sheet object per retained log with count 20 throughout; 205109 PUMP records, count always 20; the C622 30-at-L20 premise is withdrawn as unsupported. evidence/rl5-c639-count-control-corrected-20261221.json, evidence/rl5-c639-count-audit-20261221.json.",
+    "2914 (partial, r2 appender characterized): FUN_14050dd0 copies/merges the source object's +0x110c list (count +0x14f4, stride 0x14, skip flag 0x20) into free param_1 slots - NO level comparison inside; retained-log scope, FUN_14007fb0/FUN_1400dec0 leg unexecuted. evidence/rl5-c639-appender-characterized-20261221.json.",
+    "2915 (partial, r2 source object): the container is param_1; this+0x14 indexes the registry DAT_14088dc4 (table +0x2564) and the source is table[index]; the object's type is inferred, not re-proven. evidence/rl5-c639-source-object-20261221.json.",
+    "2916 (partial, r2 count writers): +0x14f4 stores in 7 functions; FUN_1401792c is a gate-less bounded appender (cap 0x32, capacity +0x14f8) - the filter is in its caller. evidence/rl5-c639-count-writers-20261221.json.",
+    "2917 (partial, r2 filter chain): FUN_140549a0 (7 sites) loops a table at param_1+0x4cc4 (stride 0x18), resolves entries via FUN_1404f980 and appends only when its return is 0 - the accept/reject gate for this chain is FUN_1404f980; other FUN_1401792c callers are separate scopes. evidence/rl5-c639-filter-chain-20261221.json."
+  ],
+  "remaining": [
+    "The FUN_1404f980 IDSPEC arm with the requirement/level comparison is not isolated: which arm returns non-zero for refs 76/297/381 below their thresholds, which operand carries the hero level, and which field carries the per-record required level (19 for 76, 20 for 297/381, <=5 for worn 6) all remain unbound. The FUN_14007fb0/FUN_1400dec0 operand/writer leg and the exact _displayed_con recomputation (owed since 2909) never ran. The L4 port divergence stands shown but unbound (port effective (8,10,22,14,11,9,11) vs native/base (8,8,20,13,9,7,11), C634); replay/hero_card.py unchanged (word + level // 4 at lines 185, 262).",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630 (the source-record 0x20 skip in FUN_14050dd0 and the | 0x400 flag OR in FUN_140549a0 are different sites); Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C639).",
+    "Successor RE-C640/G3 (baseline/review baseline 2917, N=6, workflow default): isolate the FUN_1404f980 arm in a fresh srv_p3 decompile (arms by entry id, hero-level and required-level operands named, other FUN_1401792c callers separated by scope), hand-computed at retained L1/L4/L10/L15/L18/L19/L20 points with the exact _displayed_con; bind the required-level source against the 19/20/<=5 controls; fix the implicated hero_card site only on a bound rule with L4/L19/L20 consumer acceptance; one bounded native discriminator only if a material rival survives the static legs. No re-tracing of the 2914-2917 chain."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C639-r1.md",
+    "reviews/review-RE-C639-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C639-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C639-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C639 only (2908-2913 r1 + 2914-2917 r2, ten starts, all partial). Supported: the population appender FUN_14050dd0 is a gate-less copy/merge from a registry object's modifier list; the list's own appender FUN_1401792c is gate-less; the accept/reject gate for the FUN_140549a0 chain is FUN_1404f980's return; the level-independent group requirement and the whole word + level // k family are refuted for their scopes, and the C622 30-at-L20 premise is withdrawn (count always 20 in 205109 retained records). Limits: the FUN_1404f980 requirement/level arm and the per-record required-level source are unbound, no port change landed. G3 and G4 remain PARTIAL; successor RE-C640/G3 takes the arm isolation.",
+  "next_cycle": "RE-C640"
+}
