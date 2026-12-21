@@ -1,0 +1,21 @@
+{
+  "title": "Wearable class enumeration: among every worn-observed template class only attention (negative), constitution (positive on 12/14) and dexterity (positive on 4) exceed the requirement sentinel; class 11 (constitution) and class 3 (dexterity) are the named unmeasured probes",
+  "date": "2026-12-21",
+  "iteration": "Iteration2787",
+  "cycle": "RE-C616 r1/G3",
+  "base_commit": "880b4a098b",
+  "prior": "evidence/rl5-c615-trigger-time-boundary-20261221.json",
+  "reproduction": [
+    "PYTHONPATH=. python runs/re-2787/class_enumeration.py",
+    "python tests/run_all.py save_corpus --log runs/test-battery/re2787-save-corpus.log"
+  ],
+  "behavior": {
+    "fact": "Every .itm member of items.pak was parsed through replay.item_stats.load_item_stats (1848 templates, 0 errors; full per-class table in runs/re-2787/class_enumeration.json). Worn-observed classes across the base save corpus are 3, 4, 5, 8, 9, 10, 11, 12, 14, 15, 16, 17. Among them the requirement words above the 1 sentinel are: attention in classes 3/4/5/11/12/14/16; constitution in classes 11/12/14 (all 40 items each); dexterity in classes 3 (26 items) and 4 (25 items). Classes 6 (wisdom/intellect), 7 (strength), 0-2 (strength/dex) carry other >1 requirements but never appear in a worn group in the corpus. Measured so far: constitution positive for 12/14, dexterity positive for 4, attention negative (297's attention 10 at displayed 1). Named probe candidates by the plan's rule: class 11 with constitution (the port currently gates only 12/14) and class 3 with dexterity (same stat as 4, different class).",
+    "confidence": "High for the enumeration itself (whole population, one parser, no errors). Medium for the wearable-class set: it is the observed worn kinds of ten base saves, not every placement in the game; a class absent there is unobserved, not proven unwearable."
+  },
+  "limits": "The probe candidates are named, not yet measured. Whether the group check applies to class 11 or 3 is unknown; the crafted-save route supports one native load per candidate. The requirement word semantics per stat index are the parser's documented mapping.",
+  "state_integrity": {
+    "recorded_at_iteration": 2787
+  },
+  "port_only": true
+}
