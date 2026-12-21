@@ -18,5 +18,14 @@
   "limits": "One save captured (L20). The L4 and L19 captures, the join of records to worn/backpack/status, and the mask semantics follow. No port change.",
   "state_integrity": {
     "recorded_at_iteration": 2821
-  }
+  },
+  "corrections": [
+    {
+      "field": "behavior.fact / confidence",
+      "claim": "+0x2c reads 20 = the hero level at L20",
+      "superseded_by": "the L4 capture reads +0x2c = 21 (not 4), so the operands are clock/phase state; see evidence/rl5-c622-l4-capture-refutes-level-20261221.json",
+      "source": "runs/re-2822/sheet-L4.png capture",
+      "effect": "the level reading is withdrawn; the level dependence is at list population"
+    }
+  ]
 }

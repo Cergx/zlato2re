@@ -1,0 +1,21 @@
+{
+  "title": "Second runtime capture (L4 crafted save) refutes the level reading of the predicate operands: +0x2c/+0x30/+0x3c read 21/20/~0.9 at L4 versus 20/57/1.0 at L20, i.e. clock/phase state, while the record count drops 30 -> 20 and the missing records are exactly id 7/8/9/10 rows - the level dependence lives in the list POPULATION, not the predicate",
+  "date": "2026-12-21",
+  "iteration": "Iteration2822",
+  "cycle": "RE-C622 r1",
+  "base_commit": "2690493e0f",
+  "prior": "evidence/rl5-c622-first-runtime-capture-20261221.json",
+  "reproduction": [
+    "save: runs/re-2801-crafted-level4.sav installed as slot8 (picker page II row 2, preview clock 21:14 11.09.1125)",
+    "driver: runs/re-2821/capture.py (the observer dir was reused, so runs/re-2821/observer/hits.jsonl now holds only this run - it was truncated on start)",
+    "sheet frame: runs/re-2822/sheet-L4.png"
+  ],
+  "behavior": {
+    "fact": "At L4 the sheet object reads +0x2c = 21, +0x30 = 20, +0x3c = 1059695566 (~0.9 as float) - versus 20/57/1.0f at L20 - so the operands are clock or phase state, not the hero level (my 2821 reading of +0x2c = 20 as the level is refuted: the L4 value is 21, not 4). The record count is 20 at L4 versus 30 at L20, and the L4 list lacks the id 7 (+2 twice), 8 (+1), 9 (+2) and 10 (+2) rows the L20 list has, while sharing rows such as 51:3, 29:5, 42:25, 47:25, 44:25, 28:-10, 1:4, 43:2, 18:6, 45:8, 24:40, 27:3, 15:50. Since the predicate's window cannot reject at values above 15 and the operands are not level, the level-dependent exclusion must happen where the list is POPULATED (the appender), per item.",
+    "confidence": "High for the refutation (direct readout) and for the population-level conclusion (record sets differ exactly in the gated items' rows). The appender itself is still unlocated."
+  },
+  "limits": "The observer directory was reused, so the L20 raw hit log was overwritten; its key values are preserved in the 2821 evidence. The guest died after detach (known hazard) and the runtime was reset by the runner.",
+  "state_integrity": {
+    "recorded_at_iteration": 2822
+  }
+}

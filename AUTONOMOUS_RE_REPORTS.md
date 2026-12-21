@@ -56,3 +56,22 @@
 - Next: the L4 and L19 captures and the record join. No port change.
 - evidence/rl5-c622-first-runtime-capture-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2822, "iteration_id": "Iteration2822", "cycle_id": "RE-C622", "started_utc": "2026-12-21T06:44:20.639445+00:00"} -->
+
+<!-- re-report {"iteration": 2822, "iteration_id": "Iteration2822", "cycle_id": "RE-C622", "outcome": "completed", "body_sha256": "3084f48ac923fd4dc9a35bf405b7cd84e99b2dd781339e95ba0513eb862c4394"} -->
+## Iteration2822 (RE-C622 r1/G3): L4 capture refutes the level reading
+
+- Loaded runs/re-2801-crafted-level4.sav from slot8 (preview clock verified) and
+  captured at the manager entry (4670 PUMP hits).
+- L4: +0x2c = 21, +0x30 = 20, +0x3c ~0.9f (L20 was 20/57/1.0f): clock/phase state,
+  NOT the level - the 2821 reading of +0x2c as the level is REFUTED.
+- Record count 20 at L4 vs 30 at L20; the L4 list lacks exactly the id 7/8/9/10
+  rows (the gated items' effects) and shares the rest.
+- Conclusion: the level-dependent exclusion happens at list POPULATION (the
+  appender), per item. The appender is still unlocated.
+- The observer dir was reused so the L20 raw log was overwritten (values kept in
+  the 2821 evidence); guest died after detach as recorded; runtime reset.
+- No port change.
+- evidence/rl5-c622-l4-capture-refutes-level-20261221.json.
+<!-- /re-report -->
