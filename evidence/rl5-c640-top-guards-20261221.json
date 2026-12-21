@@ -1,0 +1,20 @@
+{
+  "title": "RE-C640 r1 top guards read: the IDSPEC entry is param_3 = (id, value, flags, x, y) - local_c4 = id, local_c0 = value, local_bc = flags (param_3[2]). Flags bits 2 and 4 gate on a getter at (*DAT_14088e14)+0xc compared with float constants _DAT_140922e0 / _DAT_140922dc (returns 0 on mismatch) - a CLOCK/PHASE gate inside the spec, not a level gate. DAT_14088e14 is the same interface used as this_00 in the arms",
+  "date": "2026-12-21",
+  "iteration": "Iteration2921",
+  "cycle": "RE-C640 r1/G3",
+  "base_commit": "38414611c0",
+  "prior": "evidence/rl5-c640-record-generation-20261221.json",
+  "method": "reading runs/re-2918-ghidra-4f980.log lines 60-111",
+  "findings": {
+    "entry_layout": "param_3 = [id, value, flags, x, y]",
+    "guard_shape": "if ((flags & 2) && getter() != CONST_A) return 0; if ((flags & 4) && getter() != CONST_B) return 0;",
+    "getter": "(*DAT_14088e14)+0xc - the clock/phase interface (same object used as this_00 in the arms)"
+  },
+  "next": "the level/requirement gate is still not found in FUN_1404f980 - consider that the sheet-effect gate may not live in this resolver at all",
+  "limits": [
+    "The getter's semantics (clock phase) are inferred from the C622/C623 clock bindings, not re-proven here.",
+    "No port change."
+  ],
+  "state_integrity": {"recorded_at_iteration": 2921}
+}

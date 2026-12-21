@@ -19,3 +19,9 @@ Second-switch leg, bounded negative: local_c4 = *param_3 (the same IDSPEC id), a
 <!-- re-report {"iteration": 2920, "iteration_id": "Iteration2920", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "ecba3dd67b7f79492a6f5374f7b2cf2a4d1c417f4303b089a93811b82c13a57e"} -->
 caseD_0 path read: FUN_1404f980 also GENERATES modifier records - local_c4 == 0 appends id 0x50 via FUN_1401792c(param_2, ...), local_c4 == 1 appends 0x50 with amount 0x1b - so the resolver both decides the entry's own append (caller appends on return 0) and adds derived status records. No requirement/level comparison in these arms; the remaining unread region is the top guards (local_bc bits 2/4 reading a DAT_14088e14 vtable+0xc getter vs two float constants). Limits: no requirement arm bound. No port change. evidence/rl5-c640-record-generation-20261221.json.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2921, "iteration_id": "Iteration2921", "cycle_id": "RE-C640", "started_utc": "2026-12-21T16:11:26.019058+00:00"} -->
+
+<!-- re-report {"iteration": 2921, "iteration_id": "Iteration2921", "cycle_id": "RE-C640", "outcome": "partial", "body_sha256": "410a94a8a4627d2da51696a19230ecaed3cb8faf58e448791182726d9054abb5"} -->
+Top guards read: the IDSPEC entry is param_3 = (id, value, flags, x, y); flags bits 2 and 4 gate on a getter at (*DAT_14088e14)+0xc compared with float constants (return 0 on mismatch) - a CLOCK/PHASE gate inside the spec, not a level gate. DAT_14088e14 is the interface also used as this_00 in the arms. Next: the level/requirement gate is still not found in FUN_1404f980 - consider that the sheet-effect gate may not live in this resolver at all. Limits: the getter's clock semantics are inferred from C622/C623, not re-proven. No port change. evidence/rl5-c640-top-guards-20261221.json.
+<!-- /re-report -->
