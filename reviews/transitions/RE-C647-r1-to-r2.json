@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C647-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C647",
+  "next_cycle": "RE-C647",
+  "decision": "revise_approach",
+  "review_budget": 6,
+  "review_baseline": 2958,
+  "preserved_iterations": [2958],
+  "review_path": "reviews/review-RE-C647-r1.md",
+  "review_sha256": "5dafbd553673f8fb053d764deb97494ce58dac3397a55a00275103edbb05cb33",
+  "disposition_path": "reviews/archive/RE-C647/revision-r1-to-r2.json",
+  "disposition_sha256": "7995ca107dd2e993e6cceac245440d85939f3aca33103f0b98963789a48efe1d",
+  "next_plan_sha256": "e7c372f9aeba96afe12ed8056b7cd45d1ce5e9cee952d1ce58c32752e09f22ec",
+  "global_plan_sha256": "017b0518b1463eeb99c7a9d6cb7daa26f687589fd77a9ec446c4b8320a3043ec",
+  "user_actions_sha256": "21873cb2cc956f613b5b92bfcc3fcf788d96774a20231b07d5f1f3d5fbce68a7",
+  "reports_sha256": "832cde2edec657789e321f498021f3eb4ed15ddd68dead9a82729b5e6b026919",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C647/task-plan-r1.md", "sha256": "5a170740ec648f89b23b0e9fbb42cdd1f4011eddd8d250d040b0240a0d402eef"},
+    {"kind": "reports", "path": "reviews/archive/RE-C647/iteration-reports-before-revision.md", "sha256": "aab85ec2abc7458b37311858f8272f247c817c1c3631ba4d75d5a9e794000e8f"},
+    {"kind": "closure", "path": "reviews/archive/RE-C647/revision-r1-to-r2.json", "sha256": "7995ca107dd2e993e6cceac245440d85939f3aca33103f0b98963789a48efe1d"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2958 as executed within its enumerated families, with the material qualification that its EMPTY-census conclusion does not survive the full retained corpus: the census never enumerated runs/formula-100/live-formula70-73/captureNN.json, and attempt71 carries both observables for dark_death_mirror (hover-verified: hero EP 50->45 at the priced EP5, Zemfira record [0,2,80,8,-1]; attempt72 second cast clean EP-5/AP-10; attempt71 first-cast AP 38->13 is the named driver-sequence limit vs priced -10). The entry is admitted (DARK, base_ap10/k_ep5, IDSPEC_POISON_DMG id0), combat_sim hero_spell executes it by name without seeding (boiling_blood precedent), and no consumer test pins it (resolver POISON pin selects natr_acid_cloud; C631 tick points are controls). Decide revise_approach: RE-C647 does NOT close PARTIAL on a false kill premise; it stays open as r2 (same outcome, corrected census enumeration), cycle baseline 2957 preserved, review baseline 2958, N=6 (workflow default min(6,10-1)), first start 2959, 2958 preserved verbatim, no reporter, no close. Continuing unchanged and extend-only were rejected: the enumeration, not the budget, was defective.",
+  "recommended_state_alignment": "- Iteration: 2958 (unchanged header; it already equals the new review baseline 2958 that verify-revision requires).\n- Current NEXT: RE-C647 stays open as r2/G4 (revise_approach at the r1 review; cycle baseline 2957 preserved, review baseline 2958, N=6, counted start 2958 preserved verbatim as a completed census leg - its EMPTY conclusion corrected by the review: the census omitted runs/formula-100/live-formula70-73, and attempt71 carries EP debit + appended record for dark_death_mirror, so no partial close; first possible start 2959, review due after 2964 or earlier on acceptance/boundary): (0) pre-begin owner-session gate before begin; (1) first start bundled: corrected census record for dark_death_mirror, pre-registered predicted chain (EP5/AP10 at scale 1.13, pools 50/38->45/28, record [0,roll(1,11),0x50,8,-1]), offline stage join against capture70-73 through simulate_battle hero_spell, one contingency fresh cast only if the AP stage cannot be bound from retained clean deltas; (2) land only the implicated fenced fix with red-then-green consumer acceptance, or the named-stage consumer pin if the chain verifies. Evidence rl5-c647-r1-cast-chain-census-empty-20261222.json (2958, enumeration corrected) + magic-cast-endtoend-live-20261215.json.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C647-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C647-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "No blocker for the revision. Carried limit, not a blocker: attempt71's first-cast AP delta (38->13) exceeds the priced -10 (driver-sequence contamination against the turn-start pre-read); retained clean deltas (attempt72 second cast AP13->3, s29/s52 AP23->13) bind the priced cost, and r2 runs one contingency fresh cast with adjacent reads only if that binding fails. The contingency fresh cast, if needed, must execute in the session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af at review time; STOP absent, both verified by the reviewer); a mismatch at the pre-begin gate consumes no start and launches nothing. UA-C023-ATTACH remains deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and the in-cycle revision protocol), AUTONOMOUS_RE_STATE.md header through its sole NEXT (2958 done line, Iteration: 2958), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C647 r1 (whole incl. census/close rules), AUTONOMOUS_RE_REPORTS.md (2958, archived verbatim to reviews/archive/RE-C647/iteration-reports-before-revision.md, sha256 aab85ec2..., byte-identical via cmp; final r1 plan archived to reviews/archive/RE-C647/task-plan-r1.md, sha256 5a170740..., byte-identical and matching the C646 receipt's next-plan hash), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json and `python tools/re_workflow.py status` (RE-C647 r1, N=4, one counted start 2958, review pending on the early boundary), runs/opencode-control/owner.json (owner 01a29631..., STOP absent), reviews/review-RE-C646-r1.md and the C646-to-C647 receipt as close precedent, reviews/transitions/RE-C643-r1-to-r2.json and reviews/archive/RE-C643/revision-r1-to-r2.json as revision precedent, tools/re_workflow.py verify_revision (lines 275-337), the 2958 evidence file, consumer ranges (combat_sim.py:339-355, input_play.py:4973-5050, magic_entries.py:397-460), the catalog load (97 entries; dark_death_mirror DARK/base_ap10/k_ep5/POISON id0; first POISON entry is natr_acid_cloud), test_combat_sim hero_spell pins (boiling_blood/gods_ice_blood/dark_imbecility; none for dark_death_mirror), and the raw runs/formula-100/live-formula70-73 capture JSONs (pre/post EP/AP/records re-read: attempt71 EP50->45 + [0,2,80,8,-1] hover-verified, attempt72 second cast EP/AP -5/-10 clean, attempt73 trajectory, attempt70 aim control), plus evidence/magic-cast-endtoend-live-20261215.json, cast-spell-identity-20261213.json and cast-cost-effective-inputs-20261213.json. Limits: reviewer did not re-run native casts, tests, game or builds; parent runs checks after the owners finish (reviewer ran the assignment-required validate_evidence + verify-revision read-only checks after writing the receipt)."
+}

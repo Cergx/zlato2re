@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C647",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G4",
+  "baseline_iteration": 2957,
+  "review_baseline": 2958,
+  "review_budget": 6,
+  "next_iteration": 2959,
+  "review_due_after_iteration": 2964,
+  "preserved_iterations": [2958],
+  "outside_ledger_disclosed_iterations": [],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2958": "completed"
+  },
+  "iteration_range": [2958, 2958],
+  "cycle_started_iteration_ids": [2958],
+  "final_interval_iteration_ids": [2958],
+  "canonical_reports": [
+    {"iteration": 2958, "iteration_id": "Iteration2958", "cycle_id": "RE-C647", "outcome": "completed", "body_sha256": "907ec99626091966921e8b0f9acbe4509bb8b584a9c386965c89569ef8a428a8"}
+  ],
+  "review_path": "reviews/review-RE-C647-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2957,
+  "superseded_review_budget": 4,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C647/task-plan-r1.md", "sha256": "5a170740ec648f89b23b0e9fbb42cdd1f4011eddd8d250d040b0240a0d402eef"},
+    "reports": {"path": "reviews/archive/RE-C647/iteration-reports-before-revision.md", "sha256": "aab85ec2abc7458b37311858f8272f247c817c1c3631ba4d75d5a9e794000e8f"}
+  },
+  "outcome": "r1 executed one counted start (2958, completed census leg within its enumerated families): the catalog join (97 entries, 78 with school/base AP, all admitted) and both consumer joins stand, and the EMPTY reading is correct over the three enumerated sample families (0x100 damage captures, s55 AP-debit writer, C630/C631 port simulations). The r1 review's independent re-read found the enumeration omission: the retained formula-100 cast captures runs/formula-100/live-formula70-73/captureNN.json (actor effect arrays read directly) were never enumerated, and attempt71 carries both observables for dark_death_mirror (hover-verified aim, hero EP 50->45 at the priced EP5, Zemfira record [0,2,80,8,-1]; attempt72 second cast clean EP-5/AP-10; capture70 proves the unverified-aim failure mode). The entry is admitted, the combat_sim hero_spell consumer executes it by name without seeding, and no consumer test pins it (resolver POISON pin selects natr_acid_cloud). The kill premise is therefore false on the full retained corpus; no native leg ran under r1 and no fix landed, correctly on that defective census.",
+  "budget_reason": "Same cycle, revised approach with a new finite interval: outcome unchanged in substance (verify one admitted entry's cast-to-effect-to-pool-write chain end-to-end through its real consumer and land the implicated fix or the named-stage pin), but the census enumeration is corrected to the full retained cast-capture families and the selected entry is bound by the review (dark_death_mirror on attempt71). r2 N=6 is the workflow default min(6, 10-1 counted starts) (review baseline 2958 = factual STATE high-water); unused starts surrender on acceptance/boundary. One bundled first start carries the corrected census record, pre-registration, offline stage join and fix/pin; one contingency fresh cast only if the AP stage cannot be bound from retained clean deltas. No prep-only starts, no re-census, no seeded records."
+}
