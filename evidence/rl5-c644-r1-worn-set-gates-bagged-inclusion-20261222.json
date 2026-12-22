@@ -1,0 +1,32 @@
+{
+ "title": "RE-C644 r1 (2954): the worn-set composition gates whether bagged records' rows enter the sheet; level, con point and failing/passing are refuted; exact rule not bound, no fix",
+ "date": "2026-12-22",
+ "iteration": "Iteration2954",
+ "cycle": "RE-C644 r1",
+ "preregistration": "runs/re-2952/r1-2954-preregistration.json (written before any load of this start; rival tuples computed with the port's readers)",
+ "audit_2797": {
+  "frame": "runs/re-2797-probe-sheetA.png: str 8, con 12, dex 20, attn 14, wisdom 9, intellect 11, luck 11 (level 20)",
+  "attribute_order": "replay/hero_attributes.py ATTRIBUTE_TAGS: data [str, con, dex, perception, intelligence, wisdom, luck]; the sheet draws wisdom before intellect",
+  "result": "under the canonical order the CURRENT port matches the 2797 frame exactly ([8,12,20,14,9,11,11]); the r2-2953 note that 'the port applies raw-worn 76 (wis 9) plus 297 (int +2)' was correct, and the 2797 int+2 is 297's effect-9 row",
+  "factors_vs_E2": "level 20 vs 7; raw con 8 vs 10 (displayed 12 both); worn set 9 records vs {6,76}; 297 in the bag in both"
+ },
+ "cells": {
+  "W1-level20": {"native": [8, 12, 20, 14, 9, 9, 11], "R1": [8, 12, 20, 14, 9, 9, 11], "R2": [8, 12, 20, 14, 9, 11, 11], "R3": [8, 12, 20, 14, 9, 11, 11], "decision": "level alone does not bring bagged 297 in; 76 (worn, kept at L20) applies wisdom; R2 and R3 refuted"},
+  "W2-rawcon8": {"native": [8, 10, 20, 14, 7, 9, 11], "R1": [8, 10, 20, 14, 7, 9, 11], "R2": [8, 10, 22, 14, 9, 11, 11], "R3": [8, 10, 20, 14, 7, 9, 11], "decision": "R2 refuted; raw con does not enable the bagged records"},
+  "W3-wornset": {"native": [8, 14, 20, 14, 7, 11, 11], "repeat_fresh_load": [8, 14, 20, 14, 7, 11, 11], "R1": [8, 14, 22, 14, 7, 9, 11], "R2": [8, 14, 22, 14, 9, 9, 11], "R3": [8, 14, 22, 14, 7, 9, 11], "decision": "no rival matches: bagged 297 applies (int 11) although it PASSES at displayed 14, and worn 381 does NOT apply its dex+2; reproducible on a fresh load"},
+  "W4-con13": {"native": [8, 15, 20, 14, 7, 9, 11], "R1": [8, 15, 20, 14, 7, 9, 11], "R2": [8, 15, 20, 14, 9, 9, 11], "R3": [8, 15, 20, 14, 7, 9, 11], "decision": "R2 refuted"},
+  "W5-wornset-con8": {"native": [8, 12, 20, 14, 7, 11, 11], "content": "E2 + the seven worn records, raw con 8 (displayed 12 for 297), level 7", "decision": "at the SAME displayed con 12 and at level 7, bagged 297 applies with the full worn set (int 11) - the worn-set factor is isolated from level and con"}
+ },
+ "f5_resave_W5": {"slot0_sha256_before": "5fd53a8eef4d41e0be27d320b5f99161fde273004bdf6af52e90138a615bf02e", "slot0_sha256_after": "556b9f5fdb1cd4ae3fcbe8cccf317e73fa55127f1724ae23771a243b63cfa1e4", "groups_after": {"297": [1], "381": [2], "265": [2], "76": [1], "6": [2], "worn_count": 6}, "decision": "297 stays BAGGED in the native resave while its row applied to the sheet: placement and sheet-effects are separate (no conflation)"},
+ "refutations": {
+  "level": "W1 (L20, minimal set, con 12): 297 not applied",
+  "raw_con": "W2 and W5",
+  "displayed_con": "W5 (12, applied) vs W1 (12, not applied)",
+  "passing_vs_failing": "W3 (passes at 14, applied) and W5 (fails at 12, applied) vs W1 (fails, not applied)"
+ },
+ "remaining_discriminator": "the worn-set composition: every full-set cell (2797, W3, W5) applied bagged 297 and every minimal-set cell (E2, E1, E3, W1, W2, W4) did not; WHICH records or what stream condition matters is not yet bound (one candidate: a stream-position cap, 297's position is 9+ordinal in the full-set cells and 2+ordinal in the minimal ones)",
+ "port_note": "the port's current effect source (worn + failing bagged) is refuted in E2/W1/W2/W4 by the native; the port's worn-only arm is refuted in 2797/W3/W5; the port also applies worn 381 where the native never did in these cells",
+ "decision": "no exact bind, so no effect-path change lands (plan decision rule); the boundary is recorded with the discriminating cells joined; the 2797 point is reproducible in kind (full worn set) but not explained",
+ "session": "held session pid 21384 (hwnd 64815220) through the proven route (launch_alt.py + picker page II row 2 = slot8); sheet level/con confirmed on the frame before each readout; kept alive for a possible next narrowing start",
+ "state_integrity": {"recorded_at_iteration": 2954}
+}
