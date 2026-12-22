@@ -1,0 +1,20 @@
+{
+  "cycle": "RE-C659",
+  "cycle_id": "RE-C659",
+  "final_revision": 2,
+  "revision": 2,
+  "iteration_range": [2975, 2976],
+  "actual_iteration_range": [2975, 2976],
+  "iterations": [2975, 2976],
+  "outcome": "completed",
+  "status": "completed",
+  "counted_starts": 2,
+  "interval_N": 3,
+  "interval_used": 1,
+  "interval_surrendered": 2,
+  "ceiling_used": 2,
+  "ceiling_surrendered": 8,
+  "review_path": "reviews/review-RE-C659.md",
+  "evidence": "evidence/rl5-c659-trigger42-2976-20261222.json",
+  "next_cycle": "RE-C660"
+}

@@ -1,0 +1,56 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2976},
+ "cycle": "RE-C659",
+ "revision": 2,
+ "iteration": 2976,
+ "date": "2026-12-22",
+ "topic": "reverse trigger_42 (asset42, L1_2 -> L1_2_8 entry (45,84)): door/footprint occupancy decode, re-priced stand, door-open + feet entry",
+ "verdict": "COMPLETED candidate: CG_durazky footprint decoded with all positive controls; door_durazky click at (3409,1289) changed door state without transition, subsequent feet click into active mask cell (290,153) fired transition to arrival (45,84) pos (546,760). Port: asset42 feet edge with opened-door planning state; endpoint (3426,1390) 0 active px -> (3438,1309) cell (286,145) 104 active px.",
+ "occupancy_decode": {
+  "source": "runs/re-2976/decode.json + decode2.json + reprice.json via existing consumers (tile_grid.load_cgrp/load_grid, door_layer.DoorLayer, door_triggers.load_doors, sdsc_reader)",
+  "group": "CG_durazky", "cells": 62, "bbox_cells": [286, 144, 292, 155],
+  "door": "door_durazky", "sef_state": 0,
+  "open_trigger": "L1_2_T41_to_open_durazky", "open_at_tdsc_px": [3379, 1288],
+  "close_at_tdsc_px": [3408, 1288], "static": "L1_2_static_1", "sdsc_px": [3409, 1289],
+  "door_point_px": [3409, 1289],
+  "controls": {
+   "stand_3486_1390_cell_290_154_in_CG_closed_blocked": true,
+   "feet_goal_3486_1381_cell_290_153_in_CG_closed_blocked": true,
+   "south_stop_cell_288_159_free_all_layers": true,
+   "east_corridor_free": true,
+   "rep_cell_285_144_static_blocked_not_CG": true,
+   "open_hypothesis_goal_cells_free": true,
+   "mask_cells_in_CG": 59,
+   "discrepancy": "decoded footprint south edge row155 (only x290), rows156-158 decode-free; native stop row159 re-observed in 2976 south-leg approach (hero reached primary stand (3426,1390) via proven-stand click sequence, see drive9.jsonl)"
+  }
+ },
+ "stands": {
+  "primary_decode_bfs": {"px": [3426, 1390], "cell": [285, 154], "dist_to_rep_px": 88.0, "reached_natively": true, "assert_d": 1},
+  "fallback_proven": {"px": [3460, 1435], "cell": [288, 159], "dist_to_rep_px": 137.5, "reached_natively": true}
+ },
+ "native_session": {
+  "pid": 5532,
+  "gate": {"pos": [3354, 643], "grid": [279, 71]},
+  "hit_control": {"point": [512, 339], "hit_id": 22, "exact": true},
+  "trigger11_arrival": {"grid": [309, 51], "note": "drive9 poll up to 90s per attempt with settle loop; sampler owned in-driver continuous (1168 rows, 294.1s span, no gap >1s)"},
+  "stand_selected": "primary (3426,1390), assert d=1 before hover and repclick legs",
+  "hover_rep_6s_at_primary": "no_transition (cursor-only refuted at re-priced stand)",
+  "repclick_at_primary": "hero walked southeast to proven edge stop (3462,1435) cell (288,159), no transition",
+  "driver_skips_disclosed": "feet and door legs inside drive9 skipped by stand assert (hero off primary stand after repclick walk, d=45); completed manually in same session from the proven edge stand (3462,1435), within 24px of (3460,1435)",
+  "door_click": {"point_px": [3409, 1289], "screen": [477, 551], "delivery": "down/up events recorded", "hero_after_20s": [3462, 1435], "transition": false, "door_region_frame_diff_mean_abs": 3.885, "full_frame_diff_mean_abs": 0.379, "message_bar_after": "empty"},
+  "feet_click_after_door": {"goal_px": [3486, 1381], "screen": [554, 643], "result": "transition to L1_2_8"},
+  "arrival": {"grid": [45, 84], "pos": [546, 760], "matches_entry_anchor": true},
+  "sampler_note": "pos.jsonl covers drive9 legs only (owned, continuous); manual door/feet completion legs sampled by step snaps (doorbefore/doorafter/feet snaps) - continuity gap disclosed",
+  "contrast_2975": "without a prior door click, feet clicks from (3459,1435) in 2975 produced no move and no entry; residual rival: no same-session door-closed feet control immediately before the 2976 door click (feet leg was assert-skipped in-driver)"
+ },
+ "port_fix": {
+  "file": "replay/placed_terminal.py walk_exit_plan",
+  "change": "edge-flagged l12_l128_feet_edge (l1_2/tg_exit_L1_2_8.scr/L1_2_8) added to feet branch; _feet_asset generalized to 42; for this edge only, planning applies door_durazky opened state on the walker scene door layer (PORT_ONLY model of the bound native door click) before entry-cell computation",
+  "endpoint_before": {"px": [3426, 1390], "cell": [285, 154], "active_px": 0, "feet_entry": false},
+  "endpoint_after": {"px": [3438, 1309], "cell": [286, 145], "active_px": 104, "feet_entry": true},
+  "tests": "tests/test_exit_goal.py new pin test_exact_l1_2_trigger42_feet_goal_through_open_door; controls green: exit_goal 9 OK, exit_point 3 OK, ground_movement 65 OK, kotar_terminal_checkpoint 50 OK (runs/test-battery/runs/re-2976/)"
+ },
+ "review_corrections": "r2 review (close-completed): door opened during the rep-click leg (repclick.png 'Открытая дверь'), not demonstrably at the manual door click - exact opener not separated, region diff 3.885 is not toggle proof; sampler continuous only for in-driver legs (manual legs snap-sampled, arrival not in sampler); positive controls narrowed to binding controls (literal south-stop (288,159) control fails - free in decode).",
+ "analysis": "runs/re-2976/analysis.json",
+ "cleanup": "game terminated (taskkill PID 5532, verified gone); runner completed exit 0 with reset verified (runs/re-2976/launch.log); pre-begin reset non-empty recorded (runs/re-2976/prebegin-reset.json)"
+}

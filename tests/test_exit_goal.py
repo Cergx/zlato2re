@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay')]
 from replay.placed_terminal import (PlacedTerminalSession,  # noqa: E402
                                     PlacedSessionRefused)
 from tests.test_farewell_walk_checkpoint import FROZEN_KEYS, frozen  # noqa: E402
-from travel import exit_source_goal, native_trigger_domain  # noqa: E402
+from travel import exit_source_goal, native_trigger_domain, entry_point  # noqa: E402
 
 
 class TestExitGoal(unittest.TestCase):
@@ -45,6 +45,35 @@ class TestExitGoal(unittest.TestCase):
         self.assertEqual(set(before), FROZEN_KEYS)
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_3')
+
+    def test_exact_l1_2_trigger42_feet_goal_through_open_door(self):
+        # RE-C659 (2976): trigger_42 mask cells sit behind the closed
+        # door_durazky CG passage. Natively a door-point click
+        # (3409,1289) opened the door (no transition), then on-foot
+        # entry into active mask cell (290,153) fired the transition
+        # to the packaged L1_2_8 entry (45,84). The ordinary walk for
+        # this edge applies the opened-door state and goals a
+        # native-free cell INSIDE the trigger_42 mask.
+        session = PlacedTerminalSession(level='l1_2', target=(309, 51))
+        ep = entry_point(session.levels, 'l1_2', 'L1_2_e_L1_3')
+        session.resumed = True
+        session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
+                               'direction': ep.direction}
+        session.walk_enable()
+        before = frozen(session)
+        plan = session.walk_exit_plan('tg_exit_L1_2_8.scr')
+        self.assertIn('approach_cells', plan)
+        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
+        self.assertIn(endpoint_cell, plan['approach_cells'])
+        domain = native_trigger_domain(
+            session.levels, 'l1_2', 'tg_exit_L1_2_8.scr')
+        self.assertEqual(domain['asset_index'], 42)
+        mask_cells = {(x // 12, y // 9) for x, y in domain['active_points']}
+        self.assertIn(endpoint_cell, mask_cells)
+        self.assertIn(endpoint_cell, plan['feet_entry_cells'])
+        self.assertEqual(set(before), FROZEN_KEYS)
+        self.assertEqual(frozen(session), before)
+        self.assertEqual(session.level, 'l1_2')
 
     def test_native_trigger_domain_is_cursor_mask_not_player_footprint(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))

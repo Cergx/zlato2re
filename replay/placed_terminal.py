@@ -5263,6 +5263,18 @@ class PlacedTerminalSession(PlacedSession):
         l12_l13_feet_edge = (self.level.casefold() == 'l1_2'
                              and script_name == 'tg_exit_L1_3.scr'
                              and edge.target_level == 'L1_3')
+        # RE-C659 (2976): reverse trigger_42 feet entry bound natively
+        # through the opened door_durazky (CG_durazky passage cells):
+        # door-area clicks opened the door during the priced legs
+        # (exact opener between rep-click contact and the door-point
+        # click at (3409,1289) not separated; no transition from the
+        # opening itself), then on-foot entry into active mask cell
+        # (290,153) fired the transition to the packaged L1_2_8 entry
+        # (45,84). The ordinary walk goals a native-free active mask
+        # cell for this edge only.
+        l12_l128_feet_edge = (self.level.casefold() == 'l1_2'
+                              and script_name == 'tg_exit_L1_2_8.scr'
+                              and edge.target_level == 'L1_2_8')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5298,15 +5310,29 @@ class PlacedTerminalSession(PlacedSession):
                        or l42_l421_edge or l42_l423_edge
                        or sub_edge is not None)
         if not active_edge and self.walker.blocked(*center):
-            if l13_l12_feet_edge or l251_l252_feet_edge or l12_l13_feet_edge:
+            if (l13_l12_feet_edge or l251_l252_feet_edge
+                    or l12_l13_feet_edge or l12_l128_feet_edge):
                 from travel import native_trigger_domain
                 domain = native_trigger_domain(
                     self.levels, self.level, script_name)
                 _feet_asset = (57 if l12_l13_feet_edge
+                               else 42 if l12_l128_feet_edge
                                else 1 if l251_l252_feet_edge else 11)
                 if domain['asset_index'] != _feet_asset:
                     raise PlacedSessionRefused(
                         'exit is not packaged trigger_%d' % _feet_asset)
+                if l12_l128_feet_edge:
+                    # RE-C659 (2976) binding: the mask cells sit behind
+                    # the closed door_durazky CG passage; natively
+                    # door-area clicks opened it (no transition from
+                    # the opening itself), and only then does on-foot
+                    # entry into an active mask cell fire.
+                    # Ordinary-walk planning for this edge therefore
+                    # applies the opened-door state (PORT_ONLY
+                    # door-opening model).
+                    _doors = getattr(self.walker.scene, 'door_layer', None)
+                    if _doors is not None and 'door_durazky' in _doors.doors:
+                        _doors.set_state('door_durazky', 1)
                 mask_cells = {(x // 12, y // 9)
                               for x, y in domain['active_points']}
                 entry = sorted(

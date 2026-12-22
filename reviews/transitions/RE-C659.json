@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C659-to-RE-C660",
+  "closed_cycle": "RE-C659",
+  "next_cycle": "RE-C660",
+  "review_path": "reviews/review-RE-C659.md",
+  "review_sha256": "94684d75492b6ce6d4513d270dac2f6e58cae6be76b27b89f45ac3729cafc8ad",
+  "next_plan_sha256": "117db454096b78edfe010775e96490f5e66096a786055432cc8c45162b44334e",
+  "global_plan_sha256": "45c34dd0afbfe958150ea8bd06775c153c094b47c8cdaafd8fb105e057e8b520",
+  "user_actions_sha256": "7498a680a3ee7099fbd269d9c494bcffdb3ca145f6da711d86e6716d0e53c83b",
+  "reports_sha256": "d990f9ba3d796e7cde97c6a358ac39449bd66784293564507da218471c799cfb",
+  "closure_path": "reviews/archive/RE-C659/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C659/task-plan-r2.md",
+      "sha256": "8c2dd046ee1f6d964c7ca0ef540470c22e50d0c99c462f5bf11a1acf0e20d4ef",
+      "kind_note": "verbatim final r2 task plan (header names RE-C659 revision 2); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C659/iteration-reports.md",
+      "sha256": "a3bdc2c5f6389f63df9621beb25c0ee1bba6b549c1fe7d83c67558e3446bad72",
+      "kind_note": "verbatim pre-reset active reports (2975 r1 + 2976 r2; header review_baseline 2975 matches archived final r2 plan); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C659/closure.json",
+      "sha256": "1370c5157ed47126c0a1b20fcb042e921ba4ad051c821a2d7121ef774e84a25b"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2976 as executed with the corrections in reviews/review-RE-C659.md; close RE-C659 COMPLETED at revision 2 (two counted starts 2975+2976; two r2 interval starts and eight ceiling starts surrendered at this early acceptance review). The r2 rule is met as narrowed: gate+hit exact; trigger_11 arrival (309,51) under the owned continuous sampler for the in-driver legs (1168 rows, no gap >1s by the empty gaps list); CG_durazky decode binding controls pass (stand/feet cells blocked closed/free open, door point (3409,1289) triple-converged) with the literal south-stop control failed and recorded (row155 vs native row159); hover at the re-priced stand (3426,1390) d=1 no-fired with door closed, representative click opened door_durazky (hero to edge (3462,1435), no transition), manual door-area click no transition, feet click entered the mask -> L1_2_8 (45,84)/(546,760); edge-flagged asset42 opened-door port fix green (endpoint 0px -> 104px, retained control logs OK). Weaknesses judged acceptable-with-disclosure: snap-sampled manual legs (C654 snap-bracket precedent, scoped), no same-session closed-door feet control (2975 cross-session controls), row155/159 discrepancy carried. Corrections: door opened during the rep-click leg, not demonstrably at the manual door click; sampler scope narrowed to in-driver legs; south-stop control wording narrowed.",
+  "recommended_state_alignment": "- Iteration: 2976 (unchanged header; it already equals the new review baseline 2976 that verify-transition requires).\n- Current NEXT: RE-C659 closed COMPLETED at revision 2 (two counted starts 2975+2976: CG_durazky decode, re-priced stand d=1, closed-door hover no-fire, rep-click door opening, feet entry to L1_2_8 (45,84), edge-flagged asset42 opened-door fix; review corrections on opener attribution, sampler scope and the south-stop control). Apply reviews/transitions/RE-C659.json (verify-transition, activate), dispatch the RE-C659 closed-cycle reporter, then STOP before any successor start (2977) per current NEXT; no begin until the operator resumes the loop.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C659.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C659.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C659 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C659",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2977) per current NEXT; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C659.md",
+    "reviews/archive/RE-C659/closure.json",
+    "reviews/archive/RE-C659/task-plan-r2.md",
+    "reviews/archive/RE-C659/iteration-reports.md",
+    "reviews/transitions/RE-C659.json",
+    "reviews/transitions/RE-C658.json",
+    "evidence/rl5-c659-trigger42-2976-20261222.json",
+    "evidence/rl5-c659-trigger42-2975-20261222.json",
+    "runs/re-2976/decode.py",
+    "runs/re-2976/decode.json",
+    "runs/re-2976/decode2.py",
+    "runs/re-2976/decode2.json",
+    "runs/re-2976/reprice.py",
+    "runs/re-2976/reprice.json",
+    "runs/re-2976/preregistration.json",
+    "runs/re-2976/drive9.py",
+    "runs/re-2976/drive9.jsonl",
+    "runs/re-2976/pos.jsonl",
+    "runs/re-2976/analysis.py",
+    "runs/re-2976/analysis.json",
+    "runs/re-2976/finish.md",
+    "runs/re-2976/launch.log",
+    "runs/re-2976/prebegin-reset.json",
+    "runs/re-2976/hover.png",
+    "runs/re-2976/repclick.png",
+    "runs/re-2976/doorbefore.png",
+    "runs/re-2976/doorafter.png",
+    "runs/test-battery/runs/re-2976/test-exit_goal.log",
+    "runs/test-battery/runs/re-2976/test-exit_point.log",
+    "runs/test-battery/runs/re-2976/test-ground_movement.log",
+    "runs/test-battery/runs/re-2976/test-kotar_terminal_checkpoint.log",
+    "replay/placed_terminal.py",
+    "replay/travel.py",
+    "tests/test_exit_goal.py"
+  ],
+  "required_report_content": "RE-C659, два старта 2975 (частично, этап 1) и 2976 (полностью, этап 2), закрытие полностью (COMPLETED) на ревизии 2; два старта этапа 2 и восемь стартов всего сданы на досрочной приёмочной проверке. Канон: русская формулировка цикла, настоящий пеший переход героя из второй местности в соседнюю через восточный выход у круглой башни в живой игре и то же поведение порта обычным путём без выбора точки на карте (edge-флаг asset42: обычная ходьба открывает дверь башни в расчёте и ведёт героя в активную часть маски выхода). Итог прогона: слой занятости башни CG_durazky расшифрован с контрольными точками; герой дошёл до переоценённой стоянки, при закрытой двери ничего не сработало от курсора, щелчок по точке у двери открыл дверь, следующий щелчок к ногам увёл героя в соседнюю местность точно в записанную точку прибытия. Оговорки проверки: дверь открылась именно на щелчке по представительной точке, а не доказанно на ручном щелчке по двери; ручные ноги сняты снимками после остановки непрерывной выборки; южная граница расшифровки (строка 155) против нативной остановки (строка 159) остаётся расхождением. G2 и G4 остаются частичными.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C660: exact opener click (rep vs door point), exact firing pixel and internal predicate beyond active-mask entry unseparated; click-armed-cursor residual; south-edge row155 vs row159 discrepancy unseparated; placed_terminal.py door-point comment wording over-specific (parent may align opportunistically); RED-before-fix log not retained (GREEN retained, parent reruns); sampler max_gap_s stored null (empty gaps list is the proof). Successor driver must keep an owned sampler through every priced leg, enforce per-leg stands priced per branch, run a closed-door feet control before door opening when a CG precondition is decoded, and judge door state by message+glass frames. Per current NEXT, no successor start begins until the operator resumes the loop after the C659 transition and reporting.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2976, RE-C659 r2 review-request NEXT), AUTONOMOUS_RE_LOOP.md charter head, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C659-r1 paragraph, Current strategy C659 paragraphs, G2 ledger row pre-edit), the active r2 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2975+2976) — both archived verbatim before reset (cmp-verified, hashes 8c2dd046... / a3bdc2c5...) — evidence/rl5-c659-trigger42-2976-20261222.json and -2975, runs/re-2976/{finish.md,decode.json,decode2.json,reprice.json,preregistration.json,analysis.json,analysis.py,drive9.jsonl,doorclick2976.jsonl,feet2976.jsonl,feet2976snap.jsonl}, retained frames hover/repclick/stand/doorbefore/doorafter (door closed at hover, open from rep-click onward), replay/placed_terminal.py asset42 branch, tests/test_exit_goal.py pin, and retained control logs (exit_goal 9, exit_point 3, ground_movement 65, kotar_terminal_checkpoint 50 OK). No tests, builds or game launches run by the reviewer (parent reruns per workflow). GLOBAL_PLAN/HISTORY/USER_ACTIONS surgical edits boundary-verified (diff 4+/2- on GLOBAL_PLAN exactly as intended; history C658 entry intact below the prepended C659 entry).",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 2,
+    "interval_N": 3,
+    "interval_used": 1,
+    "interval_surrendered": 2,
+    "ceiling_used": 2,
+    "ceiling_surrendered": 8
+  }
+}
