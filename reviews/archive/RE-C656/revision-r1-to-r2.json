@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C656",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G2",
+  "baseline_iteration": 2970,
+  "review_baseline": 2971,
+  "review_budget": 3,
+  "next_iteration": 2972,
+  "review_by_iteration": 2975,
+  "review_by_exclusive": true,
+  "review_due_after_iteration": 2974,
+  "preserved_iterations": [2971],
+  "outside_ledger_disclosed_iterations": [],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2971": "completed"
+  },
+  "iteration_range": [2971, 2971],
+  "cycle_started_iteration_ids": [2971],
+  "final_interval_iteration_ids": [2971],
+  "canonical_reports": [
+    {"iteration": 2971, "iteration_id": "Iteration2971", "cycle_id": "RE-C656", "outcome": "completed", "body_sha256": "32d7d43ff53b6b867da6377231c698e4183c3b99179e8d4d3cbb4e4f0a1a7950"}
+  ],
+  "review_path": "reviews/review-RE-C656-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2970,
+  "superseded_review_budget": 6,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C656/task-plan-r1.md", "sha256": "c954ac4d4edbd10e95fdd91dd3a6eb49d8938b404251c731d2d22b9234c0a6c6"},
+    "reports": {"path": "reviews/archive/RE-C656/iteration-reports-before-revision.md", "sha256": "c2cff220a3613412b05f26ffaf7de5fe9c64cc4936504580df57b936723da15c"}
+  },
+  "outcome": "r1 executed one counted start (2971, recorded completed) and the r1 review corrects its acceptance claim: census exact (GM asset0, origin (821,1197), bbox [827,1218,1412,1440], 104557 active; GlobalMapExit target-less; void BFS trapped at arrival, native 866 mask cells); the single slot6 session pid14876 passed the reader gate+hit exact (3714,2470)/(309,274), hit==pointer 285486296 retained, reproduced the T23 arrival (39,41), and opened global-map mode in place (deep3frame.png parchment map, key3 persists, hero pos/grid unchanged in mapsnap) - rival (b) direct LoadArea refuted and rival (c) cursor-from-outside-stand refuted (hover ~24s at stand (90,133), representative click walked the hero in with no fire). BUT rival (a) pure on-foot entry into active(mask) cells is refuted in its stated form by sampler3 dwells the report understated: hero stationary 8.8s on HIT pixel (1086,1219) idx158 (cell (90,135), the representative-click arrival - which is also the landed port plan endpoint), 108.2s on transparent (1206,1219), and 62.2s on HIT pixel (1199,1227) idx158 cell (99,136), all with no mode; mode fired only after a click whose destination was (1300,1300) idx131 issued while the hero stood on an active pixel, with traced hero pos unchanged. Feet-entry-on-active-pixel and click-destination-in-mask are therefore tied at exactly the predicate the landed port rule assumes: walk_globalmap_plan goals (1086,1219) via active_trigger_anchors and walk_globalmap_go publishes world_map_mode on HIT arrival there, a point where native dwelt without firing. Selection inside map mode remains unattempted (no census observable, carried limit, unchanged). Session accounting: one native session (drive4 crash at pointer margin recovered same-session by drive4b; sampler1 orphan continuity 3138 rows was luck, not method - r2 owns sampler lifecycle). The invalid first launch (--interactive-seconds 2400) was refused pre-game and is disclosed in evidence though its log was overwritten; the raced first reset capture was discarded and cleanly recaptured after PID exit (retained reset-output-20261222T155738Z.json).",
+  "budget_reason": "Same cycle, same outcome, revised approach: the remaining question (what fires RS_GlobalMap from L25_1 - an inside-click while standing on an active pixel, or a click whose destination is deep/specific-class inside the mask) serves the same consumer acceptance and is separable in one bundled native session on the route/session method 2971 already proved, so in-cycle revision beats a partial close plus successor per the workflow scope rule. r2 N=3 (review baseline 2971 = factual STATE high-water, cycle baseline 2970 preserved): one bundled discriminator+acceptance start, one materially-changed delivery retry, one consumer-acceptance contingency; expected consumption 1. Unused starts are surrendered at the r2 review decision. No third native session on this edge without new method evidence; no radius expansion."
+}

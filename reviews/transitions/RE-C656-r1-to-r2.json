@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C656-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C656",
+  "next_cycle": "RE-C656",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 2971,
+  "preserved_iterations": [2971],
+  "review_path": "reviews/review-RE-C656-r1.md",
+  "review_sha256": "c01be586cce2b5b4f3f8edaf32320c0be95879d3b1f57edab9f3a3e1b8c4ef43",
+  "disposition_path": "reviews/archive/RE-C656/revision-r1-to-r2.json",
+  "disposition_sha256": "638a45b2d2b85815a93f6c55e62be2f17eb55b5cb209671352162dc25c9f9f06",
+  "next_plan_sha256": "947f9f02827b33cf09d73c0ba2b031e0ed97b2a1c43988b7af9b14ff1f5afed5",
+  "global_plan_sha256": "e6986e46c677fba9e81c84f6ac40eb94840d8454a40e464ca2bab53860496fa8",
+  "user_actions_sha256": "1c4166b67a0a6fc73bfed763cfffc9f2617e998980554c0d7d72745deca7fac9",
+  "reports_sha256": "36288e39748b7bd07cd0cc39c0228c8e75cc12cb271ee76b800d75ab04b3c900",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C656/task-plan-r1.md", "sha256": "c954ac4d4edbd10e95fdd91dd3a6eb49d8938b404251c731d2d22b9234c0a6c6"},
+    {"kind": "reports", "path": "reviews/archive/RE-C656/iteration-reports-before-revision.md", "sha256": "c2cff220a3613412b05f26ffaf7de5fe9c64cc4936504580df57b936723da15c"},
+    {"kind": "closure", "path": "reviews/archive/RE-C656/revision-r1-to-r2.json", "sha256": "638a45b2d2b85815a93f6c55e62be2f17eb55b5cb209671352162dc25c9f9f06"}
+  ],
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "verdict": "ACCEPT 2971 as executed within stated scopes (census exact; own reader gate+hit exact retained; T23 arrival (39,41) reproduced; global-map mode opened in place with key3 persisting - direct-LoadArea and cursor-from-outside-stand refuted; one native session, drive4 crash recovered same-session, reset recaptured clean after PID exit), with one material correction: the r1 COMPLETED claim is NOT accepted. Sampler3 dwells refute rival (a) pure on-foot entry onto active pixels - hero stationary 8.8s on HIT (1086,1219) idx158 and 62.2s on HIT (1199,1227) idx158 with no mode (108.2s on transparent (1206,1219) likewise) - and mode fired only on a click to (1300,1300) issued from an active-pixel stand at unchanged hero pos. The landed port rule (endpoint exactly (1086,1219) via active_trigger_anchors; go publishes world_map_mode on HIT arrival, pinned by the new test) assumes the refuted pure-feet semantics and overclaims. Decide revise_approach: RE-C656 does NOT close; it stays open as r2 (same outcome, cycle baseline 2970 preserved, review baseline 2971, N=3 shortened from default 6 for the bounded proven-route discriminator, first start 2972, review due after 2974 or earlier on acceptance/boundary), start 2971 preserved verbatim recorded completed, no reporter, no activation, no reports reset (header metadata only). r2 separates A2 inside-click-on-active from A1 click-destination depth/class (HIT-stand dwell control; Step I shallow idx158 inside-click; Step II deep-class click only on Step I no-fire), then corrects the hook to the bound rule or parks boundary (d) with the l25_1 allowance withdrawn. Selection inside map mode remains a carried limit (no census observable).",
+  "recommended_state_alignment": "- Iteration: 2971 (unchanged header; it already equals the new review baseline 2971 that verify-revision requires).\n- Current NEXT: RE-C656 r2/G2 active (cycle baseline 2970 preserved, review baseline 2971, N=3, counted start 2971 preserved verbatim recorded completed but acceptance corrected at the r1 review: GM map mode opened in place natively with gate+hit/T23 controls exact, yet sampler3 dwells refute pure feet-on-active-pixel - HIT (1086,1219) 8.8s and HIT (1199,1227) 62.2s stationary with no mode, fire only on the inside-mask click to (1300,1300) from a HIT stand at unchanged pos; landed port endpoint is exactly (1086,1219), so the hook overclaims until separated). Apply reviews/transitions/RE-C656-r1-to-r2.json (verify-revision, then revise; no reporter, no closed-cycle activation, no reports reset), then execute r2 per AUTONOMOUS_RE_TASK_PLAN.md from first start 2972: pre-begin owner gate, bundled pixel-class census + own gate/hit + T23 control + HIT-stand dwell control + Step I shallow inside-click (Step II deep-class only on Step I no-fire) + bound-rule consumer correction or bound park; review due after 2974 or earlier on acceptance/boundary.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C656-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C656-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "unresolved_blocker": "None for the revision itself; the governed r2 pre-begin owner gate is in the plan (executing session must equal owner.json session_id, mismatch consumes no start and launches nothing). Open predicate A2 vs A1 is r2's work, not a blocker. Carried limits: destination selection inside map mode unobserved (no census observable; limits transfer destination, not the firing binding); invalid first launch (--interactive-seconds 2400, refused pre-game) disclosed in evidence but its log line was overwritten; T23-leg sampler continuity in 2971 rested on an orphaned sampler1 (r2 must own sampler lifecycle). UA-C023-ATTACH remains deferred and optional. Per the assignment for this dispatch chain, no successor execution happens in this dispatch; the parent applies/ verifies the revision and owns any STOP/resume decision before 2972.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2971, RE-C656 r1 early-review NEXT; operator notes searched - standing USER_AWAY_RUNTIME_ALLOWED/CONTINUOUS_PROJECT_WORK_ALLOWED, no new pause), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md top stack, active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2971, both archived verbatim pre-reset cmp-verified, hashes c954ac4d.../c2cff220...), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/transitions/RE-C655.json and RE-C642-r1-to-r2.json (format precedent), tools/re_workflow.py verify_revision requirements, evidence/rl5-c656-gm2971-20261222.json, runs/re-2971/{census.json,preregistration.json,analysis.json,launch.log,test-exit_goal.log,finish.md,pos3.jsonl,gmclicksnap/gmfeet1/atstand/gmhovsnap/mapsnap.jsonl,deep3frame.png (viewed: parchment map open)}. Independently checked: gate hero (3714,2470)/(309,274) hit==pointer 285486296; sampler3 run-compressed dwells (90,133) 23.6s, (90,135) 8.8s, (95,129) 23.1s, (100,135) 108.2s, (99,136) 62.2s then nulls at mode; consumer statuses via travel.native_trigger_point - (1086,1219) HIT idx158, (1206,1219) transparent, (1199,1227) HIT idx158, (1300,1300) HIT idx131, (1085,1199) transparent; walk_globalmap_plan endpoint recomputed = (1086,1219) idx158 (the native no-fire dwell point); mask pixel-index geography decoded (shade gradient, idx131 n=299, idx158 n=17053); placed_terminal walk_globalmap_plan/go publish-on-HIT-arrival semantics and test_exit_goal GM test read. Archive hashes, REPORTS header (revision2/baseline2971/N3, 2971 start+report preserved verbatim), and all receipt hashes computed after final edits; receipt written last, then verify-revision run read-only by the reviewer.",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N_r2": 3,
+    "review_baseline": 2971,
+    "ceiling_used": 1,
+    "ceiling_remaining": 9
+  }
+}

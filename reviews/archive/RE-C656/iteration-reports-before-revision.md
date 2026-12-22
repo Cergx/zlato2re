@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C656","revision":1,"review_baseline":2970,"N":6} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2971, "iteration_id": "Iteration2971", "cycle_id": "RE-C656", "started_utc": "2026-12-22T15:35:36.632459+00:00"} -->
+
+<!-- re-report {"iteration": 2971, "iteration_id": "Iteration2971", "cycle_id": "RE-C656", "outcome": "completed", "body_sha256": "32d7d43ff53b6b867da6377231c698e4183c3b99179e8d4d3cbb4e4f0a1a7950"} -->
+RE-C656 r1 2971: COMPLETED proposed. Census exact: GM asset0 origin (821,1197) bbox [827,1218,1412,1440] 104557 active; GlobalMapExit target-less; void BFS trapped at arrival (reachable 1, nearest 955.9px), native 866 mask cells feet goal (1206,1219); destination candidates none named (mode signature frozen). Session pid14876 slot6: gate+hit exact retained; drive4 crashed at pointer margin, same-session drive4b continuation (sampler1 orphan continuous, 3138 rows) reproduced T23 arrival (39,41); GM leg camera-static/pan episode recovered by visible-floor walks + minimap jump to [405,795]; stand (90,133) outside mask: cursor hover/clicks no fire (rep click walked hero into mask cell (90,135), centre click stale-camera to (95,129), no mode); feet into (100,135) stationary no mode; deeper inside-mask click sequence traced (99,136) then map mode opened in place (deep3frame.png parchment map, key3 persists pos/grid/camera unchanged in mapsnap). Rival (a) discriminated player-visible; (b)/(c) refuted. Selection not attempted (no census observable) = carried limit. Fix: walk_globalmap_plan edge-flagged {l10_1:3, l25_1:0}; test RED (level refusal) -> GREEN (endpoint in mask, go publishes mode); controls exit_goal 6, exit_point 3, ground_movement 65, kotar 50, c475_worldmap 1 green. Reset recaptured clean artifact (first raced exit, discarded). evidence/rl5-c656-gm2971-20261222.json. Request early review; usage unavailable.
+<!-- /re-report -->

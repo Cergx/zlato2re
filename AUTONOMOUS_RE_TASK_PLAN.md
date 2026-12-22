@@ -1,250 +1,180 @@
-<!-- re-plan {"cycle_id":"RE-C656","revision":1,"status":"active","type":"investigation+conditional fix: bind the global-map transfer from L25_1 through tg_exit_GM.scr (RS_GlobalMap, no packaged destination) now that L25_1 is natively reachable on foot (C655) - census-first GM domain/destination-candidate/route naming, pre-registered mode-entry vs direct-LoadArea vs cursor-only rivals, own slot6 reader gate + T23 arrival control re-proven in-cycle, continuous sampling through GM activation, at most two native sessions, port worldmap/travel consumer corrected only on a bound divergence and edge-flagged","global_milestone":"G2","baseline_iteration":2970,"review_baseline":2970,"N":6,"latest_review":"reviews/review-RE-C655.md"} -->
-# RE-C656/G2 r1 - Глобальная карта из L25_1 через tg_exit_GM: что делает вход в маску GM-триггера
+<!-- re-plan {"cycle_id":"RE-C656","revision":2,"status":"active","type":"investigation+conditional fix: separate the L25_1 global-map firing predicate left tied by 2971 (inside-click-on-active-pixel vs click-destination depth/class), then correct the worldmap hook endpoint semantics to the bound rule edge-flagged","global_milestone":"G2","baseline_iteration":2970,"review_baseline":2971,"N":3,"latest_review":"reviews/review-RE-C656-r1.md"} -->
+# RE-C656/G2 r2 - Что именно открывает глобальную карту из L25_1: щелчок изнутри маски или точка назначения щелчка
 
-[Review C655](reviews/review-RE-C655.md) · [C655 closure](reviews/archive/RE-C655/closure.json) · [C655 r1 final plan](reviews/archive/RE-C655/task-plan-r1.md) · [C655 reports](reviews/archive/RE-C655/iteration-reports.md) · [2970 T23 evidence](evidence/rl5-c655-t23-2970-20261222.json) · [Доска RE](docs/RE_TASKS.md) · [Travel](replay/travel.py) · [Placed terminal](replay/placed_terminal.py)
+[Review C656 r1](reviews/review-RE-C656-r1.md) · [Revision closure](reviews/archive/RE-C656/revision-r1-to-r2.json) · [C656 r1 final plan](reviews/archive/RE-C656/task-plan-r1.md) · [C656 r1 preserved reports](reviews/archive/RE-C656/iteration-reports-before-revision.md) · [2971 evidence](evidence/rl5-c656-gm2971-20261222.json) · [Доска RE](docs/RE_TASKS.md) · [Travel](replay/travel.py) · [Placed terminal](replay/placed_terminal.py)
 
-**RE-C655 closed COMPLETED at revision 1 (one counted start 2970; five
-interval starts and nine ceiling starts surrendered at the early acceptance
-review): census reproduced the T23 geometry exactly and froze the packaged
-entry L25_1_e_L25_2 (39,41) pre-load; one evidence session (pid10388; a
-first launch pid8408 loaded a wrong residual save, was closed before any
-drive and is retained on disk as a disclosed discard) passed the reader
-gate with retained hit-test at the slot6 load, recovered a journal-panel/
-camera pan-lock episode same-session by a recorded denser-path method
-change, and with sampler3 continuous (734 rows, 0.25 s) traced: stand
-(172,395) -> cursor hover at the representative point no fire -> click on
-that active point walked the hero to (2081,3594), stationary, no fire
-(reviewer-verified not an active pixel) -> centre-ward walk transitioned
-after the active pixel (2082,3599), 71 px short of the destination,
-arriving at (39,41) == packaged entry. Rival feet-entry discriminated at
-pixel level against cell-membership, destination-arrival and cursor-only;
-the internal predicate beyond active-pixel entry on foot is the carried
-limit. The port ordinary exit walk was fixed edge-flagged to
-l25_2/tg_exit_L25_1.scr/L25_1/asset23 goaling native-free active mask
-cells with approach fallback (pre-fix endpoint cell (162,399) has zero
-active pixels); exit-select unchanged. This cycle takes the board's
-deferred global-map item: in L25_1, `tg_exit_GM.scr` calls
-`RS_GlobalMap()` with no destination argument — the packaged graph gives
-`GlobalMapExit` no target, the static map view does not prove selection
-or transfer between levels, and the prior slot6 -> L1_2_10 route attempt
-timed out at 1800 s never reaching L25_1. C655 removes that blocker:
-L25_1 is now natively reachable on foot in one session, so what walking
-into the GM mask does — global-map mode entry in place, direct LoadArea
-to a destination entry, or cursor-only activation — is a feasible
-discriminating observation, compared in the C655 review against the
-reverse L1_2 edge (same trigger family just bound twice), a third feet
-edge (transfer sample, no new consumer action), the L1_2_10 detour
-resample (C653 boundary (a), unchanged), the priest trade-purchase save
-(schema sprawl, no new evidence) and further rest/cast samples (sample
-variation). Carried parked boundaries unchanged: POISON_DMG factor branch
-PARKED per C648; sheet-effect mechanism gate parked after C646; 0x20
-status-record branch PARKED per C630; Training cross-record stage
-unobservable per C629; tick tail parked after C631; capacity branch
-PARKED per C627; product-level clock-gated template rows PARKED per C633;
-dark_boiling_blood reopening only on an independently verified learned
-source per C650. G2 remains PARTIAL; G4 remains PARTIAL.**
+**RE-C656 r1 executed one counted start (2971, recorded completed;
+five interval starts and nine ceiling starts were NOT surrendered —
+the r1 review revised the approach in-cycle instead of closing): the
+census reproduced the GM geometry exactly (asset0, origin (821,1197),
+bbox [827,1218,1412,1440], 104557 active pixels, `GlobalMapExit`
+target-less, void BFS trapped at the arrival, native 866 mask cells),
+the single slot6 session pid14876 passed this cycle's own reader
+gate+hit exact (3714,2470)/(309,274), reproduced the T23 arrival
+(39,41), and opened global-map mode in place (parchment frame,
+key3 persists, hero pos unchanged) — refuting direct-LoadArea and
+cursor-from-outside-stand. But sampler3 dwells refute pure on-foot
+entry onto an active pixel: stationary 8.8s on HIT (1086,1219) and
+62.2s on HIT (1199,1227), 108.2s on transparent (1206,1219), all with
+no mode; the map fired only on a click to (1300,1300) issued from an
+active-pixel stand, hero pos unchanged. The landed port hook goals
+exactly (1086,1219) and publishes map mode on arrival there — a pixel
+native dwelt on without firing — so its endpoint semantics overclaim
+until the predicate is separated. The r1 review therefore corrected
+the COMPLETED claim to plan boundary (d) (missing observable: the
+second discriminator) and, because route/session/consumer site are
+proven and the question serves the same outcome, revised in-cycle
+rather than closing PARTIAL. Carried parked boundaries unchanged:
+POISON_DMG factor branch PARKED per C648; sheet-effect mechanism gate
+parked after C646; 0x20 status-record branch PARKED per C630;
+Training cross-record stage unobservable per C629; tick tail parked
+after C631; capacity branch PARKED per C627; product-level
+clock-gated template rows PARKED per C633; dark_boiling_blood
+reopening only on an independently verified learned source per C650.
+G2 remains PARTIAL; G4 remains PARTIAL.**
 
 ## Outcome
 
-Bind what the ordinary pedestrian entry into L25_1's global-map trigger
-(`tg_exit_GM.scr`, `RS_GlobalMap()`) does natively — global-map mode
-entry, direct LoadArea transfer, or cursor-only activation —
-discriminated by traced positions with the sampler running continuously
-through activation, and make the port's corresponding consumer (the
-world-map hook currently restricted to l10_1/trigger_3, and the travel
-graph's target-less `GlobalMapExit`) use the bound rule at its implicated
-site with the slot6 -> L25_1 -> GM consumer route green; or prove the
-named boundary and park the GM entry from L25_1 with exit-select and the
-l10_1 hook unchanged. One coherent outcome: census and pre-registration
-bundled in the first start before any native drive toward the GM trigger;
-no prep-only starts (each start bundles census/pre-registration, the
-measurement or retained join, and consumer acceptance, or the bound
-park); at most two native sessions in this cycle (one discriminating
-session plus one delivery-failure retry with a materially changed
-method, never a third without new method evidence); no radius expansion,
-no imported occupancy samples, no assumption that the l10_1 hook's
-behavior transfers to this GM copy — `RS_GlobalMap()`'s effect here is
-this cycle's own measurement.
+Separate, by traced hero position with sampling continuous through
+each priced click, whether `RS_GlobalMap()` from L25_1 fires on
+(A2) a click whose destination is an active mask pixel while the
+hero already stands on an active mask pixel, or (A1) a click whose
+destination is in the deep/specific interior class exemplified by
+(1300,1300) — then make the port's world-map hook (`worldmap-go`
+l25_1 edge landed in 2971, endpoint currently (1086,1219)) publish
+map mode exactly under the bound rule, with the slot6 -> T23 -> GM
+consumer route green; or, if neither discriminator fires
+reproducibly, park the L25_1 GM entry (boundary (d)): withdraw the
+l25_1 hook allowance to the l10_1-only state, exit-select unchanged.
+One coherent outcome: no prep-only starts (each start bundles the
+offline pixel-class census refresh, own gate+hit and T23 controls,
+the discriminator clicks, and consumer acceptance, or the bound
+park); at most two native sessions in r2 (one discriminator session
+plus one delivery-failure retry with a materially changed delivery
+method, never a third without new method evidence); the sampler is
+owned by the driving process this time (started/stopped in-driver,
+continuity asserted from row timestamps — continuity must never
+again rest on an orphaned sampler from a crashed driver); no radius
+expansion, no imported occupancy samples.
 
-Retained points the census must reproduce or refute: every packaged
-`tg_exit_GM.scr` copy is byte-identical and calls `RS_GlobalMap()` with
-no destination argument (`replay/travel.py` `GlobalMapExit` carries no
-target); the port's world-map entry (`placed_terminal.worldmap-go` path)
-is hard-restricted to level l10_1 and packaged trigger_3, so from L25_1
-the port currently has no ordinary GM consumer at all. In C655 the hero
-arrived in L25_1 at grid (39,41) key3 on foot and stayed there; L25_1's
-GM mask, its asset index, and any foot-reachable route from (39,41) are
-NOT yet bound — the census names or refutes them before load. Whether
-global-map mode, once entered, offers a destination selection observable
-from the snapshot reader (entity/camera/key continuity, a map marker, a
-clickable destination) is likewise census-named or explicitly unnamed
-before load; the prior 1800 s timeout reached neither L25_1 nor any map
-selection.
+Retained facts the r2 census must reproduce before load: the GM
+domain above; 2971's traced stands and their mask statuses via the
+actual consumer (`travel.native_trigger_point`: (1086,1219) HIT
+idx158, (1206,1219) transparent, (1199,1227) HIT idx158,
+(1300,1300) HIT idx131, stand (1085,1199) transparent); the mask
+pixel-index/depth geography from the packaged resource (indices are
+a shade gradient over 104557 active pixels — name exact shallow
+idx158-class and deep (1300,1300)-class points, screen-derivable
+live, with the depth/class criterion stated numerically before
+load); reprising route slot6 cell (309,274) -> T23 arrival (39,41)
+re-derived from retained 2971 artifacts. Selection inside an opened
+map mode: attempted ONLY if the census refresh names a concrete
+selection observable and live-derivable point before load (2971
+named none); an unobserved selection stays a carried limit on
+transfer destination, not on the firing-predicate binding priced
+here.
 
-- **Census leg (first start, before any drive toward the GM trigger).**
-  (i) Reproduce the L25_1 GM geometry through the actual consumers
-  (`travel.native_trigger_domain` for `tg_exit_GM.scr` in l25_1 — asset
-  index, stored origin, rectangle, active pixels/bbox, representative;
-  `load_exits` GlobalMapExit record for l25_1; `scene_render.Player.
-  blocked` footprint; void and native BFS from the L25_1 arrival entry
-  cell (39,41) (pos (474,373) cell centre) to the mask: nearest reachable
-  position/distance, active points passing the footprint, mask-cell
-  positions). Record agreements/differences numerically.
-  (ii) Name the candidate observables before load: every packaged
-  destination entry a direct LoadArea could plausibly target from this
-  script (points_entrance records for levels the global map connects,
-  resolved through `travel.entry_point` where a record exists), frozen
-  as the LoadArea control set; and the mode-entry control (hero key
-  persists, entities/camera change to the map view, no level-entry grid)
-  with its snapshot signature stated before load. If the packaged
-  resources name no destination candidate and no in-situ mode signature
-  can be stated, that is boundary (a) below — recorded, not guessed.
-  (iii) Bind the route: slot6 load cell (309,274) from the C655 census
-  (re-derived from the save this cycle, not assumed), the proven T23
-  waypoint route to the L25_1 arrival (39,41) re-derived from retained
-  2970 artifacts (`runs/re-2970/path2.json`, census waypoints) as the
-  intermediate checkpoint, then a concrete GM-ward route from (39,41)
-  where every click point is screen-derivable from the live snapshot
-  camera/viewport with exact integer `cell_px` at attainable cameras
-  (minimap-pan branch named where a target is off-client; void/HUD
-  pixels checked on retained frames/derivation before any session).
-  (iv) Join both consumers: the world-map hook
-  (`placed_terminal` l10_1/asset3 restriction) whose site a bound
-  mode-entry divergence would implicate, and the travel graph
-  (`GlobalMapExit`, exit-select as non-change control unchanged in
-  every branch). Name the exact covering tests for the implicated
-  consumer(s).
-  (v) Reader controls: this cycle's own in-situ gate at the slot6 load
-  with retained hit-test (C655 leg, now required every cycle), plus the
-  T23 arrival control (39,41) as this cycle's intermediate checkpoint —
-  the GM leg starts only from a reproduced arrival, never from an
-  assumed transfer of the C655 session.
-- **Pre-registration (before any drive toward the GM trigger).** Rivals
-  for THIS GM mask, each predicting the furthest traced native actor
-  position and the activation outcome: (a) **feet mode-entry** — the
-  actor on foot enters the GM mask domain and global-map mode opens in
-  place (key persists, snapshot signature changes, no LoadArea); a port
-  rule that refuses the GM entry outside l10_1 is then wrong at its
-  site. (b) **feet direct-LoadArea** — on-foot mask entry LoadAreas to
-  one frozen destination entry (arrival grid/key == that entry). (c)
-  **cursor-only / sprite-stop** — the actor stops at the census nearest
-  reachable stand and mode/transfer fires only by cursor activation on
-  a mask point from there (hover/click attempts from the stand
-  discriminating, priced as in C654/C655: cursor click whose
-  destination is an active point, hero arrival there, and no fire while
-  stationary, refutes cursor-only; fire mid-walk short of the
-  destination refutes destination-arrival). Rivals must differ
-  observably by far more than the C653 arrival quantization (tolerance
-  stated numerically before the session: Chebyshev 1 cell for furthest
-  position unless the census binds tighter). Destination selection
-  inside an opened map mode: attempted in the same session ONLY if the
-  census named a concrete selection observable and a live-derivable
-  selection point before load; its outcome (transfer to a frozen entry,
-  or none) is recorded either way, and an unobserved selection is a
-  carried limit on transfer destination, not on the mode-entry binding
-  priced here. Sampling >=1 Hz snapshot pos/grid/key CONTINUES through
-  the T23 arrival, the GM walk, the activation attempts and any
-  mode/LoadArea transition (sampler must not terminate at a stand); the
-  last pre-activation snap and any empty mid-load snap are recorded.
-- **Native measurement leg (same bundled start if census gates pass).**
-  Standard owned launcher route under standing authorization (verified-
-  window gates; no global unlock keys, no security-policy change, no
-  elevation); disposable work runtime only, slot6 staged only there and
-  under `runs/<id>/`. Gates in order: reader in situ at the slot6 load
-  (pos/grid within census tolerance, `cell_px` exact, retained hit-test
-  == hero pointer) — fail = boundary (b), no drive. Then the T23 leg by
-  settled ground clicks along the re-derived waypoints (checkpoint:
-  arrival (39,41) key/camera discontinuity; fail = boundary (b) —
-  C655's route is a hypothesis to re-prove, never an assumption). Then
-  the GM leg along census-named waypoints, each screen point derived
-  from the live snapshot and recorded, continuous sampling until
-  mode/LoadArea activation, furthest position, a bounded timeout
-  recorded in evidence, or a named branch fires. Cursor hover/click
-  activation attempts on mask active points from the nearest reached
-  stand, before the feet command into the mask. Screen frames at load/
-  T23 arrival/GM stand/activation/result for visual confirmation.
-  WM_CLOSE; verified reset with the captured-stdout reset artifact
-  retained as a timestamped run artifact (any discarded capture
-  disclosed; the claim must not rest on an asserted flag alone).
-  Wrong-load launches before any drive are closed, retained and
-  disclosed as in C655, never counted as evidence.
-- **Consumer acceptance leg (same bundled start as the binding).** Join
-  furthest-position and activation observables stage-by-stage against
-  the pre-registered rival predictions, then land the staged acceptance
-  through the implicated consumer: on (a), the world-map hook corrected
-  at its l10_1-only site edge-flagged to l25_1/`tg_exit_GM.scr`/the
-  census-bound asset (mode entry in place, selection behavior only as
-  observed); on (b), the travel graph / ordinary exit walk corrected
-  at the implicated site edge-flagged to this GM edge; on (c), the
-  bound-domain pin if the port already matches natively; exit-select
-  and the l10_1 hook behavior unchanged in every branch. RED before
-  any fix through the intended consumer (retained log); GREEN after
-  with `test_exit_goal`, `test_exit_point`, the world-map tests the
-  census names, ground-movement and journey-walk controls intact.
-  Re-pinning a radius to fit does not count.
-- **Decision rule (fixed before the first start).** COMPLETED iff the
-  census reproduces or explicitly refutes the retained GM geometry and
-  names an addressable route from (39,41) plus frozen candidate
-  observables, this cycle's own reader gate passes with retained
-  hit-test and the T23 arrival control reproduces, one rival above is
-  discriminated by the continuously traced furthest position +
-  activation outcome (player-visible pricing above), AND the implicated
+- **Discriminator leg (bundled in the first start, only if the
+  census refresh gates pass).** Standard owned-launcher route under
+  standing authorization (verified-window gates; no global unlock
+  keys, no security-policy change, no elevation); disposable work
+  runtime only, slot6 staged only there and under `runs/<id>/`.
+  Gates in order: reader in situ at the slot6 load (pos/grid exact,
+  retained hit-test == hero pointer) — fail = boundary (b), no
+  drive. T23 leg to the (39,41) arrival control — fail = boundary
+  (b). Then walk the hero to a census-named shallow HIT stand inside
+  the mask (the 2971 port endpoint (1086,1219) or its census-named
+  equivalent): dwell >=10s stationary is the no-fire control
+  (fire here resurrects pure feet-entry — record it and branch to
+  the consumer rule as bound, endpoint semantics then stand).
+  **Step I:** from that HIT stand, ONE click to a census-named
+  shallow HIT destination of the same class (e.g. verified idx158
+  (1150,1219)), screen point re-derived live; watch with the
+  sampler running. Fire with traced hero pos unchanged = A2 bound
+  (inside-click-on-active). Hero walks to the destination and
+  stands >=10s with no fire = A2 refuted, Step II. **Step II**
+  (only if Step I no-fire): from the inside HIT stand, ONE click to
+  a census-named deep-class destination ((1300,1300) class);
+  fire at unchanged pos = A1 bound (destination depth/class);
+  no fire = boundary (d), park (below). Frames at gate/arrival/
+  stand/Step I/Step II/result. WM_CLOSE; verified reset with the
+  captured-stdout artifact retained (any discarded capture
+  disclosed, as in 2971 — never asserted alone).
+- **Consumer acceptance leg (same bundled start as the binding).**
+  On A2: the hook's publish-on-HIT-arrival is retained only as the
+  command-level abstraction of walk-in + inside-click — the code
+  comment and the GM test are corrected to say so (endpoint stand
+  on active pixel, dwell semantics), RED first if the corrected
+  assertion fails pre-fix. On A1: `walk_globalmap_plan` anchors for
+  l25_1 are restricted to the bound destination class (endpoint in
+  that class, not the shallow (1086,1219)), RED before the fix
+  (current endpoint/new-class assertion retained), GREEN after;
+  l10_1/asset3 behavior unchanged. On boundary (d): the l25_1
+  allowance is withdrawn (l10_1-only hook restored) with RED→GREEN
+  on the withdrawal test. exit-select unchanged in every branch.
+  Controls intact: `test_exit_goal`, `test_exit_point`,
+  `test_c475_worldmap`, ground-movement and journey-walk controls
+  named in census. Re-pinning a radius to fit does not count.
+- **Decision rule (fixed before the first r2 start).** COMPLETED
+  iff this cycle's own reader gate+hit passes, the T23 arrival
+  reproduces, Step I or Step II separates A2/A1 by pos-unchanged
+  fire vs walk-and-dwell-no-fire (or the dwell control itself
+  fires, resurrecting feet-entry as bound), AND the implicated
   port consumer is reproduced under the bound rule with controls
-  intact. PARTIAL otherwise, with exactly one named boundary: (a)
-  census cannot name a screen-addressable GM route or a bound candidate
-  observable — missing observable = addressable (39,41)->GM route /
-  destination-or-mode signature (no native session spent beyond the
-  census start); (b) reader gate or T23 arrival control fails after
-  the positive controls — missing observable = hero grid/hit at slot6
-  load or the (39,41) arrival; (c) delivery failure on both sessions
-  (route not driven or activation unreadable, one retry spent) —
-  missing observable = the GM-ward position trace / activation read;
-  (d) rivals stay tied at player-visible level, or map mode opens but
-  no selection observable exists and the port consumer cannot be
-  corrected beyond mode entry — missing observable = a second
-  discriminator / the selection observable (named in the evidence).
-  On (c) or (d) the GM entry from L25_1 is re-parked and the next
-  successor picks a different gap.
-- **Pre-begin gate (consumes no start).** Before `begin`, re-read STATE
-  mode, STOP, owner and workflow status; executing session must equal
-  `session_id` in `runs/opencode-control/owner.json`. On mismatch: no
-  begin, no launch, no start consumed. Runtime scope derives afresh
-  from AGENTS.md and live STATE; no inherited launch cap, offline
-  limit, or never-foreground precondition is carried.
+  intact. PARTIAL otherwise, with exactly one named boundary:
+  (b) reader gate or T23 arrival fails after positive controls —
+  missing observable = hero grid/hit at slot6 or the (39,41)
+  arrival; (c) delivery failure on both sessions (one retry
+  spent) — missing observable = the discriminator click trace;
+  (d) Step II also no-fire, or A2/A1 stay tied — missing
+  observable = a further discriminator (named in evidence); the
+  L25_1 GM entry is then re-parked and the hook allowance
+  withdrawn as above.
+- **Pre-begin gate (consumes no start).** Before `begin`, re-read
+  STATE mode, STOP, owner and workflow status; executing session
+  must equal `session_id` in `runs/opencode-control/owner.json`.
+  On mismatch: no begin, no launch, no start consumed. Runtime
+  scope derives afresh from AGENTS.md and live STATE; no inherited
+  launch cap, offline limit, or never-foreground precondition is
+  carried.
 
 ## Work
 
 1. Pre-begin gate (above) before the first start.
-2. Start 2971 (bundled): offline census (GM geometry reproduction/
-   refutation, candidate observables, slot6 -> T23 -> GM route,
-   consumer joins), rival pre-registration, reader gate and T23 arrival
-   control and — only if the census gates pass — the discriminating
-   native session with continuous sampling through GM activation;
-   join and staged consumer acceptance; WM_CLOSE, verified reset
-   (retained captured artifact).
-3. Contingency within N=6 only for the named branches: (i) the single
-   delivery-failure retry session (a materially changed delivery
-   method, recorded — e.g. camera re-derivation per waypoint — never a
-   blind replay); (ii) consumer acceptance of a landed fix. No third
-   native session on this edge, no radius expansion.
-4. Review due after 2976 (N=6 exhausted) or earlier on acceptance, on a
-   bound park, or on material invalidation. Unused ceiling starts are
-   surrendered at the close. N=6 is the workflow default for a new
-   ordinary interval; census/session/retry/acceptance branches above
-   are the bounded reason it is not shortened (expected consumption
-   1–3).
+2. Start 2972 (bundled): offline pixel-class census refresh naming
+   discriminator points, reader gate+hit and T23 control,
+   HIT-stand dwell control, Step I (and Step II only on Step I
+   no-fire), join and staged consumer acceptance under the bound
+   rule (or bound park); WM_CLOSE, verified reset (retained
+   captured artifact).
+3. Contingency within N=3 only for the named branches: (i) the
+   single delivery-failure retry session on a materially changed
+   delivery method (recorded — e.g. in-driver sampler lifecycle
+   plus per-click camera re-derivation — never a blind replay);
+   (ii) a split consumer-acceptance pass if the binding session
+   cannot land the correction. No third native session on this
+   edge, no radius expansion.
+4. Review due after 2974 (N=3 exhausted) or earlier on acceptance,
+   on a bound park, or on material invalidation. Unused starts are
+   surrendered at that review's decision. N=3 is shortened from
+   the workflow default 6 for this bounded risk: the route and
+   session method are retained-proven by 2971 and the discriminator
+   is two priced clicks in one session (expected consumption 1;
+   retry and acceptance contingencies above are the bounded reason
+   it is not 1).
 
 ## Boundaries
 
-- GM entry from L25_1 only: exit-select unchanged (non-change
-  control); the l10_1 world-map hook keeps its current behavior;
-  no active-anchor connection beyond the bound rule, no widened
-  activation radius, no runtime mask adoption, no imported samples.
-  The l10_1 hook's mode-entry behavior transfers to this GM copy
-  only if this cycle's own rivals bind it here.
+- L25_1 GM entry only: exit-select unchanged (non-change control);
+  the l10_1 world-map hook keeps its current behavior and endpoint
+  rule; no active-anchor connection beyond the bound rule, no
+  widened activation radius, no runtime mask adoption, no imported
+  samples. The 2971 landed l25_1 allowance is provisional until
+  this revision binds it: on boundary (d) it is withdrawn, on A1
+  its endpoint is re-goaled — never silently retained.
 - The L1_2_10 detour (C653 boundary (a)) and the reverse L1_2 edge
-  are not reopened here; a destination selection inside map mode is
+  are not reopened here; destination selection inside map mode is
   attempted only under the census-named observable above. Evidence
-  labels stay honest: retained offline geometry is decisive only
-  where reproduced; the C655 T23 route and reader proofs transfer
-  only through this cycle's own gates.
+  labels stay honest: retained 2971 geometry transfers only through
+  this cycle's own gates, and the 2971 dwells are cited as the
+  refutation they are, not averaged away.
