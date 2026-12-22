@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C653",
+    "reason": "RE-C653 r1 early acceptance: boundary (a) after reader/delivery proven and detour targets all exterior void",
+    "agent_id": null
+  }
 }

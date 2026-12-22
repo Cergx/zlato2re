@@ -1,3 +1,9 @@
 <!-- re-reports {"cycle_id":"RE-C653","revision":1,"review_baseline":2967,"N":6} -->
 
 # Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2968, "iteration_id": "Iteration2968", "cycle_id": "RE-C653", "started_utc": "2026-12-22T14:24:19.680852+00:00"} -->
+
+<!-- re-report {"iteration": 2968, "iteration_id": "Iteration2968", "cycle_id": "RE-C653", "outcome": "partial", "body_sha256": "2b075f399cd9774bd041a7716c42264b8323ab84957db9f35d5dcfa5ce088c14"} -->
+RE-C653 r1 2968: PARTIAL boundary (a) proposed for early acceptance. Census before load: slot6 reader control re-found in retained outcome.md; L1_2_10 binds parent l1_2 geometry (no own .lvl); slot4 saved cell (36,65); terrain-only NativeRouteWorld detour targets all rings>=32 south exterior, nearest frozen (44,97) route via (45,94),(45,96). Runtime pid19432 pristine slot4: snapshot grid==saved cell, cell_px 12x9 exact, hit-test at hero anchor exact. Frozen click (540,676) pure-black void, hero stationary 717 sampler rows. Camera branch: edge hover no scroll; minimap pans camera to y=255 ceiling, target recomputed (463,626) still void, void click no movement. Second-target scans complete [-60,60] from (36,65) and (58,66): zero interior detour targets. Method control (not pre-registered): visible-floor click walked hero (36,65)->(58,66) traced in three sampler files, endpoint +1 vs commanded cell recorded unfitted. WM_CLOSE; launcher wrapper orphaned by tool deadline, disposable reset run explicitly, baseline hashes match. No product change (no native detour trace exists to contradict plan); test_ground_movement 65 + test_life_regen 6 OK. Missing observable per decision rule (a): native trace of a commanded detour walk in L1_2_10. evidence/rl5-c653-walk2968-20261222.json. Request early review; usage unavailable.
+<!-- /re-report -->
