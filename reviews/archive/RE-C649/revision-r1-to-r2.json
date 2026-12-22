@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C649",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G4",
+  "baseline_iteration": 2960,
+  "review_baseline": 2961,
+  "review_budget": 3,
+  "next_iteration": 2962,
+  "review_due_after_iteration": 2964,
+  "preserved_iterations": [2961],
+  "outside_ledger_disclosed_iterations": [],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2961": "completed"
+  },
+  "iteration_range": [2961, 2961],
+  "cycle_started_iteration_ids": [2961],
+  "final_interval_iteration_ids": [2961],
+  "canonical_reports": [
+    {"iteration": 2961, "iteration_id": "Iteration2961", "cycle_id": "RE-C649", "outcome": "completed", "body_sha256": "3169c62c36fa6190f1c479fbbf82b955a9faaa3d05a97f61a2d2cfb9224dac9e"}
+  ],
+  "review_path": "reviews/review-RE-C649-r1.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2960,
+  "superseded_review_budget": 6,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C649/task-plan-r1.md", "sha256": "12589575deb92d29d689247ac0e4a4ab1953b9e464762cf22a49b9b4dd536288"},
+    "reports": {"path": "reviews/archive/RE-C649/iteration-reports-before-revision.md", "sha256": "d10588be760c0bd16ba25fcce8d0430e30a05afebfbc272cc8f06817a097b994"}
+  },
+  "outcome": "r1 executed one counted start (2961, completed census/pre-registration leg with a recorded DELIVERY FAILURE on the one authorized native cast): the explicit-family census is empty for dark_boiling_blood over the found families (capture71 dark_death_mirror pair re-found, positive control PASS; s29/s52 not found by name and counted absent, not excusing), the catalog fields are bound (DARK, base_ap 20/k_ep 12, IDSPEC_HEALTH_CURRENT -25 RELATIVE flags 129) and the pair was pre-registered before any cast ((13,20); delta 25% of current LIFE: 20 at 80, 25 at 99 -> 74; staged simulate_battle prediction). The cast leg failed delivery: eight occupied dark/shadow/prepared slots probed by name (Зеркало боли, Огненные спирали, Жгучая пыль, Объятия смерти, Запугивание, Щит ветров, Огненный щит, Вдохновение) contain no boiling_blood, so no aim and no adjacent EP/AP/LIFE pair were read; session closed with verified reset. No pin landed, no product code changed. The r1 review accepts 2961 as executed and recorded, with the material correction that the port join 2961 relied on for the slot - spellbook dword 42 = 8195 bits {0,1,13} joined by replay/spells id to dark_boiling_blood(0)/dark_control_last(1)/elem_brick_wall(13) as the known-spells mask - is refuted as the native learned-list source: dark_death_mirror is spell id 2 (lit Зеркало боли), was cast natively by this same slot1 hero in capture71, and id 2 is absent from bits {0,1,13}; a mask that excludes a natively cast spell cannot be the learned list the cast leg searched. Closing PARTIAL now is rejected for the same reason C647 r1 was revised: the delivery failure is ambiguous between (a) this hero has not learned boiling_blood, (b) the slot source searched (icon-name probing guided by a wrong mask join) is not the native learned list, and (c) probing missed a page/prepared placement - and a recorded material method change distinguishes them. The cycle stays open as r2 (revise_approach; cycle baseline 2960 preserved, review baseline 2961, N=3, first start 2962).",
+  "budget_reason": "Same cycle, revised approach with a new finite interval: outcome unchanged in substance (bind dark_boiling_blood's EP/AP debit and LIFE delta natively and accept stage-by-stage through simulate_battle, or prove the pair not bindable from any hero that has the entry learned and park with the join tables), but the cast method changes materially before any second cast - the slot is identified from the native book's memory-state learned list and an offline spellbook-join audit (what dword 42 is, where the port-held learned source lives), never again by probing icon pixels against the refuted mask join. N=3 is a deliberately smaller interval for the concrete risk of a second delivery failure: one bundled first start (offline audit + one native session on the new method + join/pin or bound park), contingency completions only (consumer-fix completion, a second-hero cast only on a recorded material change). Review due after 2964 or earlier on acceptance/boundary; the r2 review closes honestly in every outcome unless a bound pair plus a bound consumer fix still needs the remaining ceiling."
+}
