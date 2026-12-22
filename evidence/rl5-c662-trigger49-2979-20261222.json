@@ -1,0 +1,56 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2979},
+ "cycle": "RE-C662",
+ "revision": 1,
+ "iteration": 2979,
+ "date": "2026-12-22",
+ "topic": "census-selected tg_exit_L1_2_5 (asset49, L1_2 -> L1_2_5 entry (49,64)): CG_kuzna closed-door control + door-open feet entry",
+ "verdict": "COMPLETED candidate: selection rule chose tg_exit_L1_2_5/asset49 first (endpoint 0 active px, CG_kuzna precondition, reachable closed=0/open=7). Hover no-fire at asserted stand; closed-door feet control NO entry (hero to (3116,2289)); rep click and first door click (SDSC point) no transition; second door-area click at open_at point also no transition in 18s; subsequent feet click into mask cell (263,250) fired transition to arrival (49,64) pos (594,580). Port: asset49 feet edge with opened-door planning (door_kuzna), endpoint (3114,2254) 0px -> (3138,2245) cell (261,249) 106 active px.",
+ "selection_screening": {
+  "source": "runs/re-2979/census.json (fresh through actual consumers)",
+  "tg_exit_L1_2_5.scr_asset49": "endpoint (3114,2254) 0 active px, CG_kuzna -> SELECTED",
+  "tg_exit_L1_2_3.scr_asset30": "endpoint 0 px CG_dvuhet divergence (later, not selected)",
+  "tg_exit_L1_2_6.scr_asset36": "endpoint 40 active px -> no divergence",
+  "controls_bound": "asset57/42/39/51 feet_entry true in fresh census"
+ },
+ "occupancy_decode": {
+  "group": "CG_kuzna", "cells": 11, "bbox_cells": [260, 248, 263, 251], "mask_overlap_cells": 9,
+  "door": "door_kuzna", "sef_state": 0,
+  "open_trigger": "L1_2_T48_to_open_kuzna", "open_at_tdsc_px": [3123, 2158],
+  "close_at_tdsc_px": [3100, 2141], "static": "L1_2_static_10", "sdsc_px": [3114, 2137],
+  "controls": {
+   "feet_goal_cell_263_250_blocked_closed_free_open": true,
+   "stand_cell_262_252_free_closed": true,
+   "reachable_active_closed": 0, "reachable_active_open": 7
+  },
+  "door_judgement_disclosed": "message bar empty and door-glass crops unchanged (diff 0.0) in immediate frames at both door points; forge doorway already visually open with an NPC standing in it (door_before frame). Opener attribution between doorclick#1 SDSC (3114,2137) and doorclick#2 open_at (3123,2158) unseparated; closed-door feet control no-entry + SEF 0 + decode bound the precondition. Continuation door#2+feet legs snap-sampled only (drive13 sampler stopped at driver end) - gap disclosed."
+ },
+ "native_session": {
+  "pid": 21484,
+  "gate": {"pos": [3354, 643], "grid": [279, 71]},
+  "hit_control": {"point": [512, 339], "hit_id": 22, "exact": true},
+  "trigger11_arrival": {"grid": [309, 51], "pos": [3714, 463]},
+  "route_note": "tostand waypoint leg30 stall (hero stuck d=72 for 5 polls) recovered at wp31 after minimap pan; initial stand assert failed d=74 then re-approach succeeded d=2",
+  "sampler_drive13": {"rows": 1915, "span_s": 483.4, "gaps_over_1s": [], "scope": "owned in-driver for drive13 legs incl doorclick#1; continuation segment snap-sampled"},
+  "stand": {"px": [3150, 2272], "cell": [262, 252], "assert_d": 2, "dist_to_rep_px": 46.8},
+  "legs": {
+   "hover_rep_6s": "no_transition at asserted stand",
+   "closed_door_feet_control": "no_transition; hero walked to (3116,2289) cell (259,254), no entry - precondition bound",
+   "repclick": "no_transition; hero re-approached to stand d=2 before click, stayed at stand after",
+   "doorclick1_SDSC_3114_2137": "no_transition in 20s; door crop diff 0.0 (in-driver proxy); hero unchanged",
+   "doorclick2_openat_3123_2158": "continuation leg, no transition in 18s; door/message crops diff 0.0",
+   "feet_after_door_clicks": "arrived (49,64) pos (594,580) == packaged anchor (continuation snap)"
+  },
+  "arrival": {"grid": [49, 64], "pos": [594, 580], "matches_entry_anchor": true, "entry": "L1_2_5_e_L1_2 dir1"}
+ },
+ "port_fix": {
+  "file": "replay/placed_terminal.py walk_exit_plan",
+  "change": "edge-flagged l12_l125_feet_edge (l1_2/tg_exit_L1_2_5.scr/L1_2_5); _feet_asset generalized to 49; _feet_door mapping adds door_kuzna (opened-door planning state PORT_ONLY, opener unseparated)",
+  "endpoint_before": {"px": [3114, 2254], "cell": [259, 250], "active_px": 0, "feet_entry": false},
+  "endpoint_after": {"px": [3138, 2245], "cell": [261, 249], "active_px": 106, "feet_entry": true},
+  "tests": "tests/test_exit_goal.py pin test_exact_l1_2_trigger49_feet_goal_through_open_door; controls green: exit_goal 12 OK, exit_point OK, ground_movement OK, kotar_terminal_checkpoint OK (runs/test-battery/runs/re-2979/)"
+ },
+ "review_corrections": "r1 review (close-completed): sampler claim narrowed to in-driver legs (arrival_rows 0 in drive13 sampler; continuation snap-bracketed); door-state wording narrowed - 'frame-proven closed' withdrawn, empty message bars prove nothing by text, closed state carried as functionally bound (SEF0+decode+separation) with sprite visually open; '106 active px' evidence-asserted, pin membership carries the verdict; RED retained as census assertion not failing-test log.",
+ "analysis": "runs/re-2979/analysis.json",
+ "cleanup": "game terminated (taskkill PID 21484, verified gone); runner completed exit 0 reset verified (runs/re-2979/launch.log); pre-begin reset non-empty recorded (runs/re-2979/prebegin-reset.json)"
+}

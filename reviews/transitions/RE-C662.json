@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C662-to-RE-C663",
+  "closed_cycle": "RE-C662",
+  "next_cycle": "RE-C663",
+  "review_path": "reviews/review-RE-C662.md",
+  "review_sha256": "c2bcc229da9e81405b8c64eca56edd8ce7b23614b55432908b523916db97d353",
+  "next_plan_sha256": "8cb5892f744e06289cbd8c8a6ea27bf576dba85118b6fe844736de71d3aa5a67",
+  "global_plan_sha256": "509cd34361abadfd625993bedd1f9ab526a6d6fa76db60fd06fe953c3b4a48d1",
+  "user_actions_sha256": "6713f12efa801e523f40e1252cb22076320c64bef3c42479037106c948fa2979",
+  "reports_sha256": "193f9c753f4b638054cc46fb82d3b32fed2b1b972b549f243aaa76e70c31fd17",
+  "closure_path": "reviews/archive/RE-C662/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C662/task-plan-r1.md",
+      "sha256": "9c0bf66b9277105489d4d706a35ae43e757f1ae4427b7e572a100375de0d7835",
+      "kind_note": "verbatim final r1 task plan (header names RE-C662 revision 1); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C662/iteration-reports.md",
+      "sha256": "d015eea8afaa1658ef9b2cf83183e88607df63e495ed0e65a5007b221d7a82f7",
+      "kind_note": "verbatim pre-reset active reports (2979 r1; header names RE-C662 revision 1, review_baseline 2978, N 6); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C662/closure.json",
+      "sha256": "f6dfd82d1cb293ec8f1a285fb45a3210d2dbb50a24271f20e5da3671944fba62"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2979 as executed with the corrections in reviews/review-RE-C662.md; close RE-C662 COMPLETED at revision 1 (one counted start 2979; five interval starts and nine ceiling starts surrendered at this early acceptance review). The r1 rule is met as narrowed: selection by the frozen census rule (tg_exit_L1_2_5/asset49 endpoint (3114,2254) 0 active px, CG_kuzna reachable closed=0/open=7); own gate+hit exact; trigger_11 arrival (309,51) under an owned sampler continuous through the in-driver legs (1915 rows, 483.4s, no gap >1s) with the continuation door#2+feet legs snap-sampled and disclosed (feet2_skipped, arrival_rows 0; acceptable-with-disclosure per the C659 precedent); hover no-fire at asserted stand d=2, closed-phase feet control no entry before any rep/door-area click, rep and door#1 clicks no transition, feet click into cell (263,250) -> L1_2_5 (49,64)/(594,580) == packaged anchor; edge-flagged asset49 port fix with PORT_ONLY opened-door planning for door_kuzna (endpoint -> (3138,2245) cell (261,249), active mask cell, controls green). Door-state frame-proven wording withdrawn (empty message bars, glass diff 0.0; precondition bound functionally by SEF0 + decode + no-entry separation); exact opener among rep/door#1/door#2 unseparated, carried.",
+  "recommended_state_alignment": "- Iteration: 2979 (unchanged header; it already equals the new review baseline 2979 that verify-transition requires).\n- Current NEXT: RE-C662 closed COMPLETED at revision 1 (one counted start 2979: census-selected tg_exit_L1_2_5/asset49 behind CG_kuzna/door_kuzna; gate+hit exact, T11 arrival (309,51) under the owned sampler for the in-driver legs, hover no-fire, closed-phase feet control no entry, rep+door clicks no transition, snap-sampled continuation door#2+feet -> L1_2_5 (49,64)/(594,580); edge-flagged asset49 feet fix with PORT_ONLY opened-door planning, endpoint 0px -> active mask cell (261,249), controls green; sampler scope and door-state wording narrowed per reviews/review-RE-C662.md). Apply reviews/transitions/RE-C662.json (verify-transition, then activate), dispatch the RE-C662 closed-cycle reporter, then STOP before any successor start (2980) per the standing loop discipline; RE-C663/G2 (asset30 CG_dvuhet first, N=6, baseline/review baseline 2979) is the active successor plan.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C662.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C662.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C662 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C662",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2980) per current NEXT; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C662.md",
+    "reviews/archive/RE-C662/closure.json",
+    "reviews/archive/RE-C662/task-plan-r1.md",
+    "reviews/archive/RE-C662/iteration-reports.md",
+    "reviews/transitions/RE-C662.json",
+    "reviews/transitions/RE-C661.json",
+    "evidence/rl5-c662-trigger49-2979-20261222.json",
+    "runs/re-2979/census.json",
+    "runs/re-2979/census.py",
+    "runs/re-2979/preregistration.json",
+    "runs/re-2979/drive13.py",
+    "runs/re-2979/drive13.jsonl",
+    "runs/re-2979/pos.jsonl",
+    "runs/re-2979/analysis.py",
+    "runs/re-2979/analysis.json",
+    "runs/re-2979/finish.md",
+    "runs/re-2979/launch.log",
+    "runs/re-2979/prebegin-reset.json",
+    "runs/re-2979/portcheck.py",
+    "runs/test-battery/runs/re-2979/test-exit_goal.log",
+    "runs/test-battery/runs/re-2979/test-exit_point.log",
+    "runs/test-battery/runs/re-2979/test-ground_movement.log",
+    "runs/test-battery/runs/re-2979/test-kotar_terminal_checkpoint.log",
+    "replay/placed_terminal.py",
+    "replay/travel.py",
+    "tests/test_exit_goal.py"
+  ],
+  "required_report_content": "RE-C662, один старт 2979, закрытие полностью (COMPLETED) на ревизии 1; пять стартов этапа и девять стартов всего сданы на досрочной приёмочной проверке. Канон: русская формулировка цикла, настоящий пеший переход героя из второй местности в соседнюю у кузницы в живой игре и то же поведение порта обычным путём без выбора точки на карте (edge-флаг asset49: обычная ходьба с открытым состоянием двери кузницы ведёт героя в активную часть маски выхода). Итог прогона: перепись по замороженному правилу выбрала выход tg_exit_L1_2_5 первым (ноль активных пикселей в конце обычного пути, слой двери CG_kuzna закрыт=0/открыт=7); герой под наблюдением по памяти дошёл до выхода, наведение курсора не сработало, щелчок ногами при закрытой двери не вошёл, щелчки по точке и по двери перехода не дали, затем после щелчков по двери герой вошёл в маску выхода и перешёл в соседнюю местность в записанную точку прибытия; порт исправлен только для этого выхода. Ограничения проверки: прибытие после щелчков по двери записано снимками, а не непрерывной записью по памяти (недостаток раскрыт); какой именно щелчок открыл дверь, не разделено; состояние двери по кадрам не доказано текстом, а связано старой записью состояния, расшифровкой слоя и тем, что до щелчков по двери вход не срабатывал, а после них сработал. Следующий этап RE-C663 берёт выход tg_exit_L1_2_3 (asset30, дверь CG_dvuhet) с непрерывной записью по памяти через все оплаченные щелчки, включая завершающий.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C663: exact opener click (rep vs door#1 SDSC vs door#2 open_at), exact firing pixel and internal predicate beyond active-mask entry unseparated; click-armed-cursor residual; continuation arrival snap-sampled not sampler-traced (arrival_rows 0); doorway sprite visually open while SEF0 closed. Successor driver must keep an owned sampler through every priced leg including the door/feet completion (no proxy-gated feet skip as in 2979 feet2_skipped), enforce per-leg stands priced per branch, run the closed-phase feet control BEFORE any rep/door-area click with message+glass frames captured immediately after each leg (empty message = indeterminate, recorded never fitted), and price screen-addressability in the census before load.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions at an interval boundary, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2979, RE-C662 r1 review-request NEXT; operator notes grep: USER_AWAY_RUNTIME_ALLOWED / CONTINUOUS_PROJECT_WORK_ALLOWED unchanged), AUTONOMOUS_RE_GLOBAL_PLAN.md (top C661-closed paragraph, Current strategy C662 paragraph), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2979) — both archived verbatim before any replacement/reset and cmp-verified — plus reviews/review-RE-C659.md, reviews/review-RE-C660.md and reviews/review-RE-C661.md as the controlling precedents for snap-sampled continuation legs, unseparated door openers and PORT_ONLY opened-door planning. Independently checked against the primary artifacts: evidence/rl5-c662-trigger49-2979-20261222.json, runs/re-2979/census.json (screening incl. asset30 CG_dvuhet and selected_detail asset49), preregistration.json (selection rule, separating leg order, decision rule), drive13.jsonl (gate key22 (3354,643)/(279,71), T11 arrival key76 (309,51), stand re-approach d=2, hover/feetclosed/rep/door1 no-fire, feet2_skipped), analysis.json (1915 rows/483.4s gaps [], arrival_rows 0, continuation snaps, frame diffs 0.0), finish.md, replay/placed_terminal.py l12_l125_feet_edge/_feet_asset 49/_feet_door door_kuzna, tests/test_exit_goal.py test_exact_l1_2_trigger49_feet_goal_through_open_door, and the retained GREEN control logs under runs/test-battery/runs/re-2979/. No game, tests or builds were run by the reviewer; parent reruns the pin and controls. Foreign dirty files (AGENTS.md, docs/GLOBAL_AUDIT_2026-12-13.md, docs/RE_TASKS.md, runs/movement*, tests/_tmp_exits_*.png) were not touched.",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  },
+  "next_probe": "RE-C663/G2 start 2980 (bundled): census-first selection starting at tg_exit_L1_2_3.scr/asset30 (endpoint (438,1210) 0 active px, CG_dvuhet/door_dvuhet, reachable closed=0/open=7 in the 2979 screening — re-screen through the actual consumers before load, then tg_exit_L1_2_6/asset36 only if no divergence), decode CG_dvuhet with binding controls, then native legs on the fresh-start -> trigger_11 route under an owned sampler kept alive through every priced leg including the door/feet completion: hover no-fire, closed-phase feet control before any rep/door-area click, rep/door/feet separation to the packaged L1_2_3 entry (37,34)/(450,310), edge-flagged port fix only on a bound divergence.",
+  "kill_criterion": "PARTIAL boundary (d) if the decoded CG_dvuhet footprint covers every mask-adjacent cell with no door gap (or no active cell is reachable) AND a delivery-verified door-area click from the edge stand produces no transition and no door-state change (immediate message+glass frames) within 15 s; boundaries (b)/(c) per the RE-C663 plan decision rule. Reopening = a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively."
+}

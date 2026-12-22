@@ -133,6 +133,36 @@ class TestExitGoal(unittest.TestCase):
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_2')
 
+    def test_exact_l1_2_trigger49_feet_goal_through_open_door(self):
+        # RE-C662 (2979): trigger_49 mask cells sit behind the closed
+        # door_kuzna CG passage (CG_kuzna). Natively hover at the
+        # asserted stand (3150,2272) no-fire, closed-door feet
+        # control no entry, rep/door-area clicks no transition, then
+        # feet click into active mask cell (263,250) fired the
+        # transition to the packaged L1_2_5 entry (49,64). The
+        # ordinary walk for this edge applies the opened-door state
+        # and goals a native-free cell INSIDE the trigger_49 mask.
+        session = PlacedTerminalSession(level='l1_2', target=(309, 51))
+        ep = entry_point(session.levels, 'l1_2', 'L1_2_e_L1_3')
+        session.resumed = True
+        session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
+                               'direction': ep.direction}
+        session.walk_enable()
+        before = frozen(session)
+        plan = session.walk_exit_plan('tg_exit_L1_2_5.scr')
+        self.assertIn('approach_cells', plan)
+        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
+        self.assertIn(endpoint_cell, plan['approach_cells'])
+        domain = native_trigger_domain(
+            session.levels, 'l1_2', 'tg_exit_L1_2_5.scr')
+        self.assertEqual(domain['asset_index'], 49)
+        mask_cells = {(x // 12, y // 9) for x, y in domain['active_points']}
+        self.assertIn(endpoint_cell, mask_cells)
+        self.assertIn(endpoint_cell, plan['feet_entry_cells'])
+        self.assertEqual(set(before), FROZEN_KEYS)
+        self.assertEqual(frozen(session), before)
+        self.assertEqual(session.level, 'l1_2')
+
     def test_native_trigger_domain_is_cursor_mask_not_player_footprint(self):
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
         session.walk_enable()

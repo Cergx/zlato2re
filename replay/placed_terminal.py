@@ -5293,6 +5293,16 @@ class PlacedTerminalSession(PlacedSession):
         l12_l11_feet_edge = (self.level.casefold() == 'l1_2'
                              and script_name == 'tg_exit_L1_1.scr'
                              and edge.target_level == 'L1_1')
+        # RE-C662 (2979): trigger_49 feet entry bound natively
+        # through the opened door_kuzna (CG_kuzna passage): hover
+        # no-fire, closed-door feet control no entry, rep-click and
+        # door-area clicks no transition, then feet click into
+        # active mask cell (263,250) fired the transition to the
+        # packaged L1_2_5 entry (49,64). Opener attribution between
+        # the two door-area clicks unseparated.
+        l12_l125_feet_edge = (self.level.casefold() == 'l1_2'
+                              and script_name == 'tg_exit_L1_2_5.scr'
+                              and edge.target_level == 'L1_2_5')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5337,13 +5347,15 @@ class PlacedTerminalSession(PlacedSession):
                                 or l12_l11_feet_edge):
             if (l13_l12_feet_edge or l251_l252_feet_edge
                     or l12_l13_feet_edge or l12_l128_feet_edge
-                    or l12_l124_feet_edge or l12_l11_feet_edge):
+                    or l12_l124_feet_edge or l12_l11_feet_edge
+                    or l12_l125_feet_edge):
                 from travel import native_trigger_domain
                 domain = native_trigger_domain(
                     self.levels, self.level, script_name)
                 _feet_asset = (57 if l12_l13_feet_edge
                                else 42 if l12_l128_feet_edge
                                else 39 if l12_l124_feet_edge
+                               else 49 if l12_l125_feet_edge
                                else 51 if l12_l11_feet_edge
                                else 1 if l251_l252_feet_edge else 11)
                 if domain['asset_index'] != _feet_asset:
@@ -5351,6 +5363,7 @@ class PlacedTerminalSession(PlacedSession):
                         'exit is not packaged trigger_%d' % _feet_asset)
                 _feet_door = ('door_durazky' if l12_l128_feet_edge
                               else 'door_market' if l12_l124_feet_edge
+                              else 'door_kuzna' if l12_l125_feet_edge
                               else None)
                 if _feet_door is not None:
                     # RE-C659 (2976) / RE-C660 (2977) binding: the mask
