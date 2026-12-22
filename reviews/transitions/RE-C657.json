@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "transition_id": "RE-C657-to-RE-C658",
+ "closed_cycle": "RE-C657",
+ "next_cycle": "RE-C658",
+ "review_path": "reviews/review-RE-C657.md",
+ "review_sha256": "f192699039b402bc9324beafba5f8275781753196750cb0c86bd9d19a1ab129d",
+ "next_plan_sha256": "e36ea3526d214367a7896280e980ae2046540b76028d705a48289d67310ed38c",
+ "global_plan_sha256": "9320945bd3c0bd41f185a5203d90896bea8ce74d22cf7173ca8ee2380c57ccaa",
+ "user_actions_sha256": "e1da121112a6b9628aa5af905254d9df67a436a3a27d1c707e8952c7341fd804",
+ "reports_sha256": "43f9019d3c99e9fd80b4df50f7315c8bea4cd8fd5ba64bde456b26c258b750fc",
+ "closure_path": "reviews/archive/RE-C657/closure.json",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C657/task-plan-r1.md",
+   "sha256": "997fb5d6449467d1f07aefb613b1e91dd1ccbd1d83b189fb8173b77732a82b81",
+   "kind_note": "verbatim final r1 task plan (header names RE-C657 revision 1); reviewer cmp-verified against the pre-reset active plan"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C657/iteration-reports.md",
+   "sha256": "e91273a171027c22126578b43d990c2450f2be15369ce7654876c0b2a3b6d1b2",
+   "kind_note": "verbatim pre-reset active reports (2973 r1; header review_baseline 2972 matches archived final r1 plan); reviewer cmp-verified before reset"
+  },
+  {
+   "kind": "closure",
+   "path": "reviews/archive/RE-C657/closure.json",
+   "sha256": "23961b83386d4c40d32987dd3db8bc0498565298b4b0194c4cd851fab3891e61"
+  }
+ ],
+ "reporter_required": true,
+ "verdict": "ACCEPT 2973 as executed with the corrections in reviews/review-RE-C657.md; close RE-C657 COMPLETED at revision 1 (one counted start 2973; five interval starts and nine ceiling starts surrendered at this early acceptance review). The pre-registered rule is met on reviewer-recomputed rows: census exact (asset1, bbox [382,230,522,353], 11809 active; pre-fix endpoint cell (32,39) 0 active pixels); reader gate+hit exact; T23 arrival (39,41) reproduced under a continuous owned sampler (1597 rows, max gap 0.26s recomputed); stand asserted d=0 before the hover and representative legs; hover at the representative point no-fired while the hero stood outside at (474,373); ONE representative click walked the hero on foot to the exact HIT pixel (465,348) in mask cell (38,38) (103 active pixels), and the transition loaded ~0.75s later to the packaged entry (173,389)/(2082,3505), ~118px short of the destination \u2014 cursor-only and sprite-stop rivals refuted. The edge-flagged l251_l252_feet_edge fix (asset1 checked; trigger_11 branch generalized via _feet_asset) goals native-free active mask cells; reviewer probe post-fix: endpoint (402,247) cell (33,27) with 46 active pixels, in feet_entry_cells. Evidence corrections recorded in the review: the named reset-output file is 0 bytes (baseline-true reset output retained in launch.log with a clean COMPLETED runner block; successor pre-begin still re-verifies runtime cleanliness); the plan '(14,43)' arrival-cell text is an erratum ((173,389) is the entry_point cell pair, anchor (2082,3505) exactly as observed); feet-goal leg unexecuted (representative click fired first); click-armed-cursor variant not separated from pure feet entry (same residual as C654/C655; reopening discriminator named in the review). Successor RE-C658 binds the distinct reverse L1_2 -> L1_3 pedestrian edge (trigger_57) on the proven C654 route (arrival control (309,51); reviewer probe: current endpoint (3726,400) cell (310,44) 0 active pixels, a divergence candidate for its census to confirm).",
+ "recommended_state_alignment": "- Iteration: 2973 (unchanged header; it already equals the new review baseline 2973 that verify-transition requires).\n- Current NEXT: RE-C657 closed COMPLETED at revision 1 (one counted start 2973: trigger_1 census exact, gate+hit exact, T23 arrival under a continuous owned sampler, asserted-stand hover no-fire, representative click traced to exact HIT pixel (465,348) then load to (173,389), edge-flagged asset1 feet fix; review corrections on the empty named reset file, the '(14,43)' erratum and the click-armed residual). Apply reviews/transitions/RE-C657.json (verify-transition, activate), dispatch the RE-C657 closed-cycle reporter, then STOP before any successor start (2974) per the assignment for this dispatch chain; no successor execution without operator resumption.",
+ "default_commands": [
+  "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C657.json",
+  "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C657.json",
+  "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C657 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+  "python tools/re_workflow.py reported --cycle RE-C657",
+  "python tools/re_workflow.py status",
+  "STOP before any successor start (2974) per assignment; no begin until the operator resumes the loop"
+ ],
+ "closed_cycle_reporter_input_paths": [
+  "reviews/review-RE-C657.md",
+  "reviews/archive/RE-C657/closure.json",
+  "reviews/archive/RE-C657/task-plan-r1.md",
+  "reviews/archive/RE-C657/iteration-reports.md",
+  "reviews/transitions/RE-C657.json",
+  "reviews/transitions/RE-C656.json",
+  "evidence/rl5-c657-reverse2973-20261222.json",
+  "runs/re-2973/census.py",
+  "runs/re-2973/census.json",
+  "runs/re-2973/preregister.py",
+  "runs/re-2973/preregistration.json",
+  "runs/re-2973/step13.py",
+  "runs/re-2973/drive6.py",
+  "runs/re-2973/analyze.py",
+  "runs/re-2973/analysis.json",
+  "runs/re-2973/launch.log",
+  "runs/re-2973/drive.jsonl",
+  "runs/re-2973/pos.jsonl",
+  "runs/re-2973/gate.jsonl",
+  "runs/re-2973/hit1.jsonl",
+  "runs/re-2973/t23arr.png",
+  "runs/re-2973/result.png",
+  "runs/re-2973/reset-output-20261222T163507Z.json",
+  "runs/re-2973/test-exit_goal.log",
+  "runs/re-2973/finish.md",
+  "replay/placed_terminal.py",
+  "replay/travel.py",
+  "tests/test_exit_goal.py"
+ ],
+ "required_report_content": "RE-C657, \u043e\u0434\u0438\u043d \u0441\u0442\u0430\u0440\u0442 2973, \u0437\u0430\u043a\u0440\u044b\u0442 \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e (COMPLETED) \u043d\u0430 \u043f\u0435\u0440\u0432\u043e\u043c \u044d\u0442\u0430\u043f\u0435; \u043f\u044f\u0442\u044c \u0441\u0442\u0430\u0440\u0442\u043e\u0432 \u044d\u0442\u0430\u043f\u0430 \u0438 \u0434\u0435\u0432\u044f\u0442\u044c \u0441\u0442\u0430\u0440\u0442\u043e\u0432 \u0432\u0441\u0435\u0433\u043e \u0441\u0434\u0430\u043d\u044b \u043d\u0430 \u0434\u043e\u0441\u0440\u043e\u0447\u043d\u043e\u0439 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0435 \u043f\u043e \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043d\u043e\u043c\u0443 \u0437\u0430\u0440\u0430\u043d\u0435\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u0443. \u0426\u0435\u043b\u044c: \u043f\u0440\u0438\u0432\u044f\u0437\u0430\u0442\u044c \u043e\u0431\u0440\u0430\u0442\u043d\u044b\u0439 \u043f\u0435\u0448\u0438\u0439 \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u0438\u0437 \u0434\u0430\u043b\u044c\u043d\u0435\u0439 \u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u0438 \u0432 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0443\u044e \u0447\u0435\u0440\u0435\u0437 \u044e\u0436\u043d\u044b\u0439 \u0432\u044b\u0445\u043e\u0434 \u0441\u043e\u0441\u0435\u0434\u043d\u0435\u0439 \u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u0438 \u0438 \u0438\u0441\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u043f\u043e\u0440\u0442 \u0441\u0442\u0440\u043e\u0433\u043e \u043f\u043e \u0434\u043e\u043a\u0430\u0437\u0430\u043d\u043d\u043e\u043c\u0443 \u043f\u0440\u0430\u0432\u0438\u043b\u0443. \u0420\u0430\u0441\u0447\u0451\u0442\u044b \u0437\u0430\u0440\u0430\u043d\u0435\u0435 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u043b\u0438 \u0433\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044e \u043c\u0430\u0441\u043a\u0438 \u0432\u044b\u0445\u043e\u0434\u0430 \u0438 \u0432\u0445\u043e\u0434\u043d\u0443\u044e \u0442\u043e\u0447\u043a\u0443 \u0432 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u0439 \u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u0438, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043f\u043e\u043a\u0430\u0437\u0430\u043b\u0438, \u0447\u0442\u043e \u043f\u043e\u0440\u0442 \u0441\u0435\u0439\u0447\u0430\u0441 \u0432\u0435\u0434\u0451\u0442 \u0433\u0435\u0440\u043e\u044f \u043a \u0442\u043e\u0447\u043a\u0435 \u0431\u0435\u0437 \u0435\u0434\u0438\u043d\u043e\u0433\u043e \u0430\u043a\u0442\u0438\u0432\u043d\u043e\u0433\u043e \u043f\u0438\u043a\u0441\u0435\u043b\u044f \u043c\u0430\u0441\u043a\u0438. \u0412 \u0436\u0438\u0432\u043e\u0439 \u0438\u0433\u0440\u0435 \u0433\u0435\u0440\u043e\u0439 \u0441 \u0437\u0430\u0440\u0430\u043d\u0435\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043d\u043e\u0439 \u0441\u0442\u043e\u044f\u043d\u043a\u0438 \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u043d\u0435 \u0441\u0440\u0435\u0430\u0433\u0438\u0440\u043e\u0432\u0430\u043b \u043d\u0430 \u043f\u0440\u043e\u0441\u0442\u043e\u0435 \u043d\u0430\u0432\u0435\u0434\u0435\u043d\u0438\u0435 \u043a\u0443\u0440\u0441\u043e\u0440\u0430 \u043d\u0430 \u0432\u044b\u0445\u043e\u0434, \u0437\u0430\u0442\u0435\u043c \u043e\u0434\u043d\u0438\u043c \u0449\u0435\u043b\u0447\u043a\u043e\u043c \u043f\u043e \u0432\u044b\u0445\u043e\u0434\u0443 \u043f\u043e\u0448\u0451\u043b \u043f\u0435\u0448\u043a\u043e\u043c \u0438 \u0440\u043e\u0432\u043d\u043e \u043d\u0430 \u0430\u043a\u0442\u0438\u0432\u043d\u043e\u043c \u043f\u0438\u043a\u0441\u0435\u043b\u0435 \u043c\u0430\u0441\u043a\u0438 \u043f\u0440\u043e\u0438\u0437\u043e\u0448\u0451\u043b \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u0432 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0443\u044e \u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u044c, \u0434\u043e \u0442\u043e\u0447\u043a\u0438 \u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f \u0449\u0435\u043b\u0447\u043a\u0430 \u043e\u043d \u043d\u0435 \u0434\u043e\u0448\u0451\u043b. \u041f\u043e\u044d\u0442\u043e\u043c\u0443 \u043f\u043e\u0440\u0442 \u0438\u0441\u043f\u0440\u0430\u0432\u043b\u0435\u043d \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u044d\u0442\u043e\u0433\u043e \u0440\u0435\u0431\u0440\u0430: \u043e\u0431\u044b\u0447\u043d\u044b\u0439 \u043f\u0435\u0448\u0438\u0439 \u043f\u0443\u0442\u044c \u0442\u0435\u043f\u0435\u0440\u044c \u0432\u0435\u0434\u0451\u0442 \u043a \u0430\u043a\u0442\u0438\u0432\u043d\u043e\u0439 \u0447\u0430\u0441\u0442\u0438 \u043c\u0430\u0441\u043a\u0438, \u043a\u0430\u043a \u0432 \u0438\u0433\u0440\u0435. \u0412 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0435 \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u044b \u0447\u0435\u0441\u0442\u043d\u044b\u0435 \u043e\u0433\u043e\u0432\u043e\u0440\u043a\u0438: \u043d\u0430\u0437\u0432\u0430\u043d\u043d\u044b\u0439 \u0444\u0430\u0439\u043b \u0441 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u043e\u043c \u0441\u0431\u0440\u043e\u0441\u0430 \u043e\u043a\u0430\u0437\u0430\u043b\u0441\u044f \u043f\u0443\u0441\u0442\u044b\u043c, \u0445\u043e\u0442\u044f \u0441\u0430\u043c \u0441\u0431\u0440\u043e\u0441 \u0438 \u0447\u0438\u0441\u0442\u044b\u0439 \u0438\u0442\u043e\u0433 \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b \u0432 \u0434\u0440\u0443\u0433\u043e\u043c \u0436\u0443\u0440\u043d\u0430\u043b\u0435; \u0432 \u0442\u0435\u043a\u0441\u0442\u0435 \u043f\u043b\u0430\u043d\u0430 \u0431\u044b\u043b\u0430 \u043d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0446\u0438\u0444\u0440\u0430 \u043a\u043b\u0435\u0442\u043a\u0438 \u043f\u0440\u0438\u0431\u044b\u0442\u0438\u044f, \u0432\u0435\u0440\u043d\u0430\u044f \u2014 \u0438\u0437 \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043d\u043e\u0439 \u0437\u0430\u0440\u0430\u043d\u0435\u0435 \u0432\u0445\u043e\u0434\u043d\u043e\u0439 \u0442\u043e\u0447\u043a\u0438; \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e \u043d\u0435 \u0440\u0430\u0437\u0434\u0435\u043b\u0435\u043d\u043e, \u043d\u0443\u0436\u0435\u043d \u043b\u0438 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043a\u0443\u0440\u0441\u043e\u0440 \u043d\u0430\u0434 \u043c\u0430\u0441\u043a\u043e\u0439 \u0432\u044b\u0445\u043e\u0434\u0430. \u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u044d\u0442\u0430\u043f \u0431\u0435\u0440\u0451\u0442 \u0434\u0440\u0443\u0433\u043e\u0439 \u0442\u0430\u043a\u043e\u0439 \u0436\u0435 \u043e\u0431\u0440\u0430\u0442\u043d\u044b\u0439 \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u2014 \u0438\u0437 \u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u0438 \u0443 \u0433\u043e\u0440\u043e\u0434\u0430 \u043e\u0431\u0440\u0430\u0442\u043d\u043e \u0432 \u0441\u0442\u0430\u0440\u0442\u043e\u0432\u0443\u044e \u2014 \u0438 \u043f\u043e \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u043c\u0443 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0443 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442 \u0442\u0443 \u0436\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443.",
+ "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C658: exact firing pixel between sampler rows unseparated beyond the traced HIT pixel (465,348); click-armed-cursor variant unseparated from pure feet entry (reopening = walk into mask with cursor parked off-mask); feet-goal leg unexecuted; RED-before-fix log not retained (GREEN retained, parent reruns); named reset-output file empty \u2014 successor pre-begin gate must re-verify disposable runtime cleanliness. Per assignment for this dispatch chain, no successor start begins until the operator resumes the loop after the C657 transition and reporting.",
+ "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2973, RE-C657 r1 early-review NEXT), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C656-closed paragraph, Current strategy C657-active paragraph, G2 ledger row pre-edit), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2973) \u2014 both archived verbatim before reset (cmp-verified, hashes 997fb5d6... / e91273a1...) \u2014 evidence/rl5-c657-reverse2973-20261222.json, runs/re-2973/{census.py,census.json,preregistration.json,step13.py,drive6.py,analyze.py,analysis.json,launch.log,drive.jsonl,pos.jsonl,gate.jsonl,hit1.jsonl,t23arr.png,result.png,reset-output-20261222T163507Z.json,test-exit_goal.log,finish.md}, replay/placed_terminal.py l251_l252_feet_edge branch + git diff of commit a6b9418383, tests/test_exit_goal.py reverse test, and reviews/transitions/RE-C656.json (prior shape). Independently recomputed through the actual consumers: native_trigger_domain asset1/bbox/11809, entry_point (173,389) anchor (2082,3505), cell (32,39)=0 active, cell (38,38)=103 active, point (465,348) HIT idx127, (390,355) transparent; sampler continuity 1597 rows max gap 0.26s from pos.jsonl timestamps, stationary rows t373.6-389.9 at (474,373), HIT (465,348) at t390.158 held 3 rows, None t390.911, arrival t391.162; post-fix walk_exit_plan probe endpoint (402,247) cell (33,27) 46 active pixels in feet_entry_cells; successor feasibility probe for l1_2/tg_exit_L1_3.scr (asset57, bbox [3733,281,3849,448], 9384 active, entry L1_3_e_L1_2 (8,324), current endpoint (3726,400) cell (310,44) 0 active). File hashes of placed_terminal.py/test_exit_goal.py match the evidence sha256 fields. No tests run by the strategist (parent reruns); no game launched.",
+ "cycle_type": "investigation+conditional fix",
+ "counts": {
+  "counted_starts": 1,
+  "interval_N": 6,
+  "interval_used": 1,
+  "interval_surrendered": 5,
+  "ceiling_used": 1,
+  "ceiling_surrendered": 9
+ }
+}

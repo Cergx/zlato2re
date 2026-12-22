@@ -1,0 +1,19 @@
+{
+  "cycle": "RE-C657",
+  "cycle_id": "RE-C657",
+  "final_revision": 1,
+  "revision": 1,
+  "iteration_range": [2973, 2973],
+  "actual_iteration_range": [2973, 2973],
+  "iterations": [2973],
+  "outcome": "completed",
+  "status": "completed",
+  "counted_starts": 1,
+  "interval_N": 6,
+  "interval_surrendered": 5,
+  "ceiling_used": 1,
+  "ceiling_surrendered": 9,
+  "review_path": "reviews/review-RE-C657.md",
+  "evidence": "evidence/rl5-c657-reverse2973-20261222.json",
+  "next_cycle": "RE-C658"
+}

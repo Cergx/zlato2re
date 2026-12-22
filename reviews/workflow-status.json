@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C657",
+  "active_cycle": "RE-C658",
   "last_transition": {
-    "id": "RE-C656-to-RE-C657",
-    "receipt": "reviews/transitions/RE-C656.json"
+    "id": "RE-C657-to-RE-C658",
+    "receipt": "reviews/transitions/RE-C657.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -90,10 +90,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C657",
-    "reason": "RE-C657 r1 early acceptance: reverse trigger_1 feet entry bound + transition, walk_exit_plan asset1 fix",
-    "agent_id": null
-  }
+  "review": null
 }
