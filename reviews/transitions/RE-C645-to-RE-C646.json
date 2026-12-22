@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C645-to-RE-C646",
+  "closed_cycle": "RE-C645",
+  "next_cycle": "RE-C646",
+  "review_path": "reviews/review-RE-C645-r1.md",
+  "review_sha256": "275d5622b41dbf4f19ff263d4c481403f4a2f47fa598f4d2615868d0b0cdeeb8",
+  "next_plan_sha256": "020090dc27d86c8c25f68f8b109c9af7f71f76d299d6c1f7f6216af7f1ce96cc",
+  "global_plan_sha256": "356dee48be43f14b92c1f542a2ff81cf6f5ad54d9502f11bece7dc091f21e330",
+  "user_actions_sha256": "e7c1554cd710c828a81411110b20ca5d80469726ac9bc0ca4c9d1f7a7a546411",
+  "reports_sha256": "fa95e60c8bad6fb35cfbe8e7241f7086aff79bb66b0804f930f525bf87c20aed",
+  "closure_path": "reviews/archive/RE-C645/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C645/task-plan-r1.md",
+      "sha256": "8885bc4ddc8fd396de1a11f743887bf95c8eadeffd8c74394c5a7548ab4ccbec"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C645/iteration-reports.md",
+      "sha256": "a366b68ace8ea1adf06a1966e5cf81ee20141625882d526539ce1fa30428ea43",
+      "kind_note": "verbatim pre-reset active reports (2956 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C645/closure.json",
+      "sha256": "3d7c768a95aa5e3a56f8f1d4803352a3cd84cff03c3bb07cd67c3c807bda9fd6"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2956 as executed within its stated scope, with qualifications (static-leg record written before loading binds no scan semantics; X cells pre-registered before loading, fresh loads with sheet gate verified, retained sample tuples independently matched to the evidence; the recorded R3 X2 tuple erratum - built from worn rows only - is disclosed in the evidence and the X2 refutation rests on the corrected prediction dex 22/int 9; F5 placement readings accepted as recorded, resave files not retained and not recounted). Decide close_partial: RE-C645 closes PARTIAL at revision 1 (one counted start 2956; nine ceiling starts surrendered at the early boundary review). The COMPLETED branch fails on every conjunct - no scan named, X1 matches no rival (worn-normal/port dex 22, shift int 9; native dex 20/int 11), X2 refutes worn-normal and corrected shift, no fix exists; the PARTIAL branch fires on the plan's own terms (scan unnamed, X1/X2 refuting the shift reading) and the gate parks reopening only on a named native structure. Continuing unchanged through 2961 was rejected: X1/X2 post-load shapes collapse onto the already-bound Q2/E2 configurations (native re-bags crafted-worn 297 in both), so further same-pair cells re-test placement-normalized shapes; an in-cycle r2 was rejected as in the C644 review because the remaining route replaces method and target (generality/cell-following discrimination, not scan naming). Successor RE-C646/G3 (baseline/review baseline 2956, N=4 shortened for the census kill criterion, first start 2957, review due after 2960 or earlier on acceptance/boundary) tests generality: offline census for a second paired-kind pair, pre-registered substitution cells if one exists, a 297/381 cell swap at an L20 slot1-derived base, and a general kind-based fenced hero_card fix only on a bind reproducing every retained point. G3 remains PARTIAL; G4 PARTIAL untouched.",
+  "recommended_state_alignment": "- Iteration: 2956 (unchanged header; it already equals the new review baseline 2956 that verify-transition requires).\n- Current NEXT: RE-C645 closed PARTIAL at revision 1 (one counted start 2956, completed leg; nine ceiling starts surrendered at the early boundary review; the static leg named no paired scan - narrowed candidates recorded - and pre-registered X1/X2 refuted the worn-normal, current-port and paired-shift readings, binding 297's entry to worn 381 regardless of 297's own group with 381's own rows never entering; no fix, A divergence stands); RE-C646/G3 active (baseline 2956, review baseline 2956, N=4, first possible start 2957, review due after 2960 or earlier on acceptance/boundary): (0) pre-begin owner-session gate (mismatch consumes no start); (1) bundled offline census for a second paired-kind pair with observable rows (empty census closes the substitution route); (2) if named, pre-registered generic-vs-pair-specific fresh-load substitution cells through the proven route with F5 checks; (3) 297/381 worn-cell swap at an L20 slot1-derived base (record- vs cell-following; placement-normalized swap is invalid, not evidence); (4) general kind-based fenced hero_card fix only on a generality bind reproducing every retained point, with consumer acceptance (A tuple native (8,10,20,14,9,7,11)).\n- Append the 2956 done line if not present (it is present) and otherwise leave factual STATE unchanged; do not edit owner files.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C645-to-RE-C646.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C645-to-RE-C646.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C645 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C645",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C645-r1.md",
+    "reviews/archive/RE-C645/closure.json",
+    "reviews/archive/RE-C645/task-plan-r1.md",
+    "reviews/archive/RE-C645/iteration-reports.md",
+    "reviews/transitions/RE-C645-to-RE-C646.json",
+    "reviews/transitions/RE-C644-to-RE-C645.json",
+    "evidence/rl5-c645-r1-paired-scan-static-narrowed-20261222.json",
+    "evidence/rl5-c644-r1-381-enables-bagged-297-20261222.json",
+    "runs/re-2956/static-leg-record.json",
+    "runs/re-2956/r1-preregistration-X.json",
+    "runs/re-2956/samples-2956.json"
+  ],
+  "required_report_content": "RE-C645, старт 2956, закрыт частично (PARTIAL) на одном старте; девять стартов сданы на ранней граничной проверке. Цель: найти в игре сам механизм, из-за которого предмет 297 влияет на характеристики ровно тогда, когда надет предмет 381. Достигнуто: механизм статическим разбором не найден (записано суженное множество кандидатов), а заранее записанные проверки в игре опровергли все три объяснения — влияние надетых предметов, текущее поведение порта и сдвиг парного чтения; сам 381 по-прежнему не влияет. Порт не исправлен, расхождение на контрольном сохранении сохраняется. Следующий этап: проверить, повторяется ли то же правило на другой похожей паре предметов и зависит ли оно от ячейки, а не от самого предмета.",
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C646: the sheet-effect mechanism is unproven beyond the record-specific rule (297's row enters iff 381 is worn, con gate passing; 381's own rows never enter); every named reading for this pair (worn-normal, current port, paired shift) is refuted, and 297/381 are the only paired-kind records in these saves, so no further same-pair cell without a changed factor can bind generality - RE-C646 seeks a second pair by census (kill criterion if none exists) or a cell-position swap at L20, and the scan-naming gate parks until a named native structure is identified by other evidence. The native leg must execute in the session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af; STOP absent, both verified by the reviewer); on session mismatch the pre-begin gate consumes no start. UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and the closed-cycle protocol), AUTONOMOUS_RE_STATE.md header through Iteration 2956 and its sole NEXT (2956 done line), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C645 r1 (whole incl. decision and close rules), AUTONOMOUS_RE_REPORTS.md (2956, archived verbatim to reviews/archive/RE-C645/iteration-reports.md, sha256 a366b68a..., byte-identical to the pre-reset active file; final r1 plan archived to reviews/archive/RE-C645/task-plan-r1.md, sha256 8885bc4d..., byte-identical and matching the C644 receipt's next-plan hash), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json and `python tools/re_workflow.py status` (decision review_pending, RE-C645 r1, N=6, counted start 2956), the C644 r1 review and C644-to-C645 receipt/closure as format precedent, evidence/rl5-c645-r1-paired-scan-static-narrowed-20261222.json in full, runs/re-2956/static-leg-record.json, runs/re-2956/r1-preregistration-X.json (recorded R3 X2 tuple omits the bagged partner's dex+2 - erratum disclosed in the evidence; refutation rests on the corrected prediction), and runs/re-2956/samples-2956.json (both tuples independently matched to the evidence X1/X2 cells). Consumer spot check: replay/hero_card.py effect_source_mods (lines 229-263) still implements the failing-backpack arm and the worn path still applies worn 381 past its con word gate, so the port predicts X1 dex 22 where the native reads 20. Owner gate: runs/opencode-control/owner.json names session 01a29631-a674-713f-b973-51fb33ade9af (status active); STOP absent. Limits: F5 resave files are not retained in runs/re-2956 (only f5-X1.png/f5-X2.png screenshots), so placement readings are accepted as recorded in the evidence and were not recounted; no tests, builds or game were run by the reviewer - the parent runs checks after the owners finish. `python tools/validate_evidence.py` after the writes: evidence files 4023, failures 0. REPORTS was reset to the RE-C646 header only after the verbatim archives were verified; the receipt was written last."
+}

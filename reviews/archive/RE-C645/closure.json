@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C645",
+  "closed_cycle": "RE-C645",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2955,
+  "review_baseline": 2956,
+  "iteration_range": [2956, 2956],
+  "revision_ranges": {
+    "1": [2956]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "completed_iterations": [2956],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C645 closes PARTIAL at revision 1 with one counted start (2956, completed leg; nine ceiling starts surrendered at the early r1 boundary review the plan pre-registered on acceptance/boundary). The static leg, recorded before any crafting or loading, named the modifier manager FUN_14007fb0 and the Server summation FUN_14057cf0 as aggregators of an already-built list and the Client doll draw loops, paired-item price adder and six-cell equipment scans as candidates, but found no loop that walks worn/backpack groups for paired kinds with a one-record index shift, so the scan semantics stay NOT bound and only a narrowed candidate set (FUN_120683a8, FUN_12079d60, FUN_1202d984, FUN_120688f0, FUN_1207a2a8) is recorded. The pre-registered X cells, each a fresh load with the sheet gate verified, refute every named rival: X1 (297 and 381 crafted worn, displayed con 14) read [8,14,20,14,7,11,11] - worn 297's int row applied, worn 381's dex row did not, matching neither the worn-normal/port predictions (dex 22) nor the paired-shift prediction (int 9); X2 (297 crafted worn, 381 bagged) read [8,14,20,14,7,9,11] - neither applied, refuting worn-normal and the corrected paired-shift prediction (bagged partner dex 22). The recorded R3 X2 tuple in the pre-registration omitted the bagged partner's dex row (evidence erratum, disclosed in the evidence file); the refutation rests on the corrected prediction. F5 resaves show the native returns crafted-worn 297 to the backpack in both cells, so post-load both X configurations collapse onto the already-bound Q2/E2 configurations (297 bagged; 381 worn resp. bagged). Joined rule over every retained point unchanged: 297's row enters iff 381 is worn (con gate passing), regardless of 297's own group; 381's own rows never enter. No mechanism bind, no fix landed; the port divergence on A stands (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)). The r1 COMPLETED branch fails on every conjunct; the PARTIAL branch fires on the plan's own terms (scan unnamed, X1/X2 refuting the shift reading), and the gate parks, reopening only on a named native structure.",
+  "accepted": [
+    "2956 (completed, r1 static leg + X1/X2 confirmatory cells): static-leg record written before loading (runs/re-2956/static-leg-record.json) names FUN_14007fb0 (modifier manager, aggregates a built list), FUN_14057cf0 (Server summation over 0x14 records), FUN_140549a0/FUN_1401792c (request handler/appender), FUN_1201c8dc (paired-item price adder), FUN_1202d53c/FUN_1202d984 (doll draw loops), FUN_120683a8/FUN_12079d60 (six-cell equipment scans) and FUN_120688f0/FUN_1207a2a8 (bitmask selection); scan semantics NOT bound, narrowed candidate set recorded. Pre-registered X cells (runs/re-2956/r1-preregistration-X.json, rival tuples computed with the port readers; recorded R3 X2 tuple omits the bagged partner's dex+2 - erratum disclosed in the evidence, correct R3 X2 prediction dex 22/int 9): X1 both crafted worn at displayed con 14 -> native [8,14,20,14,7,11,11] (int 11, dex 20), matching no rival (R1/R2 predicted dex 22, R3 predicted int 9); X2 297 crafted worn + 381 bagged at displayed con 14 -> native [8,14,20,14,7,9,11] (int 9, dex 20), refuting worn-normal and corrected shift. Reviewer independently matched both retained sample tuples (runs/re-2956/samples-2956.json) to the evidence cells. F5 placement readings (recorded in evidence, screenshots runs/re-2956/f5-X1.png/f5-X2.png retained; resave files not retained in the run folder and not recounted by the reviewer) show crafted-worn 297 returned to the backpack in both cells. Cleanup recorded: WM_CLOSE, runner exit 0, disposable reset baseline_hashes_match true. No effect-path change."
+  ],
+  "remaining": [
+    "The sheet-effect inclusion mechanism stays unbound beyond the record-specific rule: 297's row enters iff 381 is worn (con gate passing), whatever 297's own group; 381's own rows never enter. Whether this is a generic paired scan by kind, a cell-following six-cell scan artefact, pair-specific set logic for the sole observed pair, or another stream condition is unproven. The r1 named hypotheses (worn-normal, current port, paired index shift) are all refuted for this pair; spending the remaining r1 starts on further same-pair cells would re-test placement-normalized configurations (Q2/E2 post-load shapes) without a new discriminator. The gate parks per the r1 close rule, reopening only on a named native structure (e.g. the modifier-list builder's selection inputs, or the six-cell scans' data flow into the Server summation) or on the generalization evidence successor RE-C646 is scoped to seek.",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model (classes 9/15/17 and header 8 beyond 918 unmeasured; header 17 shares the class-15 parser branch but is unmeasured natively); dexterity/attention failing records sheet-vacuous on the effect layer; RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C645).",
+    "Successor RE-C646/G3 (baseline/review baseline 2956, N=4): test generality, not scan naming - an offline census for a second paired-kind record pair with observable rows (kill criterion if none exists), pre-registered fresh-load cells substituting that pair (or, failing that, a cell-swap at an L20 slot1-derived base where 297 genuinely stays worn), and a general kind-based hero_card fix only on a bind reproducing every retained point. The scan-naming leg stays parked until a named native structure is identified by other evidence."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C645-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C645-r1.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C645 only (2956, one completed start, nine ceiling starts surrendered at the early boundary review). Supported: the pre-loading static leg narrowing the candidates without binding scan semantics, and the pre-registered X1/X2 fresh-load cells refuting the worn-normal, current-port and paired-shift readings while binding 297's entry to worn 381 regardless of 297's own group. Limits: mechanism unproven, no fix landed, port A divergence stands; the recorded R3 X2 tuple erratum is disclosed in the evidence. G3 and G4 remain PARTIAL; successor RE-C646/G3 tests generality of the rule on a different pair / cell positions.",
+  "next_cycle": "RE-C646"
+}

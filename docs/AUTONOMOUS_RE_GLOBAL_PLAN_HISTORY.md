@@ -1,3 +1,44 @@
+# 2026-12-22 - RE-C645 closed partial at one start; the static leg named no paired scan and the pre-registered X1/X2 cells refuted the worn-normal, current-port and paired-shift readings, so no mechanism bound and no fix landed - successor RE-C646/G3 tests generality on a second pair by census or a cell swap at L20
+
+G3, baseline 2955. [Review r1](../reviews/review-RE-C645-r1.md) ·
+[Closure](../reviews/archive/RE-C645/closure.json) · [r1 final
+plan](../reviews/archive/RE-C645/task-plan-r1.md) · [reports](../reviews/archive/RE-C645/iteration-reports.md).
+One counted start (2956, completed leg; nine ceiling starts
+surrendered at the early boundary review the r1 plan
+pre-registered on acceptance/boundary). The static leg, recorded
+before any crafting or loading, named the modifier manager
+FUN_14007fb0 and the Server summation FUN_14057cf0 as aggregators
+of an already-built list, and the Client doll draw loops,
+paired-item price adder, six-cell equipment scans and bitmask
+selections as candidates - but no loop walking worn/backpack
+groups for paired kinds with a one-record index shift, so the scan
+semantics stayed NOT bound (narrowed candidates FUN_120683a8,
+FUN_12079d60, FUN_1202d984, FUN_120688f0, FUN_1207a2a8 recorded, no
+data flow into the summation established). The pre-registered X
+cells ran as fresh loads with the sheet gate verified (recorded R3
+X2 tuple erratum - built from worn rows only - disclosed in the
+evidence; the corrected shift prediction for X2 is dex 22/int 9):
+X1 (297 and 381 crafted worn, displayed con 14) read
+[8,14,20,14,7,11,11], matching no rival (worn-normal/port predicted
+dex 22, shift predicted int 9); X2 (297 crafted worn, 381 bagged)
+read [8,14,20,14,7,9,11], neither applied. F5 readings show the
+native re-bags crafted-worn 297 in both cells, so post-load X1/X2
+collapse onto the Q2/E2 configurations from C644. Joined rule
+unchanged: 297's row enters iff 381 is worn (con gate passing),
+whatever 297's own group; 381's own rows never enter. No fix landed
+(no mechanism bind); the port divergence on A stands ((8,10,22,14,11,9,11)
+vs native (8,10,20,14,9,7,11)). The PARTIAL branch fires because the
+scan stayed unnamed and X1/X2 refuted the shift reading; G3 remains
+PARTIAL, G4 PARTIAL untouched. RE-C646/G3 (baseline/review baseline
+2956, N=4, first start 2957) tests generality, not scan naming:
+an offline census for a second paired-kind pair with observable
+rows (empty census closes that route), pre-registered substitution
+cells on it through the proven route if one exists, a 297/381
+cell-position swap at an L20 slot1-derived base where both stay
+worn, and a general kind-based fix only on a bind reproducing
+every retained point. No uid special case, no invented records, no
+placement-path changes.
+
 # 2026-12-22 - RE-C644 closed partial at two starts; single-factor fresh loads refuted level/con/passing for bagged 297 and bracketed its entry to worn 381 exactly, but the paired-scan mechanism stayed unproven so no fix landed - successor RE-C645/G3 identifies the mechanism statically, then confirms with both-worn/swap cells
 
 G3, baseline 2953. [Review r1](../reviews/review-RE-C644-r1.md) ·
