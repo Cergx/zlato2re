@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C648",
+  "closed_cycle": "RE-C648",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2959,
+  "review_baseline": 2959,
+  "iteration_range": [2960, 2960],
+  "revision_ranges": {
+    "1": [2960]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 5,
+  "completed_iterations": [2960],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C648 closes PARTIAL at revision 1 with one counted start (2960, completed producer-bind leg; interval starts 2961-2965 surrendered at the early boundary review). 2960 statically bound the native poison factor getter FUN_1400a2b8 (Server.dll decompile, runs/re-2960/q-1400a2b8-console.log): FUN_14007fb0 with base = target skill 20 and modifier id 3, rounded, +10 per target skills 17/1/20 above 4, +30 addon with skill 1 above 14, clamp [0, 90] - matching the port's effect_rows.physical_resist_pct shape with the base being skill 20. The producer join table then proved a required input is not derivable from port-held battle state: the target actor's effect-3 modifier records are not modeled at all in simulate_battle (only status records, empty on Zemfira before the cast in capture71; worn handling in combat_sim is hero ammo stacks only), and the target skills readable from persons_template.py are not passed into the battle either; the addon setting alone is port-held. Per the r1 decision rule the wiring leg stopped: no factor constant substituted, no per-entry table, no product code or tests changed. The resumed review adds one mechanism qualification: row_damage scales by (1 - factor_pct/100) (RD_C_FACTOR = -0.01f), so the retained rolls 2/3/4/5 exclude high factors (roughly >59 at amount 11) but cannot pinpoint the percent, and a fresh cast at this amount cannot bind it for wiring purposes either. The factor branch parks; per the plan no same-branch successor without a new bound producer input. G4 remains PARTIAL.",
+  "accepted": [
+    "2960 (completed, r1 producer-bind leg): FUN_1400a2b8 statically bound (FUN_14007fb0(base=target skill 20, id 3) + skill bonuses, clamp [0, 90]) and matched to effect_rows.physical_resist_pct; producer join table over the retained targets Zemfira/Ilon naming every getter input and its port-held status - target skills template-readable but not passed into the battle, addon port-held, target effect-3 modifier records missing entirely (status-only records in the battle, empty on Zemfira before the capture71 cast). Wiring leg stopped per the decision rule; no fix, no invented factor (reviewer re-read the decompile and the consumer chain in replay/combat_sim.py, replay/magic_entries.py, replay/scenario_demo.py, replay/persons_template.py)."
+  ],
+  "remaining": [
+    "Consumer completion through simulate_battle is NOT achieved and is the reason for PARTIAL: combat_sim passes no target_skills/elem_factor_mod_result inputs, so dark_death_mirror (IDSPEC_POISON_DMG id0) is still refused missing-factor-pct and the hero action falls through to melee (demo-cast refuses verbatim). 2960's note that the appended roll is independent of the factor is qualified by the review: damage scales as round((1 - factor_pct/100) * amount), so retained rolls 2/3/4/5 bound the factor only from above (roughly <=59 at amount 11) and the 2959 pin's factor_pct=100 fixture predicts damage clamped to 1 while passing its [1, 11] range assertion vacuously. No retained or fresh cast at this amount binds the percent, and a per-target statistical bound would not be the bound producer computation the plan required.",
+    "Reopening condition for the factor branch (recorded, not pursued): a port-held source of NPC worn/modifier rows proven against native, supplying the target's effect-3 records to FUN_14007fb0's port twin modifier_value. Until such an input exists, no same-branch successor is scoped.",
+    "Carried parked boundaries unchanged: sheet-effect mechanism gate parked per C646 (pair-specific boundary, A divergence stands, no same-branch successor without a named native structure); 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into the cast chain; product-level clock-gated template rows PARKED per C633. Spellbook grid geometry for the entry remains an open minor since 2026-12-13. G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C648-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C648-r1.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C648 only (2960, one completed start; five interval starts surrendered at the early boundary review). Supported: the native poison factor producer bound statically (FUN_14007fb0 over target skill 20 base and effect-3 records, skill bonuses, clamp) and the producer join table naming the missing input - the target's effect-3 modifier records are not modeled in the battle state. Limits: the named simulate_battle consumer still refuses this cast (missing-factor-pct, melee fallthrough) and no factor was invented; retained rolls cannot bind the percent. G4 remains PARTIAL; successor RE-C649/G4 takes the factor-free dark_boiling_blood arm through the combat consumer.",
+  "next_cycle": "RE-C649"
+}

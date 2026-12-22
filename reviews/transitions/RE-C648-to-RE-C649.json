@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C648-to-RE-C649",
+  "closed_cycle": "RE-C648",
+  "next_cycle": "RE-C649",
+  "review_path": "reviews/review-RE-C648-r1.md",
+  "review_sha256": "b80c11876f2686b0c6f905657177a739c2d32af1421a34489dd2a0fc9660a46d",
+  "next_plan_sha256": "12589575deb92d29d689247ac0e4a4ab1953b9e464762cf22a49b9b4dd536288",
+  "global_plan_sha256": "9040f6610f4e82fad8f870c93dd5a80135790754c75bc56f44ae36bd0b5d6527",
+  "user_actions_sha256": "c758b92397d484394926777c97059f5230a0ad105cce8c72d61b01837b782093",
+  "reports_sha256": "64c1adb62af004695dd35bb7c87a42360fe1e065c2ef5b98c91a1ccd66e0af96",
+  "closure_path": "reviews/archive/RE-C648/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C648/task-plan-r1.md",
+      "sha256": "4158c62ab6fe083aa2e5a83205cfaeadb454d46e7722b23c3571e885ab7be9bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C648/iteration-reports.md",
+      "sha256": "839f86b5ded9f15bcbfeaa854836c6756731c409e44fca8025c11704a163c6c8",
+      "kind_note": "verbatim pre-reset active reports (2960 r1 counted; header review_baseline 2959 matches archived final r1 plan)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C648/closure.json",
+      "sha256": "e99784b592ae575c8d7b14b7d30600b41adf47e4a0e279e7bd6e03aaec1469b2"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2960 as executed and recorded, with one mechanism qualification: row_damage scales by (1 - factor_pct/100), so the retained rolls exclude only high factors rather than being independent of the factor - the conclusion (rolls cannot bind the percent) stands and is strengthened. Decide close_partial: RE-C648 closes PARTIAL at revision 1 (one counted start 2960, completed producer-bind leg; interval starts 2961-2965 surrendered at the early boundary review). The COMPLETED branch fails on the r1 plan's own decision rule: the producer bind succeeded statically (FUN_1400a2b8 = FUN_14007fb0(base=target skill 20, id 3) + skill bonuses, clamp [0, 90]) but a required input - the target's effect-3 modifier records - is not modeled in the port battle state (status records only; worn handling in combat_sim is hero ammo only) and target skills are never passed in, so the wiring leg correctly stopped with no invented factor and the named simulate_battle acceptance was not achieved (cast still refused missing-factor-pct, melee fallthrough). Continuing 2961-2965 unchanged is rejected (no remaining start under r1 can supply the missing records, and no retained or fresh cast at amount 11 can bind the percent for wiring purposes) and an in-cycle r2 revision is rejected by the plan's own rule (no same-branch successor without a new bound producer input); the factor branch parks. Successor RE-C649/G4 takes the factor-free dark_boiling_blood arm through simulate_battle.",
+  "recommended_state_alignment": "- Iteration: 2960 (unchanged header; it already equals the new review baseline 2960 that verify-transition requires).\n- Current NEXT: RE-C648 closed PARTIAL at revision 1 (one counted start 2960, completed producer-bind leg; FUN_1400a2b8 statically bound as FUN_14007fb0(base=target skill 20, id 3) + skill bonuses clamp [0, 90], matching effect_rows.physical_resist_pct; producer join proved the target's effect-3 modifier records are not modeled in the battle state and target skills are not passed, so the wiring leg stopped with no invented factor; PARTIAL because simulate_battle/demo consumers still refuse this POISON_DMG cast missing-factor-pct and retained/fresh rolls at amount 11 cannot bind the percent (damage scales by (1 - factor/100)); interval starts 2961-2965 surrendered at the early boundary review; factor branch PARKED, reopening only on a port-held NPC modifier-row source proven against native; evidence rl5-c648-r1-factor-producer-join-20261222.json, review reviews/review-RE-C648-r1.md); RE-C649/G4 active (baseline 2960, review baseline 2960, N=6, first possible start 2961, review due after 2966 or earlier on acceptance/boundary): (0) pre-begin owner-session gate before begin; (1) bundled first start: explicit-family census (live-formula70-73, s29/s52, s54/s55, session55 ap-writers) for a retained dark_boiling_blood cast with capture71 as positive control, pre-register EP13/AP20 and delta 25% of current LIFE before any cast, exactly one fresh native cast on the capture71 route (hover-verified Ilon, adjacent reads, owner session) only if no retained both-observable cast exists, then stage-by-stage join and staged simulate_battle(hero_spell='dark_boiling_blood') acceptance by max_rounds truncation with the dark_death_mirror resolver pin, natr_acid_cloud pin and C631 tick points as non-change controls; fix only the implicated site on a bound divergence. Carried parked boundaries unchanged: POISON_DMG factor branch per C648, sheet-effect mechanism per C646, 0x20 per C630, Training cross-record per C629, tick tail after C631, trigger_11 per C628, capacity per C627, clock-gated template rows per C633. G4 remains PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C648-to-RE-C649.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C648-to-RE-C649.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C648 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C648",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C648-r1.md",
+    "reviews/archive/RE-C648/closure.json",
+    "reviews/archive/RE-C648/task-plan-r1.md",
+    "reviews/archive/RE-C648/iteration-reports.md",
+    "reviews/transitions/RE-C648-to-RE-C649.json",
+    "reviews/transitions/RE-C647-to-RE-C648.json",
+    "evidence/rl5-c648-r1-factor-producer-join-20261222.json",
+    "runs/re-2960/q-1400a2b8-console.log",
+    "runs/formula-100/live-formula71/capture71.json"
+  ],
+  "required_report_content": "RE-C648, старт 2960, закрыт частично (PARTIAL) на одном старте; пять стартов сданы на ранней проверке. Цель: найти в игре величину силы заклинания «dark_death_mirror» и применить её в боевом пути порта. Достигнуто: величина в коде игры найдена точно — она считается из навыков цели и её записей снаряжения; ход боя порта таких записей для врагов и союзников не хранит, а навыки цели туда не передаются. Главное ограничение: боевое заклинание пока не применяется, а выдумывать величину нельзя. Этап закрыт с записью недостающих данных, ветка запаркована до их появления в порту. Следующий этап: проверить другое заклинание, которому такая величина не нужна, целиком в бою порта.",
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C649: the POISON_DMG factor branch is PARKED (the target's effect-3 modifier records are not modeled in the port battle state and no retained or fresh cast at amount 11 can bind the percent, since damage scales by (1 - factor/100) and rolls only bound it from above); reopening requires a port-held NPC modifier-row source proven against native. RE-C649's one contingency fresh cast, if the census finds no retained both-observable cast, must execute in the session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af at review time; STOP absent, both verified by the reviewer) with the pre-begin gate consuming no start on mismatch. UA-C023-ATTACH remains deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and the closed-cycle protocol), AUTONOMOUS_RE_STATE.md header through Iteration 2960 and its sole NEXT (2960 done line), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (incl. Current strategy and G4 ledger row), AUTONOMOUS_RE_TASK_PLAN.md RE-C648 r1 (whole incl. decision rule and bundled first start), AUTONOMOUS_RE_REPORTS.md (2960, archived verbatim to reviews/archive/RE-C648/iteration-reports.md, sha256 839f86b5..., byte-identical via cmp to the pre-reset active file; final r1 plan archived to reviews/archive/RE-C648/task-plan-r1.md, sha256 4158c62a..., byte-identical and matching the RE-C647-to-RE-C648 receipt's next-plan hash), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json and `python tools/re_workflow.py status` (RE-C648 r1, N=6, counted [2960], review pending on the early boundary), the C647 r2 review and RE-C647-to-RE-C648 receipt as close precedent, the 2960 evidence file, the raw FUN_1400a2b8 decompile log (runs/re-2960/q-1400a2b8-console.log: FUN_14007fb0 base FUN_1400cb64 skill 0x14, modifier id 3, +10 skills 0x11/1/0x14 > 4, addon skill 1 > 0xe +30, clamp 0..90 - every constant re-read), the actual consumer chain (effect_rows.physical_resist_pct and modifier_value; magic_entries.resolve_entry_cast missing-factor-pct gate for ids 0/1/2 via elem_factor_mod_result + target_skills; combat_sim new_battle_state spell_args {intel, skill17, school_skill, target_energy} and step_attack spell site with melee fallthrough, worn handling hero-ammo only; scenario_demo.spell_cast_projection with no factor inputs; persons_template skills pairs template-side only), and effect_rows.row_damage (RD_C_FACTOR -0.01f, RD_C_BASE 1.0f: damage = round((1 - factor_pct/100) * amount) - the basis for qualifying 2960's independence note). Owner gate: runs/opencode-control/owner.json names session 01a29631-a674-713f-b973-51fb33ade9af; STOP absent (both verified). Limits: the reviewer did not re-run the Ghidra decompile, tests, game or builds (2960 changed no code or tests; parent runs checks after owners finish) and did not search beyond the recorded battle-state join for NPC modifier-row sources - the park rests on the consumer code itself, and the successor deliberately avoids the branch. Validator: python tools/validate_evidence.py = 4027 files, failures 0 (run before the REPORTS reset)."
+}

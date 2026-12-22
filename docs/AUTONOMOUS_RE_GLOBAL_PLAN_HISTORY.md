@@ -1,3 +1,44 @@
+# 2026-12-22 - RE-C648 closed partial at one start; the producer bind succeeded statically (FUN_1400a2b8 = FUN_14007fb0(base = target skill 20, id 3) + skill bonuses, clamp [0, 90]) but the target's effect-3 modifier records are not modeled in the port battle state, so the wiring stopped with no invented factor and the factor branch parks - successor RE-C649/G4 takes the factor-free dark_boiling_blood arm through simulate_battle
+
+G4, baseline 2959. [Review r1](../reviews/review-RE-C648-r1.md) ·
+[Closure](../reviews/archive/RE-C648/closure.json) · [r1 final
+plan](../reviews/archive/RE-C648/task-plan-r1.md) · [reports](../reviews/archive/RE-C648/iteration-reports.md).
+One counted start (2960, completed producer-bind leg; interval
+starts 2961-2965 surrendered at the early boundary review). 2960
+statically bound the native poison factor getter FUN_1400a2b8 in
+Server.dll (FUN_14007fb0 with base = target skill 20 and modifier
+id 3, rounded, +10 per target skills 17/1/20 above 4, addon +30
+with skill 1 above 14, clamp [0, 90]), matching
+effect_rows.physical_resist_pct's shape, but the producer join
+table proved a required input is not derivable from port-held
+battle state: the target actor's effect-3 modifier records are not
+modeled in simulate_battle at all (status records only, empty on
+Zemfira before the capture71 cast; combat_sim worn handling is
+hero ammo stacks only) and target skills readable from
+persons_template.py are never passed in. Per the r1 decision rule
+the wiring leg stopped: no factor constant substituted, no
+per-entry table, no product code or tests changed. The r1 review
+qualifies 2960's discrimination note - row_damage scales by
+(1 - factor_pct/100) (RD_C_FACTOR = -0.01f), so retained rolls
+2/3/4/5 exclude only high factors (roughly >59 at amount 11) and
+no retained or fresh cast at this amount binds the percent;
+PARTIAL rather than COMPLETED because the plan's named
+simulate_battle acceptance was not achieved (cast still refused
+missing-factor-pct, melee fallthrough). The factor branch PARKED:
+no same-branch successor without a new bound producer input (a
+port-held NPC modifier-row source proven against native). G4
+remains PARTIAL. RE-C649/G4 (baseline/review baseline 2960, N=6,
+first start 2961) takes the factor-free dark_boiling_blood arm
+(IDSPEC_HEALTH_CURRENT, EP13/AP20, delta 25% of current LIFE)
+through simulate_battle staged acceptance: explicit retained-family
+census first (live-formula70-73, s29/s52, s54/s55, session55), one
+pre-registered fresh native cast on the capture71 route only if no
+retained cast carries both debit and delta, then the staged
+max_rounds pin with the dark_death_mirror resolver pin and C631
+tick points as non-change controls. No invented constants; the
+0x20 (C630), clock-gated (C633), capacity (C627), trigger_11
+(C628) and sheet-effect (C646) branches stay parked.
+
 # 2026-12-22 - RE-C647 closed partial at two starts; the corrected census named dark_death_mirror from the retained live-formula70-73 captures and its chain joined stage-by-stage at the resolver (EP exact, AP bound by the clean second cast, append shape exact), but simulate_battle refuses the POISON_DMG cast missing-factor-pct and falls through to melee, so consumer completion parks to a factor-input bind - successor RE-C648/G4 binds the FUN_1400a2b8/FUN_14007fb0 producer inputs and wires the combat consumer
 
 G4, baseline 2957. [Review r2](../reviews/review-RE-C647-r2.md) ·
