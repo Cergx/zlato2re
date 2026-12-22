@@ -1,0 +1,52 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2980},
+ "cycle": "RE-C663",
+ "revision": 1,
+ "iteration": 2980,
+ "date": "2026-12-22",
+ "topic": "census-selected tg_exit_L1_2_3 (asset30, L1_2 -> L1_2_3 entry (37,34)): CG_dvuhet decode, all priced legs no-fire",
+ "verdict": "PARTIAL boundary (d): decoded CG_dvuhet footprint covers the mask-adjacent cells (reachable closed=0/open=7); hover no-fire, closed-phase feet control no entry, rep click and two delivery-verified door-area clicks (open_at + SDSC points) produced no transition and no clear door-state change in immediate message+glass frames; unconditional feet clicks after each door click also no entry. No port change; asset30 edge keeps prior behavior (exit-select remains verified route). Reopening: a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively, or a new discriminator (e.g. the doorway NPC interaction / deeper click target) with its own binding.",
+ "selection_screening": {
+  "source": "runs/re-2980/census.json (fresh through actual consumers)",
+  "tg_exit_L1_2_3.scr_asset30": "endpoint (438,1210) 0 active px, CG_dvuhet -> SELECTED",
+  "controls_bound": "asset57/42/39/51/49 feet_entry true in fresh census"
+ },
+ "occupancy_decode": {
+  "group": "CG_dvuhet", "cells": 13, "bbox_cells": [34, 129, 37, 133], "mask_overlap_cells": 12,
+  "door": "door_dvuhet", "sef_state": 0,
+  "open_trigger": "L1_2_T28_to_open_dvuhet", "open_at_tdsc_px": [416, 1093],
+  "close_at_tdsc_px": [380, 1083], "static": "L1_2_static_0", "sdsc_px": [407, 1085],
+  "controls": {
+   "feet_goal_cell_37_131_blocked_closed_free_open": true,
+   "stand_cell_36_134_free_closed": true,
+   "reachable_active_closed": 0, "reachable_active_open": 7
+  },
+  "native_stop": "hero stops at (448,1202) cell (37,133) - CG_dvuhet south-east corner cell - for every northward target (feetclosed walk end and all later legs)"
+ },
+ "native_session": {
+  "pid": 21256,
+  "gate": {"pos": [3354, 643], "grid": [279, 71]},
+  "hit_control": {"point": [512, 339], "hit_id": 22, "exact": true},
+  "trigger11_arrival": {"grid": [309, 51], "pos": [3714, 463]},
+  "sampler": {"rows": 2271, "span_s": 573.1, "gaps_over_1s": [], "arrival_rows": 0, "scope": "owned in-driver through ALL drive14 legs incl both door clicks and both unconditional feet clicks; zero skipped legs in-driver"},
+  "stand": {"px": [438, 1210], "cell": [36, 134], "assert_d": 1, "dist_to_rep_px": 47.4},
+  "legs": {
+   "hover_rep_6s": "no_transition at asserted stand (pt (343,356) delivered)",
+   "closed_phase_feet_control": "no_transition; hero walked (439,1209)->(448,1202) CG south edge and stopped, no entry",
+   "repclick": "no_transition; hero unmoved at (448,1202)",
+   "doorclick1_open_at_416_1093": "delivered pt (341,282); no transition in 20s; click-crop diff 0.097, panel crop 2.897 (NPC-idle confounded), message diff 0.0",
+   "feet_after_door1": "UNCONDITIONAL click delivered pt (375,372); no_transition, hero unmoved",
+   "doorclick2_SDSC_407_1085": "delivered pt (332,274); no transition in 20s; click-crop diff 0.0, panel 3.75 (confounded), message 2.25",
+   "feet2": "UNCONDITIONAL click delivered; no_transition, hero unmoved at (448,1202)",
+   "continuation_visual_panel_click": "attempted at frame-estimated panel centre (342,332) via step helper; delivery NOT verified (no jsonl receipt) - excluded from kill evidence; subsequent feet click also no entry, hero unmoved"
+  },
+  "door_judgement_disclosed": "doorway sprite already visually open with an NPC standing in it (door_before frame); message bars empty in immediate frames at both door points; glass crops unchanged at click points (0.097/0.0). No transition and no clear door-state change from either delivery-verified door click. Possible unseparated rivals: doorway NPC blocks the passage cell; TDSC/SDSC points are not the sprite interaction point; native door state already open but mask entry needs a deeper/other click target."
+ },
+ "port": {
+  "change": "none (boundary (d): selected edge keeps prior port behavior; exit-select remains the verified route)",
+  "endpoint_pre_fix_retained": {"px": [438, 1210], "cell": [36, 134], "active_px": 0, "feet_entry": false}
+ },
+ "review_corrections": "r1 review (close-partial): 'glass unchanged' narrowed to no clear door-state change (door1 click-crop diff 0.097 retained; message state indeterminate, bound functionally by SEF0+decode+separation); message_door2 crop diff 2.25 over an empty bar carries no text proof; later legs ran from CG-edge stop (448,1202) asserted d=10 within 24px tolerance (d=1 applies to hover/feet-control only).",
+ "analysis": "runs/re-2980/analysis.json",
+ "cleanup": "game terminated (taskkill PID 21256, verified gone); runner completed exit 0 reset verified (runs/re-2980/launch.log); pre-begin reset non-empty recorded (runs/re-2980/prebegin-reset.json); no code or test changes this start"
+}

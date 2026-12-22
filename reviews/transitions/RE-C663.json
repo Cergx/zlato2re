@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C663-to-RE-C664",
+  "closed_cycle": "RE-C663",
+  "next_cycle": "RE-C664",
+  "review_path": "reviews/review-RE-C663.md",
+  "review_sha256": "239caf80e28465d69e60881d48f919c128c76dd28baae52ab4a562b3db84125f",
+  "next_plan_sha256": "4576afc3bc293db498de442fe5639eee43eb72d14fe138f9f6bee13287994525",
+  "global_plan_sha256": "7f06ca8569e5328d52c5902d255ddc8ead14fe851b401fbf02fed8ea7cd5e0a8",
+  "user_actions_sha256": "b4107437afca4871c89bccbbf6a7f48bc06d2d97e95f0ddb6aa7fd86dd9a8ab1",
+  "reports_sha256": "224edeaf476936d73c382c5ba805c31817367a555b282fc3421a1b0b103b86b6",
+  "closure_path": "reviews/archive/RE-C663/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C663/task-plan-r1.md",
+      "sha256": "8cb5892f744e06289cbd8c8a6ea27bf576dba85118b6fe844736de71d3aa5a67",
+      "kind_note": "verbatim final r1 task plan (header names RE-C663 revision 1); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C663/iteration-reports.md",
+      "sha256": "ea5eb140980f30730be221615a2b88018bbecf18617b7446252a383746a23795",
+      "kind_note": "verbatim pre-reset active reports (2980 r1; header names RE-C663 revision 1, review_baseline 2979, N 6); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C663/closure.json",
+      "sha256": "f4b7945be963fb24b59855c68e11f610e9544181eb76e8b565a62ee0ff52830a"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2980 as executed with the corrections in reviews/review-RE-C663.md; close RE-C663 PARTIAL at revision 1 (one counted start 2980; five interval starts and nine ceiling starts surrendered at this early bound-park review). The frozen boundary (d) kill is met as narrowed: census selection tg_exit_L1_2_3/asset30 endpoint (438,1210) 0 active px, CG_dvuhet reachable closed=0/open=7 with binding controls pass; own gate+hit exact; trigger_11 arrival (309,51) under an owned sampler continuous through every priced leg (2271 rows, 573.1s, no gaps, zero skipped legs); hover no-fire at asserted stand d=1, closed-phase feet control stopped at CG edge (448,1202) cell (37,133) no entry, rep click no transition, both delivery-verified door-area clicks (open_at (416,1093) glass diff 0.097, SDSC (407,1085) diff 0.0; message bars empty) no transition and no clear door-state change in 20s watches, both unconditional feet clicks no entry. No port change: asset30 keeps prior behavior (exit-select remains the verified route). The frame-estimated panel-centre click was not delivery-verified and is excluded; reopening only on a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively, or an NPC/deeper-target discriminator with its own binding.",
+  "recommended_state_alignment": "- Iteration: 2980 (unchanged header; it already equals the new review baseline 2980 that verify-transition requires).\n- Current NEXT: RE-C663 closed PARTIAL at revision 1 (one counted start 2980: census-selected tg_exit_L1_2_3/asset30 behind CG_dvuhet/door_dvuhet; gate+hit exact, T11 arrival (309,51) under an owned sampler through every priced leg, hover no-fire, closed-phase feet control stopped at CG edge (448,1202), rep + two delivery-verified door clicks (open_at/SDSC) no transition/no clear door-state change, unconditional feet clicks no entry; boundary (d) fires, no port change, asset30 keeps prior behavior; door-state wording and later-leg stand scope narrowed per reviews/review-RE-C663.md). Apply reviews/transitions/RE-C663.json (verify-transition, activate, closed-cycle reporter for RE-C663, reported), then STOP before any successor start (2981) until the operator resumes the loop.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C663.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C663.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C663 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C663",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2981) per current NEXT; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C663.md",
+    "reviews/archive/RE-C663/closure.json",
+    "reviews/archive/RE-C663/task-plan-r1.md",
+    "reviews/archive/RE-C663/iteration-reports.md",
+    "reviews/transitions/RE-C663.json",
+    "reviews/transitions/RE-C662.json",
+    "evidence/rl5-c663-trigger30-2980-20261222.json",
+    "runs/re-2980/census.json",
+    "runs/re-2980/census.py",
+    "runs/re-2980/preregistration.json",
+    "runs/re-2980/drive14.py",
+    "runs/re-2980/drive14.jsonl",
+    "runs/re-2980/pos.jsonl",
+    "runs/re-2980/analysis.py",
+    "runs/re-2980/analysis.json",
+    "runs/re-2980/finish.md",
+    "runs/re-2980/launch.log",
+    "runs/re-2980/prebegin-reset.json",
+    "replay/placed_terminal.py",
+    "replay/travel.py"
+  ],
+  "required_report_content": "RE-C663, один старт 2980, закрытие частично (PARTIAL) на ревизии 1; пять стартов этапа и девять стартов всего сданы на досрочной проверке по заранее записанному условию остановки (граница d). Канон: русская формулировка цикла, герой в живой игре дошёл до выхода за дверью дома, но за порог не прошёл: ни щелчки по двери, ни шаги к выходу его не провели, поэтому порту оставили прежний проверенный способ перехода для этого места; новый этап RE-C664 берёт следующий оставшийся выход из той же местности. G2 и G4 остаются частично готовыми.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C664: door opener/pixel, doorway-NPC passage blockage and sprite/CG split unseparated; frame-estimated panel-centre click attempted but not delivery-verified (excluded) — asset30 reopening only on a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively, or an NPC/deeper-target discriminator with its own binding control. Successor driver must keep an owned sampler through every priced leg including the door/feet completion (no proxy-gated feet skip), run the closed-phase feet control BEFORE any rep/door-area click with message+glass frames captured immediately after each leg (empty message = indeterminate, recorded never fitted), enforce per-leg stands priced per branch (edge stops recorded with their distance), and price any continuation click only with a delivery receipt or exclude it from the evidence.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions at an interval boundary, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2980, RE-C663 r1 bound-park review-request NEXT; mode USER_AWAY_RUNTIME_ALLOWED / CONTINUOUS_PROJECT_WORK_ALLOWED unchanged), AUTONOMOUS_RE_GLOBAL_PLAN.md (top C662-closed paragraph, Current strategy C663 paragraph), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2980) — both archived verbatim before any replacement/reset and cmp-verified — plus runs/re-2980/finish.md, census.json (screening for all 10 l1_2 exits + selected_detail), preregistration.json, analysis.json, drive14.jsonl (every leg assert/click/watch/result row re-read), evidence/rl5-c663-trigger30-2980-20261222.json, and door_before.png (doorway sprite visually open, NPC standing in it). Key discriminating check: the closed-phase feet control walked the hero north to the decoded CG_dvuhet south-east corner cell (37,133) (448,1202) and stopped there for every later northward target, while both door clicks were delivery-receipted in drive14 (screen pts (341,282)/(332,274)) with 20s no-transition watches under the continuous sampler (2271 rows, 573.1s, gaps_over_1s [], skipped []); a stale snapshot, an unchanged input, or a silently undelivered click cannot fit the traced stop-plus-receipts shape, whereas the excluded panel-centre click has no receipt and is relied on for nothing. No tests/builds run in this dispatch per workflow (parent runs checks after all owners finish); no port code was changed by 2980, so no consumer acceptance leg exists to re-run. Foreign dirty files (AGENTS.md, docs/GLOBAL_AUDIT_2026-12-13.md, docs/RE_TASKS.md, runs/movement*, tests/_tmp_exits_*.png) untouched.",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  },
+  "next_probe": "RE-C664/G2 start 2981 (bundled): census-first selection starting at tg_exit_L1_2_6.scr/asset36 (CG_supracseno/door_supracseno; retained 2980 screening endpoint (1434,2605) 40 active px, feet_entry false, reachable closed=6/open=6 — re-screen through the actual consumers before load, then tg_exit_L1_2_10/asset45, tg_exit_L1_2_1/asset26, tg_exit_L1_2_2/asset33 in frozen order only if earlier candidates show no divergence; two-stage rule in the plan), decode any intersecting CG/door layer with binding controls, then native legs on the fresh-start -> trigger_11 route under an owned sampler kept alive through every priced leg including the door/feet completion: hover no-fire, closed-phase feet control before any rep/door-area click, rep/door/feet separation to the packaged destination entry, edge-flagged port fix only on a bound divergence. Asset30 is excluded (parked C663 boundary (d)).",
+  "kill_criterion": "PARTIAL boundary (d) if the decoded footprint covers every mask-adjacent cell with no door gap (or no active cell is reachable) AND the delivery-verified door-area clicks from the edge stand produce no transition and no clear door-state change (immediate message+glass frames) within 15s; boundaries (b)/(c) per the RE-C664 plan decision rule. Reopening for asset30 = a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively, or an NPC/deeper-target discriminator with its own binding control."
+}
