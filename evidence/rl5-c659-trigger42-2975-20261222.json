@@ -1,0 +1,49 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2975},
+ "cycle": "RE-C659",
+ "revision": 1,
+ "iteration": 2975,
+ "date": "2026-12-22",
+ "topic": "reverse trigger_42 (asset42, L1_2 -> L1_2_8 entry L1_2_8_e_L1_2 (45,84)) priced-stand probe",
+ "verdict": "PARTIAL boundary: priced stand (3486,1390) unreachable - inside tower door/footprint occupancy absent from the MHDR-only BFS; hover refuted at substitute east stand; rep/feet clicks produce no transition from any reachable stand. No port change; asset42 feet generalization NOT admitted.",
+ "census": {
+  "asset": 42,
+  "mask_bbox_px": [3424, 1302, 3508, 1383],
+  "domain_cell_count": 21,
+  "representative_point": [3425, 1302],
+  "destination": {"level": "L1_2_8", "entry_cell": [45, 84]},
+  "priced_stand_px": [3486, 1390],
+  "feet_goal_px": [3486, 1381],
+  "native_bfs_steps": 126,
+  "source": "runs/re-2975/census.json (MHDR walk layer only; door/footprint occupancy NOT represented)"
+ },
+ "native_session": {
+  "pid": 4148,
+  "gate": {"pos": [3354, 643], "grid": [279, 71]},
+  "hit_control": {"point": [512, 339], "hit_id": 22, "exact": true},
+  "trigger11_arrival": {"grid": [309, 51], "pos": [3714, 463], "note": "drive8 poll timed out at 30s while hero still en route; arrival verified by follow-up snap (snapnow [3714,463]) before continuation drive8b"},
+  "south_leg": "native waypoints 0..19 reached (3535,1435); leg20 feet-goal click stopped hero at (3460,1435), d=54",
+  "stand_assert": {"priced_stand": [3486, 1390], "hero_at_assert": [3460, 1435], "d": 45, "ok": false, "note": "drive8b assert_stand refused before hover leg (enforced assert)"},
+  "north_block_probes": {
+   "stand_clicks_from_southwest_and_east": "hero returns/stops at (3460,1435) every time",
+   "doorway_click_screen_460_380": "no move",
+   "nw_click_screen_200_300": "no move",
+   "north_step_screen_460_430": "no move",
+   "east_north_step_screen_700_430": "moved to (3712,1408) - northward motion works east of the tower footprint",
+   "west_steps_screen_600_432_560_414_620_432": "no move (click delivery verified: down/up events present); target cells inside tower footprint occupancy",
+   "frame": "tower with open door at mask; message '\u0417\u0430\u043a\u0440\u044b\u0442\u0430\u044f \u0434\u0432\u0435\u0440\u044c' seen on first stand click, door open in later frames"
+  },
+  "priced_legs_at_substitute_east_stand": {
+   "stand": [3712, 1408],
+   "hover_rep_screen_417_326_8s": "no transition, hero unchanged (3712,1408)",
+   "rep_click_screen_417_326": "hero walked west to (3459,1435) footprint south edge, no transition",
+   "feet_click_screen_478_405": "no move, no transition"
+  },
+  "reverse_arrival_45_84": false,
+  "sampler_continuity": "pos.jsonl (drive8, crashed on T11 poll timeout after hero en route), pos2.jsonl (drive8b, crashed on stand assert), pos3.jsonl (manual steps, 1092+ rows, timed out before final legs); gaps disclosed, step snaps retained per label"
+ },
+ "analysis": "runs/re-2975/analysis.json",
+ "decision": "PARTIAL boundary (d-variant): the MHDR-only priced stand for trigger_42 is invalid because tower door/footprint occupancy (not in the walk layer) blocks the final 45px. No asset42 feet admission and no port change in this start. Successor question: decode the door/footprint occupancy layer (CGRP/other .lvl layer) or probe the door-sprite click itself, then re-price the stand outside the footprint; only then re-run hover/rep/feet rivals.",
+ "review_corrections": "r1 review (RE-C659-r1-to-r2): destination level corrected L1_3 -> L1_2_8 (entry L1_2_8_e_L1_2 (45,84) dir0 anchor (546,760)); preregistration file is runs/re-2975/preregistration.json; hover refutation scoped to substitute east stand only; feet/rep no-fire = footprint block, not a feet-rule refutation; r2 driver must own the sampler in-driver.",
+ "cleanup": "game terminated (taskkill PID 4148, verified gone); runner completed exit 0; disposable work tree reset by runner"
+}

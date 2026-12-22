@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "kind": "in_cycle_plan_revision",
+ "transition_id": "RE-C659-r1-to-r2",
+ "closed_cycle": null,
+ "cycle_remains_open": true,
+ "cycle_id": "RE-C659",
+ "next_cycle": "RE-C659",
+ "decision": "revise_approach",
+ "review_budget": 3,
+ "review_baseline": 2975,
+ "preserved_iterations": [2975],
+ "review_path": "reviews/review-RE-C659-r1.md",
+ "review_sha256": "8d4ced7f5d9f12d1894e5288e6bb4a87adec7ca534084ab9275b37550fff5651",
+ "disposition_path": "reviews/archive/RE-C659/revision-r1-to-r2.json",
+ "disposition_sha256": "02c99d43ac4af245515cdaa4034b3ebb320652cf49b938247c4b7c2cf648172e",
+ "next_plan_sha256": "8c2dd046ee1f6d964c7ca0ef540470c22e50d0c99c462f5bf11a1acf0e20d4ef",
+ "global_plan_sha256": "0612806b25045272950d6079865080a662bcb8be0b87746db08f67379af946d4",
+ "user_actions_sha256": "95bb5136a8d7af6372bd7340c855e30faab52dc0a799bd63e2c0f4c164d7b610",
+ "reports_sha256": "71c55ac37f45fe07905f8cf20b539df0660fece12071bdcb6afe4ef6d461b6e7",
+ "archives": [
+  {"kind": "task_plan", "path": "reviews/archive/RE-C659/task-plan-r1.md", "sha256": "375819305e20102e7b90f2eab403e2e48566ebfe73e8e7f9a5d48e91cfb1faa9"},
+  {"kind": "reports", "path": "reviews/archive/RE-C659/iteration-reports-before-revision.md", "sha256": "7a35cbc5b54adce565bee985f75288504cedf109898cfa9028e3459fda0e2ad6"},
+  {"kind": "closure", "path": "reviews/archive/RE-C659/revision-r1-to-r2.json", "sha256": "02c99d43ac4af245515cdaa4034b3ebb320652cf49b938247c4b7c2cf648172e"}
+ ],
+ "reporter_required": false,
+ "reports_reset": false,
+ "activation_required": false,
+ "verdict": "ACCEPT 2975 as executed within the scoped readings in reviews/review-RE-C659-r1.md (census exact asset42 bbox [3424,1302,3508,1383] 4577 active rep (3425,1302) HIT idx62 feet goal (3486,1381) HIT idx71, destination corrected to L1_2_8_e_L1_2 (45,84) dir0 anchor (546,760), port endpoint cell (285,154) 0 active; gate+hit exact; trigger_11 arrival (309,51) snap-verified; enforced stand assert refused d=45) and KEEP the PARTIAL boundary finding: the MHDR-only priced stand (3486,1390) is inside tower door/footprint occupancy absent from the census BFS - every northward target stops at (3459-3460,1435) with delivery verified while east-of-footprint northward motion reaches (3712,1408); at the substitute east stand hover no-fired (scoped to that stand), rep click walked only to the footprint edge, feet click no entry, no (45,84) arrival; asset42 feet correctly NOT admitted, no port change (consumer read: _feet_asset 57/1/11 only). RE-C659 does NOT close: revise_approach to r2 (N=3, review baseline 2975, first start 2976) decodes the L1_2 door/footprint occupancy layer beyond MHDR positive-controlled at the priced stand/south stop line/east stand, re-prices the stand outside the footprint (door-sprite branch priced in the same start if no gap), re-runs hover/rep/feet rivals under an owned continuous sampler, and fixes the port only on the bound rule edge-flagged; the r2 review closes the cycle in every outcome.",
+ "recommended_state_alignment": "- Iteration: 2975 (unchanged header; it already equals the new review baseline 2975 that verify-revision requires).\n- Current NEXT: RE-C659 r2/G2 active (cycle baseline 2974 preserved, review baseline 2975, N=3, first start 2976; counted start 2975 preserved verbatim, partial: trigger_42 census exact, gate+hit exact, trigger_11 arrival (309,51) snap-verified, but the MHDR priced stand (3486,1390) unreachable - tower door/footprint occupancy stops the hero at (3459-3460,1435) for every northward target, hover refuted only at the substitute east stand (3712,1408), rep click walked to the footprint edge, feet click no entry, no (45,84) arrival, asset42 feet NOT admitted and no port change; review corrections: destination is L1_2_8 not L1_3, preregistration file is preregistration.json, sampler must be owned in-driver in r2). Apply reviews/transitions/RE-C659-r1-to-r2.json with verify-revision + revise (NEVER activate - this is an in-cycle revision, not a closed-cycle transition; no reporter, no reports reset), then status. No successor start before the revision is applied and the r2 pre-begin gate passes in the owner session.\n- Keep mode/standing authorization text unchanged (USER_AWAY_RUNTIME_ALLOWED / CONTINUOUS_PROJECT_WORK_ALLOWED at dispatch; no new operator pause found in STATE).",
+ "default_commands": [
+  "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C659-r1-to-r2.json",
+  "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C659-r1-to-r2.json",
+  "python tools/re_workflow.py status"
+ ],
+ "closed_cycle_reporter_input_paths": [],
+ "unresolved_blocker": "None for the revision itself. Open r2 work, not a blocker: decode the non-MHDR occupancy layer and re-price the stand (kill criterion and door branch are priced in the r2 plan). Carried limits: hover refutation scoped to the substitute east stand; feet no-fire read as footprint block only (feet rule for this edge unproven either way); 2975 sampler continuity rested on per-label snaps after pos/pos2 orphaning (r2 driver must own sampler lifecycle); '21 domain cells' in finish.md not load-bearing and not recomputed. Governed r2 pre-begin owner gate is in the plan (executing session must equal owner.json session_id; mismatch consumes no start and launches nothing). Parked boundaries unchanged (C656 (d) GM entry, C653 (a) L1_2_10 detour, C648/C646/C630/C629/C631/C627/C633/C650 parks).",
+ "reviewer_verification": "Read AGENTS.md and skill://zlato2re-in-cycle-plan-revision + skill://surgical-edit-boundary-verify; docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md ranges 14-61 (Scope incl. prefer-in-cycle-revision rule, Ownership), 182-207 (Original-runtime evidence trigger), 242-331 (Review decisions, Fresh dispatch), 332-443 (Strategic transition incl. in-cycle revision protocol and receipt fields), 562-585 (headers, optimization restraint); AUTONOMOUS_RE_STATE.md header through sole NEXT (Iteration 2975, RE-C659 r1 boundary NEXT; operator notes searched - standing USER_AWAY_RUNTIME_ALLOWED/CONTINUOUS_PROJECT_WORK_ALLOWED, no new pause or STOP instruction); AUTONOMOUS_RE_LOOP.md charter; AUTONOMOUS_RE_GLOBAL_PLAN.md top stack + Current strategy; active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2975) - both archived verbatim BEFORE replacement (cmp-verified, hashes 37581930... / 7a35cbc5...); evidence/rl5-c659-trigger42-2975-20261222.json; runs/re-2975/finish.md, census.json + census.py (consumers: native_trigger_domain/point, entry_point l1_2_8, walk_exit_plan endpoint cell 0 active, scene_render Player BFS), preregistration.json (rivals frozen; preregister.json cited in finish.md is absent), drive.jsonl (gate exact, T11 legs), drive8b.jsonl (south legs 0-19 reached, leg20 stop d=54, hover_stand_assert d=45 ok=false), analysis.json/.py (step snaps, outcome reverse_arrival=false), repclick42/feetclick42/hover records (delivery verified, screen points camera-recomputed); replay/placed_terminal.py feet branch (_feet_asset 57/1/11, no asset42 - no port change confirmed); reviews/review-RE-C656-r1.md + transitions/RE-C656-r1-to-r2.json + archive/RE-C656/revision-r1-to-r2.json (precedent format) and tools/re_workflow.py verify_revision/revise (receipt requirements read, not executed - parent/default verifies and applies). Post-edit boundary checks: GLOBAL_PLAN lines 1-3 and 151-154, USER_ACTIONS lines 2-8, REPORTS lines 1-7 re-read clean; final sha256 of plan/global/user_actions/reports/review/disposition recomputed by sha256sum and written into this receipt last; archives cmp-verified pre-replacement and re-hashed. No tests/builds/game launched in this dispatch.",
+ "cycle_type": "investigation+conditional fix",
+ "counts": {
+  "counted_starts": 1,
+  "interval_N_r2": 3,
+  "review_baseline": 2975,
+  "ceiling_used": 1,
+  "ceiling_remaining": 9
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "cycle_id": "RE-C659",
+ "superseded_revision": 1,
+ "successor_revision": 2,
+ "cycle_closed": false,
+ "decision": "revise_approach",
+ "global_milestone": "G2",
+ "baseline_iteration": 2974,
+ "review_baseline": 2975,
+ "review_budget": 3,
+ "next_iteration": 2976,
+ "review_by_iteration": 2978,
+ "review_by_exclusive": true,
+ "review_due_after_iteration": 2978,
+ "preserved_iterations": [2975],
+ "outside_ledger_disclosed_iterations": [],
+ "counted_iterations": 1,
+ "cycle_hard_max": 10,
+ "remaining_ceiling_starts": 9,
+ "failed_iterations": [],
+ "interrupted_iterations": [],
+ "unfinished_iterations": [],
+ "research_only_iterations": [],
+ "outcomes": {
+  "2975": "partial"
+ },
+ "iteration_range": [2975, 2975],
+ "cycle_started_iteration_ids": [2975],
+ "final_interval_iteration_ids": [2975],
+ "canonical_reports": [
+  {"iteration": 2975, "iteration_id": "Iteration2975", "cycle_id": "RE-C659", "outcome": "partial", "body_sha256": "5823377d15ae56f95998dc1f283f2ecffed9595dad383e528155cebd17e881f0"}
+ ],
+ "review_path": "reviews/review-RE-C659-r1.md",
+ "reporter_required": false,
+ "reports_reset": false,
+ "activation_required": false,
+ "acceptance_met": false,
+ "project_complete": false,
+ "status": "superseded",
+ "superseded_review_baseline": 2974,
+ "superseded_review_budget": 6,
+ "rebaselined": false,
+ "archives": {
+  "task_plan": {"path": "reviews/archive/RE-C659/task-plan-r1.md", "sha256": "375819305e20102e7b90f2eab403e2e48566ebfe73e8e7f9a5d48e91cfb1faa9"},
+  "reports": {"path": "reviews/archive/RE-C659/iteration-reports-before-revision.md", "sha256": "7a35cbc5b54adce565bee985f75288504cedf109898cfa9028e3459fda0e2ad6"}
+ },
+ "outcome": "r1 executed one counted start (2975, partial boundary): trigger_42 census exact (asset42, bbox [3424,1302,3508,1383], 4577 active, representative (3425,1302) HIT idx62, feet goal (3486,1381) HIT idx71; destination entry L1_2_8_e_L1_2 (45,84) dir0 anchor (546,760); MHDR-BFS 64379 reachable, priced stand (3486,1390) at 126 steps; port endpoint (3426,1390) cell (285,154) 0 active pixels); fresh gate+hit exact (3354,643)/(279,71), trigger_11 arrival (309,51) pos (3714,463) snap-verified before the south leg. But the priced stand is unreachable: every northward target stops the hero at (3459-3460,1435) with delivery verified, while northward motion east of the tower footprint reaches (3712,1408); the enforced stand assert refused (d=45). At the substitute east stand the hover at the representative point no-fired, one representative click walked only to the footprint edge, and one feet click produced no entry; no (45,84) arrival in any sampler/snap. asset42 feet generalization correctly NOT admitted, no port change. The r1 review accepts the boundary within the scoped readings recorded there (destination level corrected to L1_2_8; preregistration filename; hover scoped to the substitute stand; feet no-fire read as footprint block, not feet refutation; sampler gaps disclosed) and revises the approach in-cycle.",
+ "budget_reason": "Same cycle, same outcome, revised approach: the remaining question (what occupancy beyond MHDR blocks the trigger_42 priced stand, whether a door gap or door-sprite interaction is the native entry, and only then which rule fires) serves the same consumer acceptance and is separable by one offline decode plus one bundled native session on the route/session method 2975 proved, so in-cycle revision beats a partial close plus successor per the workflow scope rule (C656 r1 precedent). r2 N=3 (review baseline 2975 = factual STATE high-water, cycle baseline 2974 preserved): one bundled decode+discriminator+acceptance start, one materially-changed delivery retry, one split-consumer contingency; expected consumption 1. Unused starts are surrendered at the r2 review, which closes the cycle in every outcome (no r3 on this edge without a new discriminator)."
+}
