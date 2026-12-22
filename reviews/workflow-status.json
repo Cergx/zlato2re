@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C650",
+    "reason": "RE-C650 r1 early branch (a): all ten saved heroes read, no DARK bit 7; saved spellbook corrected and tested.",
+    "agent_id": null
+  }
 }

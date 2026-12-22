@@ -10248,6 +10248,50 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         self.assertNotIn('handover pending', first['label'], where)
         self.assertNotIn('handover pending', again['label'], where)
 
+    def test_saved_spell_selector(self):
+        import tkinter
+        from replay.spells import load_spells
+        ids = [2, 5, 9, 10, 13, 14, 21, 24, 25, 37, 38, 39, 44, 46, 48,
+               50, 52, 56, 58, 59, 63, 64, 65, 67, 73]
+        spells = load_spells()
+        expected = [spells[i]['tech'] for i in ids]
+
+        def drive(ctx):
+            root = ctx['root']
+            ctx['find'](root)[0].invoke()
+            root.update()
+            ui = ctx['captured'][-1]
+            self.assertEqual(ui.state['saved_cast'][4], expected)
+            stack = [root]
+            selectors = []
+            while stack:
+                widget = stack.pop()
+                stack.extend(widget.winfo_children())
+                if (isinstance(widget, tkinter.Listbox)
+                        and list(widget.get(0, 'end')) == expected):
+                    selectors.append(widget)
+            selector, = selectors
+            self.assertEqual(selector.curselection(), (0,))
+            self.assertEqual(selector.get(0), 'dark_death_mirror')
+            self.assertNotIn('dark_boiling_blood', expected)
+
+        for size in ((1280, 720), (1440, 1040)):
+            self._hidden_run(*size, drive, ('--training-mode', 'full'))
+
+    def _cast_scenario(self, width, height, driver, launch):
+        """Exercise the historical three-entry mechanics on an explicit
+        synthetic book, never misrepresent these as the saved hero's spells."""
+        import tempfile
+        from replay.save_editor import NativeSave
+        save = NativeSave(RL5_SAVE.read_bytes())
+        save.set_sheet_dword(44, 0)
+        save.set_sheet_dword(45, 1 << 16)  # ELEMENTALS: wall
+        save.set_sheet_dword(46, (1 << 23) | (1 << 28))  # DARK: blood, control
+        with tempfile.TemporaryDirectory(dir=ROOT / 'runs') as tmp:
+            path = Path(tmp) / 'cast.sav'
+            path.write_bytes(save.rebuild())
+            self._hidden_run(width, height, driver, launch, save=path)
+
     def test_training_self_cast_then_move(self):
         """One known self-spell in Training: cost and effect from the
         projection, exactly one debit, then a legal move with the AP left."""
@@ -10257,7 +10301,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
             run = {'size': [width, height]}
-            self._hidden_run(
+            self._cast_scenario(
                 width, height, lambda ctx, run=run: self._cast_drive(ctx, run),
                 ('--training-mode', 'full'))
             with open(os.path.join(out, 'cast-%dx%d.json' % (width, height)),
@@ -10337,7 +10381,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             runs = {}
             for attempt in (True, False):
                 run = {'size': [width, height], 'attempt': attempt}
-                self._hidden_run(
+                self._cast_scenario(
                     width, height,
                     lambda ctx, run=run, attempt=attempt:
                         self._cast_refusal_drive(ctx, run, attempt),
@@ -10476,13 +10520,13 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         os.makedirs(out, exist_ok=True)
         for width, height in ((1280, 720), (1440, 1040)):
             busy = {'size': [width, height], 'casts': 0}
-            self._hidden_run(
+            self._cast_scenario(
                 width, height,
                 lambda ctx, run=busy: self._unaffordable_drive(ctx, run,
                                                               None),
                 ('--training-mode', 'full'))
             quiet = {'size': [width, height], 'casts': 0}
-            self._hidden_run(
+            self._cast_scenario(
                 width, height,
                 lambda ctx, run=quiet:
                     self._unaffordable_drive(ctx, run, busy['casts']),
@@ -10528,7 +10572,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
         for width, height in ((1280, 720), (1440, 1040)):
             where = (width, height)
             run = {'size': [width, height]}
-            self._hidden_run(
+            self._cast_scenario(
                 width, height,
                 lambda ctx, run=run: self._entry_chain_drive(ctx, run),
                 ('--training-mode', 'full'))
@@ -11168,7 +11212,7 @@ class TrainingWearHiddenWindowTest(SkirmishHiddenWindowTest):
             runs = {}
             for attempt in (True, False):
                 run = {'size': [width, height], 'attempt': attempt}
-                self._hidden_run(
+                self._cast_scenario(
                     width, height,
                     lambda ctx, run=run, attempt=attempt:
                         self._entry_isolation_drive(ctx, run, attempt),

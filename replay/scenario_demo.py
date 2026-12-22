@@ -129,10 +129,8 @@ def play_demo(seed: int = 1, *, rest_hours: int = 1) -> dict:
                     if set(recipe['inputs']) <= owned)
     journal = walk_blocks(diary_chunk(1))
     records = logical_records(journal)
-    # Contained cast consumer: Cergx casts dark_boiling_blood on
-    # himself through resolve_entry_cast with slot1 sheet/root
-    # pools bound (HEALTH_CURRENT arm; delta 20 at LIFE 80 is the
-    # live-verified pin from the resolver unit tests).
+    # Hypothetical resolver projection with slot1 stats and pools.
+    # This is not a learned cast: only 'spells' reports the saved book.
     _buf = (resolve_host_path('authoritative_zlato2') / 'Saves'
             / 'slot1.sav').read_bytes()
     _world = load_world(_buf)[1]

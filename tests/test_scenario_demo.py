@@ -133,9 +133,16 @@ class ScenarioDemoTest(unittest.TestCase):
 
     def test_spellbook(self):
         demo = play_demo(seed=1)
-        self.assertEqual(demo['spells'],
-                         ['dark_boiling_blood', 'dark_control_last',
-                          'elem_brick_wall'])
+        self.assertEqual(demo['spells'], [
+            'dark_death_mirror', 'dark_fire_blood', 'dark_pilnoeoblako',
+            'dark_plotnostup', 'elem_brick_wall', 'elem_fireball',
+            'elem_kipyashayalava', 'elem_stepfootrock', 'elem_stoneheadshot',
+            'gods_svarog_help', 'gods_tucha_moshki', 'lght_blindess',
+            'lght_sanctity', 'lght_solarray', 'lght_supernova',
+            'lght_voskreshenie', 'natr_acid_cloud', 'natr_iceandrain',
+            'natr_magic_absorb', 'natr_rainworms', 'natr_speedup',
+            'natr_zachita', 'shad_airshit', 'shad_fireguard',
+            'shad_shadowwarrior'])
 
 if __name__ == '__main__':
     unittest.main()
