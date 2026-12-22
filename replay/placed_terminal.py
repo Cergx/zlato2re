@@ -5251,6 +5251,12 @@ class PlacedTerminalSession(PlacedSession):
         l25_l251_feet_edge = (self.level.casefold() == 'l25_2'
                               and script_name == 'tg_exit_L25_1.scr'
                               and edge.target_level == 'L25_1')
+        # RE-C657 (2973): reverse trigger_1 feet entry bound the same
+        # way - on-foot entry into active mask cells fired the
+        # transition back to the packaged L25_2 entry.
+        l251_l252_feet_edge = (self.level.casefold() == 'l25_1'
+                               and script_name == 'tg_exit_L25_2.scr'
+                               and edge.target_level == 'L25_2')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5286,13 +5292,14 @@ class PlacedTerminalSession(PlacedSession):
                        or l42_l421_edge or l42_l423_edge
                        or sub_edge is not None)
         if not active_edge and self.walker.blocked(*center):
-            if l13_l12_feet_edge:
+            if l13_l12_feet_edge or l251_l252_feet_edge:
                 from travel import native_trigger_domain
                 domain = native_trigger_domain(
                     self.levels, self.level, script_name)
-                if domain['asset_index'] != 11:
+                _feet_asset = 1 if l251_l252_feet_edge else 11
+                if domain['asset_index'] != _feet_asset:
                     raise PlacedSessionRefused(
-                        'L1_3 exit is not packaged trigger_11')
+                        'exit is not packaged trigger_%d' % _feet_asset)
                 mask_cells = {(x // 12, y // 9)
                               for x, y in domain['active_points']}
                 entry = sorted(
