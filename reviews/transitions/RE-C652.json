@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C652-to-RE-C653",
+  "closed_cycle": "RE-C652",
+  "next_cycle": "RE-C653",
+  "review_path": "reviews/review-RE-C652.md",
+  "review_sha256": "fc0399fa3c323188b2e93a975f3d41468c43d642c80a24156dfdcc1994911731",
+  "next_plan_sha256": "6fdacf4c386b5aa298bd91325772c74e5bc275d705131c9d741d39ba6bf18c57",
+  "global_plan_sha256": "e9c625444ab2ccf6eca1ebd74f2fddecd7d54910d1b7227d7a3134caf3dc1a4e",
+  "user_actions_sha256": "f502d549e2fe72ae0c5325397b72b5a016076e48a9f20a0b3c15e5e0fa1bd046",
+  "reports_sha256": "bb39675b920548ba37c1a0da4af5deb77638d953661a346ee4bfaa0e1a82ed3e",
+  "closure_path": "reviews/archive/RE-C652/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C652/task-plan-r1.md",
+      "sha256": "1e784dfdc4b1a04a4181118c06ac56f901d03deb259ef3a1873523f3c250afdd",
+      "kind_note": "verbatim final r1 task plan (header names RE-C652 revision 1); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C652/iteration-reports.md",
+      "sha256": "f0994b6d5a71346747e4717373b06432886b0ad6cd2f59ace7da52bfdc5e7065",
+      "kind_note": "verbatim pre-reset active reports (2967; header review_baseline 2966 matches archived final r1 plan); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C652/closure.json",
+      "sha256": "c61f72c3ea5e91314944b8ab2e594f6467c54f1b41ada60aa8e6909ee1351790"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2967 as executed and recorded; close RE-C652 COMPLETED at revision 1 with one counted start, five interval starts and nine ceiling starts surrendered at this early acceptance review. The r1 decision rule is met: idle+rest heal counts are bound on one wounded native actor/state (fresh measurement: idle window +12 over 3600 game-seconds, pending0 ~230 inferred with counts robust on [215,245]; native 1h rest exactly +10 LIFE 11->21 with uniform ~360 spacings and post-rest idle back to ~306, excluding R1 preserved-credit/R3 clock-only/R4 flag branches for this state, rest discrimination pending-independent) and the staged kotar_terminal _rest pin passes against the bound counts with controls intact (207 tests OK; no formula change; PORT_ONLY label removed from the rest print only insofar as the bound segment supports it). Limits narrowing the claim: pending inferred not read (+/-15), four idle gap heals bound by LIFE levels only, one actor/state in two modes across two loads, R4 general identity unidentified, terminal idle advance unwired. Successor RE-C653/G2 (distinct deliverable, comparison in the review) binds native-comparison ground walking in L1_2_10 through the ground_routes consumer.",
+  "recommended_state_alignment": "- Iteration: 2967 (unchanged header; it already equals the new review baseline 2967 that verify-transition requires).\n- Current NEXT: RE-C652 closed COMPLETED at revision 1 (one counted start 2967: wounded slot4 hero edi306 installed LIFE4; idle window +12 over 3600 game-s with spacings ~306 and pending0 ~230 inferred; fresh load native 1h rest +10 uniform ~360 spacings, R1/R3/R4 excluded for this state; staged kotar _rest pin +10 (now 26), PORT_ONLY label removed from rest print only, terminal idle unwired). Apply reviews/transitions/RE-C652.json (verify-transition, activate), dispatch the RE-C652 closed-cycle reporter, then STOP before any successor start (2968) per the assignment for this dispatch chain.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C652.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C652.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C652 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C652",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2968) per assignment; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C652.md",
+    "reviews/archive/RE-C652/closure.json",
+    "reviews/archive/RE-C652/task-plan-r1.md",
+    "reviews/archive/RE-C652/iteration-reports.md",
+    "reviews/transitions/RE-C652.json",
+    "reviews/transitions/RE-C651.json",
+    "evidence/rl5-c652-rest2967-20261222.json",
+    "runs/re-2967/census.py",
+    "runs/re-2967/census.json",
+    "runs/re-2967/prepare.py",
+    "runs/re-2967/preregistration.json",
+    "runs/re-2967/step.py",
+    "runs/re-2967/analyze.py",
+    "runs/re-2967/analysis.json",
+    "runs/re-2967/idle.json",
+    "runs/re-2967/idle2.json",
+    "runs/re-2967/rest.json",
+    "runs/re-2967/restbtn2.png",
+    "runs/re-2967/moon.png",
+    "runs/re-2967/wounded.sav",
+    "runs/re-2967/test-life_regen.log",
+    "runs/re-2967/test-scenario_demo.log",
+    "runs/re-2967/test-kotar_terminal_checkpoint.log",
+    "runs/re-2967/test-combat_sim.log",
+    "runs/re-2967/test-spellbook.log",
+    "runs/20261222T134603.076155Z-input-3e520b7a/manifest.json",
+    "runs/20261222T135126.109566Z-input-fcb98c48/manifest.json",
+    "replay/life_regen.py",
+    "replay/kotar_terminal.py",
+    "tests/test_life_regen.py"
+  ],
+  "required_report_content": "RE-C652, старт 2967, закрыт полностью (COMPLETED) на первом старте; пять стартов интервала и девять стартов потолка сданы на досрочной проверке по достигнутому результату. Цель: привязать лечение раненого героя при отдыхе целиком — обычное ожидание против нативного часового отдыха на одном и том же раненом герое, предсказания записаны до загрузки, без подгонки. Достигнуто: сначала по уже имевшимся записям перепроверили исходные точки (обычное ожидание каждые ~306 секунд, отдых — равномерно каждые ~360), затем из листа героя вычислили заранее три соперничающих предсказания. В живой игре на раненом герое (здоровье 4 из 36 установлено только на рабочей копии): за час ожидания здоровье выросло на 12 (часть шагов — только по уровням здоровья в непрослеженном промежутке, начальный остаток до первого шага выведен, а не прочитан напрямую, но числа устойчивы в широком диапазоне), а за часовой отдых — ровно на 10, равномерно; rivals «сохранение остатка» и «отдых без лечения» этим опровергнуты для этого состояния. В порту тот же терминальный отдых напечатал ровно +10, и отметка «только в порту» снята только с этой строки отдыха; обычное ожидание в терминале по-прежнему не подключено. Границы: один герой и одно состояние в двух загрузках, общий флаг-ветви в целом не опознаны, лечение ожидание в терминале не подключено. G2 остаётся частичной; следующий этап — ходьба по земле во второй местности.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C653: pending0 inferred (+/-15 game-s, counts robust and rest discrimination pending-independent); four idle gap heals bound by LIFE levels only (dated segments bracket the gap); one actor/state in two modes (rest segment LIFE ~11, cap not masking); PORT_ONLY removal scoped to the bound rest segment (native tick variance at other edi unmeasured, terminal idle unwired); R4 flag identity general unidentified. Per assignment for this dispatch chain, no successor start begins until the operator resumes the loop after transition and reporting. UA-C023-ATTACH remains deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2967, RE-C652 r1 early-review NEXT; operator notes by search in assignment), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C651-closed/C652-active paragraphs, Current strategy, G2/G4 ledger), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2967) — both archived verbatim before reset (cmp-verified, hashes 1e784dfd… / f0994b6d…) — evidence/rl5-c652-rest2967-20261222.json, runs/re-2967/{census.json,preregistration.json,prepare.py,step.py,analyze.py,analysis.json,idle.json,idle2.json,rest.json,test-*.log,launch.log,launch2.log}, both launcher manifests (reviewer re-hashed e4c512d6…/6373d5d1…, COMPLETED/reset verified), replay/life_regen.py advance_rest_seconds, replay/kotar_terminal.py _rest (PORT_ONLY label present only as removed; advance() unwired in terminal by grep), tests/test_life_regen.py::test_native2967_idle_rest_and_terminal (real _rest consumer; preserved model would print +12). Pending-invariance and R1 exclusion re-derived by the reviewer from the frozen rivals and raw spacings. No tests/builds were run by the strategist (parent verifies after owners finish); executor test logs re-read (207 OK). No STATE, workflow-status, product or evidence edits; no successor start.",
+  "cycle_type": "product integration",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  }
+}

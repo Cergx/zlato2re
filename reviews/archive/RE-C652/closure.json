@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C652",
+  "closed_cycle": "RE-C652",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G2",
+  "baseline_iteration": 2966,
+  "review_baseline": 2966,
+  "iteration_range": [2967, 2967],
+  "revision_ranges": {
+    "1": [2967]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "surrendered_interval_starts": 5,
+  "completed_iterations": [2967],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C652 closes COMPLETED at revision 1 with one counted start (2967, completed; five interval starts and nine ceiling starts surrendered at the early acceptance review). The bundled census recomputed the Dec-12 traces pre-load (idle spacings ~306; rest rate60 10 heals uniform ~356-364 as positive control) and pre-registered R1 preserved-credit vs R2 rest-quantized vs R3 clock-only vs R4 flag branches from the bound slot4 sheet (con 7, skill20 2, edi 306, max 36) before any load, with the wounded LIFE 4 installed only via save_editor on the disposable copy (sheet dwords unchanged). Load1 idle window (t0,+3600] = 12 heals (5 dated + 4 gap by LIFE levels + 3 dated), pending0 ~230 inferred from first-heal offset (counts robust on [215,245] and beyond). Load2 same state: native 1h rest = exactly 10 heals LIFE 11->21 with uniform ~360 spacings, post-rest idle spacings back to ~306; R1/R3/R4 excluded for this state. Staged pin through the real KotarTerminalSession._rest prints +10 (now 26); PORT_ONLY label removed from the rest print only, insofar as the bound segment supports it; terminal idle advance remains unwired. 207 tests green; both sessions WM_CLOSE + verified reset.",
+  "accepted": [
+    "2967 (completed, r1 sole start): census.json (reviewer re-hashed 55d7b0a4) recomputed Dec-12 idle spacings ~306 and rest rate60 10 heals uniform 356.4-363.6 pre-load as the required positive control; preregistration.json (68647cab, re-hashed) froze R1/R2/R3/R4 predictions from the bound slot4 sheet (con 7, skill31 2, edi 306, max 36, sheet diffs []) before any load; wounded LIFE 4 installed only via save_editor on the disposable work copy (wounded sha 824abf9f, re-hashed), authoritative slot4 untouched.",
+    "Idle bind (PROVEN_RUNTIME, one actor/state): load1 t0 LIFE 4 rate 1.0; window (t0,+3600] = 12 heals LIFE 4->16 (5 dated + 4 gap by LIFE levels 9->13 + 3 dated before window end); dated spacings 299.9-316.0 around edi 306 with +/-15 game-s sampling quantization; first-heal offset 76.02 game-s => pending0 ~230 inferred, not directly read; ENERGY 33 constant, no competing LIFE source in the segment.",
+    "Rest bind (PROVEN_RUNTIME, same state, second load): selector 1h, fast sampler armed before the moon click; rate60 exactly 10 heals LIFE 11->21, spacings 356.4-363.6 uniform ~360; post-rest rate-1 spacings 306.0-307.1, first post-rest gap 306.4. R1 preserved-credit (11-12 heals, 306 spacings, mixed first gap) refuted for every pending by count and spacings; R3 (0) and R4 flag spacings (~260/~168) excluded for this state/mode only. Two loads = one actor/state in two modes, stated; rest load LIFE ~11 at segment start (setup healing in load2), cap 36 not masking the count.",
+    "Session integrity: both launcher manifests reviewer re-hashed (e4c512d6, 6373d5d1, matching evidence) COMPLETED/focused/window_closed/disposable_reset_after, no cleanup errors; both launch logs baseline_hashes_match true. analyze.py joins the raw traces and asserts idle window == port count and rest == 10 before writing analysis.json (d8dbd01b).",
+    "Consumer acceptance (staged, real consumer, no formula change): tests/test_life_regen.py::test_native2967_idle_rest_and_terminal asserts advance(3600)=12 from the bound state, then drives the actual KotarTerminalSession._rest (finish_rest + advance_rest_hours) asserting print 'LIFE regen: +10 (now 26).' — a preserved model would print +12 and a clock-only model nothing, so the pin discriminates; counts are pending-invariant, so staged credit 230 is representative, not fitted. The PORT_ONLY label was removed from the _rest print only, insofar as this bound segment supports the count model. Final logs: life_regen 6, scenario_demo 9, kotar checkpoint 50, combat_sim 138, spellbook 4 = 207 OK; controls intact (guardhouse intervals, skill20=0 gate, rest choices {1,3,6,12,24}, C651 fireguard, C650 books)."
+  ],
+  "remaining": [
+    "Pending0 ~230 is inferred from the first-heal offset (76 game-s to heal 4->5) under +/-15 game-s sampling quantization, not a direct credit read; four idle gap heals are bound by LIFE levels only (9->13), their individual spacings undated, with dated segments bracketing the gap. Neither limit affects the verdict: idle/rest counts are robust across the pending interval and rest spacings refute R1 for every pending.",
+    "Scope is one actor/state (slot4 guardhouse hero, edi 306) in two modes across two loads; the rest segment started at LIFE ~11, not the installed 4. Other sheets, rest durations and modes are unmeasured samples, and native rest tick lengths vary (~120 s nominal), so the PORT_ONLY label removal on the rest print is supported only insofar as this bound segment supports the count model — not as universal exactness. Terminal idle advance remains unwired (no idle command advances LifeRegen in kotar_terminal).",
+    "R4 global-flag branches (x0.85/x0.55) remain unidentified in general; spacings 306 idle / 360 rest exclude them for this state/mode only. Reopening needs the flag/mode observable, not another duration sample.",
+    "Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity branch PARKED per C627, not mixed in; product-level clock-gated template rows PARKED per C633; dark_boiling_blood reopening only on an independently verified learned source per C650. G2 remains PARTIAL; G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C652.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C652.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C652 only (2967, one counted start; five interval and nine ceiling starts surrendered at the early acceptance review). Supported: one wounded native actor/state (slot4, edi 306) with idle window +12 over 3600 game-seconds and native 1h rest +10 with uniform ~360 spacings, excluding preserved-credit/clock-only/flag rivals for this state; staged kotar _rest pin passes, PORT_ONLY label removed from the rest print only. Limits: pending inferred (+/-15), gap heals by LIFE levels, one state/two modes, R4 general identity unidentified, terminal idle unwired. G2 remains PARTIAL; successor RE-C653/G2 binds native-comparison ground walking on a second area.",
+  "next_cycle": "RE-C653"
+}

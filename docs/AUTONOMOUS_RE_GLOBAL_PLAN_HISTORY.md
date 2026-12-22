@@ -1,3 +1,13 @@
+# 2026-12-22 - RE-C652 closed COMPLETED at one start (2967): the bundled census recomputed the Dec-12 traces pre-load (idle spacings ~306; rest rate60 10 heals LIFE 6->16 uniform 356.4-363.6 positive control) and pre-registered preserved-credit vs rest-quantized vs clock-only vs flag rivals from the bound slot4 sheet (con 7, skill20 2, edi 306, max 36) before any load, wounded LIFE 4 installed only via save_editor on the disposable copy (sheet dwords unchanged); load1 idle window (t0,+3600] = +12 (5 dated + 4 gap by LIFE levels + 3 dated, pending0 ~230 inferred from first-heal offset, counts robust on [215,245]); load2 same state native 1h rest exactly +10 LIFE 11->21 uniform ~360 spacings, post-rest idle back to ~306 — R1/R3/R4 excluded for this state (rest discrimination pending-independent); staged KotarTerminalSession._rest pin prints +10 (now 26) with PORT_ONLY label removed from the rest print only, terminal idle advance unwired; 207 tests OK, both sessions WM_CLOSE + verified reset. R4 flag identity general, other sheets/durations unmeasured; G2 remains PARTIAL — successor RE-C653/G2 binds native-comparison ground walking in L1_2_10 through the ground_routes consumer.
+
+G2, baseline 2966.
+[Review](../reviews/review-RE-C652.md) ·
+[Closure](../reviews/archive/RE-C652/closure.json) · [r1 final
+plan](../reviews/archive/RE-C652/task-plan-r1.md) · [reports](../reviews/archive/RE-C652/iteration-reports.md).
+One counted start (2967 completed; five interval starts and nine
+ceiling starts surrendered at the early acceptance review). G4
+remains PARTIAL.
+
 # 2026-12-22 - RE-C651 closed COMPLETED at one start (2966): census-first over slot1's 25 learned entries (14 executable before native skill gates; retained families carry no eligible pair, capture71 mirror positive control) native-screened the first selection Щит ветров 65 out on its red shadow-skill-4 tooltip (slot1 skill 1; no arm/cast) and switched pre-arm to learned Огненный щит 67 (shad_fireguard), whose EP5/AP10 price and [5,28,1104,2560] row were frozen pre-load; one tooltip- and hit-pointer-verified cast on Земфира debited adjacent EP/AP 50/23 -> 45/13, LIFE unchanged, record [5,28,1104,2560,-1] appended by 6.110 s (separate 15 AP arm debit unassigned, not charged to the cast); staged step_attack acceptance passed with no product change, 227 tests OK - successor RE-C652/G2 binds wounded rest healing through the kotar_terminal rest consumer.
 
 G2, baseline 2965.

@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C652",
+  "active_cycle": "RE-C653",
   "last_transition": {
-    "id": "RE-C651-to-RE-C652",
-    "receipt": "reviews/transitions/RE-C651.json"
+    "id": "RE-C652-to-RE-C653",
+    "receipt": "reviews/transitions/RE-C652.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C652",
-    "reason": "RE-C652 r1 early acceptance: wounded idle +12 and native 1h rest +10 uniform 360 bound, staged kotar rest pin in 2967",
-    "agent_id": null
-  }
+  "review": null
 }

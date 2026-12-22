@@ -1,141 +1,133 @@
-<!-- re-plan {"cycle_id":"RE-C652","revision":1,"status":"active","type":"product integration: bind wounded rest healing (idle control vs native 1h rest) on one native actor in a restable zone, pre-registered rivals from the bound sheet, staged acceptance through the kotar_terminal rest consumer, or a named bound park","global_milestone":"G2","baseline_iteration":2966,"review_baseline":2966,"N":6,"latest_review":"reviews/review-RE-C651.md"} -->
-# RE-C652/G2 r1 - Отдых раненого героя: idle-контроль против нативного отдыха, предсказания записаны до загрузки
+<!-- re-plan {"cycle_id":"RE-C653","revision":1,"status":"active","type":"product integration: bind native-comparison ground walking on a second area (L1_2_10 same-area walk, no exit/door transition) against the port ground_routes consumer, census-first with snapshot position reader positive control, staged acceptance or a named bound park","global_milestone":"G2","baseline_iteration":2967,"review_baseline":2967,"N":6,"latest_review":"reviews/review-RE-C652.md"} -->
+# RE-C653/G2 r1 - Нативная ходьба по земле во второй зоне: одна команда клика в L1_2_10 против заранее записанного маршрута порта
 
-[Review C651](reviews/review-RE-C651.md) · [C651 closure](reviews/archive/RE-C651/closure.json) · [C651 r1 final plan](reviews/archive/RE-C651/task-plan-r1.md) · [C651 reports](reviews/archive/RE-C651/iteration-reports.md) · [2966 fireguard bind](evidence/rl5-c651-fireguard-20261222.json) · [Life regen](replay/life_regen.py) · [Kotar terminal](replay/kotar_terminal.py) · [Rest clock](replay/rest_advance.py) · [Dec-12 experimental rest](runs/experimental-rest/result.json) · [Life regen evidence](evidence/life-regen-20261212.json)
+[Review C652](reviews/review-RE-C652.md) · [C652 closure](reviews/archive/RE-C652/closure.json) · [C652 r1 final plan](reviews/archive/RE-C652/task-plan-r1.md) · [C652 reports](reviews/archive/RE-C652/iteration-reports.md) · [2967 rest bind](evidence/rl5-c652-rest2967-20261222.json) · [Ground routes](replay/ground_routes.py) · [Ground movement tests](tests/test_ground_movement.py) · [Hero anchor reader](runs/regen-watch/hero_anchor.py)
 
-**RE-C651 closed COMPLETED at revision 1 (one counted start 2966; five interval
-starts and nine ceiling starts surrendered at the early acceptance review): a
-different learned entry (slot1 Огненный щит 67, shad_fireguard) completed through
-its real combat consumer — census frozen pre-load (14/25 executable before native
-skill gates; retained families empty with capture71 mirror positive control), the
-first selection Щит ветров 65 native-screened out on its red shadow-skill-4
-tooltip before any arming, the switch to 67 covered by the plan's named
-contingency with its EP5/AP10 + [5,28,1104,2560] prediction already frozen, one
-tooltip/hit-pointer-verified cast on Земфира debiting adjacent EP/AP
-50/23 -> 45/13 with LIFE unchanged and the exact delayed record appended by
-6.110 s; staged known_spells/projection/step_attack acceptance passed with no
-product change (227 tests OK). Limits carried: the separate 15 AP arm debit is
-unassigned (not the cast price), downstream FIRE_RES mitigation and live tick
-expiry are unobserved, 65 is refuted for slot1's skill only. RE-C652 compares
-distinct deliverables (C651 review) and rejects another spell through the same
-consumer, downstream mitigation without a native fire source, live-tick
-continuation of the same outcome, and the global-map transfer with unobserved
-map selection; it takes the distinct player action of resting while wounded.
-Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648
-(no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20
-status-record branch PARKED per C630; Training cross-record stage unobservable
-per C629 (consumer tick assertion landed in C631); tick tail parked after C631;
-trigger_11 PARKED per C628; capacity branch PARKED per C627, not mixed in;
-product-level clock-gated template rows PARKED per C633; dark_boiling_blood
+**RE-C652 closed COMPLETED at revision 1 (one counted start 2967; five interval
+starts and nine ceiling starts surrendered at the early acceptance review): the
+bundled census recomputed the Dec-12 traces pre-load (idle ~306 spacings; rest
+rate60 10 uniform ~360 positive control) and pre-registered preserved-credit vs
+rest-quantized vs clock-only vs flag rivals from the bound slot4 sheet (con 7,
+skill20 2, edi 306) before any load; load1 idle window +12 over 3600 game-seconds
+(pending0 ~230 inferred, counts robust), load2 same state native 1h rest exactly
++10 with uniform ~360 spacings — R1/R3/R4 excluded for this state; staged
+KotarTerminalSession._rest pin prints +10, PORT_ONLY label removed from the rest
+print only. RE-C653 compares distinct deliverables (C652 review) and rejects
+another rest duration/edi through the same consumer (sample variation of a
+just-bound model), a direct pending read (counts already pending-invariant, no
+verdict could change), terminal idle wiring (no idle trigger exists in that
+consumer — wiring would invent it), live tick continuation of the C651 cast
+(same outcome, rejected as successor shape there), the global-map transfer
+(unobserved destination selection, prior 1800 s timeout), and the priest save
+after trade-purchase dialogue close (real boundary, but the profile extension
+sprawls across placed_checkpoint schemas while the journey-walk profile already
+saves at the priest pre-dialogue); it takes the distinct player action of
+walking on the ground in a second area. Carried parked boundaries unchanged:
+POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect
+mechanism gate parked per C646; 0x20 status-record branch PARKED per C630;
+Training cross-record stage unobservable per C629; tick tail parked after C631;
+trigger_11 PARKED per C628 (excluded from this target; reopening only on a
+reader proven for another consumer); capacity branch PARKED per C627, not mixed
+in; product-level clock-gated template rows PARKED per C633; dark_boiling_blood
 reopening only on an independently verified learned source per C650. G2 remains
 PARTIAL; G4 remains PARTIAL (connected progression and ending open).
 
 ## Outcome
 
-Make wounded rest healing bound end-to-end: exactly one wounded native
-actor/state in a restable zone, with idle-control healing over a measured
-game-time span **and** native-rest healing over one nominal hour adjacent-joined
-(LIFE/clock/rate reads), port predictions pre-registered from the bound sheet
-before any load, and the staged pin landed through the arm's actual consumer —
-the kotar_terminal `rest <hours>` command state (`LifeRegen`) — or prove the
-named boundary and park. One coherent outcome; census bundled in the first start
-before any native load; no prep-only starts (each start bundles
-census/pre-registration, the measurement or retained join, and consumer
-acceptance, or the bound park); no invented values (expected heal counts must
-be computed from the bound sheet by the existing formula before loading); the
-wounded starting LIFE may be installed only through the proven Dec-12
-save_editor experimental route on the disposable work copy, labelled as an
-input state with hashes — never presented as a found save state, and baseline
-saves are never touched.
+Make one native ground walk bound end-to-end in a second area: exactly one
+commanded same-area walk in L1_2_10 (the guardhouse area proven loadable in
+2967), with the hero position trace read from snapshots during the walk, the
+port route prediction pre-registered from `ground_routes.plan` before any
+click, and the staged pin landed through the plan's actual consumer — or prove
+the named boundary and park. One coherent outcome; census bundled in the first
+start before any walk; no prep-only starts (each start bundles census/
+pre-registration, the measurement or retained join, and consumer acceptance,
+or the bound park); no invented click mapping (the screen point is derived from
+the live snapshot camera/viewport at click time and recorded); no exit, door or
+area transition in this outcome (same-area ground walk only — a bounded subset
+of the G2 "native-comparison walking on other edges" boundary).
 
-- **Candidate state criteria (fixed before the first start).** One hero actor
-  whose bound sheet has native skill 20 (sheet dword 31) > 0, so the proven
-  regeneration gate is open, and whose LIFE sits below max by more than the
-  largest predicted heal in the measurement (cap must not mask the count), in
-  an area proven restable by retained evidence. Primary route: the Dec-12
-  experimental-rest route (slot10-installed wounded copy loaded into L1_2_10,
-  runner runs/20261212T085909.414365Z-input-f1e4df86) if its joins name the
-  exact install/load/rest inputs. Named pivot: the slot4 guardhouse route of
-  runs/regen-watch/exp*.json (same consumer, no new cycle). Excluded as the
-  measured hero: sheet-parameter variants (crafted con/skill20 edits are Dec-12
-  controls, not the hero), skill20=0 states (gate closed; retained control
-  only), and any state whose wounded install cannot be hash-verified in the
-  work copy before load.
-- **Census leg (first start, before any load).** Join: the Dec-12 experimental
-  result + runner manifest (segments classified: load-transition contamination
-  with 162 rejected samples, idle 59.9893 real s / 3599.94 game s LIFE 4->16,
-  rest 0.9986–1.0052 real s / 3596–3715 game s LIFE 6->16, rates 1->60->1); the
-  guardhouse points (edi 306 -> ~360 spacing / 10 per rest hour; 228 -> ~240;
-  168 -> 240 / 15 per hour; 114 -> ~120; skill20=0 never); evidence/
-  life-regen-20261212.json; and both consumers (`LifeRegen.advance_rest_hours`
-  behind kotar_terminal `rest`, whose print is labelled PORT_ONLY today, and
-  the clock-only `advance_rest` projection in scenario_demo). Positive control
-  required before any emptiness claim: the guardhouse edi-306 rest point
-  (10/hour) must be re-found in the retained joins. Record what Dec-12 does not
-  discriminate: sequential idle-then-rest segments on one actor with a
-  contaminated load transition and no per-tick LIFE trace.
-- **Pre-registration (before any fresh load).** From the measured hero's bound
-  sheet (constitution dword 1, skill20 dword 31, LIFE/max via the bound
-  FUN_1400c304 formula): edi = `regen_interval_seconds(con, skill20)`, and the
-  predicted LIFE after exactly 3600 game-seconds idle and after one nominal
-  rest hour under each rival: (R1) preserved-credit — heals = elapsed//edi
-  with remainder carried across segments (edi 306: 11/hour idle and rest);
-  (R2) rest-quantized — during accelerated rest the clock advances in ~120
-  game-second ticks and each heal resets the pending elapsed, spacing
-  ceil(edi/120)*120 (edi 306: 10/rest hour; this is the port's current rest
-  model — state the exact code reading in the evidence, including what
-  `advance_rest_seconds` does with remainders outside rest); (R3)
-  rest-is-clock-only (no heal while resting; falsified if the Dec-12 rest
-  segment joins cleanly, kept until then); (R4) the x0.85/x0.55 mode branches
-  behind the unidentified global flag (invoke only if a measured ratio matches
-  their spacing; then the missing observable is the flag/mode source, named).
-  A count is discriminating only if R1 and R2 predictions differ for the chosen
-  sheet (edi not a multiple of 120 within the span); if they coincide, that is
-  recorded and the second-duration branch (3h) is the named discriminator.
-- **Native measurement leg (same or later start, only if the census leaves a
-  rival undiscriminated — expected).** Standard owned launcher route under
-  standing authorization (verified-window and positive-control gates; no global
-  unlock keys, no security-policy change, no elevation). Install the wounded
-  copy only via the proven save_editor experimental route on the disposable
-  work slot (hash recorded, labelled input state); load; verify actor sheet
-  dwords, LIFE, area and clock rate adjacent before any segment. Idle control:
-  rate-1 observation over >=3600 game seconds with periodic LIFE/clock reads
-  and no input but focus gates. Rest segment: native rest UI 1h with the rate
-  bracket (1->60->1) bracketed by reads, adjacent pre/post LIFE+clock. A
-  per-tick LIFE trace segment is authorized **only** if the counts contradict
-  both R1 and R2 (that contradiction is the named trigger). WM_CLOSE; verified
-  reset; baseline hashes match. Two segments on one actor are one measurement
-  of two modes, not two independent samples — stated in the evidence.
+- **Candidate walk criteria (fixed before the first start).** One reachable
+  ground target cell in L1_2_10, chosen from the port occupancy/route data,
+  such that `ground_routes.plan(start_cell, target_cell)` returns a route whose
+  endpoint differs from the start cell and which contains at least one detour
+  cell (the route must not be a trivial straight line, so path agreement is
+  discriminating). The target must not cross an exit/door, must not trigger
+  combat or an NPC approach (path stays clear of the Ilon/Zemfira staged
+  figures' trigger radius as far as retained evidence bounds it), and must be
+  reachable without camera travel beyond what the live snapshot viewport can
+  address at click time. Primary route: fresh slot4 load on the standard owned
+  launcher (the 2967 route: same launcher, same area, hero in exploration mode
+  with the actor LIFE/clock sampler joins already proven). Named pivot: a
+  different target cell in the same area (same consumer, no new cycle).
+  Excluded: trigger_11 or any exit edge (C628 park), combat-scene movement,
+  multi-click marches invented at the keyboard, and any walk whose screen
+  point cannot be derived from the live snapshot camera/viewport.
+- **Census leg (first start, before any walk).** Join: the snapshot position
+  reader (`runs/regen-watch/hero_anchor.py`: proxy key -> Client snapshot
+  entity pos/grid join) against its retained positive control — the slot6
+  L25_2 native position trace ([3714,2470] -> [2897,2318],
+  runs/20261211T060816.717256Z-input-7032d818/outcome.md) must be re-found in
+  the retained joins before any emptiness claim; the L1_2_10 occupancy/route
+  data through `ground_routes` (native twin adapter) for start/target choice;
+  the 2967 load evidence (area L1_2_10, hero exploration mode, sampler joins);
+  and both consumers (`ground_routes.plan` and the placed-walk step consumer in
+  `placed_session`/`scenario_demo` movement). Record what the retained walks do
+  not discriminate: the slot6 trace was an aborted transition attempt bound by
+  a counter, not a commanded same-area walk joined against a frozen plan.
+- **Pre-registration (before any click).** From the census-chosen start/target
+  cells: the frozen `plan(start, target)` cell list, endpoint cell and step
+  count; the arrival tolerance (endpoint cell equal, or within the snapshot
+  grid quantization the positive control exhibits — stated numerically in the
+  evidence); and the rival readings: (P1) native path follows the planned
+  cells to the planned endpoint (port plan exact for this edge); (P2) native
+  endpoint matches but traversed cells diverge (adapter/occupancy site
+  implicated — the named fix site then); (P3) native walk stops short or
+  detours outside the plan (delivery or occupancy divergence — discriminate by
+  whether the hero moved at all and where it stopped vs the target cell).
+  A walk is discriminating only if P1/P2/P3 predictions differ observably for
+  the chosen cells (detour cell on the planned route; endpoint distinct).
+- **Native measurement leg (same or later start, only if the census leaves the
+  comparison open — expected).** Standard owned launcher route under standing
+  authorization (verified-window gates; no global unlock keys, no
+  security-policy change, no elevation). Load slot4 into L1_2_10; verify hero
+  entity (proxy key), start pos/grid, area and viewport from an initial
+  snapshot adjacent before any click. Arm position sampling (snapshot entity
+  pos/grid for the hero key at >=1 Hz) before the click; derive the screen
+  point for the target cell from that snapshot's camera/viewport (recorded);
+  one settled ground click; sample until arrival (stable pos at the endpoint
+  cell) or a bounded timeout recorded in the evidence; no other input. Screen
+  frames at load/click/arrival for visual confirmation. WM_CLOSE; verified
+  reset; baseline hashes match. One commanded walk is one sample of one edge —
+  stated in the evidence.
 - **Consumer acceptance leg (same bundled start as the binding).** Join
-  stage-by-stage (sheet gate -> edi -> idle count -> rest count -> nominal
-  clock -> cap behaviour) against the native observables, then land the staged
-  acceptance through the kotar_terminal rest consumer: terminal state built
-  from the bound sheet/LIFE, `rest 1` healing exactly the bound count (or the
-  implicated site in `replay/life_regen.py` fixed on a bound divergence),
-  clock `finish_rest` semantics unchanged, and the healed LIFE surviving the
-  existing save/load checkpoint path only if that path already carries it
-  (otherwise name the boundary; do not invent persistence). RED before any
-  consumer fix through the intended consumer; GREEN after, with the life-regen
-  tests, kotar-terminal tests and test_scenario_demo green and non-change
-  controls intact: guardhouse interval points, skill20=0 never-heals, rest
-  hour choices {1,3,6,12,24}, C651 fireguard pin, C650 spellbook lists. If the
-  port already reproduces the bound counts, the staged pin itself is the
-  acceptance (C631 shape) and the PORT_ONLY label on the regen print is
-  revisited only insofar as the bound rest segment supports it.
-- **Decision rule (fixed before the first start).** COMPLETED iff idle+rest
-  heal counts are bound on one wounded native actor/state (fresh measurement,
-  or a retained join the census proves already discriminates R1/R2 with the
-  guardhouse positive control) **and** the staged kotar_terminal rest pin
-  passes against the bound counts with controls intact (a refuted
-  pre-registered rival corrected to the bound observables still completes;
-  re-pinning the model to a fit does not). PARTIAL otherwise, with exactly one
-  named boundary: (a) the counts cannot separate R1/R2/R4 because per-tick
-  heal spacing was not observed (missing observable = timestamped LIFE
-  increments during rest, after the one authorized trace branch); (b) delivery
-  failure on the proven route and the slot4 pivot (missing observable = a
-  native wounded actor in a restable zone); (c) the installed wounded state is
-  unloadable or its sheet/LIFE cannot be verified adjacent on the standard
-  route (missing observable = a loadable wounded actor with bound sheet).
+  stage-by-stage (start cell -> click point derivation -> traversed cells ->
+  endpoint cell -> settle) against the native observables, then land the staged
+  pin through the plan consumer: `ground_routes.plan(start, target)` asserted
+  equal to the frozen bound route in the ground-movement tests (placed-walk
+  step consumer unchanged unless the implicated site is there), or the
+  implicated site in `ground_routes`/adapter fixed on a bound divergence.
+  RED before any consumer fix through the intended consumer; GREEN after, with
+  the ground-movement tests, placed/journey walk tests, kotar checkpoint tests
+  and non-change controls intact: priest-route walk (both sizes), exit-select,
+  C652 rest pin, C651 fireguard pin, C650 spellbook lists. If the port already
+  reproduces the bound route, the staged pin itself is the acceptance (C631
+  shape) — a quiet comparison with no product change.
+- **Decision rule (fixed before the first start).** COMPLETED iff one native
+  same-area walk in L1_2_10 is bound by a snapshot position trace (start cell,
+  traversed cells and endpoint cell observed) against the pre-registered plan
+  prediction (match, or a divergence corrected at the implicated site) **and**
+  the staged ground_routes consumer pin passes against the bound route with
+  controls intact (a refuted pre-registered rival corrected to the bound
+  observables still completes; re-pinning the plan to fit does not). PARTIAL
+  otherwise, with exactly one named boundary: (a) click delivery cannot move
+  the hero to the target after the named branches (second target cell, camera
+  re-click) — missing observable = a native position trace of a commanded walk
+  in L1_2_10; (b) the snapshot reader finds no hero entity pos/grid (missing
+  observable = hero grid position during a walk, after the reader positive
+  control); (c) the native path/endpoint contradicts the plan and no implicated
+  site is isolated by the census — missing observable = a second native walk or
+  an adapter trace naming the site.
 - **Pre-begin gate (consumes no start).** Before `begin`, re-read STATE mode,
   STOP, owner and workflow status; executing session must equal `session_id`
   in `runs/opencode-control/owner.json`. On mismatch: no begin, no launch, no
@@ -146,34 +138,33 @@ saves are never touched.
 ## Work
 
 1. Pre-begin gate (above) before the first start.
-2. Start 2967 (bundled): census over the Dec-12/guardhouse joins with positive
-   control; choose the primary route; pre-register R1–R4 counts from the bound
-   sheet; if the retained joins already discriminate, join stage-by-stage and
-   land the staged consumer acceptance in the same start; else run the clean
-   measurement leg (installed wounded state labelled, idle control + 1h rest,
-   adjacent reads), join, and land acceptance; WM_CLOSE, verified reset.
-3. Contingency starts within N=6 only for the named branches: a second rest
-   duration (3h) when the 1h count cannot separate R1/R2 for the chosen edi,
-   the slot4 guardhouse pivot route, or the per-tick trace segment only on an
-   R1/R2 contradiction. Each contingency is a different sample or method for
-   the same consumer.
-4. Review due after 2972 (N=6 exhausted) or earlier on acceptance, on a bound
-   park, or on material invalidation (delivery failure on both routes without
-   a remaining named branch). Unused ceiling starts are surrendered at the
-   close. N=6 is the workflow default for a new ordinary interval; the census +
-   measurement + contingency branches above are the bounded reason it is not
+2. Start 2968 (bundled): census of the snapshot reader joins with the slot6
+   positive control; choose start/target cells in L1_2_10 through
+   `ground_routes`; pre-register the frozen plan cells/endpoint/tolerance
+   before any click; if a retained walk already discriminates, join
+   stage-by-stage and land the staged consumer acceptance in the same start;
+   else run the clean measurement leg (one settled ground click, position
+   trace to arrival), join, and land acceptance; WM_CLOSE, verified reset.
+3. Contingency starts within N=6 only for the named branches: a second target
+   cell in the same area when click delivery fails structurally on the first
+   (camera/viewport mapping), or a camera re-click when the first click lands
+   but the hero does not move. Each contingency is a different sample or
+   method for the same consumer.
+4. Review due after 2973 (N=6 exhausted) or earlier on acceptance, on a bound
+   park, or on material invalidation (delivery failure on both target cells
+   without a remaining named branch). Unused ceiling starts are surrendered at
+   the close. N=6 is the workflow default for a new ordinary interval; the
+   census + walk + contingency branches above are the bounded reason it is not
    shortened (expected consumption 1–2 starts).
 
 ## Boundaries
 
-- No spell/combat work mixed in (C651 items are non-change controls only). No
-  sheet-parameter variant as the measured hero. No invented flag/mode for the
-  R4 branches. The installed wounded LIFE is a labelled input setter on the
-  disposable work copy only; baseline and authoritative saves are untouched
-  and reset is verified. Rest-clock nominal semantics (`advance_rest`,
-  `finish_rest`) change only at an implicated site on a bound divergence.
-- Evidence labels stay honest: installed-state heal counts are PROVEN_RUNTIME
-  for the sampled actor/mode only; Dec-12 segment joins are retained-sample
-  evidence with their contamination recorded; port derivations (exact 120 s
-  rest quanta, preserved idle credit) are labelled as model until the bound
-  segment discriminates them.
+- Same-area ground walk only: no exit/door/area transition, no trigger_11 edge
+  (C628 park), no combat/cast/rest work mixed in (C652/C651 items are
+  non-change controls only). No invented screen mapping: the click point is
+  derived from the live snapshot camera/viewport and recorded. No second hero
+  or area as the measured sample.
+- Evidence labels stay honest: a single commanded walk is PROVEN_RUNTIME for
+  the sampled edge/story only; the slot6 retained trace is a reader positive
+  control, not a walk-vs-plan join; port derivations (adapter cells, detour
+  route) are labelled as model until the bound walk discriminates them.
