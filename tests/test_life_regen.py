@@ -73,6 +73,39 @@ class LifeRegenTest(unittest.TestCase):
         self.assertEqual(regen.advance_rest_seconds(120), 0)
         self.assertEqual(regen.advance_rest_seconds(120), 1)
 
+    def test_native2967_idle_rest_and_terminal(self):
+        # RE-C651 successor leg (2967): one wounded native slot4 hero
+        # (con 7, skill20 2, edi 306, installed LIFE 4, cap 36).
+        # Pending credit at first sample derived from the first heal
+        # offset (76 game-s to heal 4->5) is ~230; counts are robust
+        # for any pending in [215, 245]. Native: idle window +12,
+        # rest 1h +10 with uniform ~360 spacings, LIFE 11->21 there.
+        regen = LifeRegen(7, 2, life=4, maximum_life=36)
+        regen.credit = 230.0
+        self.assertEqual(regen.advance(3600), 12)
+        self.assertEqual(regen.life, 16)
+        self.assertEqual(regen.advance_rest_hours(1), 10)
+        self.assertEqual(regen.life, 26)
+
+        # The same bound state through the kotar_terminal rest
+        # consumer (its _rest path: finish_rest clock + LifeRegen).
+        import io
+        from unittest.mock import patch
+        import replay.kotar_terminal as terminal
+
+        regen = LifeRegen(7, 2, life=4, maximum_life=36)
+        regen.credit = 230.0
+        self.assertEqual(regen.advance(3600), 12)
+        out = io.StringIO()
+        with patch.object(terminal, '_tick_ms', return_value=100):
+            session = terminal.KotarTerminalSession(
+                checkpoint_path='runs/re-2967/test-checkpoint.json')
+            session.phase = 'closed_initial'
+            session.life_regen = regen
+            session.clock = session.clock.start(100)
+            session._rest('rest 1', out)
+        self.assertIn('LIFE regen: +10 (now 26).', out.getvalue())
+        self.assertEqual(regen.life, 26)
     def test_rest_factor_and_cap(self):
         regen = LifeRegen(7, 2, life=3, maximum_life=30)
         # 120s ticks, edi 306: heals every 3rd tick -> 10 per hour.

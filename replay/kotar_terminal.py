@@ -430,7 +430,7 @@ class KotarTerminalSession:
         if self.life_regen is not None:
             healed = self.life_regen.advance_rest_hours(int(parts[1]))
             if healed > 0:
-                print('LIFE regen (PORT_ONLY): +%d (now %d).'
+                print('LIFE regen: +%d (now %d).'
                       % (healed, self.life_regen.life), file=stream)
 
     def _print_help(self, stream):

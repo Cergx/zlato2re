@@ -1,3 +1,9 @@
 <!-- re-reports {"cycle_id":"RE-C652","revision":1,"review_baseline":2966,"N":6} -->
 
 # Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2967, "iteration_id": "Iteration2967", "cycle_id": "RE-C652", "started_utc": "2026-12-22T13:44:41.262018+00:00"} -->
+
+<!-- re-report {"iteration": 2967, "iteration_id": "Iteration2967", "cycle_id": "RE-C652", "outcome": "completed", "body_sha256": "a452d4acb7123af055963f022e90197f875d7e0477a0d1a0b031dc657e6245d0"} -->
+RE-C652 r1 2967: acceptance proposed. Census recomputed Dec-12 traces (idle ~306 spacings; rest rate60 10 uniform ~360 = positive control). Pre-registered from slot4 sheet con7/skill31=2 edi306 before load: R1 preserved rest 11-12 mixed spacings, R2 quantized (port) 10 uniform 360, R3 0, R4 ~260/~168. Installed wounded LIFE4 only via save_editor on disposable copy (hashes retained, sheet dwords unchanged). Load1 idle: sampler pre-confirm, t0 LIFE4, window (t0,+3600] = 12 heals (5 dated + 4 gap by LIFE levels + 3 dated), spacings ~306, pending0 ~230 from first-heal offset. Load2 same state: selector 1h, fast sampler armed before moon click; rate60 exactly 10 heals LIFE11->21 uniform 356-364, post-rest idle spacings 306. One actor/state, two modes across two loads (stated). WM_CLOSE and reset verified both sessions. Port LifeRegen credit230 reproduces 12 then 10; staged test_life_regen native2967 pin through real KotarTerminalSession._rest prints +10 (now 26); rest print PORT_ONLY label removed only there. 207 tests green (life_regen 6, scenario_demo 9, kotar checkpoint 50, combat_sim 138, spellbook 4), validator pending at finish. Limits: pending inferred +-15, R4 flag general identity unidentified, terminal idle advance unwired. evidence/rl5-c652-rest2967-20261222.json. Request early review and close; usage unavailable.
+<!-- /re-report -->

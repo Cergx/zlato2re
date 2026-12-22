@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C652",
+    "reason": "RE-C652 r1 early acceptance: wounded idle +12 and native 1h rest +10 uniform 360 bound, staged kotar rest pin in 2967",
+    "agent_id": null
+  }
 }
