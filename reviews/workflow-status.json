@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C649",
+  "active_cycle": "RE-C650",
   "last_transition": {
-    "id": "RE-C649-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C649-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C649-to-RE-C650",
+    "receipt": "reviews/transitions/RE-C649.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -94,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C649",
-    "reason": "RE-C649 r3 mandatory close after 2964: foreground safety stop before delivery, branch c",
-    "agent_id": null
-  }
+  "review": null
 }

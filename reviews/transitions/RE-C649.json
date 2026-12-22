@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C649-to-RE-C650",
+  "closed_cycle": "RE-C649",
+  "next_cycle": "RE-C650",
+  "review_path": "reviews/review-RE-C649-r3.md",
+  "review_sha256": "e7323f5cd319100723cc31664819982e8a31ecffa3f3ef91425a7dda41d0be49",
+  "next_plan_sha256": "28b8b8ab7d1abe8edc71f81aa012961bd987ae31a94982267d3a80b87986794f",
+  "global_plan_sha256": "e1fa419cde883b4d6159802d2e4a160a6a5184322ebb8793c45e077354079812",
+  "user_actions_sha256": "e3b296508e153fd93996e0d6cafd721072c7fb10f3296396f207d09b1db6ccf0",
+  "reports_sha256": "83708745ad7fd9d79a07e4f452ec368c8522bf47266d869594b5536271f5efd1",
+  "closure_path": "reviews/archive/RE-C649/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C649/task-plan-r3.md",
+      "sha256": "9184aef20042e3c4b187cf7ef0b67f6a76e2b6764d838face60917664c04e44c",
+      "kind_note": "verbatim final r3 task plan (header names RE-C649 revision 3)"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C649/iteration-reports.md",
+      "sha256": "fdfdc5e5ebac4f9d8530e4b63d287e0cc26ecce0be6c8bf8ecee04d4defb31cc",
+      "kind_note": "verbatim pre-reset active reports (2961-2964; header review_baseline 2963 matches archived final r3 plan)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C649/closure.json",
+      "sha256": "8f99fc6584083df1e0475f2f265d65e08fd4836f97076f793870d8413f2a9888"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2961-2964 as executed and recorded, with two recorded corrections: 2963's causal attribution (foreground grant only from the current foreground process) is WITHDRAWN (same initial HWND 66556 with opposite grant outcomes in retained manifests; caller eligibility required; cause unknown) and the preaudit blanket occlusion claim is retracted (operator Tk control succeeded; startup HWND frame black with no positive control is not evidence against DirectDraw capture). Decide close_partial: RE-C649 closes PARTIAL at revision 3 (four counted starts 2961-2964; 2961 completed census leg, 2962-2964 partial; six ceiling starts surrendered at the mandatory r3 close). The COMPLETED branch fails on the r3 plan's own decision rule: 2964 safety-stopped BEFORE the first mouse post - the verified GX HWND became foreground spontaneously on direct launch (foreground event tick 403103765 and direct GetForegroundWindow agree), 0 mouse posts, so neither queue rejection nor client non-processing was observed and the posted-delivery discriminator never ran; branch (c). No native pair, no cast, no pin, no product change in the whole cycle; known_spells remains wrong for slot1. Successor RE-C650/G4 (N=6, first start 2965) retries via the standard foreground-allowed route proven in 2961 with memory-list slot identification; alternatives compared and rejected in the review (crit deviation slots 2-5: prior scan negative, no named discriminator; enemy-AI generalization: ai_arm already ported; training cost: already ported, mode-0 unreachable; viewer audio: future candidate).",
+  "recommended_state_alignment": "- Iteration: 2964 (unchanged header; it already equals the new review baseline 2964 that verify-transition requires).\n- Current NEXT: RE-C649 closed PARTIAL at revision 3 (four counted starts 2961-2964: 2961 completed census/pre-registration, empty census with capture71 positive control, catalog bound, pair pre-registered ((13,20); 25% of LIFE) but cast leg a delivery failure; 2962 entry id 0 bound and dword-42 refuted, fix correctly withheld, native leg a delivery failure; 2963 focus diagnostics recorded (60 refusals) and native leg a delivery failure, causal attribution WITHDRAWN by the r3 review; 2964 sole r3 start safety-stopped before the first mouse post when the verified GX HWND became foreground spontaneously on direct launch (event + direct read agree, 0 posts, branch (c), no client-rejection conclusion); six ceiling starts surrendered; no pair bound, no pin, no product change, known_spells still wrong for slot1. Successor RE-C650/G4 prepared (baseline/review baseline 2964, N=6, first start 2965): standard foreground-allowed route with memory-list slot identification, cast only if listed, adjacent reads, staged simulate_battle acceptance on the bound pair or the bound not-learned park; review due after 2970 or earlier on acceptance/boundary. Per operator instruction: after transition and reporting, STOP before any successor start - do not begin 2965 until the operator resumes the loop. Mode USER_AWAY_RUNTIME_ALLOWED and standing authorization unchanged; STOP/owner/roles unchanged. Evidence: evidence/rl5-c649-r3-prepost-stop-20261222.json. [C649 r3 review](reviews/review-RE-C649-r3.md) · [C649 closure](reviews/archive/RE-C649/closure.json)",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C649.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C649.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C649 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C649",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2965) per operator instruction; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C649-r3.md",
+    "reviews/archive/RE-C649/closure.json",
+    "reviews/archive/RE-C649/task-plan-r3.md",
+    "reviews/archive/RE-C649/iteration-reports.md",
+    "reviews/transitions/RE-C649.json",
+    "reviews/transitions/RE-C648-to-RE-C649.json",
+    "evidence/rl5-c649-r3-prepost-stop-20261222.json",
+    "evidence/rl5-c649-r1-boiling-blood-census-and-cast-failure-20261222.json",
+    "evidence/rl5-c649-r2-offline-audit-and-focus-blocked-20261222.json",
+    "evidence/rl5-c649-r2-native-focus-grant-refused-20261222.json",
+    "runs/re-2964/events.jsonl"
+  ],
+  "required_report_content": "RE-C649, старты 2961-2964, закрыт частично (PARTIAL) на четвёртом старте; шесть стартов сданы на обязательной финальной проверке. Цель: применить заклинание «dark_boiling_blood» целиком в боевом пути порта, сняв его цены и урон с живой игры. Достигнуто: по сохранённым боям такого каста не найдено (контрольный каст другого заклинания найден), цены записаны заранее по коду порта (13/20, урон — четверть текущего здоровья цели), в сейвах установлено, что список известных заклинаний в порту берётся не из того места, которое читает игра. Главное ограничение: живой каст ни разу не был доставлен — сначала не нашлась нужная закладка в книге героя, затем игра не получала фокус окна, а в последней попытке игра сама стала активным окном раньше первого щелчка, поэтому попытка честно остановлена до ввода; о самом заклинании это ничего не доказывает, и в порт ничего не внесено. Прежнее объяснение отказа фокуса отозвано проверкой (при одинаковом начальном окне исходы были противоположными, причина неизвестна), а чёрный стартовый кадр окна не говорит ничего о захвате изображения игры. Следующий этап RE-C650 повторяет каст штатным путём, который в тот же день успешно открывал книгу героя, с поиском закладки по списку заклинаний в памяти игры; по указанию оператора новый этап не начинается, пока оператор не возобновит работу. Помощь пользователя не требуется.",
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C650: the native EP/AP/LIFE pair for dark_boiling_blood is unbound and whether any reachable hero has the entry learned is unknown (dword-42 source refuted in 2962; native memory list never read); reopening is RE-C650's named observable on the standard foreground-allowed route with memory-list slot identification, under the pre-begin owner-session/STOP gate. Per operator instruction, no successor start begins until the operator resumes the loop after transition and reporting. UA-C023-ATTACH remains deferred and optional. POISON_DMG factor branch PARKED per C648; sheet-effect gate, 0x20 branch, capacity branch, clock-gated rows, trigger_11, Training cross-record stage and tick tail remain parked and unmixed.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle and in-cycle revision protocols, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2964, mode USER_AWAY_RUNTIME_ALLOWED, r3 branch-(c) NEXT; operator notes by search), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (incl. Current strategy and G4 ledger row), the active r3 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2961-2964) - both archived verbatim BEFORE any reset to reviews/archive/RE-C649/task-plan-r3.md (sha256 9184aef2...) and reviews/archive/RE-C649/iteration-reports.md (sha256 fdfdc5e5...), byte-identical by cmp - all four C649 evidence files, runs/re-2964/events.jsonl in full (foreground_event HWND 10946062 tick 403103765 at t=27.777 corroborated by the direct read in the owned record; boundary at t=27.798; posts 0 at reset), reviews/review-RE-C649-r1.md and r2.md as precedent, replay/spellbook.py known_spells join and replay/stat_training.py (training-cost alternative checked: already ported, mode-0 unreachable), the C648 closure and RE-C648-to-RE-C649 transition receipt as format precedents, and docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md head format. re_workflow.py status at review start: RE-C649 r3, review pending branch (c) after 2964. Archives and hashes validated BEFORE resetting REPORTS; the ready receipt is written last. No STATE or workflow-status edit, no evidence edit, no activation, no game launch, no input, no tests/builds, no commit/staging by the reviewer."
+}

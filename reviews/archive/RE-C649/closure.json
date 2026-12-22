@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C649",
+  "closed_cycle": "RE-C649",
+  "final_revision": 3,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2960,
+  "review_baseline": 2963,
+  "iteration_range": [2961, 2964],
+  "revision_ranges": {
+    "1": [2961],
+    "2": [2962, 2963],
+    "3": [2964]
+  },
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "surrendered_ceiling_starts": 6,
+  "completed_iterations": [2961],
+  "research_only_iterations": [],
+  "partial_iterations": [2962, 2963, 2964],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C649 closes PARTIAL at revision 3 with four counted starts (2961 completed census/pre-registration leg; 2962-2964 partial; six ceiling starts surrendered at the mandatory r3 close). 2961 recorded an empty explicit-family census for dark_boiling_blood (capture71 dark_death_mirror pair re-found as positive control; s29/s52 absent by name, recorded limit), bound the catalog (DARK, base_ap 20/k_ep 12, IDSPEC_HEALTH_CURRENT -25 RELATIVE) and pre-registered the pair ((13,20); delta 25% of current LIFE) before its one cast leg failed delivery (no verified UI slot among eight probed). 2962 bound entry id 0 to dark_boiling_blood offline and refuted sheet dword 42 as the learned mask (slot1 bits {0,1,13} lack id 2 cast natively in capture71), correctly withholding a spellbook fix without a bound source; its native leg failed delivery (10 focus refusals). 2963 recorded full focus diagnostics (AllowSetForegroundWindow FALSE, 60 refusals over 60 s, normal top-level GX window); its native leg failed delivery. 2964, the sole r3 start on the posted-message method, stopped BEFORE the first mouse post: on direct disposable launch the verified GX HWND became foreground spontaneously (foreground event tick 403103765 and direct GetForegroundWindow agree, before any post), violating the plan's never-foreground precondition; safety stop with 0 mouse posts, so neither queue rejection nor client non-processing was observed - branch (c). No native EP/AP/LIFE pair, no learned-list read, no cast, no pin and no product change resulted from the cycle; known_spells remains knowingly wrong for slot1 pending a bound source. The r3 review explicitly withdraws 2963's causal attribution (same initial HWND 66556 with opposite grant outcomes in retained manifests; caller eligibility, not exclusive foreground ownership, is required; cause unknown) and retracts the preaudit blanket occlusion claim (operator Tk control succeeded; only a startup HWND frame all-zero with no positive control, not evidence against DirectDraw capture). PARTIAL per the r3 decision rule branch (c): delivery precondition failed before mouse input; missing observable = a native EP/AP/LIFE pair for dark_boiling_blood from a hero that has the entry learned, delivered on a permitted route. G4 remains PARTIAL.",
+  "accepted": [
+    "2961 (completed, r1 census/pre-registration leg): explicit-family census empty for dark_boiling_blood over runs/formula-100/live-formula70-73 (capture71 positive control PASS), s54/s55 and endtoend/cost-inputs evidence (s29/s52 absent by name, recorded limit); catalog bound (DARK base_ap 20/k_ep 12, HEALTH_CURRENT -25 RELATIVE flags 129); pair pre-registered ((13,20); 25% of LIFE: 20 at 80, 25 at 99->74) with staged simulate_battle prediction; cast leg recorded as delivery failure (eight probed dark slots none boiling_blood) - reviewer verified against evidence/rl5-c649-r1-boiling-blood-census-and-cast-failure-20261222.json.",
+    "2962 (partial, r2 offline audit + native leg): entry id 0 joined exactly to dark_boiling_blood (all probed lit names unique dark counterparts) and dword-42 learned-mask join refuted (slot1 8195 = bits {0,1,13}, id 2 cast in capture71 yet bitless); spellbook fix correctly withheld for lack of a bound port-held source; native leg delivery failure (10 owner-checked focus refusals) - reviewer verified against evidence/rl5-c649-r2-offline-audit-and-focus-blocked-20261222.json and runs/re-2962/spellbook-audit.json via the r2 review.",
+    "2963 (partial, r2 native leg): updated launcher diagnostics recorded (AllowSetForegroundWindow false, 60 refusals/60 s, GX-Class normal top-level window style 0x14cf0000 exstyle 0x100) and native leg delivery failure - accepted as observations only; the causal attribution in its report is WITHDRAWN by the r3 review (superseded by the 2964 evidence: same initial HWND 66556, opposite grant outcomes; cause unknown) - reviewer verified against evidence/rl5-c649-r2-native-focus-grant-refused-20261222.json (mechanism field already marked superseded there).",
+    "2964 (partial, r3 sole start, branch (c)): direct disposable launch with no activation request or global input; verified GX HWND 10946062 became foreground before the first post (foreground_event tick 403103765 corroborated by direct read at validation); safety stop, 0 mouse posts, queue untested, no client-rejection conclusion; only captured frame is a startup HWND frame all-zero (no positive control, no DirectDraw inference, blanket occlusion claim retracted); WM_CLOSE queued, wait timed out (258), owned termination fallback, reset verified with no graceful-exit claim - reviewer verified event-by-event against runs/re-2964/events.jsonl and evidence/rl5-c649-r3-prepost-stop-20261222.json."
+  ],
+  "remaining": [
+    "Consumer completion is NOT achieved and is the reason for PARTIAL: no fresh native cast was ever delivered on the memory-list method, so the EP/AP debit and target LIFE delta for dark_boiling_blood are unbound natively (predicted (13,20) and 25% of LIFE remain port-side predictions), no staged simulate_battle acceptance landed, and no fixture was corrected to a bound pair. Whether any reachable hero has the entry learned is unknown (dword-42 source refuted; native memory list never read). known_spells remains knowingly wrong for slot1 (returns boiling_blood by bit 0, lacks dark_death_mirror) pending a bound native source shape derivable from port-held save state.",
+    "Branch (c) boundary, stated exactly: the r3 posted-delivery discriminator never ran because its never-foreground precondition failed before the first post - the game itself took the foreground on direct launch. Reopening condition (recorded in RE-C650, not scheduled here): a permitted route that delivers the cast - the standard foreground-allowed launcher route proven to open the book in 2961, with the slot taken from the native memory-state learned list. No further start on this outcome was permitted after 2964 in C649, and none is taken by this closure.",
+    "Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity branch PARKED per C627, not mixed in; product-level clock-gated template rows PARKED per C633. Spellbook grid geometry for the entry remains an open minor since 2026-12-13. G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C649-r1.md",
+    "reviews/review-RE-C649-r2.md",
+    "reviews/review-RE-C649-r3.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C649-r1-to-r2.json",
+    "reviews/transitions/RE-C649-r2-to-r3.json"
+  ],
+  "review_path": "reviews/review-RE-C649-r3.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C649 only (2961-2964, four counted starts; six ceiling starts surrendered at the mandatory r3 close). Supported: empty explicit-family census with positive control, bound catalog and pre-registered pair ((13,20), 25% of LIFE), entry id 0 bound to dark_boiling_blood, dword-42 learned-mask refuted, and 2964's verified pre-post safety stop (GX foreground before first post, 0 posts). Limits: no native cast delivered on any method across three different delivery failures, so no EP/AP/LIFE pair is bound, no staged simulate_battle pin landed, known_spells remains wrong for slot1, and 2963's causal explanation plus the blanket occlusion claim are withdrawn/retracted by the r3 review. G4 remains PARTIAL; successor RE-C650/G4 retries the cast via the standard foreground-allowed route with memory-list slot identification, and per operator instruction no successor start begins until the operator resumes the loop.",
+  "next_cycle": "RE-C650"
+}

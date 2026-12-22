@@ -1,3 +1,45 @@
+# 2026-12-22 - RE-C649 closed partial at four starts (2961-2964); the census, catalog bind and pair pre-registration completed but three materially different delivery failures (icon-probe slot, launcher-chain focus refusals, and 2964's pre-post safety stop when the GX window took foreground spontaneously with 0 posts) meant no native cast was ever delivered on the memory-list method, no pair bound and no product change - successor RE-C650/G4 retries via the standard foreground-allowed route with memory-list slot identification, activation now but no start until the operator resumes the loop
+
+G4, baseline 2960. [Review r3](../reviews/review-RE-C649-r3.md) ·
+[Closure](../reviews/archive/RE-C649/closure.json) · [r3 final
+plan](../reviews/archive/RE-C649/task-plan-r3.md) · [reports](../reviews/archive/RE-C649/iteration-reports.md).
+Four counted starts (2961 completed census/pre-registration leg;
+2962-2964 partial; six ceiling starts surrendered at the mandatory
+r3 close, review due after 2964 in every outcome). 2961 recorded
+an empty explicit-family census for dark_boiling_blood (capture71
+dark_death_mirror pair re-found, positive control PASS; s29/s52
+absent by name, recorded limit), bound the catalog (DARK, base_ap
+20/k_ep 12, IDSPEC_HEALTH_CURRENT -25 RELATIVE flags 129) and
+pre-registered ((13,20); delta 25% of current LIFE) before its
+cast leg failed delivery (eight probed dark slots, none
+boiling_blood). 2962 bound entry id 0 to dark_boiling_blood and
+refuted sheet dword 42 as the learned mask (slot1 bits {0,1,13}
+lack id 2 cast natively in capture71), correctly withholding a
+spellbook fix without a bound source (known_spells remains wrong
+for slot1); its native leg failed delivery (10 focus refusals).
+2963 recorded full focus diagnostics (AllowSetForegroundWindow
+FALSE, 60 refusals over 60 s, normal top-level GX window); its
+native leg failed delivery. 2964, the sole r3 start on direct
+posted-message delivery, stopped before the first mouse post:
+the verified GX HWND became foreground spontaneously on direct
+launch (foreground event and direct read agree), violating the
+plan-imposed never-foreground precondition - safety stop, 0
+posts, branch (c); neither queue rejection nor client
+non-processing was observed, and the only frame (startup HWND,
+all-zero, no positive control) is not evidence against DirectDraw
+capture. The r3 review withdraws 2963's causal attribution (same
+initial HWND 66556 with opposite grant outcomes; caller
+eligibility, not exclusive ownership; cause unknown) and retracts
+the preaudit blanket occlusion claim (operator Tk control
+succeeded). No native pair, no pin, no product change; G4
+remains PARTIAL. RE-C650/G4 (baseline/review baseline 2964,
+N=6, first start 2965) completes the cast via the standard
+foreground-allowed route proven in 2961, slot from the native
+memory-state learned list, cast only if listed, adjacent reads,
+staged simulate_battle acceptance on the bound pair or the bound
+not-learned park; per operator instruction no successor start
+begins until the operator resumes the loop.
+
 # 2026-12-22 - RE-C648 closed partial at one start; the producer bind succeeded statically (FUN_1400a2b8 = FUN_14007fb0(base = target skill 20, id 3) + skill bonuses, clamp [0, 90]) but the target's effect-3 modifier records are not modeled in the port battle state, so the wiring stopped with no invented factor and the factor branch parks - successor RE-C649/G4 takes the factor-free dark_boiling_blood arm through simulate_battle
 
 G4, baseline 2959. [Review r1](../reviews/review-RE-C648-r1.md) ·
