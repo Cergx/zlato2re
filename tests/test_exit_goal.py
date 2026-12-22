@@ -179,6 +179,28 @@ class TestExitGoal(unittest.TestCase):
         self.assertIn(endpoint_cell, plan['feet_entry_cells'])
         self.assertIn(endpoint_cell, plan['approach_cells'])
 
+    def test_l1_2_reverse_feet_entry_goals_active_mask(self):
+        # RE-C658 (2974): native feet entry into the trigger_57 active
+        # mask fired the reverse transition to L1_3 entry (8,324);
+        # the ordinary walk must goal a native-free ACTIVE mask cell,
+        # not approach cell (310,44) which holds zero active pixels.
+        from travel import entry_point
+        session = PlacedTerminalSession(level='l1_2', target=(309, 51))
+        ep = entry_point(session.levels, 'l1_2', 'L1_2_e_L1_3')
+        session.resumed = True
+        session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
+                               'direction': ep.direction}
+        session.walk_enable()
+        plan = session.walk_exit_plan('tg_exit_L1_3.scr')
+        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
+        domain = native_trigger_domain(
+            session.levels, 'l1_2', 'tg_exit_L1_3.scr')
+        self.assertEqual(domain['asset_index'], 57)
+        mask_cells = {(x // 12, y // 9) for x, y in domain['active_points']}
+        self.assertIn(endpoint_cell, mask_cells)
+        self.assertIn(endpoint_cell, plan['feet_entry_cells'])
+        self.assertIn(endpoint_cell, plan['approach_cells'])
+
     def test_no_free_approach_cell_refuses_and_preserves_state(self):
         # Corpus-wide every blocked stored cell has a ring<=2 approach
         # cell (scan 2026-12-16: zero true refusal legs), so the

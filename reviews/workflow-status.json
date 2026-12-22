@@ -90,5 +90,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C658",
+    "reason": "RE-C658 r1 early acceptance: reverse trigger_57 feet entry bound + transition, walk_exit_plan asset57 fix",
+    "agent_id": null
+  }
 }
