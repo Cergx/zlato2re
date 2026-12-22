@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C644-to-RE-C645",
+  "closed_cycle": "RE-C644",
+  "next_cycle": "RE-C645",
+  "review_path": "reviews/review-RE-C644-r1.md",
+  "review_sha256": "9a7cd76457c4059f152c30bcddf7c26f0172b306b5ada20804c0580a0a948486",
+  "next_plan_sha256": "8885bc4ddc8fd396de1a11f743887bf95c8eadeffd8c74394c5a7548ab4ccbec",
+  "global_plan_sha256": "cec453c887ead9d3778752f9e862af4954d82072051451d8c720ec50077a83d6",
+  "user_actions_sha256": "cc27dd2ae36e0035eaf97a959fbdaeb8de538d3985972876a7eb902eef593893",
+  "reports_sha256": "2ce9411651cf4ac601708bea50a47dc0a82fc4adba827ddb53e8cb7b7682f4cc",
+  "closure_path": "reviews/archive/RE-C644/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C644/task-plan-r1.md",
+      "sha256": "e386afec839dfd0821c1ec30cf4531de35993d7bc8910c8f4fd248662e453524"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C644/iteration-reports.md",
+      "sha256": "7aa9600f3a670c7387fd35ee9520235f6cebcf7c0ae8cf8310bb1f221b659d15",
+      "kind_note": "verbatim pre-reset active reports (2954-2955 counted)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C644/closure.json",
+      "sha256": "c2dd5986f71fd9bdceb44d355371c54ef5089f53b6763a7535c0e62f1de668f6"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2954-2955 as executed within stated scopes, with qualifications (2954 pre-registered W1-W5 before loading, six fresh loads with sheet level/con confirmed per cell, W3 repeated identically, W5 F5 proving 297 stays bagged while its row applied; 2955's two failed P2 attempts correctly recorded as F5-proven delivery failures, decisive cells frame-verified after a material method change). Decide close_partial: RE-C644 closes PARTIAL at revision 1 (two counted starts; eight ceiling starts surrendered at the early boundary review). The COMPLETED branch is not met - no general rule landed and no fix exists; the PARTIAL branch fires because the single-factor cells are exhausted without a general bind and the only route forward, identifying the paired-cell scan mechanism, lies beyond them. Continuing unchanged was rejected (r1 contingency starts cover only deferred-invalid/repeat/fix completion and no fix is landable); an in-cycle r2 was rejected because static mechanism identification replaces the method and target, the r1 close rule's park/reopen shape, taken up by RE-C645.",
+  "recommended_state_alignment": "- Iteration: 2955 (unchanged header; it already equals the new review baseline 2955 that verify-transition requires).\n- Current NEXT: RE-C644 closed PARTIAL at revision 1 (two counted starts 2954-2955, both completed legs; eight ceiling starts surrendered at the early boundary review; 2954 audited 2797 under canonical order and refuted level/raw-con/displayed-con/passing for bagged 297, 2955 bracketed its entry to worn 381 exactly with worn 381 itself never contributing; paired-scan mechanism unproven, no fix, A divergence stands); RE-C645/G3 active (baseline 2955, review baseline 2955, N=6, first possible start 2956, review due after 2961 or earlier on acceptance/boundary): (0) pre-begin owner-session gate (mismatch consumes no start); (1) static identification of the paired-record scan in the Client.dll sheet summation bundled in the first start, predictions recorded before loading; (2) pre-registered X1 both-worn and X2 swap fresh-load cells at displayed con >= 14 with F5 placement checks; (3) general fenced hero_card paired-scan fix only on a mechanism bind reproducing every retained point, with consumer acceptance. Runtime scope derives afresh from AGENTS.md and live STATE mode at begin.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C644-to-RE-C645.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C644-to-RE-C645.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C644 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C644",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C644-r1.md",
+    "reviews/archive/RE-C644/closure.json",
+    "reviews/archive/RE-C644/task-plan-r1.md",
+    "reviews/archive/RE-C644/iteration-reports.md",
+    "reviews/transitions/RE-C644-to-RE-C645.json",
+    "reviews/transitions/RE-C643-to-RE-C644.json",
+    "evidence/rl5-c644-r1-worn-set-gates-bagged-inclusion-20261222.json",
+    "evidence/rl5-c644-r1-381-enables-bagged-297-20261222.json",
+    "evidence/rl5-c643-r2-effect-leg-boundary-20261221.json",
+    "evidence/rl5-c618-effect-source-census-and-probe-20261221.json",
+    "runs/re-2952/r1-2954-preregistration.json"
+  ],
+  "required_report_content": "RE-C644, старты 2954–2955, закрыт частично (PARTIAL) на двух стартах; восемь стартов сданы на ранней граничной проверке. Цель: выяснить, когда убранные в сумку или не подходящие по требованию предметы всё же влияют на характеристики на листе героя. Достигнуто: старая противоречивая запись (2797) воспроизведена по виду и разобрана — уровень, параметры и прохождение требования опровергнуты как причина; свежими запусками в игре точно установлено, что предмет 297 из сумки влияет ровно тогда, когда надет предмет 381, а сам 381 не влияет. Почему так происходит, не доказано, поэтому порт не исправлен и расхождение на контрольном сохранении сохраняется. Следующий этап: найти сам механизм в игре, подтвердить заранее записанными проверками и только тогда исправлять порт.",
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C645: the sheet-effect paired-scan mechanism is unproven beyond the record-specific rule (bagged 297 enters iff worn 381 is present, con gate passing; worn 381 never contributes); 297/381 are the only paired-kind records in these saves, so behavioral cells on this pair cannot alone prove the general scan - RE-C645 identifies it statically first, then confirms with both-worn/swap cells. The native leg must execute in the session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af; STOP absent); on session mismatch the pre-begin gate consumes no start. UA-C023-ATTACH stays deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and the closed-cycle protocol), AUTONOMOUS_RE_STATE.md header through Iteration 2955 and its sole NEXT (2954/2955 done lines), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md, AUTONOMOUS_RE_TASK_PLAN.md RE-C644 r1 (whole incl. close rule), AUTONOMOUS_RE_REPORTS.md (2954-2955, archived verbatim to reviews/archive/RE-C644/iteration-reports.md, sha256 7aa9600f..., byte-identical to the pre-reset active file; final r1 plan archived to reviews/archive/RE-C644/task-plan-r1.md, sha256 e386afec..., byte-identical), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json (RE-C644 r1, N=6, review pending on the early boundary), both 2954/2955 evidence files in full, runs/re-2952/r1-2954-preregistration.json, and the retained tuples in runs/re-2952/samples-2954.json/samples-2955.json (invalid P2 attempts read the old W5 tuple exactly; final cells match the evidence), reviews/review-RE-C643-r2.md and the C643-to-C644 receipt/closure as format precedent. Spot-checked the consumer: hero_card.effect_source_mods still implements the refuted failing-bagged arm and the worn path still applies worn 381 (port wrong in both directions; A divergence stands). Owner gate: runs/opencode-control/owner.json names executing session 01a29631..., STOP absent. Limits: no recount of cell provenance hashes, no tests/game/builds run by the reviewer; parent runs checks after owners finish."
+}

@@ -1,3 +1,43 @@
+# 2026-12-22 - RE-C644 closed partial at two starts; single-factor fresh loads refuted level/con/passing for bagged 297 and bracketed its entry to worn 381 exactly, but the paired-scan mechanism stayed unproven so no fix landed - successor RE-C645/G3 identifies the mechanism statically, then confirms with both-worn/swap cells
+
+G3, baseline 2953. [Review r1](../reviews/review-RE-C644-r1.md) ·
+[Closure](../reviews/archive/RE-C644/closure.json) · [r1 final
+plan](../reviews/archive/RE-C644/task-plan-r1.md) · [reports](../reviews/archive/RE-C644/iteration-reports.md).
+Two counted starts (2954-2955, both completed legs; eight ceiling
+starts surrendered at the early boundary review the r1 plan
+pre-registered on acceptance/boundary). 2954 audited the retained
+2797 probe under the canonical attribute order - the current port
+matches the 2797 frame exactly; factors vs the 2953 E2 base are
+level 20/7, raw con 8/10 at displayed 12 both, worn set 9
+records/{6,76} - pre-registered W1-W5 before loading, and ran six
+fresh loads through the proven route (sheet level/con confirmed per
+cell, W3 repeated identically): level, raw con, displayed con and
+passing/failing are each refuted as the bagged-297 discriminator,
+and the W5 F5 resave proves 297 stays bagged while its row applied
+(placement and effects separate). 2955 bracketed the worn-set
+factor to one record by fresh loads (worn {265,233,155,702} absent;
+{922,381,236} present; 236 alone absent, 381 alone PRESENT, 922
+alone absent), binding for every retained point the rule that
+bagged 297's rows enter exactly when 381 is worn and the con gate
+passes (V2 [8,10,20,14,9,9,11] with 381 bagged; 2800 con 3 fails);
+worn 381's own rows never entered. Two P2 attempts were delivery
+failures proven by F5 (old W5 state) before a material method
+change. No fix landed: the paired-cell scan hypothesis (297 kind
+12, 381 kind 14 paired; 922 kind 9 inert) is named but not proven,
+and a 297/381 special case would be exemplar fitting; the port
+diverges in both directions meanwhile (A: port
+(8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)). The PARTIAL
+branch fires because identifying the mechanism lies beyond the r1
+single-factor cells; G3 remains PARTIAL, G4 PARTIAL untouched.
+RE-C645/G3 (baseline/review baseline 2955, N=6, first start 2956)
+identifies the paired scan statically in the Client.dll sheet
+summation first, pre-registers both-worn (X1) and swap (X2)
+confirmatory cells at displayed con >= 14 against its predictions,
+runs them as fresh loads with F5 placement checks, and lands a
+general fenced paired-scan fix only on a mechanism bind reproducing
+every retained point, with consumer acceptance. No uid special
+case, no invented records, no placement-path changes.
+
 # 2026-12-21 - RE-C643 closed completed at eight starts; the class-15 placement rule bound as minimum hero level = props[11] through the proven F5 oracle and the fenced relocation fix landed with consumer acceptance, while the contingent effect leg recorded its boundary (the retained 2797 point contradicts the worn-only rule and did not reproduce) - successor RE-C644/G3 binds the sheet-effect inclusion rule with single-factor fresh-load discriminators
 
 G3, baseline 2945. [Review r2](../reviews/review-RE-C643-r2.md) ·

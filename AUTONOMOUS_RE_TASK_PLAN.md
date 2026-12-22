@@ -1,66 +1,62 @@
-<!-- re-plan {"cycle_id":"RE-C644","revision":1,"status":"active","type":"product integration: bind the sheet-effect inclusion rule for records that do not stay worn (load-relocated class-15 records and failing backpack records) by auditing the retained 2797 probe and running single-factor fresh-load native discriminators against the 2953 E2 configuration through the proven route, then land only the fenced hero_card effect-path fix on an exact bind reproducing every retained point - RE-C643 closed COMPLETED at revision 2 with eight counted starts (2946-2951 r1 + 2952-2953 r2; two ceiling starts surrendered on acceptance): the 0x08 gate ported edge-correct and inert, the F5 oracle proven, the class-15 placement rule bound as minimum hero level = props[11] (76: 19, 6: 7; attention refuted) with the fenced relocation fix landed and consumer-accepted; the contingent effect leg recorded its boundary - no bagged/failing record contributed in any r2 cell, but the retained 2797 point (file-edit-bagged 297 contributes int+2 at displayed con 12) contradicts the worn-only rule and did not reproduce twice on the A-derived E2 base, so the effect path is unchanged and the A divergence stands (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11))","global_milestone":"G3","baseline_iteration":2953,"review_baseline":2953,"N":6,"latest_review":"reviews/review-RE-C643-r2.md"} -->
-# RE-C644/G3 r1 - The sheet-effect inclusion rule for bagged and failing records: audit the 2797 probe, discriminate single-factor against the 2953 E2 base, fix the effect path only on an exact bind
+<!-- re-plan {"cycle_id":"RE-C645","revision":1,"status":"active","type":"product integration: identify the paired-cell scan mechanism behind the record-specific sheet-effect rule (bagged 297 enters iff worn 381 is present) statically in the Client.dll sheet summation, confirm it with pre-registered both-worn and swap fresh-load native cells, then land only the general fenced hero_card paired-scan fix on a mechanism bind - RE-C644 closed PARTIAL at revision 1 with two counted starts (2954-2955; eight ceiling starts surrendered at the early boundary review): 2954 audited the 2797 probe under canonical order and refuted level, raw con, displayed con and passing/failing as the bagged-297 discriminator, isolating the worn-set factor, and 2955 bracketed that factor to worn 381 exactly (381 alone present; 236/922 alone absent; worn 381 itself never contributes) - the paired-cell scan mechanism is named but not proven, so no fix landed and the port A divergence stands (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11))","global_milestone":"G3","baseline_iteration":2955,"review_baseline":2955,"N":6,"latest_review":"reviews/review-RE-C644-r1.md"} -->
+# RE-C645/G3 r1 - The sheet-effect paired-scan mechanism: identify the scan statically, confirm with both-worn and swap cells, fix generally only on a mechanism bind
 
-[Review C643 r2](reviews/review-RE-C643-r2.md) · [Review C643 r1](reviews/review-RE-C643-r1.md) · [C643 closure](reviews/archive/RE-C643/closure.json) · [C643 r2 final plan](reviews/archive/RE-C643/task-plan-r2.md) · [C643 reports](reviews/archive/RE-C643/iteration-reports.md) · [2952 placement bind](evidence/rl5-c643-r2-class15-placement-bind-20261221.json) · [2953 effect boundary](evidence/rl5-c643-r2-effect-leg-boundary-20261221.json) · [2797 probe](evidence/rl5-c618-effect-source-census-and-probe-20261221.json) · [Hero card](replay/hero_card.py) · [Save reader](replay/save_reader.py) · [Item stats](replay/item_stats.py)
+[Review C644 r1](reviews/review-RE-C644-r1.md) · [Review C643 r2](reviews/review-RE-C643-r2.md) · [C644 closure](reviews/archive/RE-C644/closure.json) · [C644 final plan](reviews/archive/RE-C644/task-plan-r1.md) · [C644 reports](reviews/archive/RE-C644/iteration-reports.md) · [2954 worn-set gates](evidence/rl5-c644-r1-worn-set-gates-bagged-inclusion-20261222.json) · [2955 381 enables 297](evidence/rl5-c644-r1-381-enables-bagged-297-20261222.json) · [Hero card](replay/hero_card.py) · [Save reader](replay/save_reader.py) · [Item stats](replay/item_stats.py)
 
-**RE-C643 closed COMPLETED at revision 2 with eight counted starts
-(2946-2951 r1 + 2952-2953 r2; two ceiling starts surrendered on
-acceptance under the r2 close rule, whose COMPLETED branch is met
-element by element).** r1 corrected ownership to the executing
-session and the pre-registration (wisdom, model separation), ported
-the 0x08 gate to its native packed level-range semantics, un-inverted
-its edges and aligned every consumer (correct, inert on real data),
-invalidated the 2946 resave sweep as byte-identical input copies,
-recorded the failed vtable attempt (2948, research-only, late starts
-in 2948/2950 disclosed), and proved the F5 oracle (quick-save writes
-`game/Saves/slot0.sav` from the loaded in-memory hero; F5 swallowed
-with the sheet open) while measuring item 76 relocated worn->bag at
-L7. r2 ran V1-V7 through that oracle - fresh picker load per cell,
-sheet level confirmed, slot0 checked against its state immediately
-before each F5, provenance gate on every resave - and bound class-15
-placement as MINIMUM HERO LEVEL = props[11]: 76 (word 19) relocated
-at L18 and kept at L19, 6 (word 7) relocated at L6 and kept at L7,
-attention 20 at L7 does not keep 76, alone/order/pair do not change
-it. The fenced relocation fix landed in the same start
-(`item_stats` exposes `min_level` for header 15, `hero_card`'s group
-gate has the explicit class-15 branch, `save_reader` supplies
-`xp_to_level(core['xp'])`), proven RED under a narrow reintroduction
-and green after; `load_hero_inventory(A)` now worn [6] with 76
-bagged, `hero_card(A)` unchanged, slot1 L20 keeps both. The
-contingent effect leg (2953), pre-registered before loading, then
-measured: bagged 76 gives no sheet effect even at L20; failing
-backpack 297 gives no int+2 at displayed con 12, repeated as a fresh
-load - the retained 2797 point did not reproduce; displayed con 3
-gives nothing (the 2800 control). The simple rule "sheet effects
-come only from records that remain worn after the placement gate"
-fits every r2 cell but one retained point contradicts it, so it is
-NOT exactly bound and the effect path is unchanged; the measured
-product divergence on A stands (port (8,10,22,14,11,9,11) vs native
-(8,10,20,14,9,7,11)). The 0x20 status-record branch stays PARKED per
-C630; Training cross-record stage unobservable per C629; tick tail
-parked after C631; trigger_11 PARKED per C628; capacity branch
-PARKED per C627, not mixed in; product-level clock-gated template
-rows PARKED per C633. G3 and G4 remain PARTIAL (G4 untouched: no
+**RE-C644 closed PARTIAL at revision 1 with two counted starts
+(2954-2955, both completed legs; eight ceiling starts surrendered
+at the early r1 boundary review the plan pre-registered on
+acceptance/boundary).** 2954 audited the retained 2797 probe under
+the canonical attribute order (the current port matches the 2797
+frame exactly; factors vs the 2953 E2 base are level 20/7, raw con
+8/10 at displayed 12 both, worn set 9 records/{6,76}), pre-registered
+W1-W5 before loading, and ran six fresh loads: level, raw con,
+displayed con and passing/failing are each refuted as the bagged-297
+discriminator (W5 vs W1 at the same displayed 12; W3 passing at 14
+and W5 failing at 12 both applied), the worn-set composition is
+isolated, and a W5 F5 resave proves 297 stays bagged while its row
+applied (placement and effects separate). 2955 bracketed the enabler
+by fresh loads - worn {265,233,155,702} absent, {922,381,236}
+present, then 236 alone absent, 381 alone PRESENT, 922 alone absent -
+binding for every retained point the record-specific rule that
+bagged 297's rows enter exactly when 381 is worn and the con gate
+passes (V2 native [8,10,20,14,9,9,11] with 381 bagged; 2800 con 3
+gate fails). Worn 381's own rows never entered natively. Two P2
+attempts were delivery failures proven by F5 before a material
+method change made the decisive cells valid. No fix landed: the
+paired-cell scan mechanism (297 kind 12 and 381 kind 14 are paired
+kinds; 922 kind 9 does not enable) is named but not proven, and a
+297/381 special case would be exemplar fitting. The port diverges
+in both directions meanwhile (failing-bagged arm applies 297 where
+the native does not; worn path applies 381 where the native never
+did); on A the measured divergence stands (port
+(8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)). RE-C643's
+class-15 placement rule (minimum hero level = props[11]) stays
+closed; the 0x20 status-record branch stays PARKED per C630;
+Training cross-record stage unobservable per C629; tick tail parked
+after C631; trigger_11 PARKED per C628; capacity branch PARKED per
+C627, not mixed in; product-level clock-gated template rows PARKED
+per C633. G3 and G4 remain PARTIAL (G4 untouched: no
 calculator/combat scope).
 
 ## Outcome
 
-Bind the sheet-effect inclusion rule for records that do not stay
-worn after the (now closed) placement gate - load-relocated class-15
-records and failing backpack records generally - by auditing the
-retained 2797 probe offline and running single-factor native
-discriminators against the 2953 E2 configuration, then, only on an
-exact bind reproducing every retained point the rule speaks to,
-land the fenced `hero_card` effect-path fix with consumer acceptance
+Identify the mechanism behind the record-specific sheet-effect
+rule - bagged 297's rows enter exactly when 381 is worn (con gate
+passing), while worn 381's own rows never enter - by statically
+identifying the paired-record scan in the native sheet summation,
+confirming its predictions with pre-registered both-worn and swap
+fresh-load native cells, and only on a mechanism bind landing the
+general fenced `hero_card` paired-scan fix with consumer acceptance
 in the same outcome. N=6 (workflow default min(6, 10) for a fresh
-cycle); cycle baseline 2953 preserved, review baseline 2953. One
-coherent outcome; no prep-only starts (the 2797 audit and variant
-crafting are legs of the first start, which also loads); no
-placement-path changes (placement is closed in C643); no new rival
-families beyond the named single factors; no formula fits; no
+cycle); cycle baseline 2955 preserved, review baseline 2955. One
+coherent outcome; no prep-only starts (the static identification,
+variant crafting and pre-registration are legs of the first start,
+which also loads); no placement-path changes (placement is closed
+in C643); no uid/record-specific special case; no formula fits; no
 invented records; placement (groups) and sheet-effects are never
-conflated - a bagged record's absence from the sheet is effect
-evidence only, never placement evidence.
+conflated - post-load placement is verified by F5 resave where a
+cell's reading depends on it.
 
 - **Pre-begin gate (consumes no start).** Before `begin`, re-read
   STATE mode, STOP, owner and workflow status, and confirm the
@@ -73,82 +69,98 @@ evidence only, never placement evidence.
   scope derives afresh from AGENTS.md and the live STATE mode at
   begin; no inherited launch cap or offline-only limit is carried
   as policy.
-- **First start (bundled audit + discriminator + conditional fix).**
-  (a) Audit the retained 2797 probe offline from its artifacts
-  (`runs/re-2797/preregistration.json`, census script, probe resave
-  7ba8ce24…, probe frame): base save identity, how 297 was moved
-  worn->backpack by file edit (never worn in that file), the carried
-  worn set and level, the displayed-con point and the full native
-  tuple, and how the 2953 E2 variant differs factor by factor.
-  (b) From that audit, craft the minimal single-factor variants
-  against the E2 configuration - differing in exactly one named
-  factor each (candidate factors, fixed by the audit before
-  crafting: base save / carried worn set, file-bagged vs
-  load-relocated origin of 297, displayed-con point) - and re-read
-  each crafted file before loading. (c) Pre-register the decision
-  table BEFORE any load: for each variant, the native tuple each
-  rival predicts (worn-only-after-placement; the 2797 rule as
-  audited, stated exactly as the audited configuration implies it;
-  any third rule the audited factors jointly name). (d) Run each
-  variant as a FRESH load through the proven route (stage slot,
-  picker load, sheet level/con confirmed on the frame before
-  relying on the readout, full seven-stat tuple sampled, WM_CLOSE,
-  verified reset); two readouts of one load are not two loads. A
-  cell whose sheet level/con mismatches intent is INVALID -
-  recorded as a delivery failure, not evidence - and is repeated
-  inside the same start only after a material method change;
-  otherwise it defers to a contingency start. A deviant but valid
-  cell is repeated as a fresh load inside the same start before
-  the analysis concludes.
-- **Decision rule (fixed before loading).** A rule binds only if it
-  reproduces every retained point it speaks to over the same
-  produced rows: 2797 (as reproduced by its single-factor replica,
-  or explained-refuted by the factor that changes it), 2800
-  (multi-fail at con 3: worn-only values), 2801 (L4 crafted save:
-  native = base, zero worn rows applied), 2952 V-cells (bagged
-  class-15 rows absent; V2 worn 76 wisdom 9 at L19), 2953 E1-E3
-  (bagged 76 nothing at L20; failing 297 nothing at con 12 on the
-  E2 base; nothing at con 3), slot1 L20 (both accessories worn and
-  applied). If the single-factor cells bind such a rule, land the
-  fix; if they show the 2797 configuration cannot be reproduced by
-  any audited factor, the rule binds only with 2797 explicitly
-  withdrawn as a stated-shape point (recorded as such, never
-  silently dropped) - and only then.
-- **Conditional effect-path fix (same outcome, only on an exact
+- **Static leg (first start, before any load).** Identify the
+  sheet-effect summation's paired-record scan in Client.dll: start
+  from the modifier-manager cluster mapped in C634-C640
+  (FUN_14007fb0 manager, FUN_1400dec0 gate, container appender
+  FUN_14050dd0/FUN_1401792c) and locate the loop that walks
+  worn/backpack groups for paired kinds (297 kind 12, 381 kind 14;
+  922 kind 9 unpaired) and the index arithmetic that could shift
+  the scan by one paired record when a paired record is worn.
+  Record, before crafting or loading: the named function(s) and
+  address ranges, the exact scan semantics if bound, and the rival
+  predictions each reading makes for X1/X2 and for every retained
+  point (2797, 2800, 2801, 2952 V-cells, 2953 E1-E3, 2954 W1-W5,
+  2955 P/Q cells, slot1 L20). If no scan is named, record the
+  narrowed candidate set and proceed - the confirmatory cells may
+  still refute the shift reading for this pair, but no fix may land
+  without the mechanism bind.
+- **Confirmatory cells (same first start unless a leg materially
+  cannot finish, then a contingency start).** Craft from the E2
+  base (save_editor, re-read each crafted file before loading):
+  X1 both-worn - 297 worn + 381 worn at displayed con >= 14 (both
+  pass their group needs 13/12, so both stay worn post-placement;
+  verify by F5 resave groups in the same start); X2 swap - 297 worn
+  + 381 bagged at displayed con >= 14 (297 stays worn; verify by F5).
+  Pre-register the decision table BEFORE any load: the paired-shift
+  reading predicts X1 contributes neither pair row beyond the base
+  tuple (int 9, dex 20 on the E2-derived base) and X2 contributes
+  the bagged partner's row instead of the worn 297 row (dex 22,
+  int 9); enabler/worn-normal readings predict the worn rows in
+  both cells (int 11 in X1/X2, dex 22 in X1 only); the current port
+  predicts its own tuples, computed by its readers at
+  pre-registration. Run each as a FRESH load through the proven
+  route (stage slot, picker load, sheet level/con confirmed on the
+  frame before relying on the readout, full seven-stat tuple
+  sampled, F5 placement check, WM_CLOSE, verified reset); two
+  readouts of one load are not two loads. A cell whose sheet
+  level/con or F5 placement mismatches intent is INVALID - recorded
+  as a delivery failure, not evidence - and is repeated inside the
+  same start only after a material method change; otherwise it
+  defers to a contingency start. A deviant but valid cell is
+  repeated as a fresh load inside the same start before the
+  analysis concludes. The Q2 configuration (381 worn, 297 bagged)
+  may be reloaded inside the same session only as a positive
+  session control, never as a separate objective.
+- **Decision rule (fixed before loading).** The mechanism binds
+  only if (a) the static leg names the scan and its semantics, (b)
+  X1/X2 match that reading's predictions, and (c) the reading
+  reproduces every retained point it speaks to: 2797, 2800, 2801
+  (L4 = base), 2952 V-cells, 2953 E1-E3, 2954 W1-W5, 2955 P/Q cells,
+  slot1 L20. If X1/X2 refute the shift reading, or the static leg
+  names no scan, no fix lands and the boundary is recorded with the
+  discriminating cells and the narrowed static candidates joined -
+  the record-specific rule then stands as a named boundary whose
+  reopening needs a named native structure.
+- **Conditional paired-scan fix (same outcome, only on a mechanism
   bind).** Fenced to `hero_card`'s sheet-effect inclusion
-  (`effect_source_mods` and, only if the bound rule implicates it,
-  the worn path in `_gated_worn_mods`/`effective_stats`);
-  `_group_gated_worn_mods` and the class-15 placement branch are
-  untouched. Acceptance in the same pass: a discriminating control
-  RED today (the A tuple: port (8,10,22,14,11,9,11) must become the
-  native (8,10,20,14,9,7,11) through the intended consumer, with
+  (`effect_source_mods` and, only if the bound scan implicates it,
+  the worn path in `_gated_worn_mods`/`effective_stats`), expressing
+  the general paired-scan semantics by kind/pairing - never a
+  297/381 or uid special case; `_group_gated_worn_mods` and the
+  class-15 placement branch are untouched. Acceptance in the same
+  pass: discriminating controls RED today through the intended
+  consumer (A tuple: port (8,10,22,14,11,9,11) must become the
+  native (8,10,20,14,9,7,11); Q2-configuration, X1- and
+  X2-configuration port tuples must match their native tuples;
   slot1 L20 and V2's worn-76 wisdom 9 unchanged as non-change
   pins); `test_hero_card`, `test_save_corpus`, `test_item_stats`
-  green. If no rule binds, no effect-path change lands and the
-  boundary is recorded with the discriminating cells joined.
+  green.
 
 ## Work
 
 1. Pre-begin gate (above) at every start of this cycle: owner
    session confirmed before `begin`; mismatch consumes no start and
    launches nothing.
-2. First start (bundled): 2797 audit, single-factor variant
+2. First start (bundled): static scan identification, X1/X2
    crafting + re-read, pre-registered decision table, fresh-load
-   native cells, analysis, and - only on an exact bind - the fenced
-   effect-path fix with acceptance. Contingency starts:
-   material-change completion only (a deferred invalid cell, a
-   deviant-cell repeat that could not finish in the first start, a
-   fix completion). Script, harness and in-session fixes live
-   inside the start that uses them. Legs may span starts when the
-   probe/implementation requires it; starts are not quotas per
-   question, and the variant loads are one leg of one outcome, not
-   separate objectives. No prep-only starts and no
-   offline-substitute starts while the native leg is pending.
-3. Early review on acceptance (effect rule bound + fix landed, or
-   the boundary proven with the discriminating cells joined), on a
-   delivery failure with no material method change left; in any
-   case after the sixth start above 2953 (2959). Unused starts are
-   surrendered at acceptance/boundary.
+   native cells with F5 placement checks, analysis, and - only on
+   a mechanism bind - the fenced general fix with acceptance.
+   Contingency starts: material-change completion only (a deferred
+   invalid cell, a deviant-cell repeat that could not finish in the
+   first start, a fix completion, or a static deepening the first
+   start's narrowed candidate set specifically names). Script,
+   harness and in-session fixes live inside the start that uses
+   them. Legs may span starts when identification requires it;
+   starts are not quotas per question, and the confirmatory loads
+   are one leg of one outcome, not separate objectives. No
+   prep-only starts and no offline-substitute starts while the
+   native leg is pending.
+3. Early review on acceptance (mechanism bound + fix landed, or the
+   boundary proven with the static candidates and discriminating
+   cells joined), on a delivery failure with no material method
+   change left; in any case after the sixth start above 2955
+   (2961). Unused starts are surrendered at acceptance/boundary.
 
 ## Verification and limits
 
@@ -173,8 +185,8 @@ product-level clock-gated template rows stay PARKED per C633; the
 0x20 status-record branch stays PARKED per C630; the Training
 cross-record stage stays unobservable per C629; the tick tail stays
 parked after C631; trigger_11 stays PARKED per C628. G3 remains
-PARTIAL after this cycle in every outcome short of a bound effect
-rule landed with consumer acceptance; G4 remains PARTIAL untouched
+PARTIAL after this cycle in every outcome short of a mechanism bind
+landed with consumer acceptance; G4 remains PARTIAL untouched
 (connected progression and ending open; this cycle does not touch
 calculator/combat scope); G2 remains PARTIAL with trigger_11 parked.
 RL_24/P55/Diary (C8) and the retaliation route stay parked. Withdraw
@@ -184,31 +196,32 @@ changes.
 
 ## Accounting
 
-Cycle baseline **2953** (RE-C643 closed COMPLETED at eight counted
-starts, 2946-2953; two ceiling starts surrendered on acceptance).
-Review baseline **2953** (factual STATE high-water covered by the
-C643 r2 review). N = **6** (workflow default for a fresh cycle).
-First possible start **2954**; review due when the sixth start
-above 2953 is consumed (2959) or earlier on acceptance/boundary.
-Cycle hard maximum 10 unique starts.
+Cycle baseline **2955** (RE-C644 closed PARTIAL at two counted
+starts 2954-2955; eight ceiling starts surrendered at the boundary
+review). Review baseline **2955** (factual STATE high-water covered
+by the C644 r1 review). N = **6** (workflow default for a fresh
+cycle). First possible start **2956**; review due when the sixth
+start above 2955 is consumed (2961) or earlier on
+acceptance/boundary. Cycle hard maximum 10 unique starts.
 
 ## Close rule
 
-COMPLETED only if the single-factor cells (or their fresh-load
-repeats) bind a stated sheet-effect inclusion rule reproducing
-every retained point it speaks to (2797 as reproduced or
-explicitly withdrawn with the separating factor named, 2800, 2801,
-2952 V-cells, 2953 E1-E3, slot1 L20), the fenced effect-path fix
-lands with consumer acceptance at the named points (A tuple becomes
-native (8,10,20,14,9,7,11); slot1 L20 and V2 worn-76 unchanged), and
-no placement-path change is made. PARTIAL otherwise - the
-discriminating cells exhausted without a bind, or the only route
-forward is beyond them - the effect rule then stays a named
-boundary with the variant readouts recorded, and the gate parks
-(reopening only on a native structure named by other static/runtime
-evidence). No rival families beyond the audited single factors, no
-invented records, no formula fits, capacity branch not mixed in,
-no repeat of the 2797 probe without a changed factor.
+COMPLETED only if the static leg names the paired scan, X1/X2 match
+its predictions as fresh loads, the reading reproduces every
+retained point it speaks to (2797, 2800, 2801, 2952 V-cells, 2953
+E1-E3, 2954 W1-W5, 2955 P/Q cells, slot1 L20), and the general
+fenced paired-scan fix lands with consumer acceptance at the named
+points (A tuple becomes native (8,10,20,14,9,7,11); Q2/X1/X2 port
+tuples match native; slot1 L20 and V2 worn-76 unchanged), with no
+placement-path change and no uid special case. PARTIAL otherwise -
+the scan unnamed, X1/X2 refuting the shift reading, or the only
+route forward beyond them - the mechanism then stays a named
+boundary with the static candidates and variant readouts recorded,
+and the gate parks (reopening only on a native structure named by
+other static/runtime evidence). No rival families beyond the named
+scan and its retained rivals, no invented records, no formula
+fits, capacity branch not mixed in, no repeat of the 2954/2955
+cells without a changed factor.
 
 Count failed and interrupted starts against the hard maximum. Repair
 local problems and pivot within scope. Stop immediately for safety,

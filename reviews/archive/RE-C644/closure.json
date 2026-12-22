@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C644",
+  "closed_cycle": "RE-C644",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2953,
+  "review_baseline": 2955,
+  "iteration_range": [2954, 2955],
+  "revision_ranges": {
+    "1": [2954, 2955]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "surrendered_ceiling_starts": 8,
+  "completed_iterations": [2954, 2955],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C644 closes PARTIAL at revision 1 with two counted starts (2954-2955, both completed legs; eight ceiling starts surrendered at the early r1 boundary review the plan pre-registered on acceptance/boundary). 2954 audited the retained 2797 probe under the canonical attribute order (the current port matches the 2797 frame exactly; factors vs the 2953 E2 base are level 20/7, raw con 8/10 at displayed 12 both, worn set 9 records/{6,76}), pre-registered W1-W5 before loading, and ran six fresh loads: level, raw con, displayed con and passing/failing are each refuted as the bagged-297 discriminator, and the worn-set composition is isolated while a W5 F5 resave proves 297 stays bagged yet its row applied (placement and effects stay separate). 2955 bracketed the enabler by fresh loads (worn {265,233,155,702} absent; {922,381,236} present; then 236 alone absent, 381 alone present, 922 alone absent), binding for every retained point the record-specific rule that bagged 297's rows enter exactly when 381 is worn and the con gate passes (V2 native [8,10,20,14,9,9,11] with 381 bagged; 2800 con gate fails). Worn 381's own rows never entered natively. Two P2 load attempts were delivery failures proven by F5 before a material method change made the decisive cells valid. No fix landed: the paired-cell scan mechanism (297 kind 12 and 381 kind 14 are paired kinds; 922 kind 9 does not enable) is named but not proven, and a 297/381 special case in hero_card would be exemplar fitting. The r1 COMPLETED branch (exact bind reproducing every retained point plus fenced fix with consumer acceptance) is not met; the PARTIAL branch fires because the only route forward - identifying the scan mechanism - lies beyond the r1 single-factor cells. G3 remains PARTIAL; G4 remains PARTIAL untouched.",
+  "accepted": [
+    "2954 (completed, r1 audit + single-factor discriminators): canonical-order re-read shows the current port matches the retained 2797 frame exactly ([8,12,20,14,9,11,11] in sheet order); factors vs E2 are level 20/7, raw con 8/10 (displayed 12 both), worn set 9 records/{6,76}. Pre-registered W1-W4 (runs/re-2952/r1-2954-preregistration.json) before loading, then six fresh loads: W1 (L20) [8,12,20,14,9,9,11]; W2 (con 8) [8,10,20,14,7,9,11]; W3 (full worn set) [8,14,20,14,7,11,11] repeated identically as a fresh load; W4 (con 13) [8,15,20,14,7,9,11]; W5 (full set, con 8, displayed 12) [8,12,20,14,7,11,11]. Level, raw con, displayed-con point and passing/failing each refuted as the discriminator; the worn-set composition is the only remaining factor. W5 F5 resave: 297 stays bagged while its row applied. No effect-path change. evidence/rl5-c644-r1-worn-set-gates-bagged-inclusion-20261222.json.",
+    "2955 (completed, r1 enabler bracketing): two P2 attempts were delivery failures proven by a verified F5 (old W5 state, raw con 8), recorded as delivery failures not evidence; after a material method change (per-step frame verification) the cells are valid (P2/P3/Q2 frame-verified). Fresh-load bracketing: worn {265,233,155,702} -> 297 absent; {922,381,236} -> present; 236 alone absent; 381 alone PRESENT; 922 alone absent. Bound rule for the retained points: bagged 297's rows appear exactly when 381 is worn (and the con gate passes); consistent with 2797, W3/W5/P3/Q2 (381 worn), E1-E3/V1-V7/W1/W2/W4/P2/Q1/Q3 (381 bagged, incl. V2 [8,10,20,14,9,9,11]) and 2800 (con 3 gate fails). Worn 381's own rows never appeared. Paired-cell scan hypothesis named, not proven; no fix (a 297/381 special case would be exemplar fitting). evidence/rl5-c644-r1-381-enables-bagged-297-20261222.json."
+  ],
+  "remaining": [
+    "The sheet-effect inclusion mechanism is unbound beyond the record-specific rule: bagged 297 enters iff worn 381 is present (con gate passing). Whether this is a generic paired-cell scan index shift (297 kind 12 / 381 kind 14 paired kinds; 922 kind 9 inert), a pair-specific set logic for this sole pair, or another stream condition is unproven - 297 and 381 are the only paired-kind records in these saves, so behavioral cells on this pair alone (both-worn, swap) can separate shift from enabler for this pair but cannot by themselves prove the general scan or justify a general fix. The named discriminator for successor RE-C645 is static identification of the sheet-summation paired scan in Client.dll first, then pre-registered confirmatory native cells (both-worn and swap configurations at displayed con >= 14) fixed by that reading, then a general fenced fix only on a mechanism bind. The port diverges in both directions meanwhile: its failing-bagged arm applies 297 where the native does not (E2/W1/W2/W4) and its worn path applies 381 where the native never did in these cells; on A the measured divergence stands (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)).",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633; the 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model (classes 9/15/17 and header 8 beyond 918 unmeasured; header 17 shares the class-15 parser branch but is unmeasured natively); dexterity/attention failing records sheet-vacuous on the effect layer; RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL untouched (no calculator/combat scope in C644).",
+    "Successor RE-C645/G3 (baseline/review baseline 2955, N=6): identify the paired-scan mechanism statically in the sheet summation first, pre-register both-worn and swap confirmatory cells against its predictions, run them as fresh loads through the proven route in the owner session, and land a general fenced hero_card paired-scan fix only on a mechanism bind reproducing every retained point, with consumer acceptance. No uid special case, no prep-only starts, no formula fits, no invented records, no placement-path changes."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C644-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C644-r1.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C644 only (2954-2955, two completed starts, eight ceiling starts surrendered at the early boundary review). Supported: the 2797 audit under canonical order (port matches the frame), W1-W5 refuting level/raw-con/displayed-con/passing as the bagged-297 discriminator, and the fresh-load bracketing binding bagged 297's entry to worn 381 (381 alone present; 236/922 alone absent; worn 381 itself never contributes), with placement/effects separation proven by F5. Limits: the rule is record-specific and its paired-scan mechanism is unproven, so no fix landed and the port A divergence stands. G3 and G4 remain PARTIAL; successor RE-C645/G3 identifies the mechanism statically before any general fix.",
+  "next_cycle": "RE-C645"
+}
