@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C651",
+    "reason": "RE-C651 r1 early acceptance: learned fireguard debit and delayed allied record joined through consumer in 2966",
+    "agent_id": null
+  }
 }

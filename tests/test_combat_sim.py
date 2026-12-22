@@ -370,6 +370,66 @@ class CombatSimTest(unittest.TestCase):
                                      (3, 'spell'), (4, 'mean')])
         self.assertNotIn('pools', simulate_battle(1))
 
+    def test_learned_fireguard_cast(self):
+        # RE-C651: 2966 one-before/one-5, not the pre-book 38 AP.
+        import random
+        from automation.host_paths import resolve_host_path
+        from replay.hero_record import read_hero_sheet
+        from replay.save_reader import load_world
+        from replay.scenario_demo import spell_cast_projection
+        from replay.spellbook import known_spells
+
+        save = resolve_host_path('authoritative_zlato2') / 'Saves/slot1.sav'
+        sheet = read_hero_sheet(load_world(save.read_bytes())[1])
+        entry, = (s for s in known_spells(sheet) if s['id'] == 67)
+        key = entry['tech']
+        self.assertEqual((key, entry['lit']), ('shad_fireguard', 'Огненный щит'))
+        row = (5, 28, 0x450, 10 << 8, -1)
+
+        # The projection targets self. Price and buff match; the live
+        # recipient below is Zemfira, not the caster.
+        preview = spell_cast_projection((80, 50, 23), sheet[6], sheet[28],
+                                        sheet[11:43], key)
+        self.assertTrue(preview['cast'])
+        self.assertEqual((preview['ep_cost'], preview['ap_cost']), (5, 10))
+        self.assertEqual((preview['caster_ep'], preview['caster_ap']), (45, 13))
+        self.assertEqual(preview['effect_row'], row[:4])
+
+        # Below price only the fallback arrow spends AP.
+        refused = simulate_battle(1, max_rounds=1, hero_spell=key,
+                                  hero_pools=(4, 23))
+        shot = refused['events'][0]
+        self.assertEqual((shot['via'], shot['ap_cost']), ('mean', 12))
+        self.assertEqual(refused['pools'], {'hero': (4, 11)})
+        self.assertEqual(refused['records'], {'hero': [], 'zem': [], 'ilon': []})
+
+        state = new_battle_state(hero_spell=key, hero_pools=(50, 23),
+                                 turn_ap={'hero': 38})
+        state['spell_args']['target_energy'] = 86
+        action, = step_attack(state, 'hero', 'zem', random.Random(1),
+                              random.Random(1 ^ 0xA11CE), 1)
+        self.assertEqual((action['via'], action['spell'], action['tgt'],
+                          action['dmg']), ('spell', key, 'zem', 0))
+        self.assertEqual(state['life'], {'hero': 80, 'zem': 44, 'ilon': 99})
+        self.assertEqual(state['pools']['hero'], [45, 13])
+        self.assertEqual(state['records'], {'hero': [], 'zem': [row], 'ilon': []})
+        begin_turn(state, 'hero')
+        self.assertEqual(state['pools']['hero'], [45, 38])
+
+        # Scripted battle always targets Ilon. Model-only continuation:
+        # each end tick consumes 0x100, each turn restores the given AP.
+        for rounds, ep, durations in ((1, 45, [9]), (2, 40, [8, 9])):
+            battle = simulate_battle(1, max_rounds=rounds, hero_spell=key,
+                                     hero_pools=(50, 23))
+            casts = [(e['round'], e['spell'], e['tgt'], e['dmg'])
+                     for e in battle['events'] if e.get('via') == 'spell']
+            self.assertEqual(casts, [(n, key, 'ilon', 0)
+                                     for n in range(1, rounds + 1)])
+            self.assertEqual(battle['pools'], {'hero': (ep, 13)})
+            self.assertEqual(battle['records'], {
+                'hero': [], 'zem': [],
+                'ilon': [(5, 28, 0x450, d << 8, -1) for d in durations]})
+
     def test_hero_spell_buff_records_tick(self):
         # Buff arm appends effect rows to the target; AP recompute
         # each turn keeps the EP9/AP15 cast affordable until EP

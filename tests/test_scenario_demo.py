@@ -28,7 +28,8 @@ class ScenarioDemoTest(unittest.TestCase):
             'cast': True, 'reason': None,
             'idspec': 'IDSPEC_HEALTH_CURRENT', 'ep_cost': 13,
             'ap_cost': 20, 'delta': 20, 'caster_ep': 37,
-            'caster_ap': 18, 'target_life': 60})
+            'caster_ap': 18, 'target_life': 60,
+            'effect_row': None, 'side_row': None, 'result_flags': None})
         self.assertEqual(demo['xp'], 40.0)
         self.assertEqual(demo['level'], 1)
         self.assertEqual(demo['xp_next'], 60)
@@ -52,7 +53,8 @@ class ScenarioDemoTest(unittest.TestCase):
             {'cast': True, 'reason': None,
              'idspec': 'IDSPEC_HEALTH_CURRENT', 'ep_cost': 13,
              'ap_cost': 20, 'delta': 20, 'caster_ep': 37,
-             'caster_ap': 18, 'target_life': 60})
+             'caster_ap': 18, 'target_life': 60,
+             'effect_row': None, 'side_row': None, 'result_flags': None})
         refused = spell_cast_projection((80, 10, 38), 11, 1, skills)
         self.assertFalse(refused['cast'])
         self.assertEqual(refused['reason'], 'unaffordable')
@@ -76,7 +78,9 @@ class ScenarioDemoTest(unittest.TestCase):
             {'cast': True, 'reason': None,
              'idspec': 'IDSPEC_HACKING_RES', 'ep_cost': 5,
              'ap_cost': 10, 'delta': 0, 'caster_ep': 45,
-             'caster_ap': 28, 'target_life': 80})
+             'caster_ap': 28, 'target_life': 80,
+             'effect_row': (19, 16, 0x450, 0x200),
+             'side_row': None, 'result_flags': None})
         refused = spell_cast_projection(
             (80, 1, 38), 11, 1, skills, 'elem_brick_wall')
         self.assertFalse(refused['cast'])
