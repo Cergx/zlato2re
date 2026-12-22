@@ -1,0 +1,42 @@
+{
+ "title": "RE-C647 r2 (2959): dark_death_mirror chain joins the retained native captures stage-by-stage (EP exact, AP priced bound by the second cast, append shape exact, pool write, effect not damage) and the named-stage consumer pin lands",
+ "date": "2026-12-22",
+ "iteration": "Iteration2959",
+ "cycle": "RE-C647 r2",
+ "corrected_census": {
+  "entry": "dark_death_mirror",
+  "catalog": {"school": "DARK", "school_id": 5, "base_ep": 0, "k_ep": 5, "base_ap": 10, "k_ap": 0, "aimed_cast": 1,
+               "special": {"idspec": "IDSPEC_POISON_DMG", "id": 0, "base_value": 0, "k_value": 10, "flags": 65,
+                            "flag_names": ["SPECF_TIME_PERMANENT", "SPECF_VALUE_CHANGE_ABSOLUTE"]}},
+  "samples": {
+   "runs/formula-100/live-formula71/capture71.json": "hover-verified aim; hero EP 50->45, AP 38->13; Zemfira record [0,2,80,8,-1]",
+   "runs/formula-100/live-formula72/capture72.json": "Zemfira record [0,4,80,8,-1]; post_final hero EP 40, AP 3 - the SECOND cast 45/13->40/3 = EP-5/AP-10",
+   "runs/formula-100/live-formula70/capture70.json": "no_effect control (landed false: the unverified-aim failure mode)",
+   "runs/formula-100/live-formula73/capture73.json": "first-cast shape + clock trajectory"
+  },
+  "omission_2958": "the 2958 census did not enumerate runs/formula-100/live-formula70-73; an empty reading over a subset of families is a property of the enumeration, not of the corpus"
+ },
+ "preregistration": {
+  "inputs": "intel 11, skill17 1 -> scale 1.13 (magic_cost.spell_scale), school_skill 1",
+  "costs": {"ep": 5, "ap": 10},
+  "pools": "50/38 -> 45/28",
+  "record": "[0, roll in [1,11], 0x50, 8, -1] (amount = trunc(0 + 10*1.13) = 11 max, rolled)",
+  "rivals": {"no_debit": "pools unchanged", "debit_without_append": "pools 45/28, target records unchanged",
+              "append_without_pool_write": "target record appended, hero pools unchanged",
+              "ap_first_cast_contamination": "native first-cast AP 38->13 vs priced 38->28"}
+ },
+ "join": {
+  "ep_debit": "native -5 in every cast; port ep_cost 5: EXACT",
+  "ap_debit": "native first cast -25 (contamination tuple), second cast 13->3 = -10 = priced; port ap_cost 10: BOUND by the clean second-cast delta",
+  "append": "native [0,2,80,8,-1] and [0,4,80,8,-1]; port [0,1,80,8,-1] with the amount asserted in [1,11]: SHAPE EXACT (effect 0, flags 0x50, duration 8, permanent -1)",
+  "pool_write": "hero pools updated by the cast in the consumer (45/28); native pools 45/13 then 40/3",
+  "target": "an effect, not damage: Zemfira LIFE 44 unchanged natively; port target_life 44 unchanged"
+ },
+ "consumer_limit": "simulate_battle(hero_spell='dark_death_mirror') does NOT complete the cast: its spell_args carry no factor/draw inputs, so resolve_entry_cast refuses with 'missing-factor-pct' and the hero's action falls through to melee. Recorded as a named consumer limit; no fix landed because no native factor value for this entry is bound (a supplied constant would be invented).",
+ "pin": {"path": "tests/test_magic_entries.py", "test": "test_resolve_entry_cast_dark_death_mirror_chain",
+          "stages": ["refusal without factor/draw inputs (missing-factor-pct)", "priced cost (5, 10) before any write",
+                     "debit (caster_ep, caster_ap) = (45, 28)", "append [0, roll in [1,11], 80, 8, -1]", "pool/effect: target LIFE unchanged"],
+          "result": "green; test_magic_entries 27 OK, test_magic_cost OK, test_combat_sim OK (natr_acid_cloud pin and C631 tick points unchanged)"},
+ "decision": "chain VERIFIED at the resolver consumer for every retained stage; the named-stage pin landed. No code-site fix: the simulate_battle input gap has no bound native factor.",
+ "state_integrity": {"recorded_at_iteration": 2959}
+}

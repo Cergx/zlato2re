@@ -97,6 +97,40 @@ class MagicEntriesTest(unittest.TestCase):
         self.assertEqual(out['delta'], 20)
         self.assertEqual(out['target_life'], 60)
 
+    def test_resolve_entry_cast_dark_death_mirror_chain(self):
+        # RE-C647 r2 (Iteration2959): retained native captures
+        # runs/formula-100/live-formula71/72 - cast EP 50->45 exact, the
+        # second cast AP 13->3 at the priced 10, and the appended record
+        # [0, roll, 0x50, 8, -1] on the target with the roll in [1, 11].
+        # Each stage is asserted separately so one can fail alone.
+        e = self.entries['dark_death_mirror']
+        kw = dict(caster_ep=50, caster_ap=38, caster_life=80,
+                  caster_life_max=80, target_life=44, target_energy=86,
+                  intel=11, skill17=1, school_skill=1, amount_draw=0,
+                  effect_records=[], factor_pct=100, draw_rng=0.5)
+        # The simulate_battle hero_spell path passes no factor/draw inputs,
+        # so the entry is refused there today (named limit, not cast).
+        refused = resolve_entry_cast(
+            e, **{k: v for k, v in kw.items()
+                  if k not in ('factor_pct', 'draw_rng')})
+        self.assertFalse(refused['cast'])
+        self.assertEqual(refused['reason'], 'missing-factor-pct')
+        # cost stage (priced before any write)
+        self.assertEqual((refused['ep_cost'], refused['ap_cost']), (5, 10))
+        out = resolve_entry_cast(e, **kw)
+        self.assertTrue(out['cast'])
+        # debit stage
+        self.assertEqual((out['caster_ep'], out['caster_ap']), (45, 28))
+        # append stage: the IDSPEC_POISON_DMG row as a random amount in the
+        # ranged magnitude, absolute, 8 s, permanent
+        record = tuple(out['records'][0])
+        self.assertEqual(record[0], 0)
+        self.assertTrue(1 <= record[1] <= 11, record)
+        self.assertEqual(record[2:], (80, 8, -1))
+        # pool/effect stage: an effect, so the target's LIFE is unchanged
+        self.assertEqual(out['target_life'], 44)
+
+
     def test_resolve_entry_cast_brick_wall_buff_row(self):
         # elem_brick_wall specials are *_RES ids (no FUN_1404f980
         # case): the cast debits and the resolver appends the first
