@@ -1,0 +1,19 @@
+{
+  "cycle": "RE-C658",
+  "cycle_id": "RE-C658",
+  "final_revision": 1,
+  "revision": 1,
+  "iteration_range": [2974, 2974],
+  "actual_iteration_range": [2974, 2974],
+  "iterations": [2974],
+  "outcome": "completed",
+  "status": "completed",
+  "counted_starts": 1,
+  "interval_N": 6,
+  "interval_surrendered": 5,
+  "ceiling_used": 1,
+  "ceiling_surrendered": 9,
+  "review_path": "reviews/review-RE-C658.md",
+  "evidence": "evidence/rl5-c658-reverse2974-20261222.json",
+  "next_cycle": "RE-C659"
+}

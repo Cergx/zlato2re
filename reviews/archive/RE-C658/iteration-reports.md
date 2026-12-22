@@ -1,0 +1,9 @@
+<!-- re-reports {"cycle_id":"RE-C658","revision":1,"review_baseline":2973,"N":6} -->
+
+# Active autonomous RE iteration reports
+
+<!-- re-start {"iteration": 2974, "iteration_id": "Iteration2974", "cycle_id": "RE-C658", "started_utc": "2026-12-22T16:45:19.673408+00:00"} -->
+
+<!-- re-report {"iteration": 2974, "iteration_id": "Iteration2974", "cycle_id": "RE-C658", "outcome": "completed", "body_sha256": "f7c794828f7161ccd4ccb6790760dbfe58d5a7bfb2c8a6152054ac5487ce7e8b"} -->
+RE-C658 r1 2974: COMPLETED proposed. Pre-begin cleanliness re-verified non-empty baseline-true capture (C657 correction applied). Census exact: trigger_57 asset57 bbox [3733,281,3849,448] 9384 active, rep (3843,281) HIT idx57, entry L1_3_e_L1_2 (8,324) anchor (102,2920), port endpoint (3726,400) cell (310,44) 0 active px, feet goal exact HIT (3786,409). Session pid20288 fresh: gate+hit exact (3354,643) retained; owned sampler 535 rows maxgap 0.5s continuous; west+T11 arrival (309,51) reproduced; stand asserted d=0 (3714,463); hover rep57 no fire stationary; rep click NO transition and hero did not walk (stationary 15s); feet click (3786,409) walked hero NE into mask (sampler tail ...(313,47)->(315,45) feet cell -> None -> (8,324)), first watch snap already arrival L1_3 (102,2920)/(8,324). Feet rival bound, cursor/sprite refuted (rep click consumed without walk/fire recorded unfitted). Fix: walk_exit_plan l12_l13_feet_edge asset57 (generalized _feet_asset) goals native-free active mask cells; reverse test RED ((310,44) not in mask) -> GREEN. Controls: exit_goal 8, exit_point 3, c475 1, ground 65, kotar 50 green. Reset: first capture raced exit (refused, discarded), recaptured non-empty after PID-gone; runner FAILED-cleanup block disclosed. evidence/rl5-c658-reverse2974-20261222.json. Request early review; usage unavailable.
+<!-- /re-report -->

@@ -1,0 +1,87 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "transition_id": "RE-C658-to-RE-C659",
+ "closed_cycle": "RE-C658",
+ "next_cycle": "RE-C659",
+ "review_path": "reviews/review-RE-C658.md",
+ "review_sha256": "0755dfff53206b530ea1e0cade30e47b09456f681fe9cb48fd427c7c9cc4670c",
+ "next_plan_sha256": "375819305e20102e7b90f2eab403e2e48566ebfe73e8e7f9a5d48e91cfb1faa9",
+ "global_plan_sha256": "1c1b80535aa65d2c11aab54d373be592afce388e85bf16396c17f3fac6967bbd",
+ "user_actions_sha256": "588be69fe7f1c49d6b4a5889ec0d12192fe5cba04fe9bc8293648902c1bdbd1d",
+ "reports_sha256": "0514fa163ff9e0854e22d73c89c54b533a44e2a00e56272c6ba0d5ecbb3a27b3",
+ "closure_path": "reviews/archive/RE-C658/closure.json",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C658/task-plan-r1.md",
+   "sha256": "e36ea3526d214367a7896280e980ae2046540b76028d705a48289d67310ed38c",
+   "kind_note": "verbatim final r1 task plan (header names RE-C658 revision 1); reviewer cmp-verified against the pre-reset active plan"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C658/iteration-reports.md",
+   "sha256": "2d5a57ffad1ebf44c35352752fa58cda36e451bba06d2bb81dfd3169d36e7381",
+   "kind_note": "verbatim pre-reset active reports (2974 r1; header review_baseline 2973 matches archived final r1 plan); reviewer cmp-verified before reset"
+  },
+  {
+   "kind": "closure",
+   "path": "reviews/archive/RE-C658/closure.json",
+   "sha256": "e7edae2b15fb933039baa87a6bbe4e8dc9a5e23e1bda0df992f67bbec66707ff"
+  }
+ ],
+ "reporter_required": true,
+ "verdict": "ACCEPT 2974 as executed with the corrections in reviews/review-RE-C658.md; close RE-C658 COMPLETED at revision 1 (one counted start 2974; five interval starts and nine ceiling starts surrendered at this early acceptance review). The pre-registered rule is met on reviewer-recomputed rows: census exact (asset57, bbox [3733,281,3849,448], 9384 active; pre-fix endpoint cell (310,44) 0 active pixels); reader gate+hit exact; trigger_11 arrival (309,51) reproduced under a continuous owned sampler (535 rows, max gap 0.50s recomputed); stand asserted d=0 before the hover, representative and feet legs; hover at the representative point no-fired and one representative click neither fired nor walked the hero from the asserted stand, then one feet-goal click walked the hero on foot to the traced HIT pixel (3784,409) in mask cell (315,45) before the load to (102,2920)/(8,324) ~0.75s later; edge-flagged asset57 walk_exit_plan fix goals native-free active mask cells for this edge only. Successor RE-C659 binds the distinct L1_2 -> L1_2_8 pedestrian edge (trigger_42), reviewer-probed at this close: native BFS nearest inside (3486,1381) at 126 steps, current port endpoint (3426,1390) cell (285,154) with 0 active pixels. Corrections: feet-leg stand assert logged but unenforced in drive7.py; reset captures 164 bytes not 157 (non-empty baseline-true); runner FAILED cleanup block stands after WM_CLOSE with post-PID-gone recapture; click-armed-cursor residual carried as at C654-C657.",
+ "recommended_state_alignment": "- Iteration: 2974 (unchanged header; it already equals the new review baseline 2974 that verify-transition requires).\n- Current NEXT: RE-C658 closed COMPLETED at revision 1 (one counted start 2974: trigger_57 census exact, gate+hit exact, trigger_11 arrival under a continuous owned sampler, asserted-stand hover+rep-click no-fire, feet click traced to HIT cell (315,45) then load to (8,324), edge-flagged asset57 feet fix; review corrections on the unenforced feet-leg assert, the 164-byte reset captures, the runner FAILED cleanup block and the click-armed residual). Apply reviews/transitions/RE-C658.json (verify-transition, activate), dispatch the RE-C658 closed-cycle reporter, then STOP before any successor start (2975) per the assignment for this dispatch chain; no successor start until the operator resumes the loop.",
+ "default_commands": [
+  "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C658.json",
+  "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C658.json",
+  "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C658 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+  "python tools/re_workflow.py reported --cycle RE-C658",
+  "python tools/re_workflow.py status",
+  "STOP before any successor start (2975) per assignment; no begin until the operator resumes the loop"
+ ],
+ "closed_cycle_reporter_input_paths": [
+  "reviews/review-RE-C658.md",
+  "reviews/archive/RE-C658/closure.json",
+  "reviews/archive/RE-C658/task-plan-r1.md",
+  "reviews/archive/RE-C658/iteration-reports.md",
+  "reviews/transitions/RE-C658.json",
+  "reviews/transitions/RE-C657.json",
+  "evidence/rl5-c658-reverse2974-20261222.json",
+  "runs/re-2974/census.py",
+  "runs/re-2974/census.json",
+  "runs/re-2974/preregister.py",
+  "runs/re-2974/preregistration.json",
+  "runs/re-2974/step14.py",
+  "runs/re-2974/drive7.py",
+  "runs/re-2974/analyze.py",
+  "runs/re-2974/analysis.json",
+  "runs/re-2974/launch.log",
+  "runs/re-2974/drive.jsonl",
+  "runs/re-2974/pos.jsonl",
+  "runs/re-2974/gate.jsonl",
+  "runs/re-2974/hit1.jsonl",
+  "runs/re-2974/t11arr.png",
+  "runs/re-2974/result.png",
+  "runs/re-2974/prebegin-reset.json",
+  "runs/re-2974/reset-output-20261222T165030Z.json",
+  "runs/re-2974/test-exit_goal.log",
+  "runs/re-2974/finish.md",
+  "replay/placed_terminal.py",
+  "replay/travel.py",
+  "tests/test_exit_goal.py"
+ ],
+ "required_report_content": "RE-C658, один старт 2974, закрытие полностью (COMPLETED) на пешем этапе; пять стартов этапа и девять стартов всего сданы на досрочной приёмочной проверке по записанному закону. Канон: русская формулировка цикла, настоящий пеший переход героя из второй местности в стартовую в живой игре и то же поведение порта обычным путём без выбора точки на карте (edge-флаг asset57: обычный выход теперь ведёт к активной части маски, а не к прежней точке с нулевым числом активных пикселей). Итог прогона: перепись маски точна (asset57, рамка, 9384 активных пикселей, представитель HIT); один запуск: ворота чтения и хит-тест точны (3354,643)/(279,71), прибытие trigger_11 (309,51) воспроизведено при непрерывной выборке собственной программой (535 строк, максимальный разрыв 0,50 с, пересчитано проверяющим), позиция ожидания утверждена d=0 перед каждым платным шагом; наведение представителя не сработало, один щелчок по представителю не сработал и не сдвинул героя, затем один щелчок к цели внутри маски провёл героя пешком на точный HIT-пиксель (3784,409) в клетке маски (315,45), и через ~0,75 с произошла загрузка в стартовую (102,2920)/(8,324); курсор-один и остановка-спрайта в прежней конечной точке опровергнуты трассированными строками. Исправление порта: только этот край (l1_2/tg_exit_L1_3.scr/L1_3/asset57), обычный выход ведёт к свободной от препятствий активной клетке маски, выбор точки на карте не изменён, зелёный тест в сохранённом журнале (8 тестов); RED-до-исправления журнал не сохранён (перезапуск за родителем). Поправки проверки: утверждение ожидающей позиции перед пешим шагом записано, но в драйвере не enforced (для преемника обязательно утверждение на каждом шаге); файлы сброса по 164 байта, а не 157 (непустые, базовая истина верна); блок FAILED очистки запускающего стоит после WM_CLOSE, пересъёмка после исчезновения процесса подтверждает сброс; вариант «курсор взведён щелчком» не отделён от чистого пешего входа (остаток как в C654–C657, повторное открытие — проход в маску с курсором вне её). Точный пиксель срабатывания между строками выборки не отделён дальше трассированного HIT-пикселя; перенос за trigger_57 не доказан (исправление только по краю asset57). Отложенные границы без изменений: вход в глобальную карту из дальней местности припаркован по границе (d) C656 (повторное открытие — точная позиция (1199,1227)); прочие отложения C627–C650 и обход L1_2_10 как прежде. G2 остаётся PARTIAL; G4 остаётся PARTIAL. Преемник RE-C659 берёт различный пеший край L1_2 -> L1_2_8 (trigger_42; проверяющий пересчитал: ближайшая достижимая активная позиция (3486,1381), нынешняя конечная клетка порта (285,154) с нулём активных пикселей). Цикл закрыт COMPLETED на ревизии 1 одним стартом 2974; reporter не запускает преемника.",
+ "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C659: exact firing pixel between sampler rows (~0.5s) unseparated beyond the traced HIT pixel (3784,409); click-armed-cursor variant unseparated from pure feet entry (reopening = walk into mask with cursor parked off-mask); feet-leg stand assert unenforced in drive7.py (successor driver must assert-ok every leg); RED-before-fix log not retained (GREEN retained, parent reruns); runner FAILED cleanup block on record — successor pre-begin gate must re-verify disposable runtime cleanliness. Per assignment for this dispatch chain, no successor start begins until the operator resumes the loop after the C658 transition and reporting.",
+ "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2974, RE-C658 r1 early-review NEXT), AUTONOMOUS_RE_LOOP.md charter head, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C657-closed paragraph, Current strategy C658-active paragraph, G2 ledger row pre-edit), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2974) — both archived verbatim before reset (cmp-verified, hashes e36ea352... / 2d5a57ff...) — evidence/rl5-c658-reverse2974-20261222.json, runs/re-2974/{prebegin-reset.json,census.py,census.json,preregistration.json,drive7.py,drive.jsonl,pos.jsonl,analyze.py,analysis.json,launch.log,gate.jsonl,hit1.jsonl,close.jsonl,reset-output-20261222T165030Z.json,test-exit_goal.log,finish.md}, replay/placed_terminal.py l12_l13_feet_edge branch, tests/test_exit_goal.py reverse test, reviews/review-RE-C657.md and reviews/transitions/RE-C657.json. Independently recomputed through the actual consumers (not the executor's summaries): trigger_57 domain (asset57, bbox [3733,281,3849,448], 9384 active, rep HIT idx57); endpoint cell (310,44) 0 active pixels and (3726,400) outside; feet cell (315,45) 108 active, (3786,409) and traced (3784,409) HIT idx57, intermediate traced points (3722,456) outside / (3740,443) / (3762,426) transparent; entry L1_3_e_L1_2 (8,324) anchor (102,2920); sampler continuity 535 rows max gap 0.502s with distinct walk (310,50)->(311,49)->(313,47)->(315,45)->None->(8,324) and stationary hover/rep windows; post-fix walk_exit_plan endpoint (3750,391) cell (312,43) 106 active in feet_entry_cells (72); archive cmp-verification and successor probes (L1_2 BFS 64379 reachable, asset42 nearest inside (3486,1381) 126 steps, current tg_exit_L1_2_8 endpoint cell (285,154) 0 active; asset39/51/33/49 endpoints also 0 active but farther). No tests run by the reviewer (parent reruns per dispatch rules); retained test-exit_goal.log shows 8 OK and file hashes match evidence.",
+ "cycle_type": "investigation+conditional fix",
+ "counts": {
+  "counted_starts": 1,
+  "interval_N": 6,
+  "interval_used": 1,
+  "interval_surrendered": 5,
+  "ceiling_used": 1,
+  "ceiling_surrendered": 9
+ }
+}
