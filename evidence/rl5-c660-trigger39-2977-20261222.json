@@ -1,0 +1,56 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2977},
+ "cycle": "RE-C660",
+ "revision": 1,
+ "iteration": 2977,
+ "date": "2026-12-22",
+ "topic": "next L1_2 interior exit census-selected tg_exit_L1_2_4 (asset39, L1_2 -> L1_2_4 entry (32,56)): CG_market decode, feet entry under owned continuous sampler",
+ "verdict": "COMPLETED candidate: selection rule chose tg_exit_L1_2_4 (first candidate tg_exit_L1_2_2 endpoint 90 active px = no divergence; L1_2_4 endpoint 0 active px with CG_market door precondition). Hover no-fire at asserted stand, rep-click walk no transition, feet click into mask cell (235,180) fired transition to arrival (32,56) pos (390,508). Port: asset39 feet edge with opened-door planning state; endpoint (2790,1624) 0px -> (2814,1615) cell (234,179) 108 active px.",
+ "selection_screening": {
+  "source": "runs/re-2977/census.json (LoadArea exits_from l1_2, catalog order after tg_exit_L1_2_2 first)",
+  "tg_exit_L1_2_2.scr_asset33": "endpoint (1098,1732) 90 active px -> no divergence",
+  "tg_exit_L1_3.scr_asset57": "bound C658 (control)",
+  "tg_exit_L1_2_10.scr_asset45": "endpoint 41 active px -> no divergence",
+  "tg_exit_L1_2_4.scr_asset39": "endpoint (2790,1624) 0 active px, reachable active closed=0 open=4 -> SELECTED",
+  "tg_exit_L1_2_1.scr_asset26": "endpoint 78 active px -> no divergence",
+  "tg_exit_L1_2_8.scr_asset42": "bound C659 (control)",
+  "later_divergences_not_selected": "tg_exit_L1_1 asset51, tg_exit_L1_2_5 asset49, tg_exit_L1_2_3 asset30 (endpoint 0px, recorded in screening)"
+ },
+ "occupancy_decode": {
+  "group": "CG_market", "cells": 14, "bbox_cells": [234, 177, 239, 181], "mask_overlap_cells": 7,
+  "door": "door_market", "sef_state": 0,
+  "open_trigger": "L1_2_T38_to_open_market", "open_at_tdsc_px": [2762, 1522],
+  "close_at_tdsc_px": [2783, 1515], "static": "L1_2_static_8",
+  "controls": {
+   "feet_goal_cell_235_180_blocked_closed_free_open": true,
+   "stand_cell_234_182_free_closed": true,
+   "reachable_active_closed": 0, "reachable_active_open": 4
+  },
+  "door_judgement_disclosed": "message bar empty in all retained leg frames (messages expired before frames); door_south crop rep_before->rep_after diff 32.70 confounded by hero sprite entering crop; door_point (open_at-derived) crop unchanged. Door state at feet click indeterminate from frames: rep-click-opened-door (C659 pattern) vs native feet-walk ignoring closed CG remain unseparated rivals; port opened-door planning state is PORT_ONLY either way."
+ },
+ "native_session": {
+  "pid": 15568,
+  "gate": {"pos": [3354, 643], "grid": [279, 71]},
+  "hit_control": {"point": [512, 339], "hit_id": 22, "exact": true},
+  "trigger11_arrival": {"grid": [309, 51], "pos": [3714, 463]},
+  "sampler": {"rows": 1193, "span_s": 300.8, "gaps_over_1s": [], "arrival_rows": 40, "scope": "owned in-driver through EVERY priced leg (drive10); terminated in finally; no skipped legs"},
+  "stand": {"px": [2814, 1642], "cell": [234, 182], "assert_d_hover": 2, "dist_to_rep_px": 45.7},
+  "legs": {
+   "hover_rep_6s": "no_transition at asserted stand (cursor-only refuted)",
+   "repclick": "hero walked to (2792,1650) cell (232,183), no transition; stand assert before feet leg d=22 ok (no re-approach needed)",
+   "feet1_goal_2826_1624": "arrived_reverse on first watch poll",
+   "door_branch": "not executed - feet leg fired first (door click priced only if feet cannot enter)"
+  },
+  "arrival": {"grid": [32, 56], "pos": [390, 508], "matches_entry_anchor": true, "entry": "L1_2_4_e_L1_2 dir7"}
+ },
+ "port_fix": {
+  "file": "replay/placed_terminal.py walk_exit_plan",
+  "change": "edge-flagged l12_l124_feet_edge (l1_2/tg_exit_L1_2_4.scr/L1_2_4); _feet_asset generalized to 39; opened-door planning generalized via _feet_door mapping (door_durazky->door_market for this edge), PORT_ONLY door-opening model",
+  "endpoint_before": {"px": [2790, 1624], "cell": [232, 180], "active_px": 0, "feet_entry": false},
+  "endpoint_after": {"px": [2814, 1615], "cell": [234, 179], "active_px": 108, "feet_entry": true},
+  "tests": "tests/test_exit_goal.py pin test_exact_l1_2_trigger39_feet_goal_through_open_door; controls green: exit_goal OK, exit_point OK, ground_movement OK, kotar_terminal_checkpoint OK (runs/test-battery/runs/re-2977/)"
+ },
+ "review_corrections": "r1 review (close-completed): 'door branch not needed' narrowed - door closed/open status at the feet leg unproven (rep-opened vs native-ignoring-closed-CG unseparated); placed_terminal shared door-opener comment aligned post-review; sampler claim stands in full (no manual legs); RED-before-fix is a retained census assertion, not a failing-test log.",
+ "analysis": "runs/re-2977/analysis.json",
+ "cleanup": "game terminated (taskkill PID 15568, verified gone); runner completed exit 0 reset verified (runs/re-2977/launch.log); pre-begin reset non-empty (runs/re-2977/prebegin-reset.json)"
+}

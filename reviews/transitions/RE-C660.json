@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C660-to-RE-C661",
+  "closed_cycle": "RE-C660",
+  "next_cycle": "RE-C661",
+  "review_path": "reviews/review-RE-C660.md",
+  "review_sha256": "7390039c80119d18abdcde53af11844895af88f7f18c76ce76f3c63a345a5d24",
+  "next_plan_sha256": "2b0cdff98ad5ddd08a39010ecd988bd9591c17abdd5c6f5c278c300133c0bc70",
+  "global_plan_sha256": "2a25f8e87b918e75b27b2ef2c61b0b7ef8c9f9d6e99e237bf4df86293d9d495e",
+  "user_actions_sha256": "b9ddd615e9a46033a86721217b69a3dd6c374e530d7f6f2d39815f1109dc612b",
+  "reports_sha256": "ba6e2c8b3675b30c2898b6f9d40a5ac3b13ddd7504d509077a64833f71a789ab",
+  "closure_path": "reviews/archive/RE-C660/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C660/task-plan-r1.md",
+      "sha256": "117db454096b78edfe010775e96490f5e66096a786055432cc8c45162b44334e",
+      "kind_note": "verbatim final r1 task plan (header names RE-C660 revision 1); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C660/iteration-reports.md",
+      "sha256": "7f9e2bd6e2946aa9d909d9192f767c0eec18ef8a6a96eae66f986871c5c5d70c",
+      "kind_note": "verbatim pre-reset active reports (2977 r1; header names RE-C660 revision 1, review_baseline 2976, N 6); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C660/closure.json",
+      "sha256": "16cded2651b0ec706a86edb097c7377cbd2b2d74f2eede49856198db4f067d0b"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2977 as executed with the corrections in reviews/review-RE-C660.md; close RE-C660 COMPLETED at revision 1 (one counted start 2977; five interval starts and nine ceiling starts surrendered at this early acceptance review). The r1 rule is met as narrowed: selection by the frozen census rule (tg_exit_L1_2_2 endpoint 90 active px no divergence; tg_exit_L1_2_4 asset39 endpoint 0 active px, reachable closed=0/open=4); own gate+hit exact; trigger_11 arrival (309,51) under an owned sampler continuous through every priced leg (1193 rows, 300.8s, no gap >1s, zero skipped legs); CG_market decode binding controls pass (feet-goal cell (235,180) blocked closed/free open, stand cell (234,182) free closed); hover no-fire at asserted stand d=2, rep-click walk no transition, feet click into (235,180) -> L1_2_4 (32,56)/(390,508); edge-flagged asset39 port fix with PORT_ONLY opened-door planning (endpoint (2814,1615) cell (234,179) 108 active px, controls green). Door state at the feet click indeterminate from frames (rep-click opening vs native ignoring closed CG unseparated) — accepted as PORT_ONLY planning, port rule identical under either rival; placed_terminal.py door-opener comment over-specific for this edge (parent may align). Remaining screened divergences (L1_1 asset51, L1_2_5 asset49, L1_2_3 asset30) go to successor RE-C661, not an in-cycle sweep. Successor RE-C661/G2 (baseline/review baseline 2977, N=6, first possible start 2978) binds tg_exit_L1_1/asset51 first under the same frozen selection rule, with drive10 sampler method, per-leg enforced stands, immediate message+glass door-state frames, and a closed-door feet control before any rep/door-area click when a CG precondition is decoded. Kill for successor: decoded footprint covers every mask-adjacent cell with no door gap AND delivery-verified door-area click from the edge stand produces no transition and no door-state change (immediate message+glass frames) within 15s -> PARTIAL boundary (d).",
+  "recommended_state_alignment": "- Iteration: 2977 (unchanged header; it already equals the new review baseline 2977 that verify-transition requires).\n- Current NEXT: RE-C660 closed COMPLETED at revision 1 (one counted start 2977: census-selected tg_exit_L1_2_4/asset39, CG_market decode, hover/rep no-fire at enforced stands, feet entry to L1_2_4 (32,56) under the owned continuous sampler through every leg, edge-flagged asset39 opened-door (PORT_ONLY) fix, endpoint 0px -> 108 active px; review correction on door-state indeterminacy). Apply reviews/transitions/RE-C660.json (verify-transition, activate), dispatch the RE-C660 closed-cycle reporter, then STOP before any successor start (2978) per current NEXT; no begin until the operator resumes the loop.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C660.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C660.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C660 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C660",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2978) per current NEXT; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C660.md",
+    "reviews/archive/RE-C660/closure.json",
+    "reviews/archive/RE-C660/task-plan-r1.md",
+    "reviews/archive/RE-C660/iteration-reports.md",
+    "reviews/transitions/RE-C660.json",
+    "reviews/transitions/RE-C659.json",
+    "evidence/rl5-c660-trigger39-2977-20261222.json",
+    "runs/re-2977/census.json",
+    "runs/re-2977/census.py",
+    "runs/re-2977/preregistration.json",
+    "runs/re-2977/drive10.py",
+    "runs/re-2977/drive10.jsonl",
+    "runs/re-2977/pos.jsonl",
+    "runs/re-2977/analysis.py",
+    "runs/re-2977/analysis.json",
+    "runs/re-2977/finish.md",
+    "runs/re-2977/launch.log",
+    "runs/re-2977/prebegin-reset.json",
+    "runs/re-2977/portcheck.py",
+    "runs/test-battery/runs/re-2977/test-exit_goal.log",
+    "runs/test-battery/runs/re-2977/test-exit_point.log",
+    "runs/test-battery/runs/re-2977/test-ground_movement.log",
+    "runs/test-battery/runs/re-2977/test-kotar_terminal_checkpoint.log",
+    "replay/placed_terminal.py",
+    "replay/travel.py",
+    "tests/test_exit_goal.py"
+  ],
+  "required_report_content": "RE-C660, один старт 2977, закрытие полностью (COMPLETED) на ревизии 1; пять стартов этапа и девять стартов всего сданы на досрочной приёмочной проверке. Канон: русская формулировка цикла, настоящий пеший переход героя из второй местности в соседнюю через выход у рынка в живой игре и то же поведение порта обычным путём без выбора точки на карте (edge-флаг asset39: обычная ходьба ведёт героя в активную часть маски выхода, расчёт открывает дверь рынка только в порту). Итог прогона: перепись по замороженному правилу выбрала выход tg_exit_L1_2_4 (первый кандидат без расхождения — конец обычного пути уже в маске; выбранный — ноль активных пикселей при закрытой двери рынка и четыре при открытой); слой занятости рынка расшифрован с контрольными точками; герой дошёл до стоянки, от курсора и щелчка по точке выхода ничего не сработало, щелчок по ногам ввёл его в маску и перенёс в соседнюю местность точно в записанную точку прибытия; порт исправлен только для этого выхода, конец пути теперь внутри маски (108 активных пикселей вместо нуля), проверки зелёные. Поправка проверки: состояние двери в момент решающего щелчка по кадрам не установлено (дверь могла открыть предыдущая проверка или игра проходит маску и при закрытой двери) — на правило порта это не влияет, а уточнение отложено. Следующий этап RE-C661 берёт следующую отмеченную переписью маску выхода. G2 и G4 остаются частично выполненными.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C661: door state at the feet click unseparated (rep-click opening vs native ignoring closed CG_market), exact firing pixel and internal predicate beyond active-mask entry unseparated; click-armed-cursor residual; placed_terminal.py door-opener comment over-specific for the asset39 edge (parent may align opportunistically); RED-before-fix retained as census assertion, not a failing-test log (GREEN retained, parent reruns). Successor driver must keep an owned sampler through every priced leg (drive10 method, zero skipped legs), enforce per-leg stands priced per branch, capture message+glass frames immediately after each leg before message expiry, and run a frame-proven-closed feet control before any rep/door-area click when a CG precondition is decoded. All other parks (C656(d), C653(a), C648, C646, C630, C629, C631, C627, C633, C650) unchanged.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions at an interval boundary, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2977, RE-C660 r1 review-request NEXT), AUTONOMOUS_RE_GLOBAL_PLAN.md (top C659-closed paragraph, Current strategy C660 paragraph, G2 ledger row), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2977) — both archived verbatim before any replacement/reset (cmp-verified, hashes 117db454... / 7f9e2bd6...) — evidence/rl5-c660-trigger39-2977-20261222.json, runs/re-2977/finish.md, census.json (screening for all 10 l1_2 exits + selected_detail), preregistration.json, analysis.json (gate/T11/asserts/hover/repclick/feet1/skipped/sampler/frame_diffs/door_judgement), drive10.jsonl (156 lines, 4 stand asserts), replay/placed_terminal.py walk_exit_plan asset39 branch (l12_l124_feet_edge at :5284, _feet_asset 39, _feet_door door_market), tests/test_exit_goal.py pin test_exact_l1_2_trigger39_feet_goal_through_open_door (:78), reviews/review-RE-C659.md as the prior-close format precedent, and the retained GREEN control logs list under runs/test-battery/runs/re-2977/. Key discriminating check: unchanged port endpoint (2790,1624) holds 0 active px with feet_entry false (census/port_pre_fix) while the fixed endpoint (2814,1615) cell (234,179) holds 108 active px inside the mask — a stale read or unchanged input would not pass the pin. No STATE, RESULTS_RU, implementation, or evidence edits; no game/tests/builds run (parent reruns). No LOOP edit: the charter's cycle entries live in the global-plan history, prepended there.",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  }
+}
