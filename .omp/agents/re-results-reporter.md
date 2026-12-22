@@ -12,6 +12,10 @@ Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;
 do not assume automatic project-context injection. Read the compact assignment,
 assigned archived closed-cycle plan/reports, closure, completed strategic review and
 selectively relevant evidence. New plan is context only, never a completed result.
+Use the closure and review to locate the matching goal, result and limits in
+the archived plan and reports. Search RESULTS_RU for the exact entry ID and
+read the relevant range and append boundary. Expand only for contradictions,
+recovery or required verification. Keep the final reply to the receipt details.
 
 Write only AUTONOMOUS_RE_RESULTS_RU.md and your own temporary artifacts if needed.
 Do not edit plans, LOOP, STATE, code, evidence, reviews or accounting. Do not launch

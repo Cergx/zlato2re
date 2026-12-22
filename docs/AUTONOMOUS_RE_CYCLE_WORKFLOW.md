@@ -118,6 +118,12 @@ old process exited, change accounting, select a new primary, or start RE.
    `reviews/workflow-status.json`; run `python tools/re_workflow.py status`.
    Read `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` only when historical cycle
    context or recovery requires it; history is not a mandatory entry read.
+   For STATE, stop at the sole Current NEXT line (locate it by heading).
+   Include any current operator addendum and the active iteration if recovering.
+   Reuse unchanged instructions already read in this context. On each turn
+   refresh live controls, status, STATE header and changed plan/report sections.
+   After compaction reload missing context from these sources. A fresh specialist
+   reads its own required sources. Use paths and line ranges across handoffs.
 2. Resolve unfinished reports from STATE and selected evidence. Never call failed,
    research-only or interrupted substantive work mere preparation. The budget uses
    unique started iteration IDs, including unfinished ones. A STATE high-water
@@ -142,7 +148,12 @@ old process exited, change accounting, select a new primary, or start RE.
    without retry spin. Do not rerun strategic review to repair a Russian summary.
 6. Otherwise maintain the OMP execution plan and run
    `python tools/re_workflow.py begin --iteration <number>` **before** substantive
-   RE. It appends one durable start marker, not an outcome claim. Routine choices
+   RE. Run begin alone and inspect the JSON before edits, probes or tests.
+   Proceed on `start_recorded` for the intended ID. On `already_started`
+   reconcile that ID with live status for accounting and cleanup only.
+   Further RE requires a fresh authorized start.
+   Otherwise follow the current workflow decision. Never chain work behind
+   begin based solely on process exit status. Routine choices
    within the active target/boundaries need no strategic consultation: default may
    fix local query/harness errors, follow new dependencies and change methods.
    A missing input, failed query or local contradiction is not automatically a
@@ -154,6 +165,16 @@ old process exited, change accounting, select a new primary, or start RE.
    are intermediate unless explicitly independently useful. Never manufacture N steps.
 
 ## Original-runtime evidence trigger
+
+For a measurement that decides a product change, identify the input, the
+observed output and a control that would expose stale or misattributed data.
+For example, compare the actual save destination immediately before and after
+the action and verify a distinguishing marker of the loaded state. Two reads
+of one load establish repeatability within that load only. For contradictory
+observations, replay the original input when available before varying one
+factor. Record this in the existing evidence, with limitations if inconclusive.
+Keep setup, correction, measurement and consumer verification in the same
+start whenever feasible. No separate preparation or audit milestone is needed.
 
 When a hypothesis requires original runtime evidence and a supported automated
 route exists, use that acquisition path and retain its fixture before claiming
@@ -273,6 +294,10 @@ for the strategist to review skills plus these names. Use `--all-skills` for
 an exceptional review requiring open-ended discovery. The reporter is unchanged.
 Read mandatory sources once per revision, rechecking changes and discrepancies.
 Verify decisive evidence independently even when the assignment gives a verdict.
+Point the reviewer to the smallest raw input/output pair and the relevant
+consumer. Check one decisive claim against those artifacts during this review.
+If the evidence cannot distinguish the alternatives, narrow the claim and
+identify the observation that would change the decision.
 
 ## Strategic transition (slow only)
 
@@ -394,7 +419,7 @@ superseded plan revision is not a cycle close and produces no result block.
 Supply old archived plan/reports, completed review, closure and selectively
 relevant evidence paths. New plan is direction context only. Reporter writes
 **only** RESULTS_RU and its own temporary artifacts; never code/evidence/plans/
-STATE/LOOP, experiments, new direction or further agents. Normally60–120 Russian
+STATE/LOOP, experiments, new direction or further agents. Normally 60–120 Russian
 words per closed cycle:
 cycle/range, goal, concrete result/acceptance, meaningful user check if available,
 main limitation and detailed review reference. Say explicitly if no gameplay was

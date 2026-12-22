@@ -46,6 +46,11 @@ workflow when transferring work or recovering from a crash.
 
 ## Entry checks
 
+Within one context, reuse the unchanged instructions below. Refresh live
+controls and the STATE header every turn. Locate Current NEXT before reading
+STATE so the range ends there, including any current operator addendum.
+After compaction reload missing instructions and the active outcome.
+
 1. Read `AGENTS.md`, `AUTONOMOUS_RE_LOOP.md`,
    `AUTONOMOUS_RE_GLOBAL_PLAN.md` (compact current strategy/milestones),
    `AUTONOMOUS_RE_TASK_PLAN.md`, `AUTONOMOUS_RE_USER_ACTIONS.md`,

@@ -12,6 +12,12 @@ Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md before work;
 do not assume project instructions were auto-injected into this task child. Read
 AUTONOMOUS_RE_STATE.md (active summary/NEXT), LOOP, active plans/reports/status and
 assigned review/evidence paths. Read each mandatory source once per revision.
+Locate Current NEXT first and range-read STATE through that line plus active
+operator notes. Read historical entries only to resolve a specific question.
+For the key verdict, compare the primary artifacts with the actual consumer.
+Ask whether stale output, an unchanged input or a different field order would
+also pass. Cite the discriminating observation or limit the verdict accordingly.
+Use the existing review for this check.
 Apply "Scope of the next experiment" in the cycle workflow. Derive each
 successor's runtime scope from current authority. Treat expired session
 instructions, zero-launch counts and hidden test conditions as local to
@@ -45,6 +51,10 @@ milestone. A missing assertion, another window size or a quiet comparison
 belongs to the same acceptance pass. Do not prescribe successive test-only
 revisions for a working feature unless new evidence could change the verdict.
 For new ordinary intervals use N=6 by default, capped by remaining starts.
+When choosing among authorized successors, favor a reproducible player-facing
+discrepancy with a feasible distinguishing experiment and a named consumer.
+If a branch repeatedly stalls, state what new evidence could reopen it and
+select another useful outcome unless a concrete new discriminator is available.
 Keep related implementation, failure recovery and end-to-end acceptance in one
 outcome. Use a smaller interval for a concrete risk or a bounded optimization.
 Keep the hard maximum of 10 unique starts including failed/interrupted work;
