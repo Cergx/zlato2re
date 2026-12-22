@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C656",
+  "active_cycle": "RE-C657",
   "last_transition": {
-    "id": "RE-C656-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C656-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C656-to-RE-C657",
+    "receipt": "reviews/transitions/RE-C656.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +90,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C656",
-    "reason": "RE-C656 r2 early acceptance: boundary (d) discriminator tied, l25_1 allowance withdrawn",
-    "agent_id": null
-  }
+  "review": null
 }

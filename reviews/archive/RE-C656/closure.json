@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C656",
+  "closed_cycle": "RE-C656",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G2",
+  "baseline_iteration": 2970,
+  "review_baseline": 2971,
+  "iteration_range": [2971, 2972],
+  "revision_ranges": {
+    "1": [2971],
+    "2": [2972]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "surrendered_ceiling_starts": 8,
+  "surrendered_interval_starts": 2,
+  "completed_iterations": [2971],
+  "research_only_iterations": [],
+  "partial_iterations": [2972],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C656 closes PARTIAL at final revision 2 with two counted starts (2971 r1 recorded completed, its acceptance claim corrected by the r1 review; 2972 r2 partial; two r2 interval starts and eight ceiling starts surrendered at this early boundary review). Boundary (d) per the pre-registered r2 decision rule: the Step II deep-destination click from an inside HIT stand produced no fire, and every priced inside variant in 2972 no-fired under a continuous owned sampler, so the single 2971 map opening stays unreproduced and its predicate unseparated. The l25_1 world-map hook allowance landed in 2971 is withdrawn in the port consumer (l10_1/trigger_3 only; exit-select unchanged) — the player-visible correction lands with the park. G2 remains PARTIAL; G4 remains PARTIAL.",
+  "accepted": [
+    "2971 (r1 sole start, recorded completed; acceptance corrected to plan boundary (d) by reviews/review-RE-C656-r1.md, cycle revised in-cycle instead of closing): GM census exact (asset0, origin (821,1197), bbox [827,1218,1412,1440], 104557 active, GlobalMapExit target-less); gate+hit exact (3714,2470)/(309,274) hit==pointer 285486296 retained; T23 arrival (39,41) reproduced; map mode opened in place once (deep3frame.png parchment map viewed by reviewer, key3 persists, pos unchanged) refuting direct-LoadArea and cursor-from-outside-stand; sampler3 dwells refute pure on-foot entry (8.8s on HIT (1086,1219), 62.2s on HIT (1199,1227), 108.2s transparent (1206,1219), all no mode).",
+    "2972 census refresh (reviewer re-read runs/re-2972/census.json statuses via travel.native_trigger_point): (1086,1219) HIT idx158 local (265,22), Step I dest (1150,1219) HIT idx158, Step II dest (1300,1300) HIT idx131, (1199,1227) HIT idx158 local (378,30), (1206,1219) and (1085,1199) transparent; domain reproduced exactly.",
+    "2972 session pid21328 (PROVEN_RUNTIME): reader gate+hit exact (3714,2470)/(309,274) hit==285490776 retained; T23 arrival (39,41) reproduced; sampler OWNED in-driver continuous — reviewer independently recomputed from pos.jsonl: 2323 rows, max gap 0.256s overall, 0.252s inside dwell/Step windows.",
+    "Decisive priced leg Step II (reviewer re-derived from drive.jsonl + pos.jsonl): click to (1300,1300) from HIT stand (1145,1220) (5px from named shallow dest (1150,1219)); hero walked (1145,1220)->(1251,1274)->(1301,1299) within ~3s, dwelled ~20s is_map=false throughout — no unchanged-pos fire, no arrival fire. Further no-fire variants same session: ~21s dwell at HIT (1145,1220), own-stand click at (1301,1299) stationary, click (1400,1350) walked to (1399,1355) deeper inside mask. 2971 single fire unreproduced under every priced variant.",
+    "Consumer correction verified by reviewer reading replay/placed_terminal.py walk_globalmap_plan: _gm_assets == {'l10_1': 3} only (l25_1 allowance withdrawn, docstring records r2 boundary (d)); tests/test_exit_goal.py GM test asserts PlacedSessionRefused 'exact bound GM level' for l25_1; retained log runs/re-2972/test-exit_goal.log green 6 tests post-fix (RED log not retained, parent reruns controls). l10_1 hook intact in code; exit-select unchanged."
+  ],
+  "remaining": [
+    "Boundary (d) missing observable: a further discriminator for the L25_1 GM firing predicate. Named reopening condition: exact replay of the 2971 sequence on a verified stand at (1199,1227)+/-6px (click toward (1150,1280), observe, then camera-derived click to (1300,1300)), stand asserted before each click, owned sampler continuous. Attribution limit discovered at this review: runs/re-2971/deep2.png == deep3.png == deep3frame.png byte-identical (parchment frame already present at deep2), so the 2971 evidence attribution of the opening to the deep3 (1300,1300) click is not established by the frames; the (1199,1227) stand region was never occupied in 2972.",
+    "2972 pricing imperfections corrected in reviews/review-RE-C656.md: (1) the dwell control stand was hero (1410,400) grid (117,44), NOT the intended HIT stand (1086,1219) — stand-approach distances 119->66->819px with no driver stand assert; the evidence phrase 'dwell >=15s on HIT stand' is wrong for that leg (valid HIT dwell is the later ~21s at (1145,1220)). (2) Step I was issued from hero (1410,400) outside the mask, not from a HIT stand (moved_from_stand=820 vs the wrong stand); the A2 unchanged-pos variant as designed was not priced by Step I — boundary (d) rests on Step II, the own-stand probe, and the dwells. (3) runs/re-2972/reset-output-20261222T161521Z.json is 0 bytes (empty-file sha256 e3b0c442...) and launch.log retains runner FAILED 'reset baseline verification failed'; the evidence claim of a captured manual reset baseline=true is unsupported by the retained file — runtime cleanliness must be re-verified at the successor pre-begin gate (WM_CLOSE and in-driver sampler termination are recorded).",
+    "Destination selection inside map mode still unobserved (carried from r1; no census observable named). Internal firing predicate beyond the priced variants unseparated. One GM edge (l25_1/asset0); l10_1/asset3 behavior unchanged. Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648; sheet-effect mechanism gate parked after C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; capacity branch PARKED per C627; product-level clock-gated template rows PARKED per C633; dark_boiling_blood reopening only on an independently verified learned source per C650; L1_2_10 detour stays C653 boundary (a). G2 remains PARTIAL; G4 remains PARTIAL."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C656-r1.md",
+    "reviews/review-RE-C656.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C656-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C656.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C656 only (2971 r1 + 2972 r2, two counted starts; r1 revision receipt reviews/transitions/RE-C656-r1-to-r2.json preserved, no reporter for the revision). Supported: GM census exact in both revisions; gate+hit exact and T23 arrival reproduced in both sessions; 2971 single map opening real but predicate tied (dwells refute feet entry); 2972 Step II and all priced inside variants no-fire under a continuous owned sampler (reviewer-recomputed 2323 rows maxgap 0.256s) -> boundary (d) park with the l25_1 hook allowance withdrawn (l10_1-only restored), exit-select unchanged. Corrected limits in the final review: 2972 dwell/Step I stands were not the intended HIT stand, the retained reset artifact is empty with a runner FAILED cleanup block, and the 2971 deep2/deep3 frames are byte-identical so the fire-click attribution is unestablished. G2 remains PARTIAL (l10_1 GM hook bound, l25_1 GM entry re-parked with named exact-replay reopening condition); G4 remains PARTIAL. Successor RE-C657/G2 takes the reverse T23 pedestrian edge L25_1 -> L25_2.",
+  "next_cycle": "RE-C657"
+}
