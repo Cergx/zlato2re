@@ -993,16 +993,18 @@ class PlacedTerminalSession(PlacedSession):
     def walk_globalmap_plan(self, script_name):
         """Plan to the exact authored global-map active-mask hook.
 
-        Edge-flagged to the packaged GM hooks bound natively:
-        l10_1/trigger_3 (C475) and l25_1/trigger_0 (RE-C656: on-foot
-        entry into the L25_1 GM mask opened map mode in place).
+        Edge-flagged to the packaged GM hook bound natively:
+        l10_1/trigger_3 (C475). The l25_1/trigger_0 allowance landed
+        in RE-C656 r1 was WITHDRAWN in r2 (boundary (d)): the GM
+        firing predicate stayed tied (inside clicks from active
+        stands did not fire reproducibly in 2972).
         """
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot enter the world map while a page is open')
         if getattr(self, 'world_map_mode', False):
             raise PlacedSessionRefused('world map mode is already active')
-        _gm_assets = {'l10_1': 3, 'l25_1': 0}
+        _gm_assets = {'l10_1': 3}
         _level = self.level.casefold()
         if _level not in _gm_assets:
             raise PlacedSessionRefused(

@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C656",
+    "reason": "RE-C656 r2 early acceptance: boundary (d) discriminator tied, l25_1 allowance withdrawn",
+    "agent_id": null
+  }
 }

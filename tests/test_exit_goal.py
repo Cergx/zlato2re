@@ -141,10 +141,11 @@ class TestExitGoal(unittest.TestCase):
         self.assertIn(endpoint_cell, plan['approach_cells'])
 
     def test_l25_1_worldmap_hook_goals_t23_arrival_mask(self):
-        # RE-C656 (2971): native feet entry into the L25_1 GM mask
-        # opened global-map mode in place (key persists, arrival
-        # entry (39,41)); the world-map hook must accept this edge
-        # (asset 0) beside the l10_1/trigger_3 hook.
+        # RE-C656 r2 (2972): the GM firing predicate stayed tied
+        # (Step I shallow and Step II deep clicks from inside stands
+        # did not fire; the 2971 single fire unreproduced) -> boundary
+        # (d): the l25_1 allowance landed in 2971 is withdrawn; the
+        # hook refuses L25_1 again (l10_1/trigger_3 only).
         from travel import entry_point
         session = PlacedTerminalSession(level='l25_1', target=(39, 41))
         ep = entry_point(session.levels, 'l25_1', 'L25_1_e_L25_2')
@@ -152,17 +153,9 @@ class TestExitGoal(unittest.TestCase):
         session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
                                'direction': ep.direction}
         session.walk_enable()
-        plan = session.walk_globalmap_plan('tg_exit_GM.scr')
-        self.assertTrue(plan['global_map'])
-        self.assertEqual(plan['domain']['asset_index'], 0)
-        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
-        mask_cells = {(x // 12, y // 9)
-                      for x, y in plan['domain']['active_points']}
-        self.assertIn(endpoint_cell, mask_cells)
-        out = io.StringIO()
-        session.walk_globalmap_go('tg_exit_GM.scr', out)
-        self.assertTrue(session.world_map_mode)
-        self.assertIn('World-map hook reached', out.getvalue())
+        with self.assertRaisesRegex(
+                PlacedSessionRefused, 'exact bound GM level'):
+            session.walk_globalmap_plan('tg_exit_GM.scr')
 
     def test_no_free_approach_cell_refuses_and_preserves_state(self):
         # Corpus-wide every blocked stored cell has a ring<=2 approach
