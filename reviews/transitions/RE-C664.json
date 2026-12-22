@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C664-to-RE-C665",
+  "closed_cycle": "RE-C664",
+  "next_cycle": "RE-C665",
+  "review_path": "reviews/review-RE-C664.md",
+  "review_sha256": "1a83739fb512a9216aeb7139d2f537ed0e449a6405dcd652d086fe227b232e5c",
+  "next_plan_sha256": "4195d53b611c51af803a6872e873dfb5be40bda4dc23767657f8b2752748d343",
+  "global_plan_sha256": "123ed7695acaad972014556317ac7740346792e4d50a875aee3f64fbd3f3f9cf",
+  "user_actions_sha256": "f71c517c0f9c8bbd24aab50e2c79ad522496256afea1bda5052a91a7f2368e41",
+  "reports_sha256": "24814fe159fbc1977d891a59b73823123ac90ed674961c12c4c044a8714c2c8b",
+  "closure_path": "reviews/archive/RE-C664/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C664/task-plan-r2.md",
+      "sha256": "c7f05ed90275f669c7ad78e9c667c0cda6b9191e485225f8f552d25c92f8cc8c",
+      "kind_note": "verbatim final r2 task plan (header names RE-C664 revision 2); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C664/iteration-reports.md",
+      "sha256": "1f9238f7f344cdbfac9d5f90c809f8f1730ae6a345a21b87538184ba8120134e",
+      "kind_note": "verbatim pre-reset active reports (2981-2983 r2; header names RE-C664 revision 2, review_baseline 2980, N 6); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C664/closure.json",
+      "sha256": "4ccf68c7f2a020e3a1d133e794525bab85f9f6a37622543c4868ed76208546ef"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT starts 2981-2983 as executed with the non-blocking notes in reviews/review-RE-C664.md; close RE-C664 COMPLETED at revision 2 (three counted starts; three interval starts and seven ceiling starts surrendered at this early acceptance review). (A) planning pure: exact door snapshot/restore incl. None in finally, plan door_open applied only by walk_exit_go, doors + checkpoint doors-field unchanged on plan/refusal/re-plan (repro_before 0->1+leak vs repro_after 0->0/{} all 8 routes); other set_state sites 5921/5973 are checkpoint-restore/interaction, not planning. (B) admissibility separated: geometry-only walk_exit_plan, fail-fast exact-edge gate in walk_exit_go before walking, walk_travel backstop, five exact tuples (assets 23/1/42/39/49) on bound firings with 8/8 in-process handoffs, blocked-mask approach fallback pinned, door edges 42/39/49 PORT_ONLY, no generic widening. (D) NativeDelivery preserves OMP-control/(pid,hwnd) gate and mechanism-owned sampler; PK1 pan+1 click gate->T11 (309,51) ~44 s/1 order (reviewer recomputed drive14 176.32 s/~10 orders from jsonl timestamps, same arrival), PK2 walker-free mask-cell rule (rep statue-decor 300 s frozen in delivery.jsonl -> mask cell arrived (8,324)), PK4 refuted (reviewer-recomputed 104.6 single vs 96.6 double px/s incl. arrival-decel interval), PK3 NOT OBSERVED honestly. (E) confirmed rules only into AGENTS.md/skill. Successor RE-C665 takes the deferred asset36 census-first scope driven through NativeDelivery.",
+  "recommended_state_alignment": "- Iteration: 2983 (unchanged header; it already equals the new review baseline 2983 that verify-transition requires).\n- Current NEXT: RE-C664 closed COMPLETED at revision 2 (starts 2981-2983: planning purity + fail-fast admissibility 8/8, NativeDelivery PK1/PK2 confirmed PK4 refuted PK3 not observed, standing instructions; three interval + seven ceiling starts surrendered). Apply reviews/transitions/RE-C664.json (verify-transition, activate, one verified re-results-reporter for RE-C664, reported --cycle RE-C664), then STOP before any successor start (2984) until the operator resumes the loop. evidence/rl5-c664-corrective-2981-20261222.json, evidence/rl5-c664-corrective-2982-20261222.json, evidence/rl5-c664-corrective-2983-20261222.json.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C664.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C664.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C664 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C664",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2984) per current NEXT; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C664.md",
+    "reviews/archive/RE-C664/closure.json",
+    "reviews/archive/RE-C664/task-plan-r2.md",
+    "reviews/archive/RE-C664/iteration-reports.md",
+    "reviews/archive/RE-C664/revision-r1-to-r2.json",
+    "reviews/transitions/RE-C664.json",
+    "reviews/transitions/RE-C663.json",
+    "evidence/rl5-c664-corrective-2981-20261222.json",
+    "evidence/rl5-c664-corrective-2982-20261222.json",
+    "evidence/rl5-c664-corrective-2983-20261222.json",
+    "runs/re-2981/repro_before.json",
+    "runs/re-2981/repro_after.json",
+    "runs/re-2981/finish.md",
+    "runs/re-2982/delivery.jsonl",
+    "runs/re-2982/reset-after.json",
+    "runs/re-2982/finish.md",
+    "runs/re-2983/finish.md",
+    "runs/re-2980/drive14.jsonl",
+    "automation/native_delivery.py",
+    "tests/test_exit_goal.py",
+    "replay/placed_terminal.py"
+  ],
+  "required_report_content": "RE-C664, три старта 2981-2983, закрытие полностью (COMPLETED) на ревизии 2; три старта этапа и семь стартов всего сданы на досрочной проверке по достижении приёмки. Канон: русская формулировка цикла, это был исправительный этап перед следующими переходами: составление пеших маршрутов в порту больше не открывает двери само по себе (раньше молча открывало и могло записать открытую дверь в сохранение), а неподдерживаемый переход порт теперь отклоняет до первого шага, а не после ходьбы к выходу; все восемь уже доказанных пеших переходов проходят в порту целиком. Для живой игры восемь разных программ доводки героя сведены в одну общую: панорама камеры сразу к выходу и один длинный приказ доводят героя сами (тот же выход: раньше 176 секунд и около десяти приказов, теперь около 44 секунд и один приказ), а щелкать надо по свободной клетке выхода, а не по случайной точке картинки, которая может оказаться на башне-декоре. Двойной щелчок бега не включает. Поведение в бою этим этапом не наблюдалось и правилом не записано. Подтверждённые приёмы записаны в постоянные инструкции. Следующий этап RE-C665 берёт выход asset36 из той же местности новым общим способом.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C665: PK3 combat wait-turn-reclick NOT OBSERVED (needs a proven combat-entry route first; not manufactured in the successor); PK1 proven from the loaded gate save, not the exact fresh-start post-Kotar frame; PK2 distance short; PK4 refutation scoped to open-ground walk polls; None-state door purity constructive (code restores .get('state') verbatim incl. None) but not separately test-pinned; AGENTS.md combat-path phrase is mechanism-design wording with PK3 recorded untested in evidence/skill. Successor must drive all native legs through NativeDelivery (no copied scaffolding), click walker-free mask cells, keep the mechanism sampler through every priced leg, and run the closed-phase feet control before any rep/door-area click.",
+  "reviewer_verification": "Read AGENTS.md (incl. the 2983 Native character delivery section), docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions at an interval boundary, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2983, r2 acceptance NEXT; mode USER_AWAY_RUNTIME_ALLOWED / CONTINUOUS_PROJECT_WORK_ALLOWED unchanged), AUTONOMOUS_RE_GLOBAL_PLAN.md top stack + Current strategy C664 paragraph, active r2 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2981-2983) — both archived verbatim before any replacement/reset and cmp-verified identical — plus runs/re-2981/finish.md, runs/re-2982/finish.md, runs/re-2983/finish.md, all three corrective evidence JSONs, repro_before/repro_after (8 routes), placed_terminal.py tuples (~187-194), walk_exit_plan snapshot/restore + door_open (~5346-5458), walk_exit_go fail-fast + _apply_plan_door (~5582-5605), walk_travel backstop (6108-6120) and remaining set_state sites (5921 checkpoint restore, 5973 _door_toggle interaction), tests/test_exit_goal.py corrective pins (~346-453), automation/native_delivery.py in full, runs/re-2982/delivery.jsonl all rows (PK4 intervals reviewer-recomputed from goto_poll timestamps: single mean 104.6 px/s, double 96.6 incl. 59.7 arrival-decel interval), runs/re-2980/drive14.jsonl (gate t=1797965312.015 -> t11_arrival t=1797965488.331 = 176.32 s, arrival (309,51)), runs/re-2982/reset-after.json (baseline_hashes_match true), reviews/archive/RE-C664/revision-r1-to-r2.json, and the 2983 managed-skill section (PK3 NOT OBSERVED verbatim). STATE/RESULTS/implementation/evidence untouched; no tests/builds/native runs by the reviewer (parent re-runs checks). Foreign dirty files (docs/GLOBAL_AUDIT_2026-12-13.md, docs/RE_TASKS.md, runs/movement*, tests/_tmp_exits_*.png) untouched; AGENTS.md 2983 section not reverted.",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 3,
+    "interval_N": 6,
+    "interval_used": 3,
+    "interval_surrendered": 3,
+    "ceiling_used": 3,
+    "ceiling_surrendered": 7
+  },
+  "next_probe": "RE-C665/G2 start 2984 (bundled): census-first selection starting at tg_exit_L1_2_6.scr/asset36 (CG_supracseno/door_supracseno; retained 2980 screening endpoint (1434,2605) 40 active px, feet_entry false, reachable closed=6/open=6 — re-screen through the actual consumers before load, then tg_exit_L1_2_10/asset45, tg_exit_L1_2_1/asset26, tg_exit_L1_2_2/asset33 in frozen order only if earlier candidates show no divergence; two-stage rule in the plan), decode any intersecting CG/door layer with binding controls, then native legs on the fresh-start -> trigger_11 route driven only through NativeDelivery (camera-first one long order, walker-free mask-cell clicks, mechanism-owned sampler through every priced leg including the door/feet completion): hover no-fire, closed-phase feet control before any rep/door-area click, rep/door/feet legs with immediate door-state frames, join and staged consumer acceptance under the bound rule on the C664 purity/fail-fast substrate (exact tuple only on proven in-process handoff) or the bound park.",
+  "kill_criterion": "PARTIAL boundary (d) if the decoded footprint covers every mask-adjacent cell with no door gap (or no active cell is reachable) AND the delivery-verified door-area clicks from the edge stand produce no transition and no clear door-state change (immediate message+glass frames) within 15s; boundaries (b) reader/arrival and (c) delivery-on-both-sessions per the RE-C665 plan decision rule. Reopening for asset30 = a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively, or an NPC/deeper-target discriminator with its own binding control."
+}

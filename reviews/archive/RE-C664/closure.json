@@ -1,0 +1,24 @@
+{
+  "cycle": "RE-C664",
+  "cycle_id": "RE-C664",
+  "final_revision": 2,
+  "revision": 2,
+  "iteration_range": [2981, 2983],
+  "actual_iteration_range": [2981, 2983],
+  "iterations": [2981, 2982, 2983],
+  "outcome": "completed",
+  "status": "completed",
+  "counted_starts": 3,
+  "interval_N": 6,
+  "interval_used": 3,
+  "interval_surrendered": 3,
+  "ceiling_used": 3,
+  "ceiling_surrendered": 7,
+  "review_path": "reviews/review-RE-C664.md",
+  "evidence": [
+    "evidence/rl5-c664-corrective-2981-20261222.json",
+    "evidence/rl5-c664-corrective-2982-20261222.json",
+    "evidence/rl5-c664-corrective-2983-20261222.json"
+  ],
+  "next_cycle": "RE-C665"
+}
