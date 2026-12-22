@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from automation.disposable import ROOT, WORK, reset
 from automation.goldenctl import _api, process_rows
+from automation import game_command
+from automation.input_gate import ForegroundRefused
 from automation.lifecycle import focus, norm, parent_map, stable_game_windows, terminate_owned
 from automation.native_pointer import NativePointer
 from automation.render_capture import (_INPUT, _is_child, _key_event, _profile_mapping,
@@ -775,6 +777,37 @@ def _recover_shell_toast_focus(game_hwnd, game_pid, user32):
 
 
 
+def _acquire_game_focus(pointer, manifest):
+    """Use the same bounded, owner-checked recovery as interactive commands."""
+    user32 = pointer.user32
+    initial = user32.GetForegroundWindow()
+    record = manifest["focus_attempt"] = {
+        "initial_foreground_hwnd": int(initial or 0),
+        "already_foreground": initial == pointer.hwnd,
+        "confirmed": False, "focus_requests": [],
+    }
+
+    def request():
+        game_command.request_game_focus(pointer, record)
+        record.setdefault("foreground_after_request", []).append(
+            int(user32.GetForegroundWindow() or 0))
+
+    try:
+        game_command.wait_for_focus(pointer.check, request_focus=request)
+        record["confirmed"] = True
+    finally:
+        record["foreground_hwnd"] = int(user32.GetForegroundWindow() or 0)
+
+
+def _owned_game(launcher_pid):
+    parents = parent_map(_api())
+    return next((row for row in process_rows()
+                 if row["name"].casefold() == "goldenland.exe"
+                 and row.get("executable_path")
+                 and norm(row["executable_path"]) == norm(str(WORK / "game" / "GoldenLand.exe"))
+                 and _is_child(row["pid"], launcher_pid, parents)), None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", default=None,
@@ -853,13 +886,8 @@ def main():
         game = None
         deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
-            parents = parent_map(_api())
-            candidates = [row for row in process_rows()
-                          if row["name"].casefold() == "goldenland.exe" and row.get("executable_path")
-                          and norm(row["executable_path"]) == norm(str(WORK / "game" / "GoldenLand.exe"))
-                          and _is_child(row["pid"], launcher.pid, parents)]
-            if candidates:
-                game = candidates[0]
+            game = _owned_game(launcher.pid)
+            if game:
                 break
             time.sleep(0.25)
         if not game:
@@ -873,51 +901,17 @@ def main():
         hwnd = matches[0]["hwnd"]
         manifest["goldenland"] = {"pid": game_pid, "hwnd": hwnd, "title": matches[0]["title"],
                                   "client_dll": client, "validation": evidence}
-        user32 = C.WinDLL("user32", use_last_error=True)
-        user32.GetForegroundWindow.restype = W.HWND
-        user32.AllowSetForegroundWindow.argtypes = [W.DWORD]
-        user32.AllowSetForegroundWindow.restype = W.BOOL
-        user32.BringWindowToTop.argtypes = [W.HWND]
-        user32.BringWindowToTop.restype = W.BOOL
-        user32.SetForegroundWindow.argtypes = [W.HWND]
-        user32.SetForegroundWindow.restype = W.BOOL
-        initial_foreground = user32.GetForegroundWindow()
-        already_foreground = initial_foreground == hwnd
-        allowed, focused = None, already_foreground
-        brought_to_top = set_foreground = None
-        if not already_foreground:
-            allowed = bool(user32.AllowSetForegroundWindow(game_pid))
-            focused = focus(hwnd)
-            if not focused:
-                brought_to_top = bool(user32.BringWindowToTop(hwnd))
-                set_foreground = bool(user32.SetForegroundWindow(hwnd))
-            for _ in range(10):
-                if user32.GetForegroundWindow() == hwnd:
-                    break
-                time.sleep(0.1)
-        foreground_hwnd = user32.GetForegroundWindow()
-        manifest["focus_attempt"] = {
-            "initial_foreground_hwnd": int(initial_foreground or 0),
-            "already_foreground": already_foreground,
-            "allow_set_foreground_window": allowed,
-            "focus_helper_returned": focused,
-            "bring_window_to_top": brought_to_top,
-            "set_foreground_window": set_foreground,
-            "foreground_hwnd": int(foreground_hwnd or 0),
-            "confirmed": foreground_hwnd == hwnd,
-        }
-        if foreground_hwnd != hwnd and args.recover_shell_toast:
-            focus_recovery = _recover_shell_toast_focus(hwnd, game_pid, user32)
-            manifest["focus_recovery"] = focus_recovery
-            foreground_hwnd = user32.GetForegroundWindow()
-            manifest["focus_attempt"]["foreground_hwnd_after_recovery"] = int(
-                foreground_hwnd or 0)
-            manifest["focus_attempt"]["confirmed_after_recovery"] = foreground_hwnd == hwnd
-            save()
-        if foreground_hwnd != hwnd:
-            save()
-            raise RuntimeError(
-                f"could not focus GX-Class HWND {hwnd}; foreground is HWND {foreground_hwnd}")
+        pointer = NativePointer(hwnd, owner_pid=game_pid)
+        try:
+            _acquire_game_focus(pointer, manifest)
+        except ForegroundRefused:
+            if not args.recover_shell_toast:
+                raise
+            manifest["focus_recovery"] = _recover_shell_toast_focus(
+                hwnd, game_pid, pointer.user32)
+            pointer.check()
+            manifest["focus_attempt"]["confirmed_after_recovery"] = True
+        pointer.check()
         manifest["focused"] = True
         save()
 
@@ -925,6 +919,7 @@ def main():
         content = None
         startup_click_state = None
         while time.monotonic() < end:
+            pointer.check()
             image = _grab(hwnd)
             stats = _stats(image)
             if stats["content_ratio"] > threshold:
@@ -970,6 +965,7 @@ def main():
         # the main menu ~2700.
         manifest["menu_gate"] = {"criterion": f"distinct_colors>={args.menu_colors}"}
         while time.monotonic() < end:
+            pointer.check()
             image = _grab(hwnd)
             stats = _stats(image)
             if stats["distinct_colors"] >= args.menu_colors:
@@ -990,6 +986,7 @@ def main():
         save()
 
         for index, (name, count, target) in enumerate(steps, start=1):
+            pointer.check()
             if name in ("HOVER", "DOUBLE", "BURST") and target is None:
                 raise ValueError(f"{name} requires an explicit client point: {name}@x:y")
             before = _grab(hwnd)
@@ -1194,6 +1191,15 @@ def main():
         manifest["error"] = f"{type(exc).__name__}: {exc}"
     finally:
         errors = []
+        if launcher is not None and game_pid is None:
+            # Discovery may have failed after DXWnd spawned the game.
+            try:
+                child = _owned_game(launcher.pid)
+                if child:
+                    game_pid = child["pid"]
+                    manifest["cleanup_discovered_pid"] = game_pid
+            except Exception as exc:
+                errors.append(f"game rediscovery: {exc}")
         if game_pid:
             try:
                 rows = [row for row in process_rows() if row["pid"] == game_pid]
@@ -1267,6 +1273,8 @@ def main():
                 and (not times or times[-1] <= startup_menu_gate_s),
             )
         manifest["cleanup_errors"] = errors
+        if errors and manifest["status"] == "COMPLETED":
+            manifest.update(status="FAILED", error="; ".join(errors))
         save()
     print(json.dumps({"run": str(run_dir), "status": manifest["status"],
                       "result": manifest.get("result"), "error": manifest.get("error")}, indent=2))

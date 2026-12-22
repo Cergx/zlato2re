@@ -95,7 +95,7 @@ FLOORS = {
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,
     'test_native_state_gates.py': 9,
     'test_native_kotar_acceptance.py': 11,
-    'test_interactive_session.py': 2,
+    'test_interactive_session.py': 6,
     'test_native_burst_input.py': 4,
     'test_ground_movement.py': 65,  # 65 after the participant occupancy sync tests
     'test_l13_movement.py': 12,
@@ -210,7 +210,7 @@ FLOORS = {
     'test_ally_policy.py': 14,
     'test_hero_record.py': 16,
     'test_hero_effective.py': 23,
-    'test_omp_specialist_bridge.py': 6,
+    'test_omp_specialist_bridge.py': 14,
     'test_pe_map.py': 6,
     # The 0x14007fb0 modifier census + twin/id53/id30 shapes from Server.dll.
     'test_modifier_sites.py': 4,

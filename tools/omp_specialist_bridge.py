@@ -171,6 +171,53 @@ def analyze_execution(agent, role, command, definition_path, definition_name,
     return checks
 
 
+def reading_guide(agent):
+    """Resolve line ranges at dispatch. Missing headings never block recovery."""
+    guide = ["Read AGENTS.md once. Use these live ranges for the workflow "
+             "and expand for cross-references, recovery or a changed file. "
+             "After truncation read only the missing range."]
+    strategist = agent == "re-strategist"
+    paths = ["docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"]
+    if strategist:
+        paths.append("AUTONOMOUS_RE_STATE.md")
+    for path in paths:
+        try:
+            lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeError):
+            continue
+        if path == "AUTONOMOUS_RE_STATE.md":
+            ends = [i for i, line in enumerate(lines, 1) if line.startswith("- Current NEXT:")]
+            if len(ends) == 1:
+                guide.append(f"STATE header: {path}:1-{ends[0]}. Check current operator "
+                             "notes by search. Look up board items by ID or feature.")
+            continue
+        headings = [(i, s[3:]) for i, s in enumerate(lines, 1) if s.startswith("## ")]
+        topics = ("Scope of", "Ownership after", "Original-runtime", "Review decisions",
+                  "Fresh, compact", "Strategic transition", "Machine-readable", "Optimization") if strategist else (
+                      "Ownership after", "Fresh, compact", "Results reporting")
+        for index, (start, name) in enumerate(headings):
+            if name.startswith(topics):
+                end = headings[index+1][0] - 1 if index+1 < len(headings) else len(lines)
+                guide.append(f"{path}:{start}-{end} {name}")
+    return "\n".join(guide) + "\n"
+
+
+def session_usage(events):
+    # Session messages only. The same events can also be mirrored in stdout.
+    totals = {}
+    for event in events:
+        message = event.get("message") if isinstance(event, dict) else None
+        if not isinstance(message, dict) or message.get("role") != "assistant":
+            continue
+        usage = message.get("usage")
+        if isinstance(usage, dict):
+            for key in ("input", "output", "cacheRead", "cacheWrite"):
+                value = usage.get(key)
+                if type(value) is int and value >= 0:
+                    totals[key] = totals.get(key, 0) + value
+    return totals
+
+
 def specialist_prompt(agent, role, assignment, specialist_body):
     review = ""
     if agent == "re-strategist":
@@ -189,7 +236,7 @@ def specialist_prompt(agent, role, assignment, specialist_body):
         "Do not delegate, launch agents/advisors, or act as a separate autonomous controller. "
         f"Assignment source file: {assignment.as_posix()}. Read it and obey it. "
         "Use the shared current checkout; no isolated worktree. "
-        + review +
+        + review + "\n" + reading_guide(agent) +
         "The optional semantic find tool is disabled. Use supplied paths and ordinary read/grep/glob. "
         f"EXISTING SPECIALIST DEFINITION ({agent}; role {role}):\n{specialist_body}"
     )
@@ -281,12 +328,14 @@ def main() -> int:
                 events.append(json.loads(line))
             except json.JSONDecodeError:
                 continue
+        session_start = len(events)
         if session_path:
             for line in session_path.read_text(encoding="utf-8").splitlines():
                 try:
                     events.append(json.loads(line))
                 except json.JSONDecodeError:
                     continue
+        record["session_tokens"] = session_usage(events[session_start:])
         verification = analyze_execution(
             args.agent, role, command, definition_path, header["name"].strip('"'),
             definition_sha256, returncode, events,

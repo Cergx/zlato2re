@@ -76,6 +76,28 @@ class TestOperatorRoles(unittest.TestCase):
 
 
 class TestStrategistContext(unittest.TestCase):
+    def test_usage_uses_only_numeric_assistant_counters(self):
+        events = [{"message": {"role": role, "usage": usage}} for role, usage in [
+            ("assistant", {"input": 10, "cacheRead": 17, "output": 2}),
+            ("toolResult", {"input": 100}),
+            ("assistant", {"input": 3, "output": None, "cacheWrite": "unknown"})]]
+        self.assertEqual(bridge.session_usage(events), {"input": 13, "output": 2, "cacheRead": 17})
+        self.assertEqual(bridge.session_usage([]), {})
+
+    def test_ranges_follow_current_headings_and_role(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(bridge, "ROOT", Path(folder)):
+            (bridge.ROOT / "docs").mkdir()
+            (bridge.ROOT / "AUTONOMOUS_RE_STATE.md").write_text(
+                "mode\nIteration: 1\n- Current NEXT: run\nhistory\n")
+            (bridge.ROOT / "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md").write_text(
+                "intro\n## Strategic transition\nplan\n## Results reporting\nwrite\n")
+            review = bridge.reading_guide("re-strategist")
+            report = bridge.reading_guide("re-results-reporter")
+            self.assertIn("STATE.md:1-3", review)
+            self.assertIn("WORKFLOW.md:2-3", review)
+            self.assertNotIn("STATE.md", report)
+            self.assertIn("WORKFLOW.md:4-5", report)
+
     def test_scoped_discovery_preserves_review_and_named_skills(self):
         opts = bridge.skill_options(
             "re-strategist",

@@ -13,6 +13,21 @@ The current session's execution todos contain current-iteration work only.
 
 ## Scope of the next experiment
 
+Plan around the observed player action and its consumer. Include a short
+decision tree in the active plan. If the first sample, item pair or spell
+cannot distinguish the rule, allow a different sample for the same consumer
+when it can resolve the gap. Name the evidence that ends the branch. A failed
+sample or an empty search alone does not complete that outcome. Use the
+authorized alternatives before requesting early review. If the remaining
+question serves the same outcome, prefer an in-cycle revision to a partial
+close and immediate successor on that question. Preserve all required
+checkpoints, safety stops, hard ceilings and genuine acceptance reviews.
+
+After consecutive partial closes without a change reaching the player,
+compare the proposed follow-up with a deliverable on another playable path.
+Prefer the latter when the follow-up lacks a new distinguishing observation
+or a route to integration. State the reason in the existing review.
+
 At every review and plan revision, read the current operator instructions,
 AGENTS.md and the live STATE mode. Choose the simplest observation that
 distinguishes the remaining hypotheses. State the reason for any narrower
@@ -166,6 +181,14 @@ old process exited, change accounting, select a new primary, or start RE.
 
 ## Original-runtime evidence trigger
 
+When launch fails, trace the failing call site before changing a harness.
+Check the manifest or traceback to see whether the modified handler actually
+ran. For focus failures use the owned launcher and verified window checks.
+Do not send global unlock keys, minimize unrelated windows or close unrelated
+applications. Separate delivery failures from negative observations in game.
+Record materially different attempts together. When none remains, apply the
+plan's failure branch and settle the start instead of looping on the blocker.
+
 For a measurement that decides a product change, identify the input, the
 observed output and a control that would expose stale or misattributed data.
 For example, compare the actual save destination immediately before and after
@@ -253,6 +276,13 @@ whole project goal. An ordinary milestone, N exhaustion, an incomplete acceptanc
 verdict or a change of approach do not stop the run and do not complete the project.
 
 ## Fresh, compact OMP task dispatch
+
+The bridge supplies role-specific workflow ranges resolved from the current
+headings. Use these for the required read and follow applicable references.
+Read additional sections for the decision at hand. Avoid reloading unchanged
+sections via multiple tools. The receipt's optional `session_tokens` sums
+reported assistant usage from session messages only. Missing counters are
+unknown. Cache reads, input and output are separate, not a billing estimate.
 
 Project definitions: `.omp/agents/re-strategist.md` (`model: "@slow"`) and
 `.omp/agents/re-results-reporter.md` (`model: "@task"`). The existing specialist
