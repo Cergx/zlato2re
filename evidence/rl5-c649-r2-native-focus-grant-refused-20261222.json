@@ -1,5 +1,5 @@
 {
- "title": "RE-C649 r2 (2963): the updated standard launcher's startup focus is still refused - AllowSetForegroundWindow returns false because the foreground right belongs to the current foreground process, so 60 owner-checked requests over 60 s all fail; the native session leg is a DELIVERY FAILURE with full diagnostics",
+ "title": "RE-C649 r2 (2963): foreground grant false, 60 requests failed; cause unknown",
  "date": "2026-12-22",
  "iteration": "Iteration2963",
  "cycle": "RE-C649 r2",
@@ -14,7 +14,7 @@
   "foreground_window": "unchanged at HWND 66556 (the Orca window) for every request",
   "elapsed_s": 60,
   "error": "ForegroundRefused: refusing input: target HWND is not foreground (expected 9177262, got 66556)",
-  "mechanism": "AllowSetForegroundWindow can only be granted BY the current foreground process; the launcher chain holds no foreground right while Orca owns it, so SetForegroundWindow and the AttachThreadInput chain are both refused. The operator-verified background launch from Codex worked because Codex itself held the foreground at that moment."
+  "mechanism": "SUPERSEDED by rl5-c649-r3-prepost-stop-20261222.json: caller eligibility not measured; no attribution to Orca or Codex."
  },
  "native_session": {"status": "DELIVERY FAILURE - recorded as such, not evidence",
                      "input_delivered": false,

@@ -1,0 +1,14 @@
+{
+ "title":"RE-C649 r3: pre-post safety stop, branch (c), not a negative delivery test",
+ "date":"2026-12-22","cycle":"RE-C649 r3","iteration":"Iteration2964",
+ "state_integrity":{"recorded_at_iteration":2964},
+ "gate":"Owner session 01a29631-a674-713f-b973-51fb33ade9af, host 10184, executor parent 9444, STOP absent, execute 2964. Separate begin before experiment.",
+ "dir":"runs/re-2964",
+ "sha256":{"events.jsonl":"bbda8bd309a917fca48fe8939b6ffb4052e9d32c56ffc919e98fe5d551687585","probe.py":"5a69a2aa75896aad285903182eb12ec2b5e45a969ac0ab070b3093116c040b3a","safety.png":"7203cfba75554b64bbe32b148b37ac1db90090db4ea1883748845bbb5fbdeb9e","run.log":"882c4a0aba79bf5fe4d2cb63baf689179f0a254302c107ae20a08eede42c9f46"},
+ "launch":{"method":"standard owned discovery, Client.dll validation and stable window check, direct disposable Popen; no activation request or global input","initial_foreground":66556,"last_input_age_ms":181062,"lock_ms":200000,"dxwnd":8296,"pid":19020,"hwnd":10946062,"foreground_event_tick":403103765,"foreground_at_validation":10946062},
+ "observation":"GoldenLand.exe child in work/game, GX-Class owner verified; foreground event corroborated by GetForegroundWindow before first post. lifecycle.screenshot via Pillow 12.3.0 addressed that HWND at t=27.798s, 3.209s after launcher. 1024x768, all RGB extrema [0,0]. No positive control: startup black vs DirectDraw capture limitation indistinguishable. No occlusion test possible. No desktop pixel gate.",
+ "join":{"mouse_posts":0,"queue":"not attempted","processing":"untested, not ignored or rejected","menu":"unobservable at stop","slot1_learned":"unknown","EP_AP_LIFE":"not measured; EP13/AP20 and 25% LIFE remain predictions","consumer":"not reached; no pin or correction"},
+ "cleanup":"WM_CLOSE accepted for queue, wait 8000 ms returned WAIT_TIMEOUT (258); terminate_owned fallback invoked. No game/DXWnd rows afterwards; HKCU restore errors [], disposable.reset verified hashes. Harness 54.396s including resets. No claim of graceful exit.",
+ "supersedes":"2963 causal attribution including repetitions in historical reports/review/plan: runs/20261222T094253.217238Z-input-e254954d and runs/20261222T110000.016361Z-input-3df67695 manifests show initial HWND 66556 with opposite grant outcomes. Caller eligibility, not exclusive foreground ownership, required (https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-allowsetforegroundwindow). Cause unknown. Also retract preaudit's blanket window-grab occlusion claim: operator's Tk control succeeded; DirectDraw unresolved.",
+ "decision":"PARTIAL (c): delivery precondition failed before mouse input. Reopen only under a separately approved method permitting a verified session delivering the cast. No further launch or start."
+}

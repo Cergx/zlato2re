@@ -84,3 +84,9 @@ run manifest and the evidence entry. The tree was reset by the launcher's own
 cleanup. Per the plan's boundary branch the start settles here and the
 standard r2 review follows.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2964, "iteration_id": "Iteration2964", "cycle_id": "RE-C649", "started_utc": "2026-12-22T11:17:27.715479+00:00"} -->
+
+<!-- re-report {"iteration": 2964, "iteration_id": "Iteration2964", "cycle_id": "RE-C649", "outcome": "partial", "body_sha256": "e19866fb2b814549cf4d17eee7389505e92519edb108858cf1f2aea89ef9aeda"} -->
+RE-C649 r3, 2964: PARTIAL (c), safety stop before delivery. Pre-begin session matched owner, no STOP. Direct disposable launch, no focus request, no global input. DXWnd 8296 spawned validated GoldenLand 19020. The foreground event and GetForegroundWindow both identified the owned GX HWND 10946062 before the first post, violating the required never-foreground condition. Zero mouse messages: neither queue rejection nor client non-processing observed. The only lifecycle.screenshot HWND frame (Pillow 12.3.0) is entirely black at startup; no inference about the rendered DirectDraw surface or occlusion. No picker, memory list, cast or EP/AP/LIFE sample. No pin or product change. WM_CLOSE queued, wait timed out, owned termination fallback, registry restore without reported errors, baseline reset verified; no remaining game or DXWnd. No second route. 2963 causal claim withdrawn: same initial HWND 66556, opposite grants at 094253/110000; actual reason unknown. Evidence: evidence/rl5-c649-r3-prepost-stop-20261222.json and runs/re-2964/events.jsonl. Mandatory closing review now; no further start.
+<!-- /re-report -->
