@@ -29,3 +29,27 @@ cells; worn 381 never applied natively though the port applies it.
 
 No exact bind, so no effect-path change landed; the boundary is recorded.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2955, "iteration_id": "Iteration2955", "cycle_id": "RE-C644", "started_utc": "2026-12-22T08:00:59.120773+00:00"} -->
+
+<!-- re-report {"iteration": 2955, "iteration_id": "Iteration2955", "cycle_id": "RE-C644", "outcome": "completed", "body_sha256": "a2ec8341909939a2efed5754f8d7eec9037e0242748b92a4c969f73b75b2d020"} -->
+RE-C644 r1, iteration 2955 (narrowing the worn-set enabler).
+
+Two P2 load attempts failed to load (proven by a verified F5 showing the old
+state); after verifying each step's frame the loads became reliable and the
+cells are valid.
+
+Bracketing by fresh loads: P2 worn {265,233,155,702} -> 297 absent;
+P3 worn {922,381,236} -> 297 PRESENT; then single records: 236 -> absent,
+381 -> PRESENT, 922 -> absent.
+
+Joined rule: bagged 297's rows appear exactly when 381 is worn (and the con
+gate passes); it is consistent with every retained V/E cell (V2 native
+[8,10,20,14,9,9,11] with 381 bagged). Worn 381's own rows never appear
+natively. The paired-cell scan hypothesis is named but not proven, so no fix
+lands (a 297/381 special case would be exemplar fitting).
+
+Session closed (WM_CLOSE, runner COMPLETED; pid 21384 lingered without a
+window, TerminateProcess refused - noted honestly); disposable tree reset and
+verified.
+<!-- /re-report -->

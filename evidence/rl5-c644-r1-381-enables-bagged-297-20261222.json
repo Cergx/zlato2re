@@ -1,0 +1,22 @@
+{
+ "title": "RE-C644 r1 (2955): bagged 297's sheet rows enter exactly when worn 381 is present; worn 381's own rows never enter; mechanism (paired-cell scan) named but not proven, no fix",
+ "date": "2026-12-22",
+ "iteration": "Iteration2955",
+ "cycle": "RE-C644 r1",
+ "method": "held session pid 21384 (launched by runs/re-2952/launch_alt.py), picker page II row 2 = slot8, each variant overwritten into slot8 and loaded fresh; sheet level/con confirmed on the frame for the decisive cells (P2, P3, Q2)",
+ "delivery_failures": ["two P2 load attempts did not load (click sequence without opening the ESC menu first); the state was proven still W5 by a verified F5 (slot0 556b9f5f -> 569e270f, resave raw con 8) - recorded as delivery failures, not evidence", "after the material method change (verify each step's frame before the next click) the same variant loaded and the decisive cells are valid"],
+ "cells": {
+  "P2-worn6": {"content": "E2 + {265,233,155,702}", "native": [8, 14, 20, 14, 7, 9, 11], "297": "absent"},
+  "P3-worn5": {"content": "E2 + {922,381,236}", "native": [8, 12, 20, 14, 7, 11, 11], "297": "PRESENT"},
+  "Q1-236": {"content": "E2 + {236}", "native": [8, 12, 20, 14, 7, 9, 11], "297": "absent"},
+  "Q2-381": {"content": "E2 + {381}", "native": [8, 12, 20, 14, 7, 11, 11], "297": "PRESENT", "frame_verified": true},
+  "Q3-922": {"content": "E2 + {922}", "native": [8, 12, 20, 14, 7, 9, 11], "297": "absent"}
+ },
+ "bound_rule": "for the retained points: bagged 297's rows appear on the sheet exactly when 381 is worn (and the con gate passes). Worn 381's own rows (dex +2) never appeared natively in any observed cell.",
+ "join": {"2797": "381 worn -> 297 present", "E1/E2/E3/E4/V1-V7": "381 bagged -> 297 absent (V2 native [8,10,20,14,9,9,11])", "W3/W5/P3/Q2": "381 worn -> 297 present", "W1/W2/W4/P2/Q1/Q3": "381 bagged -> 297 absent", "2800": "con gate fails at displayed 3 -> absent regardless of 381"},
+ "mechanism_hypothesis": "a paired-cell scan (297 kind 12 and 381 kind 14 are both paired kinds) shifts by one record when a paired accessory is worn, reading the next paired record from the bag; 922 (kind 9) does not enable it. Named, NOT proven.",
+ "decision": "no fix: a 297/381 special case would be exemplar fitting, and the general mechanism is not bound; the boundary is recorded with the discriminating cells joined",
+ "limits": "Q1/W5/Q3 frames were not separately viewed (their sampled tuples match the crafted intent's expected displayed con); proxy_level from the sampler is unreliable (21/0/1); the lingering game process pid 21384 did not terminate after WM_CLOSE (window closed, runner COMPLETED, TerminateProcess refused)",
+ "cleanup": "WM_CLOSE to hwnd 64815220; the native-hold runner exited 0 with status COMPLETED; automation.disposable.reset -> baseline_hashes_match true, external_writes false",
+ "state_integrity": {"recorded_at_iteration": 2955}
+}
