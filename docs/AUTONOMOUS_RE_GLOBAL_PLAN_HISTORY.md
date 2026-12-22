@@ -1,3 +1,14 @@
+# 2026-12-22 - RE-C653 closed PARTIAL at one start (2968): the bundled census re-found the slot6 snapshot-reader positive control pre-load and froze start (36,65) -> detour target (44,97) via (45,94),(45,96) before any click; runtime proved the reader in situ (grid==saved, cell_px 12x9 exact, hit==hero pointer), camera pan to the y=255 ceiling, and visible-floor delivery (control walk (36,65)->(58,66), not pre-registered, +1 overshoot unfitted), but both frozen and camera-recomputed clicks land in pure-black void with no movement and complete [-60,60] detour scans from both starts leave zero interior targets (reviewer-recomputed 528/386 off-line hits; loose pixel survivors only HUD y>=703 or minimap) — PARTIAL boundary (a) after both named branches, no product change; G2 remains PARTIAL — successor RE-C654/G2 reopens the trigger_11 pedestrian edge under C628's now-met reader condition.
+
+G2, baseline 2967.
+[Review](../reviews/review-RE-C653.md) ·
+[Closure](../reviews/archive/RE-C653/closure.json) · [r1 final
+plan](../reviews/archive/RE-C653/task-plan-r1.md) · [reports](../reviews/archive/RE-C653/iteration-reports.md).
+One counted start (2968 partial; five interval starts and nine
+ceiling starts surrendered at the early boundary review). The
+in-situ reader proof satisfies C628's stated trigger_11 reopening
+condition; G4 remains PARTIAL.
+
 # 2026-12-22 - RE-C652 closed COMPLETED at one start (2967): the bundled census recomputed the Dec-12 traces pre-load (idle spacings ~306; rest rate60 10 heals LIFE 6->16 uniform 356.4-363.6 positive control) and pre-registered preserved-credit vs rest-quantized vs clock-only vs flag rivals from the bound slot4 sheet (con 7, skill20 2, edi 306, max 36) before any load, wounded LIFE 4 installed only via save_editor on the disposable copy (sheet dwords unchanged); load1 idle window (t0,+3600] = +12 (5 dated + 4 gap by LIFE levels + 3 dated, pending0 ~230 inferred from first-heal offset, counts robust on [215,245]); load2 same state native 1h rest exactly +10 LIFE 11->21 uniform ~360 spacings, post-rest idle back to ~306 — R1/R3/R4 excluded for this state (rest discrimination pending-independent); staged KotarTerminalSession._rest pin prints +10 (now 26) with PORT_ONLY label removed from the rest print only, terminal idle advance unwired; 207 tests OK, both sessions WM_CLOSE + verified reset. R4 flag identity general, other sheets/durations unmeasured; G2 remains PARTIAL — successor RE-C653/G2 binds native-comparison ground walking in L1_2_10 through the ground_routes consumer.
 
 G2, baseline 2966.

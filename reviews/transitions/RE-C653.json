@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C653-to-RE-C654",
+  "closed_cycle": "RE-C653",
+  "next_cycle": "RE-C654",
+  "review_path": "reviews/review-RE-C653.md",
+  "review_sha256": "aa6179b21a322037b157f10442acc524b1f7d9b0ca1588e990dcd55848f36c6d",
+  "next_plan_sha256": "f4f83876e5a5b2292efb9ca51dfd07ff473dca9c449c63e0c0b97c6ad890e419",
+  "global_plan_sha256": "55db05065292a8d3a9676111cc39aa0a3cc7c88e14881611b92e32e74e7d4ba5",
+  "user_actions_sha256": "e72b59adf4bffd76fcd68fbf9e5aa174b47c54e175ed7b97292db0774a2ab4a0",
+  "reports_sha256": "83178a4ac16e165e6437c3fc7884d3a92d6955e148192c8de24db46f1bdcbf7d",
+  "closure_path": "reviews/archive/RE-C653/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C653/task-plan-r1.md",
+      "sha256": "6fdacf4c386b5aa298bd91325772c74e5bc275d705131c9d741d39ba6bf18c57",
+      "kind_note": "verbatim final r1 task plan (header names RE-C653 revision 1); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C653/iteration-reports.md",
+      "sha256": "7883c0b7f4b6475ba0a68a3ba6041ab17135a6277ba79bc61b7b88842bb2e03d",
+      "kind_note": "verbatim pre-reset active reports (2968; header review_baseline 2967 matches archived final r1 plan); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C653/closure.json",
+      "sha256": "1ea736487e4e8a0aebc5fe4b1666ffe28cbc2aa7a935b795e23b9c4cbef3a14d"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2968 as executed and recorded; close RE-C653 PARTIAL at revision 1 with one counted start, five interval starts and nine ceiling starts surrendered at this early boundary review. The r1 decision rule's boundary (a) is met after both named branches: the snapshot reader is proven in situ (grid == saved (36,65), cell_px 12x9 exact, hit-test == hero pointer) and settled-click delivery works on visible floor (unregistered control walk (36,65)->(58,66), endpoint +1 overshoot unfitted), but the frozen detour target (44,97) click (540,676) and its camera-recomputed point (463,626) are pure-black void with no movement, the camera branch maxed at y=255 still void, and the reviewer's complete [-60,60] detour scans from both starts (528/386 off-line hits) leave only HUD-strip (y>=703) or minimap projections — zero screen-addressable interior detour targets. No product change landed, correctly: no native detour trace exists to contradict ground_routes.plan and no divergence site was isolated. Successor RE-C654/G2 reopens the trigger_11 pedestrian edge, whose C628 reopening condition (bound actor-position reader proven for another consumer) 2968 now satisfies; another-area walk sampling, global-map transfer, priest trade-save sprawl and further rest/cast samples were compared and rejected in the review.",
+  "recommended_state_alignment": "- Iteration: 2968 (unchanged header; it already equals the new review baseline 2968 that verify-transition requires).\n- Current NEXT: RE-C653 closed PARTIAL at revision 1 (one counted start 2968: snapshot reader + visible-floor delivery proven in L1_2_10, all port detour targets south-exterior void, camera pan maxed y=255 still void, complete scans from both starts empty interior; boundary (a), no product change). Apply reviews/transitions/RE-C653.json (verify-transition, activate), dispatch the RE-C653 closed-cycle reporter, then STOP before any successor start (2969) per the assignment for this dispatch chain.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C653.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C653.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C653 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C653",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2969) per assignment; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C653.md",
+    "reviews/archive/RE-C653/closure.json",
+    "reviews/archive/RE-C653/task-plan-r1.md",
+    "reviews/archive/RE-C653/iteration-reports.md",
+    "reviews/transitions/RE-C653.json",
+    "reviews/transitions/RE-C652.json",
+    "evidence/rl5-c653-walk2968-20261222.json",
+    "runs/re-2968/census.py",
+    "runs/re-2968/census.json",
+    "runs/re-2968/preregister.py",
+    "runs/re-2968/preregistration.json",
+    "runs/re-2968/step8.py",
+    "runs/re-2968/pos_sampler.py",
+    "runs/re-2968/analyze.py",
+    "runs/re-2968/analysis.json",
+    "runs/re-2968/launch.log",
+    "runs/re-2968/pos.jsonl",
+    "runs/re-2968/pos2.jsonl",
+    "runs/re-2968/pos3.jsonl",
+    "runs/re-2968/snap1.jsonl",
+    "runs/re-2968/hit1.jsonl",
+    "runs/re-2968/snap5.jsonl",
+    "runs/re-2968/ground.jsonl",
+    "runs/re-2968/voidclick.jsonl",
+    "runs/re-2968/interior.jsonl",
+    "runs/re-2968/ground.png",
+    "runs/re-2968/snap3.png",
+    "runs/re-2968/snap5.png",
+    "runs/re-2968/finish.md",
+    "runs/re-2968/_review_pixscan_36.json",
+    "runs/re-2968/_review_pixscan_58.json",
+    "replay/ground_routes.py",
+    "replay/tile_grid.py",
+    "runs/regen-watch/hero_anchor.py",
+    "tests/test_ground_movement.py"
+  ],
+  "required_report_content": "RE-C653, старт 2968, закрыт частично (PARTIAL) на первом старте; пять стартов интервала и девять стартов потолка сданы на досрочной проверке по названной границе. Цель: привязать обычную ходьбу героя по земле во второй местности целиком — маршрут порта, записанный заранее, против одного щелчка в живой игре с прослеживанием пути по снимкам памяти. Достигнуто попутно, но не как итог: чтение позиции героя по памяти доказано точно на месте (клетка в памяти совпала с сохранённой, прицеливание по якорю героя попало точно в его сущность), камера доведена до предела паном по миникарте, а щелчок по видимому полу провёл героя от (36,65) к (58,66) с прослеженным путём — но этот контрольный проход не был записан заранее, поэтому зачётным результатом он не является. Итоговая граница: заранее записанная цель обходного маршрута оказалась за южной стеной, в невидимой снаружи части местности; оба щелчка (и исходный, и после сдвига камеры до предела) попали в чистую черноту и герой не двинулся, а полный пересчёт всех обходных целей из обеих стартовых клеток — ноль целей на видимом полу. Поэтому маршрут порта ни подтверждён, ни опровергнут живой игрой, и порт не менялся. Следующий этап RE-C654 берёт другое действие игрока — пеший переход через западный выход стартовой местности: условие переоткрытия этого перехода, поставленное ещё на этапе C628 (доказанный читатель позиции для другого потребителя), теперь выполнено именно этим стартом. Границы: одна сессия и одна местность; маршрут через (45,94) остаётся предсказанием порта по родительской геометрии; перелёт на +1 клетку в контрольном проходе записан без объяснения; прочие отложенные границы без изменений. G2 остаётся частичным; G4 остаётся частичным.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C654: missing observable = native detour-walk trace in L1_2_10 (area closed on boundary (a)); frozen route remains a parent-terrain port prediction, native footprint untested; control-walk +1 overshoot unfitted (successor must pre-register tolerance); cleanup rests on launch.log reset block + evidence statement (analysis reset_verified asserted, not timestamped). Per assignment for this dispatch chain, no successor start begins until the operator resumes the loop after transition and reporting. UA-C023-ATTACH remains deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2968, RE-C653 r1 early-review NEXT), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C652-closed/C653-active paragraphs, Current strategy, G2 ledger row), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2968) — both archived verbatim before reset (cmp-verified, hashes 6fdacf4c... / 7883c0b7...) — evidence/rl5-c653-walk2968-20261222.json (all sha256 entries re-verified), runs/re-2968 census/preregistration/step8/pos_sampler/analyze and raw sampler/snap/hit/click traces (segment re-derivation: stationary pre-control run, concurrent control traces, camera states), replay/ground_routes.py + replay/tile_grid.py, runs/regen-watch/hero_anchor.py, and retained frames (void pixels at (540,676)/(463,626) verified black; HUD strip from y=703). Independently recomputed the risk-(2) complete [-60,60] detour scans from (36,65) and (58,66) with a loose retained-frame pixel filter: 528/386 len>=3 off-line hits, survivors only HUD y>=703 plus four minimap-top points, zero on rendered floor (runs/re-2968/_review_pixscan_36.json 4f4479fb, _review_pixscan_58.json 6bde944b). Successor choice grounded in reviews/archive/RE-C628/task-plan-r1.md + closure, the G2 ledger reopening condition, and docs/RE_TASKS.md trigger_11 rows. No tests/builds run (parent runs checks after owners finish); no STATE, workflow-status, product or evidence edits; no commits/staging.",
+  "cycle_type": "product integration",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  }
+}

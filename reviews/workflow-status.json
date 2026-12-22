@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C653",
+  "active_cycle": "RE-C654",
   "last_transition": {
-    "id": "RE-C652-to-RE-C653",
-    "receipt": "reviews/transitions/RE-C652.json"
+    "id": "RE-C653-to-RE-C654",
+    "receipt": "reviews/transitions/RE-C653.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C653",
-    "reason": "RE-C653 r1 early acceptance: boundary (a) after reader/delivery proven and detour targets all exterior void",
-    "agent_id": null
-  }
+  "review": null
 }

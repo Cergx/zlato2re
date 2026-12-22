@@ -1,170 +1,177 @@
-<!-- re-plan {"cycle_id":"RE-C653","revision":1,"status":"active","type":"product integration: bind native-comparison ground walking on a second area (L1_2_10 same-area walk, no exit/door transition) against the port ground_routes consumer, census-first with snapshot position reader positive control, staged acceptance or a named bound park","global_milestone":"G2","baseline_iteration":2967,"review_baseline":2967,"N":6,"latest_review":"reviews/review-RE-C652.md"} -->
-# RE-C653/G2 r1 - Нативная ходьба по земле во второй зоне: одна команда клика в L1_2_10 против заранее записанного маршрута порта
+<!-- re-plan {"cycle_id":"RE-C654","revision":1,"status":"active","type":"investigation+conditional fix: reopen the trigger_11 pedestrian edge L1_3 -> L1_2 under C628's stated reader condition (now met by C653) - census-first offline geometry and screen-addressable waypoint route, pre-registered feet/sprite-frame/cursor rivals, in-situ reader gate at the fresh entrance, at most two native sessions, ordinary-exit-walk fix only on the bound rule","global_milestone":"G2","baseline_iteration":2968,"review_baseline":2968,"N":6,"latest_review":"reviews/review-RE-C653.md"} -->
+# RE-C654/G2 r1 - Пеший переход L1_3 → L1_2 через trigger_11: переоткрытие по выполненному условию C628 с доказанным читателем позиции
 
-[Review C652](reviews/review-RE-C652.md) · [C652 closure](reviews/archive/RE-C652/closure.json) · [C652 r1 final plan](reviews/archive/RE-C652/task-plan-r1.md) · [C652 reports](reviews/archive/RE-C652/iteration-reports.md) · [2967 rest bind](evidence/rl5-c652-rest2967-20261222.json) · [Ground routes](replay/ground_routes.py) · [Ground movement tests](tests/test_ground_movement.py) · [Hero anchor reader](runs/regen-watch/hero_anchor.py)
+[Review C653](reviews/review-RE-C653.md) · [C653 closure](reviews/archive/RE-C653/closure.json) · [C653 r1 final plan](reviews/archive/RE-C653/task-plan-r1.md) · [C653 reports](reviews/archive/RE-C653/iteration-reports.md) · [2968 walk evidence](evidence/rl5-c653-walk2968-20261222.json) · [C628 closure](reviews/archive/RE-C628/closure.json) · [C628 r1 final plan](reviews/archive/RE-C628/task-plan-r1.md) · [Exit-goal tests](tests/test_exit_goal.py) · [Travelling exits](replay/travel.py)
 
-**RE-C652 closed COMPLETED at revision 1 (one counted start 2967; five interval
-starts and nine ceiling starts surrendered at the early acceptance review): the
-bundled census recomputed the Dec-12 traces pre-load (idle ~306 spacings; rest
-rate60 10 uniform ~360 positive control) and pre-registered preserved-credit vs
-rest-quantized vs clock-only vs flag rivals from the bound slot4 sheet (con 7,
-skill20 2, edi 306) before any load; load1 idle window +12 over 3600 game-seconds
-(pending0 ~230 inferred, counts robust), load2 same state native 1h rest exactly
-+10 with uniform ~360 spacings — R1/R3/R4 excluded for this state; staged
-KotarTerminalSession._rest pin prints +10, PORT_ONLY label removed from the rest
-print only. RE-C653 compares distinct deliverables (C652 review) and rejects
-another rest duration/edi through the same consumer (sample variation of a
-just-bound model), a direct pending read (counts already pending-invariant, no
-verdict could change), terminal idle wiring (no idle trigger exists in that
-consumer — wiring would invent it), live tick continuation of the C651 cast
-(same outcome, rejected as successor shape there), the global-map transfer
-(unobserved destination selection, prior 1800 s timeout), and the priest save
-after trade-purchase dialogue close (real boundary, but the profile extension
-sprawls across placed_checkpoint schemas while the journey-walk profile already
-saves at the priest pre-dialogue); it takes the distinct player action of
-walking on the ground in a second area. Carried parked boundaries unchanged:
-POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect
-mechanism gate parked per C646; 0x20 status-record branch PARKED per C630;
-Training cross-record stage unobservable per C629; tick tail parked after C631;
-trigger_11 PARKED per C628 (excluded from this target; reopening only on a
-reader proven for another consumer); capacity branch PARKED per C627, not mixed
-in; product-level clock-gated template rows PARKED per C633; dark_boiling_blood
-reopening only on an independently verified learned source per C650. G2 remains
-PARTIAL; G4 remains PARTIAL (connected progression and ending open).
+**RE-C653 closed PARTIAL at revision 1 (one counted start 2968; five interval
+starts and nine ceiling starts surrendered at the early boundary review):
+the snapshot position reader was proven in situ in L1_2_10 (grid == saved
+cell, cell_px 12×9 exact, hit-test == hero pointer; settled-click delivery
+traced (36,65)->(58,66) as an unregistered method control, endpoint +1
+overshoot recorded unfitted), but every detour target of the pre-registered
+terrain model is a south-exterior cell projecting into void at every
+attained camera (pan ceiling y=255), and complete [-60,60] scans from both
+starts leave zero interior detour targets — boundary (a) after both named
+branches, no product change. That reader proof is exactly the reopening
+condition C628 stated for the trigger_11 pedestrian edge ("reopening only
+on a bound actor-position reader proven for another consumer", repeated
+C629–C632 and in the G2 ledger), so this cycle reopens that edge instead
+of sampling another walk area (same consumer, sample change — compared
+and rejected in the C653 review, together with the global-map transfer
+(unobserved destination selection, prior 1800 s timeout), the priest
+trade-purchase save (placed_checkpoint schema sprawl) and further
+rest/cast samples). Carried parked boundaries unchanged: POISON_DMG
+factor branch PARKED per C648; sheet-effect mechanism gate parked per
+C646; 0x20 status-record branch PARKED per C630; Training cross-record
+stage unobservable per C629; tick tail parked after C631; capacity branch
+PARKED per C627; product-level clock-gated template rows PARKED per C633;
+dark_boiling_blood reopening only on an independently verified learned
+source per C650. G2 remains PARTIAL; G4 remains PARTIAL.**
 
 ## Outcome
 
-Make one native ground walk bound end-to-end in a second area: exactly one
-commanded same-area walk in L1_2_10 (the guardhouse area proven loadable in
-2967), with the hero position trace read from snapshots during the walk, the
-port route prediction pre-registered from `ground_routes.plan` before any
-click, and the staged pin landed through the plan's actual consumer — or prove
-the named boundary and park. One coherent outcome; census bundled in the first
-start before any walk; no prep-only starts (each start bundles census/
-pre-registration, the measurement or retained join, and consumer acceptance,
-or the bound park); no invented click mapping (the screen point is derived from
-the live snapshot camera/viewport at click time and recorded); no exit, door or
-area transition in this outcome (same-area ground walk only — a bounded subset
-of the G2 "native-comparison walking on other edges" boundary).
+Bind the ordinary pedestrian transition L1_3 -> L1_2 through trigger_11
+(`tg_exit_L1_2.scr`) natively — feet walkability and the cursor activation
+domain discriminated by traced positions — and make the port's ordinary
+exit walk use the bound rule at its implicated site with the fresh-start
+consumer route green; or prove the named boundary and re-park the edge
+with exit-select remaining the verified port route. One coherent outcome:
+census and pre-registration bundled in the first start before any native
+westward click; no prep-only starts (each start bundles census/
+pre-registration, the measurement or retained join, and consumer
+acceptance, or the bound park); at most two native sessions on this edge
+in this cycle (one discriminating session plus one delivery-failure
+retry, never a third without new method evidence); no radius expansion,
+no active-anchor connection beyond the bound rule, no runtime-mask
+adoption, no imported occupancy samples.
 
-- **Candidate walk criteria (fixed before the first start).** One reachable
-  ground target cell in L1_2_10, chosen from the port occupancy/route data,
-  such that `ground_routes.plan(start_cell, target_cell)` returns a route whose
-  endpoint differs from the start cell and which contains at least one detour
-  cell (the route must not be a trivial straight line, so path agreement is
-  discriminating). The target must not cross an exit/door, must not trigger
-  combat or an NPC approach (path stays clear of the Ilon/Zemfira staged
-  figures' trigger radius as far as retained evidence bounds it), and must be
-  reachable without camera travel beyond what the live snapshot viewport can
-  address at click time. Primary route: fresh slot4 load on the standard owned
-  launcher (the 2967 route: same launcher, same area, hero in exploration mode
-  with the actor LIFE/clock sampler joins already proven). Named pivot: a
-  different target cell in the same area (same consumer, no new cycle).
-  Excluded: trigger_11 or any exit edge (C628 park), combat-scene movement,
-  multi-click marches invented at the keyboard, and any walk whose screen
-  point cannot be derived from the live snapshot camera/viewport.
-- **Census leg (first start, before any walk).** Join: the snapshot position
-  reader (`runs/regen-watch/hero_anchor.py`: proxy key -> Client snapshot
-  entity pos/grid join) against its retained positive control — the slot6
-  L25_2 native position trace ([3714,2470] -> [2897,2318],
-  runs/20261211T060816.717256Z-input-7032d818/outcome.md) must be re-found in
-  the retained joins before any emptiness claim; the L1_2_10 occupancy/route
-  data through `ground_routes` (native twin adapter) for start/target choice;
-  the 2967 load evidence (area L1_2_10, hero exploration mode, sampler joins);
-  and both consumers (`ground_routes.plan` and the placed-walk step consumer in
-  `placed_session`/`scenario_demo` movement). Record what the retained walks do
-  not discriminate: the slot6 trace was an aborted transition attempt bound by
-  a counter, not a commanded same-area walk joined against a frozen plan.
-- **Pre-registration (before any click).** From the census-chosen start/target
-  cells: the frozen `plan(start, target)` cell list, endpoint cell and step
-  count; the arrival tolerance (endpoint cell equal, or within the snapshot
-  grid quantization the positive control exhibits — stated numerically in the
-  evidence); and the rival readings: (P1) native path follows the planned
-  cells to the planned endpoint (port plan exact for this edge); (P2) native
-  endpoint matches but traversed cells diverge (adapter/occupancy site
-  implicated — the named fix site then); (P3) native walk stops short or
-  detours outside the plan (delivery or occupancy divergence — discriminate by
-  whether the hero moved at all and where it stopped vs the target cell).
-  A walk is discriminating only if P1/P2/P3 predictions differ observably for
-  the chosen cells (detour cell on the planned route; endpoint distinct).
-- **Native measurement leg (same or later start, only if the census leaves the
-  comparison open — expected).** Standard owned launcher route under standing
-  authorization (verified-window gates; no global unlock keys, no
-  security-policy change, no elevation). Load slot4 into L1_2_10; verify hero
-  entity (proxy key), start pos/grid, area and viewport from an initial
-  snapshot adjacent before any click. Arm position sampling (snapshot entity
-  pos/grid for the hero key at >=1 Hz) before the click; derive the screen
-  point for the target cell from that snapshot's camera/viewport (recorded);
-  one settled ground click; sample until arrival (stable pos at the endpoint
-  cell) or a bounded timeout recorded in the evidence; no other input. Screen
-  frames at load/click/arrival for visual confirmation. WM_CLOSE; verified
-  reset; baseline hashes match. One commanded walk is one sample of one edge —
-  stated in the evidence.
+Retained points the census must reproduce or refute (C248/C249/C628):
+TDSC tuple (5,11,-1,2933,21,`L1_3_T11_exit_to_L1_2`); second word 11
+selects `levels\pack\l1_3\bitmaps\triggers\trigger_11.csx` (72×97, origin
+(-1,2933), active bbox [0,2935,69,3027], 4565 active pixels); port
+void-mask reachable search from the fresh entrance (3354,643) covers 2652
+positions, none inside the mask frame or its 480 px neighbourhood, nearest
+reachable (2670,1195) at 3145 px / 103 CLI steps; 891 positions there pass
+the footprint test; all 33 active 12 px-lattice points are blocked for the
+sprite-frame `Player.blocked` (mask ends x=69, frame rule needs x>=73).
+Native fresh-start route is proven (new character, Kotar intro by digit
+keys, free movement by ground clicks, C628); earlier west-arch clicks at
+(70,605)/(45,600)/(120,575) in the Gryn first-entry work are unconfirmed
+attempts, not evidence.
+
+- **Census leg (first start, before any native click).** (i) Independently
+  reproduce the offline geometry above from the packaged L1_3 mask/scene
+  through the actual consumers (`travel.native_trigger_domain` /
+  `native_trigger_point`, `scene_render.Player.blocked`, the retained
+  board geometry) and record agreements/differences numerically.
+  (ii) Name a concrete waypoint route from the fresh entrance toward the
+  west end (office->arch->corridor retained route as starting point),
+  where every click point is screen-derivable from the live snapshot
+  camera/viewport with exact integer `cell_px` at attainable cameras —
+  the C653 lesson: a target that projects into void/HUD delivers nothing,
+  so addressability is checked on retained frames/derivation before any
+  session is spent. (iii) Join both consumers: the ordinary exit walk
+  (`placed_terminal.walk_exit_plan` / `native_trigger_*`) whose site a
+  bound divergence would implicate, and exit-select (verified route via
+  active point (28,2935) to `L1_2_e_L1_3` — non-change control, unchanged
+  in every branch). (iv) Reader positive controls: the slot6 retained
+  trace (C653 census) and the C653 in-situ proof; state what they do not
+  discriminate (fresh-entrance grid/hit in L1_3 is this cycle's own gate).
+- **Pre-registration (before any westward click).** Rivals, each predicting
+  the furthest traced native actor position and the activation outcome:
+  (a) **feet walkability** — the native actor on foot enters the mask
+  activation domain, so the port sprite-frame rule is wrong at its site;
+  (b) **sprite-frame stop** — the native actor also stops at the mask
+  frame boundary and transition fires only by cursor activation on the
+  mask from the nearest reachable position; (c) **cursor-only domain** —
+  activation depends on the cursor mask point, not on feet reach. Rivals
+  must differ observably by far more than the C653 arrival quantization
+  (endpoint overshoot +1 cell recorded unfitted there; tolerance stated
+  numerically here before the session — Chebyshev 1 cell unless the
+  census binds tighter, against rivals separated by ~3145 px). Arrival /
+  furthest-position tolerance, sampling rate, LoadArea positive control
+  (area/owner-registry change proving arrival at `L1_2_e_L1_3`), and the
+  named branches are frozen in the preregistration before load.
+- **Native measurement leg (same bundled start if census gates pass).**
+  Standard owned launcher route under standing authorization (verified-
+  window gates; no global unlock keys, no security-policy change, no
+  elevation); fresh L1_3 in the disposable work runtime (slot0 staging
+  only there and under `runs/<id>/`). Gates in order: reader in situ at
+  the fresh entrance (hero grid join found, hit-test at derived anchor ==
+  hero pointer, `cell_px` exact) — fail = boundary (b), no westward click.
+  Then drive by settled ground clicks along the census-named waypoints,
+  each screen point derived from the live snapshot and recorded, position
+  sampled at >=1 Hz (snapshot entity pos/grid for the hero key) until the
+  west end / furthest position, a bounded timeout recorded in evidence,
+  or a named branch fires. Cursor hover/click activation attempts on mask
+  active points from the nearest reached position. LoadArea control read
+  on any transition. Screen frames at entrance/waypoints/activation for
+  visual confirmation. WM_CLOSE; verified reset with the reset output
+  retained as a timestamped run artifact (C653 paperwork limit: the
+  reset claim must not rest on an asserted flag alone).
 - **Consumer acceptance leg (same bundled start as the binding).** Join
-  stage-by-stage (start cell -> click point derivation -> traversed cells ->
-  endpoint cell -> settle) against the native observables, then land the staged
-  pin through the plan consumer: `ground_routes.plan(start, target)` asserted
-  equal to the frozen bound route in the ground-movement tests (placed-walk
-  step consumer unchanged unless the implicated site is there), or the
-  implicated site in `ground_routes`/adapter fixed on a bound divergence.
-  RED before any consumer fix through the intended consumer; GREEN after, with
-  the ground-movement tests, placed/journey walk tests, kotar checkpoint tests
-  and non-change controls intact: priest-route walk (both sizes), exit-select,
-  C652 rest pin, C651 fireguard pin, C650 spellbook lists. If the port already
-  reproduces the bound route, the staged pin itself is the acceptance (C631
-  shape) — a quiet comparison with no product change.
-- **Decision rule (fixed before the first start).** COMPLETED iff one native
-  same-area walk in L1_2_10 is bound by a snapshot position trace (start cell,
-  traversed cells and endpoint cell observed) against the pre-registered plan
-  prediction (match, or a divergence corrected at the implicated site) **and**
-  the staged ground_routes consumer pin passes against the bound route with
-  controls intact (a refuted pre-registered rival corrected to the bound
-  observables still completes; re-pinning the plan to fit does not). PARTIAL
-  otherwise, with exactly one named boundary: (a) click delivery cannot move
-  the hero to the target after the named branches (second target cell, camera
-  re-click) — missing observable = a native position trace of a commanded walk
-  in L1_2_10; (b) the snapshot reader finds no hero entity pos/grid (missing
-  observable = hero grid position during a walk, after the reader positive
-  control); (c) the native path/endpoint contradicts the plan and no implicated
-  site is isolated by the census — missing observable = a second native walk or
-  an adapter trace naming the site.
-- **Pre-begin gate (consumes no start).** Before `begin`, re-read STATE mode,
-  STOP, owner and workflow status; executing session must equal `session_id`
-  in `runs/opencode-control/owner.json`. On mismatch: no begin, no launch, no
-  start consumed. Runtime scope derives afresh from AGENTS.md and live STATE;
-  no inherited launch cap, offline limit, or never-foreground precondition is
-  carried.
+  furthest-position and activation observables stage-by-stage against the
+  pre-registered rival predictions, then land the staged acceptance
+  through the ordinary-exit-walk consumer: `walk_exit_plan` /
+  `native_trigger_domain` / `Player.blocked` footprint corrected at the
+  single implicated site on a bound divergence, or the bound-domain pin
+  replacing the unbound approach-ring assumption if the port already
+  matches. RED before any fix through the intended consumer; GREEN after
+  with `test_exit_goal`, `test_exit_point`, the placed-terminal fresh
+  L1_3 -> L1_2 route, exit-select route, ground-movement and journey-walk
+  controls intact (Kotar reward/quest state unchanged unless the dialogue
+  was completed on the route). Re-pinning a radius to fit does not count.
+- **Decision rule (fixed before the first start).** COMPLETED iff the
+  census reproduces the geometry and names an addressable route, the
+  reader gate passes in situ, one rival above is discriminated by the
+  traced furthest position + activation outcome, AND the ordinary
+  (non-exit-select) exit walk is reproduced in the port consumer under
+  the bound rule with controls intact. PARTIAL otherwise, with exactly
+  one named boundary: (a) census cannot name a screen-addressable
+  waypoint route — missing observable = an addressable entrance->west-end
+  route (no native session spent beyond the census start); (b) reader
+  gate fails at the fresh entrance after the positive controls — missing
+  observable = hero grid/hit at the L1_3 fresh entrance; (c) delivery
+  failure on both sessions (route not driven or activation unreadable,
+  one retry spent) — missing observable = the west-end position trace /
+  activation read; (d) rivals stay tied or activation is unreachable
+  from every reachable position under the bound feet rule — missing
+  observable = a second discriminator (named in the evidence). On (c) or
+  (d) the edge is re-parked and the next successor picks a different gap.
+- **Pre-begin gate (consumes no start).** Before `begin`, re-read STATE
+  mode, STOP, owner and workflow status; executing session must equal
+  `session_id` in `runs/opencode-control/owner.json`. On mismatch: no
+  begin, no launch, no start consumed. Runtime scope derives afresh from
+  AGENTS.md and live STATE; no inherited launch cap, offline limit, or
+  never-foreground precondition is carried.
 
 ## Work
 
 1. Pre-begin gate (above) before the first start.
-2. Start 2968 (bundled): census of the snapshot reader joins with the slot6
-   positive control; choose start/target cells in L1_2_10 through
-   `ground_routes`; pre-register the frozen plan cells/endpoint/tolerance
-   before any click; if a retained walk already discriminates, join
-   stage-by-stage and land the staged consumer acceptance in the same start;
-   else run the clean measurement leg (one settled ground click, position
-   trace to arrival), join, and land acceptance; WM_CLOSE, verified reset.
-3. Contingency starts within N=6 only for the named branches: a second target
-   cell in the same area when click delivery fails structurally on the first
-   (camera/viewport mapping), or a camera re-click when the first click lands
-   but the hero does not move. Each contingency is a different sample or
-   method for the same consumer.
-4. Review due after 2973 (N=6 exhausted) or earlier on acceptance, on a bound
-   park, or on material invalidation (delivery failure on both target cells
-   without a remaining named branch). Unused ceiling starts are surrendered at
-   the close. N=6 is the workflow default for a new ordinary interval; the
-   census + walk + contingency branches above are the bounded reason it is not
-   shortened (expected consumption 1–2 starts).
+2. Start 2969 (bundled): offline census (geometry reproduction, waypoint
+   route, consumer joins), rival pre-registration, reader gate and — only
+   if the census gates pass — the discriminating native session, traced
+   furthest position + activation attempts + LoadArea control, join and
+   staged consumer acceptance; WM_CLOSE, verified reset (retained).
+3. Contingency within N=6 only for the named branches: (i) the single
+   delivery-failure retry session (a materially changed delivery method,
+   recorded — e.g. camera re-derivation per waypoint — never a blind
+   replay); (ii) consumer acceptance of a landed fix. No third native
+   session on this edge, no radius expansion.
+4. Review due after 2974 (N=6 exhausted) or earlier on acceptance, on a
+   bound park, or on material invalidation. Unused ceiling starts are
+   surrendered at the close. N=6 is the workflow default for a new
+   ordinary interval; census/session/retry/acceptance branches above are
+   the bounded reason it is not shortened (expected consumption 1–3).
 
 ## Boundaries
 
-- Same-area ground walk only: no exit/door/area transition, no trigger_11 edge
-  (C628 park), no combat/cast/rest work mixed in (C652/C651 items are
-  non-change controls only). No invented screen mapping: the click point is
-  derived from the live snapshot camera/viewport and recorded. No second hero
-  or area as the measured sample.
-- Evidence labels stay honest: a single commanded walk is PROVEN_RUNTIME for
-  the sampled edge/story only; the slot6 retained trace is a reader positive
-  control, not a walk-vs-plan join; port derivations (adapter cells, detour
-  route) are labelled as model until the bound walk discriminates them.
+- Ordinary exit walk only: exit-select unchanged (non-change control); no
+  active-anchor connection beyond the bound rule, no widened activation
+  radius, no runtime mask adoption, no imported samples. The earlier
+  west-arch clicks (70,605)/(45,600)/(120,575) stay unconfirmed attempts.
+- Whether a bound feet rule transfers beyond this trigger is a named
+  limit; L1_2_10 ground walking (C653) is not reopened here. Evidence
+  labels stay honest: retained offline geometry is decisive only where
+  reproduced; the C653 reader proof transfers only through this cycle's
+  own in-situ gate.

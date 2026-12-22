@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C653",
+  "closed_cycle": "RE-C653",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G2",
+  "baseline_iteration": 2967,
+  "review_baseline": 2967,
+  "iteration_range": [2968, 2968],
+  "revision_ranges": {
+    "1": [2968]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "surrendered_interval_starts": 5,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2968],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C653 closes PARTIAL at revision 1 with one counted start (2968, partial; five interval starts and nine ceiling starts surrendered at the early boundary review). The bundled census re-found the slot6 snapshot-reader positive control in the retained joins pre-load and froze the L1_2_10 start (36,65) -> detour target (44,97) route via (45,94),(45,96) before any click. Runtime proved the reader in situ (snapshot grid == saved cell, cell_px 12x9 exact, hit-test == hero pointer) and settled-click delivery on visible floor (control walk (36,65)->(58,66), not pre-registered, endpoint +1 overshoot recorded unfitted), but the frozen target click (540,676) landed in pure-black void with the hero stationary, the camera branch maxed at camera y=255 with the recomputed point (463,626) still void and ignored, and complete [-60,60] detour scans from both start cells found zero screen-addressable interior targets: every detour target of the parent-bound terrain model is a south-exterior cell projecting into void/HUD. PARTIAL boundary (a) per the r1 decision rule after both named branches; no product change, correctly, since no native detour trace exists to contradict ground_routes.plan.",
+  "accepted": [
+    "2968 (partial, r1 sole start): census.json (reviewer re-hashed 2c7b9627) re-found the slot6 L25_2 positive control [3714,2470]->[2897,2318] in the retained outcome and bound L1_2_10 to parent l1_2 geometry (336x328 cells, 45827 blocked, no own .lvl); slot4 saved cell (36,65). Preregistration (e18f8bcd, re-hashed) froze target (44,97), route [[45,94],[45,96],[44,97],[44,97]], exact-cell tolerance and P1/P2/P3 rivals before any load. All evidence sha256 entries re-verified by the reviewer.",
+    "Reader/delivery proof en route (PROVEN_RUNTIME, one session pid 19432): snapshot grid [36,65] == saved cell, cell_px 12x9 exact from all entity pairs, hit-test at derived anchor == hero pointer 277236960 (hit1.jsonl reviewer-checked); minimap camera pans [0,205]->[77,255] with y ceiling 255 (snap3/snap5/final). Frozen void click (540,676) pure black in ground.png, hero stationary (36,65) across sampler1 pre-control segment (542 rows); recomputed void click (463,626) pure black in voidclick.png, no movement. Method control (not pre-registered): settled visible-floor click (619,347) walked hero (36,65)->(58,66) traced concurrently in three sampler files, endpoint +1 cell vs commanded (57,66) recorded unfitted; counts as delivery/reader control only.",
+    "Boundary (a) discriminating evidence: reviewer independently recomputed the complete [-60,60] detour scans (NativeRouteWorld over tile_grid l1_2 terrain, len>=3 off-line criterion): 528 hits from (36,65) (nearest all dy>=+30 south exterior) and 386 from (58,66) (survivor targets dy>=+40 south exterior). A loose retained-frame pixel filter (snap1 cam[0,205]; snap5/final cam[77,255]) leaves only HUD-strip projections at frame y>=703 plus four minimap-top points (y<=46, x>=708; minimap clicks pan camera, observed in-session) — zero on rendered floor (runs/re-2968/_review_pixscan_36.json 4f4479fb, _review_pixscan_58.json 6bde944b). The second-target branch is thus exhausted a fortiori; the camera branch was maxed in-session. No native detour trace exists, so no ground_routes pin/fix was due; test_ground_movement 65 + test_life_regen 6 OK as recorded (reviewer ran no tests).",
+    "Cleanup as recorded: WM_CLOSE (close.jsonl), launcher wrapper orphaned by tool deadline disclosed in evidence, explicit disposable reset afterwards with launch.log baseline_hashes_match true. Limit: analysis.json reset_verified is asserted by analyze.py, not independently timestamped; no contradiction found, not load-bearing for the verdict."
+  ],
+  "remaining": [
+    "Missing observable per boundary (a): a native snapshot position trace of a commanded detour walk in L1_2_10. Exterior south of the interior renders void in this sub-area view at every attained camera; a different start cell/area or exterior-capable view was outside this outcome. The frozen (45,94) route remains a port-model prediction over parent-bound terrain (L1_2_10 has no own .lvl); terrain-only footprint [(0,0)] vs native actor footprint stays untested by any detour trace.",
+    "The control walk's endpoint overshoot (+1 cell east of commanded (57,66), recorded unfitted) is unexplained arrival quantization; future commanded-walk plans must pre-register tolerance against it rather than assume exact-cell arrival.",
+    "Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; capacity branch PARKED per C627, not mixed in; product-level clock-gated template rows PARKED per C633; dark_boiling_blood reopening only on an independently verified learned source per C650. trigger_11 PARKED per C628 is superseded only through successor RE-C654's own decision rule, its stated reopening condition (reader proven for another consumer) having been met by 2968. G2 remains PARTIAL; G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C653.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C653.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C653 only (2968, one counted start; five interval and nine ceiling starts surrendered at the early boundary review). Supported: snapshot grid reader exact vs saved cell with hit-test, minimap camera pan to y=255 ceiling, settled-click delivery on visible floor traced (36,65)->(58,66) as method control; every port-detour target in L1_2_10 is a south-exterior void cell, camera re-click maxed still void, complete scans from both starts find zero interior detour targets (reviewer-recomputed). No product change. G2 remains PARTIAL; successor RE-C654/G2 reopens the trigger_11 pedestrian edge under the reader condition C628 stated.",
+  "next_cycle": "RE-C654"
+}
