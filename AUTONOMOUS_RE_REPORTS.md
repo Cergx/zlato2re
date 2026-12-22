@@ -57,3 +57,30 @@ No pin lands and no product code changed. The tree was reset and verified
 (baseline_hashes_match true, external_writes false). Per the plan's failure
 branch the start closes PARTIAL with the delivery failure and no judgement.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2963, "iteration_id": "Iteration2963", "cycle_id": "RE-C649", "started_utc": "2026-12-22T10:59:56.226634+00:00"} -->
+
+<!-- re-report {"iteration": 2963, "iteration_id": "Iteration2963", "cycle_id": "RE-C649", "outcome": "partial", "body_sha256": "d61ed3378e539d496d0e585038d2b63d11068359fd779122f9f3771eb911b1c2"} -->
+RE-C649 r2, iteration 2963 (one native session leg through the updated launcher).
+
+The updated standard launcher (a59e306d1) was run directly: AllowSetForegroundWindow
+for the verified game pid, a 60 s startup focus wait and the new diagnostics.
+The startup window is a normal top-level GX-Class window (style 0x14cf0000,
+exstyle 0x100, no owner, no NOACTIVATE). AllowSetForegroundWindow returned
+FALSE and all 60 owner-checked focus requests over 60 s were refused, the
+foreground staying on the Orca window (HWND 66556) throughout.
+
+Root cause is now fully diagnosed: the foreground grant can only come from
+the process that currently owns the foreground; the launcher chain holds none
+while Orca owns it, so neither SetForegroundWindow nor the AttachThreadInput
+chain can take it. The operator-verified background launch from Codex worked
+because Codex itself held the foreground at that moment. No global unlock
+keys were sent, per the operator instruction, and no wrapper was used.
+
+The native session leg is therefore a DELIVERY FAILURE, recorded as such:
+no input was delivered and the missing observable remains the native
+EP/AP/LIFE pair for dark_boiling_blood. Full diagnostics are preserved in the
+run manifest and the evidence entry. The tree was reset by the launcher's own
+cleanup. Per the plan's boundary branch the start settles here and the
+standard r2 review follows.
+<!-- /re-report -->

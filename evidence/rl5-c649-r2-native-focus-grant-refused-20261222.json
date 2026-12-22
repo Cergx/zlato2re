@@ -1,0 +1,25 @@
+{
+ "title": "RE-C649 r2 (2963): the updated standard launcher's startup focus is still refused - AllowSetForegroundWindow returns false because the foreground right belongs to the current foreground process, so 60 owner-checked requests over 60 s all fail; the native session leg is a DELIVERY FAILURE with full diagnostics",
+ "date": "2026-12-22",
+ "iteration": "Iteration2963",
+ "cycle": "RE-C649 r2",
+ "launcher": "tools/_native_menu_input.py at a59e306d1 (AllowSetForegroundWindow for the verified game pid, 60 s startup focus wait, startup-window and pending diagnostics); run directly, no wrapper",
+ "run": "runs/20261222T110000.016361Z-input-3df67695",
+ "diagnostics": {
+  "startup_window": {"style": "0x14cf0000", "exstyle": "0x100", "owner_hwnd": 0,
+                      "client_size": [1024, 768], "window_rect": [0, 0, 1040, 807],
+                      "reading": "a normal top-level window (WS_EX_WINDOWEDGE only, no NOACTIVATE, no owner)"},
+  "allow_set_foreground_window": false,
+  "focus_requests_refused": 60,
+  "foreground_window": "unchanged at HWND 66556 (the Orca window) for every request",
+  "elapsed_s": 60,
+  "error": "ForegroundRefused: refusing input: target HWND is not foreground (expected 9177262, got 66556)",
+  "mechanism": "AllowSetForegroundWindow can only be granted BY the current foreground process; the launcher chain holds no foreground right while Orca owns it, so SetForegroundWindow and the AttachThreadInput chain are both refused. The operator-verified background launch from Codex worked because Codex itself held the foreground at that moment."
+ },
+ "native_session": {"status": "DELIVERY FAILURE - recorded as such, not evidence",
+                     "input_delivered": false,
+                     "no_global_unlock_keys": "per the operator instruction"},
+ "decision": "per the plan's boundary branch the start settles with the delivery failure; the missing observable remains the native EP/AP/LIFE pair for dark_boiling_blood; the standard r2 review follows",
+ "cleanup": "the launcher's own cleanup ran (game terminated, tree reset); no leftover DXWnd/GoldenLand process",
+ "state_integrity": {"recorded_at_iteration": 2963}
+}
