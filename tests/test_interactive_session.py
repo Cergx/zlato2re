@@ -28,7 +28,7 @@ class InteractiveSessionTest(unittest.TestCase):
         manifest = {}
         with patch.object(runner.game_command, "request_game_focus") as request:
             runner._acquire_game_focus(pointer, manifest)
-        request.assert_called_once_with(pointer, manifest["focus_attempt"])
+        request.assert_called_once_with(pointer, manifest["focus_attempt"], startup=True)
         self.assertEqual(pointer.check.call_count, 2)
         self.assertTrue(manifest["focus_attempt"]["confirmed"])
 
@@ -57,7 +57,39 @@ class InteractiveSessionTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "owner changed"):
             runner._acquire_game_focus(pointer, manifest)
         pointer.user32.SetForegroundWindow.assert_not_called()
+        pointer.user32.AllowSetForegroundWindow.assert_not_called()
         self.assertFalse(manifest["focus_attempt"]["confirmed"])
+
+    def test_startup_can_recover_after_command_deadline(self):
+        clock = FakeClock()
+        pointer = Mock(hwnd=7, owner_pid=42)
+        user = pointer.user32
+        user.GetForegroundWindow.side_effect = lambda: 8 if clock.value < 14 else 7
+        def verify():
+            if user.GetForegroundWindow() != 7:
+                raise runner.ForegroundRefused()
+        def owner(hwnd, out):
+            out._obj.value = 42
+            return 1
+        pointer.check.side_effect = verify
+        user.GetWindowThreadProcessId.side_effect = owner
+        user.AllowSetForegroundWindow.return_value = False
+        user.SetForegroundWindow.return_value = False
+        wait = runner.game_command.wait_for_focus
+        manifest = {"run_dir": "test"}
+        save = Mock()
+        with patch.object(runner.time, "monotonic", clock.monotonic), \
+                patch.object(runner.game_command, "wait_for_focus",
+                             lambda *a, **kw: wait(*a, **kw, clock=clock.monotonic, wait=clock.sleep)), \
+                patch.object(runner.game_command, "focus_window", return_value=False), \
+                patch("builtins.print") as announce:
+            runner._acquire_game_focus(pointer, manifest, timeout=60, save=save)
+        user.AllowSetForegroundWindow.assert_called_once_with(42)
+        save.assert_called_once()
+        announce.assert_called_once()
+        self.assertIn("GAME_FOCUS_PENDING", announce.call_args.args[0])
+        self.assertEqual(manifest["focus_attempt"]["elapsed_s"], 14)
+        self.assertTrue(manifest["focus_attempt"]["confirmed"])
 
     def test_rediscovery_requires_launcher_ancestry_and_disposable_path(self):
         game = str(runner.WORK / "game" / "GoldenLand.exe")

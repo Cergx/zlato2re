@@ -67,8 +67,9 @@ def validated_steps(steps):
     return result
 
 
-def wait_for_focus(check, *, request_focus=None, wait=time.sleep, clock=time.monotonic):
-    deadline = clock() + 10
+def wait_for_focus(check, *, request_focus=None, wait=time.sleep, clock=time.monotonic,
+                   timeout=10.0):
+    deadline = clock() + timeout
     recovered = False
     next_request = None
     while True:
@@ -88,11 +89,18 @@ def wait_for_focus(check, *, request_focus=None, wait=time.sleep, clock=time.mon
             wait(min(left, 0.5))
 
 
-def request_game_focus(pointer, record):
+def request_game_focus(pointer, record, *, startup=False):
     owner = W.DWORD()
     thread = pointer.user32.GetWindowThreadProcessId(pointer.hwnd, C.byref(owner))
     if not thread or owner.value != pointer.owner_pid:
         raise RuntimeError("game window owner changed before requesting focus")
+    if startup and "allow_set_foreground_window" not in record:
+        # A launcher with foreground rights can grant them to the verified
+        # game. Success here does not mean the window actually has focus.
+        allow = pointer.user32.AllowSetForegroundWindow
+        allow.argtypes = [W.DWORD]
+        allow.restype = W.BOOL
+        record["allow_set_foreground_window"] = bool(allow(owner.value))
     accepted = bool(pointer.user32.SetForegroundWindow(pointer.hwnd))
     if not accepted:
         accepted = focus_window(pointer.hwnd)

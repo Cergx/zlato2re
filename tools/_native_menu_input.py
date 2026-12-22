@@ -777,7 +777,7 @@ def _recover_shell_toast_focus(game_hwnd, game_pid, user32):
 
 
 
-def _acquire_game_focus(pointer, manifest):
+def _acquire_game_focus(pointer, manifest, *, timeout=10.0, save=None):
     """Use the same bounded, owner-checked recovery as interactive commands."""
     user32 = pointer.user32
     initial = user32.GetForegroundWindow()
@@ -787,16 +787,25 @@ def _acquire_game_focus(pointer, manifest):
         "confirmed": False, "focus_requests": [],
     }
 
+    started = time.monotonic()
+
     def request():
-        game_command.request_game_focus(pointer, record)
+        game_command.request_game_focus(pointer, record, startup=True)
         record.setdefault("foreground_after_request", []).append(
             int(user32.GetForegroundWindow() or 0))
+        if (save and time.monotonic() - started >= 10 and
+                "pending_s" not in record and user32.GetForegroundWindow() != pointer.hwnd):
+            record["pending_s"] = round(time.monotonic() - started, 3)
+            save()
+            print(json.dumps({"event": "GAME_FOCUS_PENDING", "pid": pointer.owner_pid,
+                              "hwnd": pointer.hwnd, "run": manifest["run_dir"]}), flush=True)
 
     try:
-        game_command.wait_for_focus(pointer.check, request_focus=request)
+        game_command.wait_for_focus(pointer.check, request_focus=request, timeout=timeout)
         record["confirmed"] = True
     finally:
         record["foreground_hwnd"] = int(user32.GetForegroundWindow() or 0)
+        record["elapsed_s"] = round(time.monotonic() - started, 3)
 
 
 def _owned_game(launcher_pid):
@@ -902,8 +911,11 @@ def main():
         manifest["goldenland"] = {"pid": game_pid, "hwnd": hwnd, "title": matches[0]["title"],
                                   "client_dll": client, "validation": evidence}
         pointer = NativePointer(hwnd, owner_pid=game_pid)
+        manifest["startup_window"] = {key: matches[0].get(key) for key in
+                                      ("style", "exstyle", "owner_hwnd", "client_size", "window_rect")}
         try:
-            _acquire_game_focus(pointer, manifest)
+            # GX-Class can exist well before the first rendered frame.
+            _acquire_game_focus(pointer, manifest, timeout=min(60.0, args.wait_seconds), save=save)
         except ForegroundRefused:
             if not args.recover_shell_toast:
                 raise
