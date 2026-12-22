@@ -1,0 +1,23 @@
+{
+ "title": "RE-C648 r1 (2960): the poison factor producer is statically bound (FUN_14007fb0(base=target skill 20, id 3) + skill bonuses) but a required input - the target's effect-3 modifier records - is not modeled in the battle state, so the wiring leg stops; no fix",
+ "date": "2026-12-22",
+ "iteration": "Iteration2960",
+ "cycle": "RE-C648 r1",
+ "producer_bind": {
+  "getter": "FUN_1400a2b8 (Server.dll) decompiled headless (runs/re-2960/q-1400a2b8-console.log)",
+  "exact_semantics": "mod_result = FUN_14007fb0(base = FUN_1400cb64(target, 0x14) = target skill 20, modifier id 3); value = round(mod_result); +10 for each of target skills 17, 1, 20 above 4; +30 when the addon setting is on and skill 1 above 14; clamp [0, 90]",
+  "port_map": "matches replay/effect_rows.py physical_resist_pct (ids 0/1/2 -> modifier 3) with the base being skill 20, not 0"
+ },
+ "join_table": [
+  {"input": "target skill 20 (aggregate base)", "native_source": "FUN_1400cb64(target, 0x14)", "port_today": "readable via replay/persons_template.py skills pairs, but NOT passed into the simulate_battle state"},
+  {"input": "target effect-3 modifier records", "native_source": "the target's modifier ctx list read by FUN_14007fb0(base, 3)", "port_today": "MISSING: the battle models only status records (state['records'], empty on Zemfira before the cast in capture71) and has no worn-item rows for Zemfira/Ilon; modifier_value itself exists"},
+  {"input": "target skills 17, 1", "native_source": "FUN_1400cb64(target, 0x11 / 1)", "port_today": "as skill 20: readable from the person template, not passed"},
+  {"input": "addon / global mode", "native_source": "DAT_1407fc64 + 0x8c", "port_today": "the setting is port-held and passed explicitly as addon=False by default"}
+ ],
+ "missing_input": "the target actor's effect-3 modifier records (worn-item rows) are not derivable from port-held battle state; no retained native observation binds them",
+ "pre_registration": "not reached: without a bound producer there is no predicted factor_pct to pre-register; the neutral-100 fixture from 2959 is recorded as an unbound rival, never a bind",
+ "evidence_note": "the retained rolls cannot discriminate factor_pct for this entry: the appended amount is roll in [1, trunc(10*scale)] independent of the factor, and the target delta is 0 (an effect) - range membership alone would not bind the factor (as the 2959 review stated)",
+ "decision": "per the r1 decision rule: a required producer input is not derivable from port-held state and no retained/native observation binds it -> the wiring leg stops, the factor branch parks, the cycle closes PARTIAL at the review with this join table and the missing input named; no same-branch successor without a new bound producer input",
+ "no_changes": "no product code, no tests, no invented constants",
+ "state_integrity": {"recorded_at_iteration": 2960}
+}
