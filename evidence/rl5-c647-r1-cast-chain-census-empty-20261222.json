@@ -1,0 +1,23 @@
+{
+ "title": "RE-C647 r1 (2958): cast-chain census is EMPTY - no retained native cast sample carries both an EP/AP debit and an appended effect record for one admitted spell entry; kill criterion recorded, no native leg, no fix",
+ "date": "2026-12-22",
+ "iteration": "Iteration2958",
+ "cycle": "RE-C647 r1",
+ "join_tables": {
+  "a_catalog": {"source": "replay/magic_entries.load_magic_entries", "entries": 97, "with_school_and_base_ap": 78, "admitted": "all parse"},
+  "b_retained_native_samples": [
+   {"family": "0x100 live captures (runs/verify-0x100-live/*, branch-cause-0x100, mask-0x100-origin)", "carries": "damage-formula stages: source/target, draw, factor, LIFE/pool deltas of the 0x100 call", "missing": "spell-entry EP/AP debit and the appended effect record for an entry"},
+   {"family": "AP debit session 55 (evidence/ap-writers-session55-20261213.json)", "carries": "AP field writer FUN_140265b4 debit store during a cast window", "missing": "the cast's spell entry and any appended effect record"},
+   {"family": "C630/C631 producer and tick records (evidence/rl5-c630-*, rl5-c631-*)", "carries": "0x20-flagged records and whole-list tick removals observed in the PORT's simulate_battle with a spy", "missing": "they are port-side simulations, not native casts"}
+  ],
+  "c_consumers": [
+   {"path": "replay/combat_sim.py hero_spell (load_magic_entries, resolve_entry_cast at ~339)", "executes": "an entry as admitted"},
+   {"path": "replay/input_play.py run_demo_cast (4973; demo_cast_effects, active_totals at 5035-5043)", "executes": "an entry as admitted"}
+  ]
+ },
+ "selection": null,
+ "kill_criterion": "the census is EMPTY: no admitted entry has a retained native cast sample with BOTH observable EP/AP debit AND an observable appended effect record. Entries admitted and executable by the consumers exist, but the native side of the chain is not retained for any of them.",
+ "decision": "per the r1 plan: empty census is the kill criterion - recorded, the cycle closes PARTIAL at review, no same-branch successor follows without a new retained native cast structure; no fresh native cast is run because the selection criterion requires a retained sample and none was selected",
+ "port_note": "no product change; combat_sim and input_play cast paths untouched",
+ "state_integrity": {"recorded_at_iteration": 2958}
+}
