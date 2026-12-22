@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "kind": "in_cycle_plan_revision",
+ "transition_id": "RE-C664-r1-to-r2",
+ "closed_cycle": null,
+ "cycle_remains_open": true,
+ "cycle_id": "RE-C664",
+ "next_cycle": "RE-C664",
+ "decision": "revise_approach",
+ "review_budget": 6,
+ "review_baseline": 2980,
+ "preserved_iterations": [],
+ "review_path": "reviews/review-RE-C664-r1.md",
+ "review_sha256": "5a4345018538187f43c87c87971ba1671d5d5313f3f0fe4224e38dd8ee09656e",
+ "disposition_path": "reviews/archive/RE-C664/revision-r1-to-r2.json",
+ "disposition_sha256": "77a8f0ca467558bdccc411341e551d843db733e2538370709b21825689c4ce53",
+ "next_plan_sha256": "c7f05ed90275f669c7ad78e9c667c0cda6b9191e485225f8f552d25c92f8cc8c",
+ "global_plan_sha256": "5513cb9caabc0d829d3ffc5d39533db38ea698a2ed0d281b96c7a497d1c75326",
+ "user_actions_sha256": "b40b84fd6f2e8239e46720938b58a6953af2e46ebb547a9252521db6bbc1225b",
+ "reports_sha256": "ba8d13d03d16e1bfa1017b6c97632383cbce5375266e8f55fce1ac62df904998",
+ "archives": [
+  {"kind": "task_plan", "path": "reviews/archive/RE-C664/task-plan-r1.md", "sha256": "4576afc3bc293db498de442fe5639eee43eb72d14fe138f9f6bee13287994525"},
+  {"kind": "reports", "path": "reviews/archive/RE-C664/iteration-reports-before-revision.md", "sha256": "224edeaf476936d73c382c5ba805c31817367a555b282fc3421a1b0b103b86b6"},
+  {"kind": "closure", "path": "reviews/archive/RE-C664/revision-r1-to-r2.json", "sha256": "77a8f0ca467558bdccc411341e551d843db733e2538370709b21825689c4ce53"}
+ ],
+ "reporter_required": false,
+ "reports_reset": false,
+ "activation_required": false,
+ "verdict": "REVISE_APPROACH r1->r2 in-cycle (not close-empty+successor): r1 executed zero starts; same G2 outcome, baseline/review_baseline 2980 preserved, N=6, hard max 10 intact, no budget escape. Asset36 census is an explicit r2 non-goal owed as successor after the mechanism lands. Corrected parent intent: purity snapshot covers feet+approach-fallback branches and restores exact states incl. None (set_state coerces); door binding on feet and fallback plans, applied by walk_exit_go only after fail-fast pre-check; pre-check in walk_exit_go not walk_exit_plan (geometry stays available); tuple admitted only on real in-process handoff; frozen() key set not silently widened (local door snapshot preferred); combat PK conditional on audit finding a proven route else NOT OBSERVED; double-click run needs a speed discriminator. Details with kill criteria per start in reviews/review-RE-C664-r1.md and the r2 task plan.",
+ "recommended_state_alignment": "- Iteration: 2980 (unchanged; equals review_baseline 2980 that verify-revision requires).\n- Current NEXT: Verify reviews/transitions/RE-C664-r1-to-r2.json with verify-revision (never activate), align STATE, apply revise + status, then begin 2981 under RE-C664 r2/G2 (corrective pass: planning purity + eight-route admissibility in code first; asset36 census deferred as non-goal). Cycle remains open, baseline/review_baseline 2980, N=6, 0/6 interval, 0/10 cycle, first start 2981. No reporter for r1 (superseded-before-iteration).",
+ "default_commands": [
+  "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C664-r1-to-r2.json",
+  "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C664-r1-to-r2.json",
+  "python tools/re_workflow.py status"
+ ],
+ "closed_cycle_reporter_input_paths": [],
+ "unresolved_blocker": "None for the revision itself. Open r2 risks priced in-plan: a tuple whose destination entry/scene does not load stays unsupported (recorded); combat-entry route existence unproven in retained drivers (PK3 conditional/NOT OBSERVED); double-click run discriminator must show speed change, not mere arrival. Foreign dirty files untouched (AGENTS.md, docs/GLOBAL_AUDIT_2026-12-13.md, docs/RE_TASKS.md, runs/movement*, tests/_tmp_exits_*.png); AGENTS.md wording staged for parent, not edited here.",
+ "reviewer_verification": "Read AGENTS.md; workflow ranges 14-61, 182-207, 242-331, 332-443, 562-585; skill zlato2re-in-cycle-plan-revision; STATE header through sole NEXT (Iteration 2980, C663-closed NEXT; status already active RE-C664) plus operator-note search (no new stop/pause); active r1 plan/reports/global/user-actions; parent repro runs/re-2981/repro_walk.py; placed_terminal.py (WALK_EDGE_DESTINATIONS/walk_target_supported, walk_exit_plan feet branch incl. set_state line, approach fallback, walk_exit_go, walk_travel gate, _walker_doors_field), door_layer.set_state semantics, tests frozen()/FROZEN_KEYS and test_exit_goal consumers, re_workflow verify-revision requirements, C659/C043 revision precedents, drive6-drive14 listing runs/re-2973..2980. Archives byte-identical by sha256 before replacement; final hashes recomputed; disposition/pre-revision JSON parses; receipt written last. No game/tests/builds/agents/git staging by strategist; parent runs verify-revision/revise and checks after all owners finish.",
+ "cycle_type": "investigation+conditional fix (corrective)",
+ "counts": {
+  "counted_starts": 0,
+  "interval_N_r2": 6,
+  "review_baseline": 2980,
+  "ceiling_used": 0,
+  "ceiling_remaining": 10
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "kind": "pre_revision_recovery",
+ "cycle_id": "RE-C664",
+ "from_revision": 1,
+ "to_revision": 2,
+ "decision": "revise_approach",
+ "cycle_closed": false,
+ "cycle_remains_open": true,
+ "baseline_iteration": 2980,
+ "review_baseline": 2980,
+ "N": 6,
+ "preserved_iterations": [],
+ "first_unused_iteration": 2981,
+ "archives": [
+  {"source": "AUTONOMOUS_RE_TASK_PLAN.md", "path": "reviews/archive/RE-C664/task-plan-r1.md", "sha256": "4576afc3bc293db498de442fe5639eee43eb72d14fe138f9f6bee13287994525"},
+  {"source": "AUTONOMOUS_RE_REPORTS.md", "path": "reviews/archive/RE-C664/iteration-reports-before-revision.md", "sha256": "224edeaf476936d73c382c5ba805c31817367a555b282fc3421a1b0b103b86b6"},
+  {"source": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "path": "reviews/archive/RE-C664/global-plan-before-r2.md", "sha256": "7f06ca8569e5328d52c5902d255ddc8ead14fe851b401fbf02fed8ea7cd5e0a8"},
+  {"source": "AUTONOMOUS_RE_USER_ACTIONS.md", "path": "reviews/archive/RE-C664/user-actions-before-r2.md", "sha256": "b4107437afca4871c89bccbbf6a7f48bc06d2d97e95f0ddb6aa7fd86dd9a8ab1"}
+ ],
+ "closure_path": "reviews/archive/RE-C664/revision-r1-to-r2.json",
+ "unchanged_preimage_hashes": {
+  "AUTONOMOUS_RE_STATE.md": "79e400ff6a03b3edacef870222c2f376b61ab60ccc6670d68846ac08ca3481ed",
+  "reviews/workflow-status.json": "da078237bac86b24f317c5d8ce93babb4cce3fc35cd4f050b662f9094494193d",
+  "AGENTS.md": "5cce0fd8b8c1472a4b264b80df7c5afe8e648be43ad9b54a110ce09c41a9198f"
+ },
+ "recovery": "Archives above are verbatim pre-revision copies (byte-identical, verified by sha256 before replacement). Restore a needed preimage only through its owner after reconciling intervening changes; never overwrite a different immutable archive. Complete the same r1-to-r2 revision; do not activate a closed cycle, reset reports, create a reporter, or begin RE from this record. Parent applies it with verify-revision then revise (never activate)."
+}
