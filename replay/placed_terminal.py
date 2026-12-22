@@ -5285,6 +5285,14 @@ class PlacedTerminalSession(PlacedSession):
         l12_l124_feet_edge = (self.level.casefold() == 'l1_2'
                               and script_name == 'tg_exit_L1_2_4.scr'
                               and edge.target_level == 'L1_2_4')
+        # RE-C661 (2978): trigger_51 feet entry bound natively the
+        # same way (no door/CG precondition decoded) - hover at the
+        # asserted stand no-fire, rep-click walk through active mask
+        # pixel (4000,2651) fired the transition to the packaged
+        # L1_1 entry (36,60) under the owned sampler.
+        l12_l11_feet_edge = (self.level.casefold() == 'l1_2'
+                             and script_name == 'tg_exit_L1_1.scr'
+                             and edge.target_level == 'L1_1')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5319,16 +5327,24 @@ class PlacedTerminalSession(PlacedSession):
                        or l102_l101_edge or l71_l72_edge
                        or l42_l421_edge or l42_l423_edge
                        or sub_edge is not None)
-        if not active_edge and self.walker.blocked(*center):
+        # RE-C661 (2978): for the asset51 edge the stored goal cell is
+        # walker-free (3618,2641), so the blocked-center gate below
+        # would skip the bound feet plan and goal the stored point
+        # outside the mask (0 active px); enter the branch for this
+        # edge unconditionally (feet plan preferred, approach
+        # fallback unchanged if it refuses).
+        if not active_edge and (self.walker.blocked(*center)
+                                or l12_l11_feet_edge):
             if (l13_l12_feet_edge or l251_l252_feet_edge
                     or l12_l13_feet_edge or l12_l128_feet_edge
-                    or l12_l124_feet_edge):
+                    or l12_l124_feet_edge or l12_l11_feet_edge):
                 from travel import native_trigger_domain
                 domain = native_trigger_domain(
                     self.levels, self.level, script_name)
                 _feet_asset = (57 if l12_l13_feet_edge
                                else 42 if l12_l128_feet_edge
                                else 39 if l12_l124_feet_edge
+                               else 51 if l12_l11_feet_edge
                                else 1 if l251_l252_feet_edge else 11)
                 if domain['asset_index'] != _feet_asset:
                     raise PlacedSessionRefused(

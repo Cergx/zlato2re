@@ -1,0 +1,20 @@
+{
+  "cycle": "RE-C661",
+  "cycle_id": "RE-C661",
+  "final_revision": 1,
+  "revision": 1,
+  "iteration_range": [2978, 2978],
+  "actual_iteration_range": [2978, 2978],
+  "iterations": [2978],
+  "outcome": "completed",
+  "status": "completed",
+  "counted_starts": 1,
+  "interval_N": 6,
+  "interval_used": 1,
+  "interval_surrendered": 5,
+  "ceiling_used": 1,
+  "ceiling_surrendered": 9,
+  "review_path": "reviews/review-RE-C661.md",
+  "evidence": "evidence/rl5-c661-trigger51-2978-20261222.json",
+  "next_cycle": "RE-C662"
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C661-to-RE-C662",
+  "closed_cycle": "RE-C661",
+  "next_cycle": "RE-C662",
+  "review_path": "reviews/review-RE-C661.md",
+  "review_sha256": "6d1e45f3a8a791f7f80ceb76e0f76e9dbc2f8f49ef4872d4f983a8b4a748fe1e",
+  "next_plan_sha256": "9c0bf66b9277105489d4d706a35ae43e757f1ae4427b7e572a100375de0d7835",
+  "global_plan_sha256": "800a8b3a2cc80bdd62095d8baf5a3e27f77159bf47a44d1016a2e4aff7e1f467",
+  "user_actions_sha256": "70786e1541a452820c7431d7e8df93b95c707fd00b27ba4764fd8b67ff1c0b2e",
+  "reports_sha256": "063ffba1eb879aee8ecb6c69f69f18f0062c59f458aa5fcef2fcd34f2c4224d1",
+  "closure_path": "reviews/archive/RE-C661/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C661/task-plan-r1.md",
+      "sha256": "2b0cdff98ad5ddd08a39010ecd988bd9591c17abdd5c6f5c278c300133c0bc70",
+      "kind_note": "verbatim final r1 task plan (header names RE-C661 revision 1); reviewer cmp-verified against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C661/iteration-reports.md",
+      "sha256": "588758d69810d285c4e5c384571c762925df515e16a2cd70afb891a1a9c4671f",
+      "kind_note": "verbatim pre-reset active reports (2978 r1; header names RE-C661 revision 1, review_baseline 2977, N 6); reviewer cmp-verified before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C661/closure.json",
+      "sha256": "4644a5ef095d84c38f32e0241cc372c28bf595699a10b242a92697d69dcd1582"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2978 as executed with the corrections in reviews/review-RE-C661.md; close RE-C661 COMPLETED at revision 1 (one counted start 2978; five interval starts and nine ceiling starts surrendered at this early acceptance review). The r1 rule is met as narrowed: selection by the frozen census rule (tg_exit_L1_1/asset51 endpoint (3618,2641) 0 active px, no CG/door precondition, 660 reachable active cells closed=open); own gate+hit exact in both sessions; trigger_11 arrival (309,51) under an owned sampler continuous through every priced leg of the separating retry session (1410 rows, 355.2s, no gap >1s, zero skipped legs); session-1 hover/rep delivery-skip at the camera edge (domain representative screen x=1020) cured by the plan's single retry pricing hover/rep at the nearest HIT active pixel (4000,2651): hover no-fire at the asserted stand over a HIT active pixel (cursor-only refuted), rep-click walk onto (4000,2651) cell (333,294) inside the mask -> transition to (36,60)/(438,544), corroborated by session 1's feet click onto a distinct active pixel (4014,2650) -> same arrival; port fix edge-flagged asset51 incl. a free-center branch-entry generalization scoped to this edge only (endpoint -> (3738,2794) cell (311,310), active mask cell; pre-fix RED pin log retained, controls green after the final edit). Judged acceptable: edge-safe HIT-pixel substitution (delivery fix, traced position separates the rivals; exact domain-representative cursor semantics untested and cannot change the feet-entry rule) and the free-center generalization (triple-keyed, asset-verified, approach fallback unchanged). Remaining divergences asset49/asset30 go to successor RE-C662, not an in-cycle revision (early review on acceptance; no scope appended to fill surrendered N).",
+  "recommended_state_alignment": "- Iteration: 2978 (unchanged header; it already equals the new review baseline 2978 that verify-transition requires).\n- Current NEXT: RE-C661 closed COMPLETED at revision 1 (one counted start 2978: census-selected tg_exit_L1_1/asset51 with no CG precondition; session-1 feet fired with hover/rep delivery-skipped at the camera edge, retry session at edge-safe HIT pixel (4000,2651) separated hover no-fire / rep-walk into mask -> L1_1 (36,60)/(438,544) under the owned continuous sampler; edge-flagged asset51 feet fix incl. free-center branch-entry generalization for this edge only, endpoint 0px -> active mask cell, pre-fix RED retained and controls green after the final edit). Apply reviews/transitions/RE-C661.json (verify-transition, activate), dispatch the RE-C661 closed-cycle reporter, then STOP before any successor start (2979) per current NEXT; no begin until the operator resumes the loop.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C661.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C661.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C661 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C661",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2979) per current NEXT; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C661.md",
+    "reviews/archive/RE-C661/closure.json",
+    "reviews/archive/RE-C661/task-plan-r1.md",
+    "reviews/archive/RE-C661/iteration-reports.md",
+    "reviews/transitions/RE-C661.json",
+    "reviews/transitions/RE-C660.json",
+    "evidence/rl5-c661-trigger51-2978-20261222.json",
+    "runs/re-2978/census.json",
+    "runs/re-2978/census.py",
+    "runs/re-2978/preregistration.json",
+    "runs/re-2978/drive11.py",
+    "runs/re-2978/drive11.jsonl",
+    "runs/re-2978/drive12.py",
+    "runs/re-2978/drive12.jsonl",
+    "runs/re-2978/pos.jsonl",
+    "runs/re-2978/pos2.jsonl",
+    "runs/re-2978/analysis.py",
+    "runs/re-2978/analysis.json",
+    "runs/re-2978/diag.py",
+    "runs/re-2978/finish.md",
+    "runs/re-2978/launch.log",
+    "runs/re-2978/launch-session1.log",
+    "runs/re-2978/prebegin-reset.json",
+    "runs/re-2978/portcheck.py",
+    "runs/test-battery/runs/re-2978/test-exit_goal.log",
+    "runs/test-battery/runs/re-2978/test-exit_goal2.log",
+    "runs/test-battery/runs/re-2978/test-exit_point.log",
+    "runs/test-battery/runs/re-2978/test-ground_movement.log",
+    "runs/test-battery/runs/re-2978/test-kotar_terminal_checkpoint.log",
+    "replay/placed_terminal.py",
+    "replay/travel.py",
+    "tests/test_exit_goal.py"
+  ],
+  "required_report_content": "RE-C661, один старт 2978, закрытие полностью (COMPLETED) на ревизии 1; пять стартов этапа и девять стартов всего сданы на досрочной приёмочной проверке. Канон: русская формулировка цикла, настоящий пеший переход героя из второй местности в первую в живой игре и то же поведение порта обычным путём без выбора точки на карте (edge-флаг asset51: обычная ходьба ведёт героя в активную часть маски выхода; ветка входа обобщена только для этого выхода, потому что его сохранённая конечная точка была свободной и вне маски). Итог прогона: перепись по замороженному правилу выбрала выход tg_exit_L1_1 первым (ноль активных пикселей в конце обычного пути, двери/занятости перед маской нет, 660 достижимых активных ячеек); в первой сессии герой ушёл через выход пешком, но проверки курсором не состоялись из-за края экрана, во второй сессии те же проверки у безопасной активной точки маски разделили исходы: курсор сам по себе не срабатывает, щелчок ведёт героя пешком в маску и происходит переход в первую местность под непрерывной записью по памяти; порт исправлен только для этого выхода, до исправления новый тест падал (запись сохранена), после — все четыре контрольных набора зелёные. Ограничения проверки: точная семантика курсора на исходной точке маски не проверена (она была недостижима для щелчка у края экрана) и правило порта изменить не может; точный пиксель срабатывания внутри маски не разделён. Следующий этап RE-C662 берёт выход tg_exit_L1_2_5 (asset49) за дверью кузницы: сначала слой занятости и двери по сохранённым записям, закрытая дверь проверяется пешим щелчком до любых щелчков по двери, кадры сообщений — сразу после каждого щелчка.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C662: exact domain-representative cursor semantics untested (edge-safe HIT pixel substituted), exact firing pixel and internal predicate beyond active-mask entry unseparated; click-armed-cursor residual; retry-runner cleanup FAILED note disclosed (manual recapture + retained pre-begin reset artifact — successor pre-begin gate must re-verify). Successor driver must keep an owned sampler through every priced leg (drive12 method, zero skipped legs), enforce per-leg stands priced per branch, run the closed-door feet control BEFORE any rep/door-area click with message+glass frames captured immediately after each leg, and price screen-addressability (edge-safe HIT pixel) in the census before load.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions at an interval boundary, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2978, RE-C661 r1 review-request NEXT; operator notes grep: USER_AWAY_RUNTIME_ALLOWED / CONTINUOUS_PROJECT_WORK_ALLOWED unchanged), AUTONOMOUS_RE_GLOBAL_PLAN.md (top C660-closed paragraph, Current strategy C661 paragraph, G2 ledger row), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2978) — both archived verbatim before any replacement/reset (cmp-verified, hashes 2b0cdff9... / 588758d6...) — evidence/rl5-c661-trigger51-2978-20261222.json, runs/re-2978/{finish.md,census.json,preregistration.json,analysis.json,drive11.jsonl,drive12.jsonl,prebegin-reset.json}, replay/placed_terminal.py walk_exit_plan asset51 branch, tests/test_exit_goal.py pin test_exact_l1_2_trigger51_feet_goal, and the retained control logs (test-exit_goal.log pre-fix RED 23:17:05 vs test-exit_goal2.log GREEN 23:18:37 after the 23:18:19 placed_terminal.py edit; exit_point/ground_movement/kotar_terminal_checkpoint OK). No tests run by the strategist; parent reruns the pin and controls.",
+  "cycle_type": "investigation+conditional fix",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  }
+}

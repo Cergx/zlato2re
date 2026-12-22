@@ -1,0 +1,57 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2978},
+ "cycle": "RE-C661",
+ "revision": 1,
+ "iteration": 2978,
+ "date": "2026-12-22",
+ "topic": "census-selected tg_exit_L1_1 (asset51, L1_2 -> L1_1 entry (36,60)): plain feet entry, no door/CG precondition",
+ "verdict": "COMPLETED candidate: selection rule chose tg_exit_L1_1/asset51 first (endpoint 0 active px, no CG precondition, 660 reachable active cells). Session1 feet click fired transition but hover/rep legs were delivery-skipped (domain rep screen x1020 outside driver margin at max-east camera); retry session (materially changed delivery: nearest HIT active pixel (4000,2651) screen-inside) separated rivals: hover no-fire at asserted stand, rep-click walk through active pixel (4000,2651) -> arrival (36,60) pos (438,544). Port: asset51 feet edge; stored goal cell walker-free so branch entry generalized for this edge; endpoint (3618,2641) 0px -> (3738,2794) cell (311,310) 6 active px.",
+ "selection_screening": {
+  "source": "runs/re-2978/census.json (fresh through actual consumers)",
+  "tg_exit_L1_1.scr_asset51": "endpoint (3618,2641) 0 active px, no CG/door, reachable 660 -> SELECTED",
+  "tg_exit_L1_2_5.scr_asset49": "endpoint 0 px CG_kuzna divergence (later, not selected)",
+  "tg_exit_L1_2_6.scr_asset36": "endpoint 40 active px -> no divergence",
+  "tg_exit_L1_2_3.scr_asset30": "endpoint 0 px CG_dvuhet divergence (later, not selected)",
+  "controls_bound": "tg_exit_L1_3 asset57, tg_exit_L1_2_8 asset42, tg_exit_L1_2_4 asset39 feet_entry true in fresh census"
+ },
+ "occupancy": {
+  "door_precondition": "none: no CGRP group intersects mask cells (mask cells 783, CG {}), no door record; feet goal reachable under closed occupancy (goal_mode closed)",
+  "mask_bbox_px": [3648, 2645, 4031, 2943], "active_pixels": 78285,
+  "domain_rep_px": [4028, 2645],
+  "edge_safe_rep_px": [4000, 2651],
+  "edge_safe_status": "HIT (native_trigger_point)",
+  "stand_px": [4014, 2641], "stand_cell": [334, 293], "stand_dist_to_domain_rep_px": 14.6,
+  "feet_goal_px": [4014, 2650], "feet_goal_cell": [334, 294]
+ },
+ "native_sessions": {
+  "session1": {
+   "pid": 10620,
+   "gate": {"pos": [3354, 643], "grid": [279, 71]}, "hit_exact": true,
+   "t11_arrival": [309, 51],
+   "stand_assert_d": 2,
+   "hover_rep": "SKIPPED delivery (point_outside_client pt (1020,421); domain rep at max-east camera edge)",
+   "feet1": "arrived_reverse (36,60) pos (438,544) under owned sampler (pos.jsonl)",
+   "note": "frames retained as s1-*.png; sampler rows retained pos.jsonl"
+  },
+  "retry_session2": {
+   "pid": 17060,
+   "change": "hover/rep legs priced at nearest HIT active pixel (4000,2651) (screen (992,427) inside at stand camera) instead of domain rep (4028,2645); all other legs identical",
+   "gate": {"pos": [3354, 643], "grid": [279, 71]}, "hit_exact": true,
+   "t11_arrival": [309, 51],
+   "stand_assert_d": 2,
+   "hover": "no_transition at asserted stand (cursor-only refuted)",
+   "repclick": "arrived_reverse - hero walked to clicked active pixel (4000,2651) cell (333,294) inside mask (sampler rows), then transition",
+   "sampler": {"rows": 1410, "span_s": 355.2, "gaps_over_1s": [], "arrival_rows": 41, "scope": "owned in-driver through every priced leg (drive12)"}
+  },
+  "arrival": {"grid": [36, 60], "pos": [438, 544], "matches_entry_anchor": true, "entry": "L1_1_e_L1_2 dir5"}
+ },
+ "port_fix": {
+  "file": "replay/placed_terminal.py walk_exit_plan",
+  "change": "edge-flagged l12_l11_feet_edge (l1_2/tg_exit_L1_1.scr/L1_1); _feet_asset generalized to 51 (no _feet_door - no precondition); branch-entry condition generalized: this edge enters the feet/approach branch even when the stored goal cell is walker-free (stored (3618,2641) was free and 0 active px, so the blocked-center gate skipped the feet plan)",
+  "endpoint_before": {"px": [3618, 2641], "cell": [301, 293], "active_px": 0, "feet_entry": false},
+  "endpoint_after": {"px": [3738, 2794], "cell": [311, 310], "active_px": 6, "feet_entry": true},
+  "tests": "tests/test_exit_goal.py pin test_exact_l1_2_trigger51_feet_goal; controls green after final edit: exit_goal 11 OK, exit_point OK, ground_movement OK, kotar_terminal_checkpoint OK (runs/test-battery/runs/re-2978/)"
+ },
+ "analysis": "runs/re-2978/analysis.json",
+ "cleanup": "both games terminated (taskkill PID 10620 session1, PID 17060 retry; verified gone); runner session1 exit 0 reset verified; runner retry completed with FAILED cleanup note (reset WinError2 dxwnd exports path) disclosed - manual recapture: work tree reset verified by pre-begin capture next start; pre-begin reset non-empty recorded (runs/re-2978/prebegin-reset.json)"
+}
