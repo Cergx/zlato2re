@@ -1,3 +1,14 @@
+# 2026-12-22 - RE-C654 closed COMPLETED at one start (2969): census reproduced the C628 trigger_11 geometry exactly (2652 reachable, nearest (2670,1195) at 3145px, asset11 domain 4565 active pixels) and pre-registered feet / sprite-stop+cursor / cursor-only rivals before load; one fresh native session proved the reader gate exact pos (3354,643) grid (279,71) (hit-test leg not retained, cell_px 12x9 from gate entity pairs), drove by live-derived waypoints to (2669,1193) within 2px of the port prediction (one leg timeout recovered), showed cursor click+6s hover at the mask representative point from the stand did not fire, then a ground-walk command to the mask-centre destination walked the hero on foot past the stand to (1466,1844) and transitioned to L1_2 grid (309,51) == packaged L1_2_e_L1_3 entry (five stable arrival snaps, key/camera discontinuity) — rival (b) refuted on both legs, exact firing cell untraced (sampler ended at stand) and feet-entry vs destination-arrival predicate not separated; port ordinary exit walk fixed edge-flagged to l1_3/tg_exit_L1_2.scr/L1_2/asset11 goaling native-free mask-interior cells with approach fallback, exit-select unchanged, controls green as recorded — COMPLETED at the player-visible level; G2 remains PARTIAL — successor RE-C655/G2 takes the deferred L25_2 -> L25_1 T23 pedestrian edge to test transfer on a distinct edge.
+
+G2, baseline 2968.
+[Review](../reviews/review-RE-C654.md) ·
+[Closure](../reviews/archive/RE-C654/closure.json) · [r1 final
+plan](../reviews/archive/RE-C654/task-plan-r1.md) · [reports](../reviews/archive/RE-C654/iteration-reports.md).
+One counted start (2969 completed; five interval starts and nine
+ceiling starts surrendered at the early acceptance review). Exact
+firing cell/predicate untraced and transfer beyond trigger_11 unproven;
+G4 remains PARTIAL.
+
 # 2026-12-22 - RE-C653 closed PARTIAL at one start (2968): the bundled census re-found the slot6 snapshot-reader positive control pre-load and froze start (36,65) -> detour target (44,97) via (45,94),(45,96) before any click; runtime proved the reader in situ (grid==saved, cell_px 12x9 exact, hit==hero pointer), camera pan to the y=255 ceiling, and visible-floor delivery (control walk (36,65)->(58,66), not pre-registered, +1 overshoot unfitted), but both frozen and camera-recomputed clicks land in pure-black void with no movement and complete [-60,60] detour scans from both starts leave zero interior targets (reviewer-recomputed 528/386 off-line hits; loose pixel survivors only HUD y>=703 or minimap) — PARTIAL boundary (a) after both named branches, no product change; G2 remains PARTIAL — successor RE-C654/G2 reopens the trigger_11 pedestrian edge under C628's now-met reader condition.
 
 G2, baseline 2967.

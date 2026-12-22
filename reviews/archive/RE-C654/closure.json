@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C654",
+  "closed_cycle": "RE-C654",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G2",
+  "baseline_iteration": 2968,
+  "review_baseline": 2968,
+  "iteration_range": [2969, 2969],
+  "revision_ranges": {
+    "1": [2969]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "surrendered_interval_starts": 5,
+  "completed_iterations": [2969],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C654 closes COMPLETED at revision 1 with one counted start (2969, completed; five interval starts and nine ceiling starts surrendered at the early acceptance review). Census reproduced the C628 trigger_11 geometry exactly (2652 reachable, nearest (2670,1195) at 3145px, domain asset11 4565 active pixels) and pre-registered feet / sprite-stop+cursor / cursor-only rivals before load. One fresh native session (pid5212): reader gate exact pos (3354,643) grid (279,71) at the fresh entrance (hit-test leg not retained; cell_px 12x9 derivable from gate entity pairs); live-derived waypoint drive reached (2669,1193) within 2px of the port prediction (one leg timeout at (3232,679) recovered); cursor click and 6s hover at the mask representative point from the stand did not fire; a ground-walk command to the mask-centre destination then walked the hero on foot past the stand to (1466,1844), a mid-load empty snap followed, and arrival snapped stable at L1_2 grid (309,51) == packaged L1_2_e_L1_3 entry (key/camera discontinuity). Rival (b) refuted on both legs; the port ordinary exit walk was fixed edge-flagged (l1_3/tg_exit_L1_2.scr/L1_2, asset11 checked) to goal native-free mask-interior cells (feet_entry_cells) with the prior approach ring as fallback, exit-select unchanged, test_exit_goal feet assertion RED-before (asserted in evidence, RED log not retained) / GREEN after (retained log 4 OK); synthetic refusal extended to feet+approach emptiness as a disclosed branch test.",
+  "accepted": [
+    "2969 (completed, r1 sole start): census.json (reviewer re-hashed 6b42029f) reproduced asset11 domain (origin (-1,2933), rect 72x97, 4565 active, bbox [0,2935,69,3027], representative (28,2935)), 2652 reachable / 0 in frame or 480px neighbourhood / nearest (2670,1195) 3145.0px / 57 BFS steps / 34 lattice-12 active points all blocked (C628 caveat carried). Preregistration (232ee807, re-hashed) froze rivals (a)/(b)/(c), Chebyshev-1-cell furthest and 2-cell endpoint tolerances, reader gate and LoadArea arrival control before load. All evidence sha256 entries re-verified by the reviewer.",
+    "Reader/drive proof (PROVEN_RUNTIME, one session pid5212): gate pos [3354,643] grid [279,71] exact centres, cell_px 12x9 from gate entity pairs; drive reached (2669,1193) within 2px of prediction (leg_1 timeout at (3232,679) recorded and recovered); minimap pans to camera [0,2412]. Cursor settled click at screen (28,523) world (28,2935) pixel non-void and 6s hover from the stand: hero stationary (2669,1193), no transition (drive mask_click/after_activation, hov1, snaphov reviewer-checked).",
+    "Firing/arrival sequence: act1 ground click screen (35,568) world (35,2980) mask centre, act2 click (28,523); finalact ~14s later hero on foot in L1_3 at (1466,1844) grid (122,204) (transition not instantaneous on click destination); chase1 empty mid-load snap; chase2-chase6 arrival hero key76 pos [3714,463] grid [309,51] stable five snaps, camera [3008,79]. Reviewer independently verified arrival grid == packaged L1_2_e_L1_3 entry (309,51,dir3): pos is the exact cell centre, travel.entry_point resolves the packaged points_entrance record, test_exit_goal asserts handoff x=309 y=51 through the ordinary consumer (analyze.py output literals not relied on).",
+    "Port fix and controls as recorded: walk_exit_plan l13_l12_feet_edge branch (level/script/target gated, asset11 checked) goals native-free mask cells via _walk_plan_candidates with approach-ring fallback; feet_entry_cells published as approach_cells feeding the existing arrival gate; exit-select unchanged. Executor logs: test_exit_goal 4 OK (retained log reviewer-read), test_exit_point 3, test_ground_movement 65, test_kotar_terminal_checkpoint 50 (parent reruns after owners finish).",
+    "Cleanup as recorded: WM_CLOSE (close.jsonl pid5212); retained captured-stdout reset artifact reset-output-20261222T145336Z.json baseline_hashes_match true (reviewer re-hashed e3f848bb, loaded from disk by analyze.py) agreeing with the launch.log reset block. Limit: discarded literal-None first capture disclosed in evidence but not retained on disk; not load-bearing."
+  ],
+  "remaining": [
+    "Exact firing cell untraced: pos.jsonl sampler (241 rows) terminated at the stand (2669,1193); west walk bracketed only by finalact (1466,1844), chase1 empty snap and chase2 arrival. Feet-anchor-in-strict-mask vs destination-arrival vs proximity-on-approach predicate not separated (static script contract carries OnHover LoadArea mouse-point semantics); rivals separated by 3145px and hero traced ~1370px past the stand discriminate (b)/(c) at player-action level, not (a)'s stated furthest-x<72 tolerance. Port rule goaling any free mask cell is the operationalization; narrowing to the commanded centre (35,2980) would pin an executor-chosen point without evidence.",
+    "Reader hit-test leg of the preregistered gate has no retained hit file in runs/re-2969 (searched); proof rests on exact pos/grid, gate entity lattice (cell_px 12x9) and the successful live-derived drive. RED-before-fix for the feet assertion is asserted in the evidence (approach cell (4,325)); the RED log was not retained, GREEN log retained. Successor plan requires retained hit file and continuous sampling through activation.",
+    "Transfer beyond trigger_11 unproven and not generalized in code (edge-flagged branch with approach fallback). L1_2_10 detour remains C653 boundary (a). Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648; sheet-effect mechanism gate parked after C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; capacity branch PARKED per C627; product-level clock-gated template rows PARKED per C633; dark_boiling_blood reopening only on an independently verified learned source per C650. G2 remains PARTIAL; G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C654.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C654.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C654 only (2969, one counted start; five interval and nine ceiling starts surrendered at the early acceptance review). Supported: census/preregistration exact, reader gate pos/grid exact at fresh entrance (hit leg not retained), waypoint drive to stand within 2px, cursor click/hover from stand no fire, on-foot walk past stand to (1466,1844) then transition to L1_2 grid (309,51) == packaged entry, edge-flagged ordinary-exit-walk fix to mask-interior cells with approach fallback and controls green as recorded. Exact firing cell/predicate untraced; transfer beyond trigger_11 unproven. G2 remains PARTIAL; successor RE-C655/G2 takes the deferred L25_2->L25_1 T23 pedestrian edge.",
+  "next_cycle": "RE-C655"
+}

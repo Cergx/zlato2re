@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C654",
+  "active_cycle": "RE-C655",
   "last_transition": {
-    "id": "RE-C653-to-RE-C654",
-    "receipt": "reviews/transitions/RE-C653.json"
+    "id": "RE-C654-to-RE-C655",
+    "receipt": "reviews/transitions/RE-C654.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C654",
-    "reason": "RE-C654 r1 early acceptance: trigger_11 feet entry bound + transition, walk_exit_plan feet fix",
-    "agent_id": null
-  }
+  "review": null
 }
