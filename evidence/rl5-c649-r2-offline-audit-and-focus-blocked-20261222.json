@@ -1,0 +1,27 @@
+{
+ "title": "RE-C649 r2 (2962): offline spellbook audit binds entry id 0 to dark_boiling_blood and refutes dword 42 as the learned mask; the native session leg is a DELIVERY FAILURE - the fixed standard launcher's own focus recovery was refused ten times and the GX-Class window never becomes foreground",
+ "date": "2026-12-22",
+ "iteration": "Iteration2962",
+ "cycle": "RE-C649 r2",
+ "offline_audit": {
+  "name_map": "spellbook entry id 0 «Кипящая кровь» joins exactly to dark_boiling_blood; all other lit names have unique dark counterparts (runs/re-2962/spellbook-audit.json)",
+  "dword42_refutation": "slot1 dword 42 = 8195 = bits {0,1,13}; id 2 dark_death_mirror was cast natively in capture71 yet has no bit - dword 42 is NOT the learned mask, so the port's bit-0 join to boiling_blood is not corroborated",
+  "fix_withheld": "no fix applied: a replacement join needs a bound native source; the fix-without-source rival was rejected by the decision rule"
+ },
+ "native_session": {
+  "status": "DELIVERY FAILURE - recorded as such, not evidence",
+  "standard_launcher": "tools/_native_menu_input.py (d5affbef8, operator-verified) run directly with --startup-center-clicks; no wrapper or focus patch",
+  "manifest_focus_attempt": {"initial_foreground_hwnd": 66556, "already_foreground": false, "confirmed": false,
+                             "focus_requests": [false, false, false, false, false, false, false, false, false, false],
+                             "foreground_after_request": [66556, 66556, 66556, 66556, 66556, 66556, 66556, 66556, 66556, 66556],
+                             "foreground_hwnd": 66556},
+  "environment": {"desktop": "idle (>500 s), unlocked, fully capturable", "other_windows_activate": "a Notepad probe window took the foreground with the same AttachThreadInput chain",
+                  "distinction": "the operator-verified recovery covers a LOST focus; the GX-Class window was never foreground in this session"},
+  "no_global_unlock_keys": "per the operator instruction; the ALT-unlock workaround was not used",
+  "input_delivered": false,
+  "materially_different_attempts_recorded": "runs/re-2962/spellbook-audit.json (harness retries, minimize, no-click launch, external watcher, plain chain, inspection run)"
+ },
+ "decision": "no bound native pair, so no pin lands and no product change; per the plan's failure branch the start closes PARTIAL with the delivery failure and no judgement",
+ "cleanup": "leftover inspection processes terminated; automation.disposable.reset -> baseline_hashes_match true, external_writes false",
+ "state_integrity": {"recorded_at_iteration": 2962}
+}
