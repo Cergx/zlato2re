@@ -1,0 +1,29 @@
+{
+ "title": "RE-C646 r1 (2957): second-pair census names 380/330 but the substituted pair shows no generalization (330's row never enters, even with 380 worn); pair-specific boundary, no fix",
+ "date": "2026-12-22",
+ "iteration": "Iteration2957",
+ "cycle": "RE-C646 r1",
+ "census": {
+  "record": "runs/re-2957/census-output.txt (script runs/re-2957/census-paired-family.py)",
+  "family": "kinds 11/12/13/14 over the base slots 0-9",
+  "named_pair": {"enabler": 380, "enabler_kind": 14, "enabler_rows": [], "enabler_need": 11,
+                  "partner": 330, "partner_kind": 13, "partner_row": [11, 2, "wisdom"], "partner_need": 9,
+                  "presence": "slot2: 380 worn, 330 bagged, level 14, displayed con 12"},
+  "base_deviation": "the pair is absent from the E2 base (E2 holds only 265/297/381), so the cells are crafted from slot2.sav which natively contains the pair; no records were invented"
+ },
+ "preregistration": "runs/re-2957/r1-preregistration-S.json (written before loading; rival tuples by the port's readers)",
+ "cells": {
+  "S1-380worn-330bag": {"native": [8, 12, 19, 14, 7, 9, 11], "generic_kind": [8, 12, 19, 14, 9, 9, 11],
+                        "pair_specific": [8, 12, 19, 14, 9, 7, 11], "port": [8, 12, 19, 14, 9, 7, 11],
+                        "frame_verified": true, "f5_groups": {"380": [2], "330": [1]},
+                        "decision": "generic-kind rule REFUTED (wisdom stayed 7 with the enabler worn); pair-specific/port match"},
+  "S2-380bag-330bag": {"native": [8, 12, 19, 14, 7, 9, 11], "all_rivals": [8, 12, 19, 14, 9, 7, 11],
+                        "frame_verified": true, "f5_groups": {"380": [1], "330": [1]},
+                        "decision": "control cell: no substituted row, as every reading predicts"}
+ },
+ "swap_leg": "not run: the pair-specific outcome parks the mechanism gate per the r1 decision rule (no further same-branch successor; the cell-following reading requires the six-cell scan's data flow, which is not named)",
+ "joined": "the record-specific rule (297's row enters iff 381 is worn) does not generalize to a second paired-family pair: 330's row never entered with 380 worn. The mechanism gate stays parked until a named native structure appears.",
+ "decision": "no fix: no generality bind (generic-kind prediction refuted on the second pair)",
+ "cleanup": "WM_CLOSE to hwnd 385680668; the native-hold-s runner exited 0; automation.disposable.reset -> baseline_hashes_match true, external_writes false",
+ "state_integrity": {"recorded_at_iteration": 2957}
+}
