@@ -1,0 +1,45 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2984},
+ "cycle": "RE-C665",
+ "revision": 2,
+ "iteration": 2984,
+ "date": "2026-12-22",
+ "topic": "PK4 corrective: 2982 double-click probe invalid (DOWN->DOWN >=650ms > DoubleClickSpeed 500ms); discriminating native redo confirms run; watch_arrival settle fix; erroneous AGENTS/skill claims corrected",
+ "verdict": "COMPLETED: fast double-click (40ms holds, DOWN->DOWN 100-250ms) RUNS at 205-210 px/s vs single 104-105 px/s (sampler common-middle-60%, locked segment, interleaved repeats) - run CONFIRMED at all four intervals; 2982 refutation withdrawn (triple flaw: timing >=650ms>500ms, reverse-direction double leg, decel sample in mean). Mechanism: double_click_screen fast path emitting ACTUAL down/up + down_down/up_down; goto(run_interval_ms) prep-only; watch_arrival settles after midload inside existing budget (unit-pinned). AGENTS.md + skill claims corrected; 2982 evidence NOT rewritten.",
+ "reviewer_claim_verified": {
+  "code": "automation/native_pointer.py:138 click_settled(hold=0.35 default); native_delivery 2982 double_click_screen = 2x click_settled + sleep(0.3) => DOWN->DOWN >=650ms (code-inferred; 2982 emitted no actuals)",
+  "registry": "HKCU DoubleClickSpeed=500, Width/Height=4 (read this start)",
+  "extra_flaws": "2982 double leg ran reverse (back to gate) vs outbound single; mean included a 60px/s arrival-decel sample; speeds from 1s polls, not sampler common segment"
+ },
+ "experiment": {
+  "segment": "A gate (3354,643) -> B west_end (2670,1195), locked, hero settled at rest at A each trial (flags=66)",
+  "sequence": "S, D100, S, D200, D100, S, D250, D150, D200, D150, D250 (fixed interleave; reset legs single-click untimed)",
+  "actuals_down_down_ms": {"D100": [101.5, 102.1], "D150": [151.7, 151.8], "D200": [201.6, 202.0], "D250": [251.9, 251.6]},
+  "middle_speeds_px_s": {"single": [105.3, 105.1, 104.1], "D100": [210.2, 209.7], "D150": [209.7, 209.6], "D200": [205.3, 210.0], "D250": [206.2, 205.9]},
+  "leave_to_arrive_s": {"single": [8.21, 8.21, 8.21], "double_all": [4.15, 4.16]},
+  "flags_mode": "66 in all trials (entity flags do not discriminate walk/run; speed is the discriminator)",
+  "verdict_table": "run-confirmed at 100/150/200/250ms: both repeats >= single median+20% (126.1) and >= single max+10% (115.8) by ~2x; gain ~+100% speed, prep-route time halved on this segment",
+  "analysis": "runs/re-2984/analysis.json (analyze_pk4.py over pos.jsonl sampler 0.1s + delivery.jsonl)"
+ },
+ "mechanism_fixes": {
+  "double_click_screen": "short holds 40ms (param 30-60), second DOWN scheduled from first DOWN actual timestamp; emits down1/up1/down2/up2 + down_down_ms/up_down_ms; settled single-click untouched",
+  "goto_run": "run_interval_ms param (prep routes only; priced legs stay single per r2 correction)",
+  "watch_arrival": "settle-after-midload inside existing budget: absent polls continue; arrived only on grid match; reappear-elsewhere => no_transition; unresolved absence at budget end => midload. Adjacent goto hero-absent immediate-False left as-is (recorded, not redesigned, per r2)",
+  "units": "runs/re-2984/test_mechanism_units.py ALL OK (fake pointer/clock intervals exact; 5 watch cases; goto run fast-pair pin)"
+ },
+ "claims_corrected": [
+  "AGENTS.md Native character delivery: double-click bullet rewritten (run confirmed 2984, slow doubles do not register, goto(run_interval_ms=150) prep-only)",
+  "skill zlato2re-native-drive-camera-and-sampler: PK4 REFUTED -> CONFIRMED corrective entry with triple-flaw note; watch_arrival settle note added",
+  "2982 evidence (rl5-c664-corrective-2982) NOT rewritten - superseded verdict recorded here"
+ ],
+ "session": {
+  "pid": 20012,
+  "runner_note": "launcher killed after experiment (taskkill runner+game after first reset attempt hit locked dxwnd export; second reset verified, runs/re-2984/reset-after.json); no input-protection changes (OMP control check per click retained)"
+ },
+ "limitations": [
+  "run confirmed on one locked open segment in L1_3 from rest; run persistence over very long orders / through combat transitions / menu states untested",
+  "OS-threshold necessity is mechanism-observed only (game-side dblclk receipt unobserved); confirmed scope = emitted intervals 100-250ms with 40ms holds",
+  "entity flags (66) do not expose animation state; walk/run animation discrimination unavailable in sampler",
+  "PK3 combat re-click still NOT OBSERVED (unchanged)"
+ ]
+}

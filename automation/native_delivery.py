@@ -153,20 +153,42 @@ class NativeDelivery:
                   key=res.get('key') if isinstance(res, dict) else str(res))
         return res
 
-    def double_click_screen(self, point, tag):
-        """Two settled clicks ~0.3s apart (run-order probe, PK4)."""
+    def double_click_screen(self, point, tag, interval_ms=150, hold_ms=40):
+        """Two FAST clicks (run-order probe, PK4 corrective).
+
+        RE-C665 r2 (2984): the 2982 probe used the settled default
+        hold (0.35s) + 0.3s pause => DOWN->DOWN >=650ms, beyond the
+        OS DoubleClickSpeed (500ms) - invalid. Here holds are short
+        (30-60ms) and the second DOWN is scheduled against the first
+        DOWN's actual timestamp; actual DOWN/UP times from the
+        pointer records are emitted, never only requested delays.
+        The settled single-click semantics stay untouched.
+        """
         pt = (int(point[0]), int(point[1]))
         self.pointer.place(pt, margin=10)
         time.sleep(0.45)
         self._check()
         at = self.pointer.at(pt)
-        r1 = self.pointer.click_settled(pt)
-        time.sleep(0.3)
-        r2 = self.pointer.click_settled(pt)
+        hold = hold_ms / 1000.0
+        r1 = self.pointer.click_settled(pt, hold=hold)
+        down1 = r1.get('down_at') if isinstance(r1, dict) else None
+        wait = interval_ms / 1000.0 - (time.monotonic() - down1) if down1 else 0.0
+        if wait > 0:
+            time.sleep(wait)
+        r2 = self.pointer.click_settled(pt, hold=hold)
         self.orders += 1
-        self.emit(event='double_click', tag=tag, pt=pt, at=at,
-                  key1=r1.get('key') if isinstance(r1, dict) else str(r1),
-                  key2=r2.get('key') if isinstance(r2, dict) else str(r2))
+        rec = {'event': 'double_click', 'tag': tag, 'pt': pt, 'at': at,
+               'requested_interval_ms': interval_ms, 'requested_hold_ms': hold_ms}
+        for name, r in (('1', r1), ('2', r2)):
+            if isinstance(r, dict):
+                rec['down' + name] = r.get('down_at')
+                rec['up' + name] = r.get('up_at')
+                rec['key' + name] = r.get('key')
+        if rec.get('down1') is not None and rec.get('down2') is not None:
+            rec['down_down_ms'] = round((rec['down2'] - rec['down1']) * 1000, 1)
+        if rec.get('up1') is not None and rec.get('down2') is not None:
+            rec['up_down_ms'] = round((rec['down2'] - rec['up1']) * 1000, 1)
+        self.emit(**rec)
         return r2
 
     def pan_toward(self, world, scene_size):
@@ -178,7 +200,8 @@ class NativeDelivery:
         time.sleep(1.5)
         return self.snap()
 
-    def click_world(self, world, tag, scene_size, double=False):
+    def click_world(self, world, tag, scene_size, double=False,
+                    double_interval_ms=150, double_hold_ms=40):
         """Pan until inside (<=2 pans), void-check, then one order."""
         snap, key, hero = self.snap()
         pt = self.screen_of(world, snap)
@@ -197,14 +220,16 @@ class NativeDelivery:
             self.emit(event='click_skipped_void', tag=tag, pt=pt)
             return None, snap, hero
         if double:
-            self.double_click_screen(pt, tag)
+            self.double_click_screen(pt, tag, interval_ms=double_interval_ms,
+                                     hold_ms=double_hold_ms)
         else:
             self.click_screen(pt, tag)
         return pt, snap, hero
 
     # --- movement ----------------------------------------------------
     def goto(self, world, tag, scene_size, timeout=120, tol=24,
-             stall_s=7.0, reissue=1, double=False):
+             stall_s=7.0, reissue=1, double=False,
+             double_interval_ms=150, double_hold_ms=40, run_interval_ms=None):
         """One long order to the final target; progress by polls.
 
         Returns (ok, final_hero). A stall (no hero movement for
@@ -214,7 +239,16 @@ class NativeDelivery:
         """
         t0 = time.monotonic()
         issues = 0
-        pt, snap, hero = self.click_world(world, tag, scene_size, double=double)
+        if run_interval_ms is not None:
+            # RE-C665 r2 (2984): fast double-click run confirmed
+            # natively (205-210 px/s vs 104-105 single). PREP ROUTES
+            # ONLY (long repositioning); priced evidence legs stay
+            # single-click so timing attribution stays clean.
+            double = True
+            double_interval_ms = run_interval_ms
+        pt, snap, hero = self.click_world(
+            world, tag, scene_size, double=double,
+            double_interval_ms=double_interval_ms, double_hold_ms=double_hold_ms)
         if pt is None:
             return False, hero
         issues += 1
@@ -241,7 +275,9 @@ class NativeDelivery:
                               hero_pos=hero['pos'], hero_grid=hero['grid'],
                               issues=issues)
                     pt2, snap, hero = self.click_world(
-                        world, tag + '_reissue', scene_size, double=double)
+                        world, tag + '_reissue', scene_size, double=double,
+                        double_interval_ms=double_interval_ms,
+                        double_hold_ms=double_hold_ms)
                     if pt2 is None:
                         return False, hero
                     issues += 1
@@ -258,7 +294,17 @@ class NativeDelivery:
         return False, hero
 
     def watch_arrival(self, grid, tag, seconds):
+        """Poll for arrival at `grid` within the EXISTING budget.
+
+        RE-C665 r2 (2984): a hero-absent poll (midload during a
+        transition) no longer ends the watch - settling continues
+        inside the same budget. 'arrived' only on an actual grid
+        match; hero reappearing at a different grid after an absence
+        => 'no_transition'; absence unresolved at budget end =>
+        'midload'; hero present elsewhere throughout => 'no_transition'.
+        """
         t0 = time.monotonic()
+        saw_absent = False
         while time.monotonic() - t0 < seconds:
             time.sleep(2)
             snap, key, hero = self.snap()
@@ -266,10 +312,13 @@ class NativeDelivery:
                       hero_pos=hero['pos'] if hero else None,
                       hero_grid=hero['grid'] if hero else None)
             if hero is None:
-                return 'midload'
+                saw_absent = True
+                continue
             if hero['grid'] == list(grid):
                 return 'arrived'
-        return 'no_transition'
+            if saw_absent:
+                return 'no_transition'
+        return 'midload' if saw_absent else 'no_transition'
 
     def assert_at(self, target, tag, tol=24):
         snap, key, hero = self.snap()
