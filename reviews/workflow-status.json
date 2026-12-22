@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C655",
+  "active_cycle": "RE-C656",
   "last_transition": {
-    "id": "RE-C654-to-RE-C655",
-    "receipt": "reviews/transitions/RE-C654.json"
+    "id": "RE-C655-to-RE-C656",
+    "receipt": "reviews/transitions/RE-C655.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C655",
-    "reason": "RE-C655 r1 early acceptance: T23 feet entry bound continuous trace + transition, walk_exit_plan asset23 fix",
-    "agent_id": null
-  }
+  "review": null
 }

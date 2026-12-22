@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C655",
+  "closed_cycle": "RE-C655",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G2",
+  "baseline_iteration": 2969,
+  "review_baseline": 2969,
+  "iteration_range": [2970, 2970],
+  "revision_ranges": {
+    "1": [2970]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "surrendered_interval_starts": 5,
+  "completed_iterations": [2970],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C655 closes COMPLETED at revision 1 with one counted start (2970, completed; five interval starts and nine ceiling starts surrendered at the early acceptance review). Census reproduced the retained T23 geometry exactly (asset23, bbox [1945,3596,2253,3743]) and pre-registered feet / sprite-stop+cursor / cursor-only rivals before load; the void BFS reaches this mask (unlike trigger_11) but the pre-fix port endpoint cell (162,399) contains zero active pixels. One evidence session (pid10388; a first launch pid8408 loaded a wrong residual save, was closed before any drive and is retained on disk as a disclosed discard): reader gate exact (3714,2470)/(309,274) with retained hit-test == hero pointer; leg-1 journal-panel episode and camera pan-lock recovered same-session by a recorded denser-path method change, sampler3 (734 rows, 0.25s) continuous through the final activation. Cursor hover at the representative point from the stand (172,395) did not fire; a click on that active point walked the hero to (2081,3594) — reviewer-verified not an active pixel — with no transition while stationary there; a centre-ward walk then transitioned after the traced (2082,3599) active pixel, 71px short of the destination, arriving at L25_1 grid (39,41) == packaged entry L25_1_e_L25_2 frozen pre-load. walk_exit_plan gains the edge-flagged l25_l251_feet_edge branch (asset23 checked) goaling native-free active mask cells with approach fallback; exit-select unchanged; controls recorded green. The exact internal firing predicate (strict anchor vs footprint-overlap per movement tick) is not separated and not claimed; cell-membership, destination-arrival and cursor-only semantics are refuted by the trace. G2 remains PARTIAL; successor RE-C656/G2 takes the global-map transfer from L25_1 through tg_exit_GM.scr, now feasible because L25_1 is natively reachable on foot.",
+  "accepted": [
+    "2970 (completed, r1 sole start): census.json (reviewer re-hashed c95bff3e) reproduced asset23 domain (origin (1944,3594), rect 316x152, 38132 active, bbox [1945,3596,2253,3743], representative (2084,3596)); destination entry L25_1_e_L25_2 (39,41,dir5) frozen via travel.entry_point (reviewer re-resolved (39,41,dir5) and reverse entry into L25_2 (173,389,dir0) from packaged records); slot6 bound (saved cell (309,274), anchor (3714,2470)==retained start, sha 7755e979). Void BFS 46384 reachable / 186 inside mask frame / 23574 active points pass footprint; native BFS 63699 / 335 mask-cell positions / feet goal (2118,3595) / 436 steps. Pre-fix port endpoint (1950,3595) cell (162,399) reviewer-verified to contain ZERO active pixels = the divergence. Preregistration (b154a727, re-hashed, census sha bound) froze rivals (a)/(b)/(c), gate sequence, continuous sampling, cursor attempts, feet command and (39,41) LoadArea control before load. All evidence sha256 entries re-verified (evidence e02f92c0, placed_terminal 7a214109, test_exit_goal 73405953, analysis 8903fd0e).",
+    "Reader/session proof (PROVEN_RUNTIME, evidence session pid10388): gate2 pos [3714,2470] grid [309,274] exact; hit1.jsonl hit==hero pointer 265366744, hit_ids [22] (C654 missing leg retained). Two launches total: pid8408 wrong residual load (gate.jsonl hero Вехтас (3354,643)) closed pre-drive, retained on disk, disclosed in evidence, not evidence; relaunched clean with pristine slot6 sha 7755e979 staged. Leg-1 journal-panel episode + camera pan-lock (sampler1 1551 rows to (1603,3185)) recovered same-session via recorded denser recomputed path (path2.json), sampler restarts disclosed; sampler3 734 rows continuous from final leg through stand/activation/arrival.",
+    "Discrimination (reviewer re-derived from pos3.jsonl + snaps + packaged domain): stand (2070,3561) grid (172,395) outside mask; 6s hover at representative (2084,3596) no fire; representative click walked hero to (2081,3594) grid (173,399), stationary ~5s, NO transition — reviewer-verified (2081,3594) is not an active pixel (cell (173,399) has 32 active pixels all y>=3596); centre click (2099,3670): hero traced (172,395)->(172,396)->(173,398)->(2081,3594)->(2082,3599) (reviewer-verified ACTIVE pixel) -> null mid-load row -> arrival key3 (474,373) grid (39,41) stable snaps. Transition fired mid-walk 71px short of destination: destination-arrival and cursor-only refuted, sprite-stop refuted, feet entry into active pixels is the surviving player-visible rule.",
+    "Port fix and controls as recorded: walk_exit_plan l25_l251_feet_edge branch (level/script/target gated, asset23 checked) goals native-free active mask cells (feet_entry_cells, also approach_cells for the arrival gate) via _walk_plan_candidates with approach fallback; exit-select unchanged. T23 test construction (manual resumed + entry_point from travel.entry_point l25_2/L25_2_e_L25_1 (173,389)) reviewer-verified as the legitimate post-reverse-travel resume state (fresh walk_enable refusal for l25_2 recorded in census); RED first at (162,399) asserted in evidence, GREEN retained log test-exit_goal.log 5 OK; controls exit_point 3, ground_movement 65, kotar_checkpoint 50 as recorded (parent reruns).",
+    "Cleanup as recorded: WM_CLOSE close.jsonl pid10388; retained captured-stdout reset artifact reset-output-20261222T152600Z.json baseline_hashes_match true (reviewer re-hashed e3f848bb) agreeing with launch.log reset block. Wrapper timeouts recorded."
+  ],
+  "remaining": [
+    "Internal firing predicate at pixel level not separated (strict anchor-in-mask vs footprint overlap checked per movement tick); the trace refutes cell-membership (stationary (2081,3594) in a mask cell, no fire), destination-arrival (fire 71px short of centre destination; no fire at representative destination) and cursor-only (hover no fire; click-on-active-point produced a walk but no transition). Port rule goaling a native-free active mask cell is the player-visible equivalent on both bound edges.",
+    "One evidence session, one edge. Leg-1 sampler gaps during journal/camera episode disclosed (sampler3 continuous only from final leg); first launch pid8408 wrong load discarded pre-drive and retained on disk. RED-before-fix log not retained (GREEN retained, parent reruns); control counts rest on executor logs.",
+    "Transfer beyond T23 unproven and not generalized in code (edge-flagged to l25_2/tg_exit_L25_1.scr/L25_1/asset23 with approach fallback); reverse L25_1->L25_2 edge keeps prior behavior. L1_2_10 detour remains C653 boundary (a). Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648; sheet-effect mechanism gate parked after C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629; tick tail parked after C631; capacity branch PARKED per C627; product-level clock-gated template rows PARKED per C633; dark_boiling_blood reopening only on an independently verified learned source per C650. G2 remains PARTIAL; G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C655.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C655.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C655 only (2970, one counted start; five interval and nine ceiling starts surrendered at the early acceptance review). Supported: census/preregistration exact, reader gate+hit exact at slot6 load, sampler3 continuous trace stand (172,395) -> hover no fire -> representative click to non-active (2081,3594) no fire -> active pixel (2082,3599) -> transition -> arrival (39,41)==packaged entry, edge-flagged ordinary-exit-walk fix to native-free active mask cells with approach fallback and controls green as recorded. Internal firing predicate beyond active-pixel entry not separated; transfer beyond T23 unproven. G2 remains PARTIAL; successor RE-C656/G2 takes the global-map transfer from L25_1 through tg_exit_GM.scr.",
+  "next_cycle": "RE-C656"
+}
