@@ -1,0 +1,29 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2983},
+ "cycle": "RE-C664",
+ "revision": 2,
+ "iteration": 2983,
+ "date": "2026-12-22",
+ "topic": "close-out: confirmed delivery rules into standing instructions (AGENTS.md + native-drive skill), before/after table, remaining limitations",
+ "verdict": "COMPLETED (documentation close-out; no code/native this start): rules written to AGENTS.md 'Native character delivery' section and managed skill zlato2re-native-drive-camera-and-sampler (RE-C664 corrective section). Only confirmed rules written as instructions; PK3 stays untested, PK4 refuted rule written as a prohibition.",
+ "before_after": {
+  "planning_purity": {"before": "walk_exit_plan set door_durazky/market/kuzna 0->1 on live scene in planning and refusal; frozen blind; checkpoint doors field leaked", "after": "snapshot/restore exact (incl None) around feet+approach; plan door_open applied only by walk_exit_go; doors + field unchanged on plan/refusal/re-plan (repro_before/after.json)"},
+  "admissibility": {"before": "5 of 8 feet routes walked then refused at walk_travel; supported 3/8", "after": "fail-fast exact-edge gate in walk_exit_go before walking; 5 exact tuples added on bound firings; 8/8 handoffs in-process; walk_travel backstop kept"},
+  "native_delivery": {"before": "drive6-drive14 per-cycle copied scaffolding; T11 gate->arrival 176.3s, ~10 orders (7 waypoint clicks + pans + mask clicks)", "after": "automation/native_delivery.py single mechanism; PK1 pan+1 click -> arrival (309,51) in ~44s click->transition, 1 order + 1 pan, same final pos/state"},
+  "exit_click_target": {"before": "domain representative pixel assumed clickable", "after": "rep on blocked decor = no move order (PK2 attempt1, 300s frozen); walker-free mask cell click -> immediate transition (PK2b)"},
+  "run": {"before": "player claim double-click=run untested", "after": "refuted: 96.7 vs 104.4 px/s"},
+  "combat": {"before": "player claim wait-turn + re-click untested", "after": "still NOT OBSERVED (no combat entry on walks; no proven route in lineage)"}
+ },
+ "instructions_written": [
+  "AGENTS.md: 'Native character delivery (RE-C664 corrective, confirmed 2981-2982)' section (mechanism use, camera-first one-order, walker-free mask cell rule, stall reissue/stop, owned sampler, double-click prohibition, port purity/admissibility separation)",
+  "skill zlato2re-native-drive-camera-and-sampler: new RE-C664 corrective delivery section (mechanism API semantics, PK1/PK2/PK4 verdicts, PK3 status, offline gate-save identification)"
+ ],
+ "remaining_limitations": [
+  "PK1 proven from loaded gate save in L1_3, not from the exact fresh-start post-Kotar frame (same level/exit; fresh-start variant untested)",
+  "PK2 far-order distance short (~120px); long-distance proof is PK1",
+  "PK4 refutation scope: open town ground, 1s poll displacement; a run toggle in other states (combat/stealth?) not excluded",
+  "PK3 combat wait-turn-reclick untested - needs a proven combat-entry route first",
+  "NativeDelivery pan mapping retained (minimap fraction + creep); camera saturation boundary unchanged from drive lineage",
+  "asset36 census (C664 r1 scope) deferred to successor after corrective acceptance"
+ ]
+}

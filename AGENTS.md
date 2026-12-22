@@ -43,6 +43,16 @@ These rules apply to every research and implementation session in this project.
   dialogue scrolling, and do not use a burst to choose a reply. Reply selection
   remains one state-gated click followed by a fresh page check.
 
+## Native character delivery (RE-C664 corrective, confirmed 2981-2982)
+
+- Native drives use `automation.native_delivery.NativeDelivery` (one mechanism extracted from the drive6-drive14 lineage); do not copy per-cycle driver scaffolding (gate/snap/pan/click/sampler) into new run drivers. Legs stay in the run driver; machinery lives in the module.
+- Camera first, then ONE long order: pan the minimap until the final target point is inside the client rect, then a single click. Proven natively (2982): pan + one click on the T11 exit from the L1_3 gate — the hero paths the whole way and feet-entry fires the transition (~44 s, 1 order; the old multi-waypoint route took 176.3 s and ~10 orders).
+- Click a walker-free mask cell, never the domain representative pixel blindly: the representative can sit on blocked decor (temple statue feet, 2982 PK2), where a click is not a move order and the hero never moves.
+- Progress is observable state (snapshot polls). A stall (no movement ≥7 s) re-issues the same order at most once — this is also the combat wait-for-turn + re-click path — then stop and record the attained position. No intermediate waypoints without a recorded proven-stall reason; no repeats of known-dead points; no long motionless waits.
+- The mechanism owns the position sampler: continuous through every leg, terminated in-driver. Input protection is unchanged (OMP control check per click, (pid, hwnd) window selection, gate assert before legs).
+- Double-click does NOT enable run (2982: 96.7 px/s double vs 104.4 px/s single on proven ground). Do not use it as a speed tool.
+- Port side (2981): `walk_exit_plan` is pure planning (door assumptions snapshotted/restored, carried as plan `door_open`, applied only by `walk_exit_go` at execution); admissibility is fail-fast in `walk_exit_go` before any walking, with `walk_travel` as backstop. New exit edges join `WALK_EDGE_DESTINATIONS` only as exact tuples on bound native firings with a proven in-process handoff.
+
 ## Legacy reference
 
 - For a subsystem already implemented in the configured `legacy_zlato2` tree, inspect its concrete code and resources as leads first; keep that tree read-only and never treat its playable or guessed behavior as authoritative.
