@@ -34,6 +34,14 @@ class TestExitGoal(unittest.TestCase):
         self.assertIn('approach_cells', plan)
         endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
         self.assertIn(endpoint_cell, plan['approach_cells'])
+        # RE-C654 bound rule (2969 native feet entry + transition): the
+        # ordinary walk goals a native-admission-free cell INSIDE the
+        # trigger_11 mask, not the approach cell north of its frame.
+        domain = native_trigger_domain(
+            session.levels, 'l1_3', 'tg_exit_L1_2.scr')
+        mask_cells = {(x // 12, y // 9) for x, y in domain['active_points']}
+        self.assertIn(endpoint_cell, mask_cells)
+        self.assertIn(endpoint_cell, plan['feet_entry_cells'])
         self.assertEqual(set(before), FROZEN_KEYS)
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_3')
@@ -114,18 +122,24 @@ class TestExitGoal(unittest.TestCase):
         # Corpus-wide every blocked stored cell has a ring<=2 approach
         # cell (scan 2026-12-16: zero true refusal legs), so the
         # refusal branch is covered synthetically: an empty approach
-        # candidate set must refuse with state unchanged.
+        # candidate set must refuse with state unchanged. RE-C654:
+        # emptiness now spans the feet-entry candidates too (all mask
+        # centres blocked), so the refusal still triggers only when
+        # no free cell exists anywhere.
         session = PlacedTerminalSession(level='l1_3', target=(284, 68))
         session.walk_enable()
         before = frozen(session)
         original = session._exit_approach_candidates
         session._exit_approach_candidates = lambda *a, **k: ([], set())
+        orig_blocked = session.walker.blocked
+        session.walker.blocked = lambda x, y: True
         try:
             with self.assertRaisesRegex(
                     PlacedSessionRefused, 'no free approach cell'):
                 session.walk_exit_plan('tg_exit_L1_2.scr')
         finally:
             session._exit_approach_candidates = original
+            session.walker.blocked = orig_blocked
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_3')
 

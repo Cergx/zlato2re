@@ -5228,6 +5228,12 @@ class PlacedTerminalSession(PlacedSession):
         l71_l72_edge = (self.level.casefold() == 'l7_1'
                         and script_name == 'tg_exit_L7_2.scr'
                         and edge.target_level == 'L7_2')
+        # RE-C654 (2969): trigger_11 feet entry bound natively - the
+        # actor on foot enters the mask domain and the transition
+        # fires; the ordinary walk goals a native-free mask cell.
+        l13_l12_feet_edge = (self.level.casefold() == 'l1_3'
+                             and script_name == 'tg_exit_L1_2.scr'
+                             and edge.target_level == 'L1_2')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5263,6 +5269,36 @@ class PlacedTerminalSession(PlacedSession):
                        or l42_l421_edge or l42_l423_edge
                        or sub_edge is not None)
         if not active_edge and self.walker.blocked(*center):
+            if l13_l12_feet_edge:
+                from travel import native_trigger_domain
+                domain = native_trigger_domain(
+                    self.levels, self.level, script_name)
+                if domain['asset_index'] != 11:
+                    raise PlacedSessionRefused(
+                        'L1_3 exit is not packaged trigger_11')
+                mask_cells = {(x // 12, y // 9)
+                              for x, y in domain['active_points']}
+                entry = sorted(
+                    (abs(cx * 12 + 6 - goal['position'][0])
+                     + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
+                    for cx, cy in mask_cells
+                    if not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
+                if entry:
+                    entry_cells = {(cx, cy) for _d, cx, cy in entry}
+                    try:
+                        plan = self._walk_plan_candidates(
+                            [(cx * 12 + 6, cy * 9 + 4)
+                             for _d, cx, cy in entry],
+                            'exit:' + script_name, cell)
+                    except PlacedSessionRefused:
+                        plan = None
+                    if plan is not None:
+                        plan.update(
+                            {'target_level': edge.target_level,
+                             'source_goal': goal,
+                             'approach_cells': entry_cells,
+                             'feet_entry_cells': entry_cells})
+                        return plan
             # Stored exit cell is admission-blocked (e.g. MHDR cell in
             # a doorway threshold): approach from a free neighbor cell
             # instead of refusing outright (PORT approach rule).

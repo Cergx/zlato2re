@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C654",
+    "reason": "RE-C654 r1 early acceptance: trigger_11 feet entry bound + transition, walk_exit_plan feet fix",
+    "agent_id": null
+  }
 }
