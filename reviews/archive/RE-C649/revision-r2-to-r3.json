@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C649",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "global_milestone": "G4",
+  "baseline_iteration": 2960,
+  "review_baseline": 2963,
+  "review_budget": 1,
+  "next_iteration": 2964,
+  "review_due_after_iteration": 2964,
+  "preserved_iterations": [2961, 2962, 2963],
+  "outside_ledger_disclosed_iterations": [],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "research_only_iterations": [],
+  "outcomes": {
+    "2961": "completed",
+    "2962": "partial",
+    "2963": "partial"
+  },
+  "iteration_range": [2961, 2963],
+  "cycle_started_iteration_ids": [2961, 2962, 2963],
+  "final_interval_iteration_ids": [2962, 2963],
+  "canonical_reports": [
+    {"iteration": 2961, "iteration_id": "Iteration2961", "cycle_id": "RE-C649", "outcome": "completed", "body_sha256": "3169c62c36fa6190f1c479fbbf82b955a9faaa3d05a97f61a2d2cfb9224dac9e"},
+    {"iteration": 2962, "iteration_id": "Iteration2962", "cycle_id": "RE-C649", "outcome": "partial", "body_sha256": "cbe7587d17e7407d2947f21f4f8d9df725091b48228dd4bfcd0ffcc3f9214fa8"},
+    {"iteration": 2963, "iteration_id": "Iteration2963", "cycle_id": "RE-C649", "outcome": "partial", "body_sha256": "d61ed3378e539d496d0e585038d2b63d11068359fd779122f9f3771eb911b1c2"}
+  ],
+  "review_path": "reviews/review-RE-C649-r2.md",
+  "reporter_required": false,
+  "reports_reset": false,
+  "activation_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "status": "superseded",
+  "superseded_review_baseline": 2961,
+  "superseded_review_budget": 3,
+  "rebaselined": false,
+  "archives": {
+    "task_plan": {"path": "reviews/archive/RE-C649/task-plan-r2.md", "sha256": "424a37b2f233c1f54e53fbf2d2dea180c38d0891f502f28bade9b5051dbffb21"},
+    "reports": {"path": "reviews/archive/RE-C649/iteration-reports-before-revision-r3.md", "sha256": "045bf10d6950297f6cecd3175062c4c548eea015e6818ed35199a1eb959840ac"}
+  },
+  "outcome": "r2 executed starts 2962-2963 (both partial). 2962 completed the offline spellbook audit leg: the entry name map is bound exactly (spellbook id 0 lit «Кипящая кровь» = dark_boiling_blood, every other lit name with a unique dark counterpart) and sheet dword 42 is refuted as the learned mask (slot1 8195 = bits {0,1,13}; id 2 dark_death_mirror was cast natively in capture71 yet has no bit); no spellbook fix was applied because the audit established no bound replacement source in port-held save state, which the r2 plan expressly requires. Both native session legs are recorded DELIVERY FAILURES, not evidence: 2962 the owner-checked focus recovery was refused ten times with the foreground on the Orca window (HWND 66556) while another window took the foreground under the same chain; 2963 the updated standard launcher (AllowSetForegroundWindow for the verified pid, 60 s owner-checked wait) recorded allow_set_foreground_window false, 60 refused requests, and diagnostics showing a normal top-level GX-Class window (style 0x14cf0000, exstyle 0x100, no owner, no NOACTIVATE) whose foreground grant can only come from the current foreground process. No global unlock keys, no wrapper, no input delivered; trees reset verified. No pin landed and no product code changed. Closing PARTIAL at this boundary is rejected despite two delivery failures because the r2 decision rule itself allows a further recorded material method change with a named discriminator, and one remains untried: direct posted-message delivery (WM_MOUSEMOVE/WM_LBUTTONDOWN/WM_LBUTTONUP via PostMessageW) addressed only to the verified GX HWND - the retained probe fallback in tools/_native_weather_breakpoint_probe.py (post_click, physical_click postmessage branch) designed for foreground loss, but never exercised to a result: evidence/native-lvl-binary-blocks.json records both exercised runs completing their clicks in physical mode. Posted messages need no global key, no unrelated-window change and no operator-held foreground, and cannot land in the operator window; their discriminator is whether the verified GX window advances (launcher distinct-color/content gates and screenshots) while GetForegroundWindow never becomes the GX HWND. The memory-state learned-list read and any cast on it were never reached in 2962-2963 (both failures precede window activation), so learned/not-learned and the EP/AP/LIFE pair remain exactly as open as at the r1 review.",
+  "budget_reason": "Same cycle, revised approach with a new finite interval: outcome unchanged (bind dark_boiling_blood's EP/AP debit and LIFE delta natively and accept stage-by-stage through simulate_battle on a bound pair, or prove the pair not bindable from any hero that has the entry learned and park with the join tables; pre-registration (13,20) and 25%-of-LIFE delta carried unchanged), but the delivery method changes materially before any further cast attempt: no SendInput/mouse_event/SetCursorPos and no foreground prerequisite - input is posted directly to the owner-verified GX HWND only, with the foreground window recorded around every post. N=1 is deliberate: the named discriminator (posted startup/menu clicks advance the verified window while foreground stays elsewhere) decides within the launch leg of a single start, so one start (2964) either binds the pair on the memory-list method bundled in the same start, lands the bound not-learned park, or records a third delivery failure with the discriminator result - and the r3 review closes the cycle honestly in every outcome. GLOBAL_PLAN and USER_ACTIONS are left byte-unchanged in this revision by the assignment's explicit prohibition (their current hashes are carried in the receipt); the stale r2 wording in GLOBAL_PLAN (review due after 2964) remains factually aligned on the due iteration."
+}
