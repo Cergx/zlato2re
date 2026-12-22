@@ -1,0 +1,24 @@
+{
+ "title": "RE-C645 r1 (2956): static leg narrowed without naming the paired scan; X1/X2 cells bind 297's row to worn 381 regardless of 297's own group; 381's own rows never enter; no fix",
+ "date": "2026-12-22",
+ "iteration": "Iteration2956",
+ "cycle": "RE-C645 r1",
+ "static_leg": {
+  "record": "runs/re-2956/static-leg-record.json (written before crafting/loading)",
+  "named": ["FUN_14007fb0 modifier manager (aggregates, does not select)", "FUN_1401792c record appender (13 call sites)", "FUN_14057cf0 Server stats summation over 0x14 records", "FUN_140549a0 request handler", "FUN_1201c8dc paired-item price adder", "FUN_1202d53c/FUN_1202d984 doll draw loops", "FUN_120683a8/FUN_12079d60 six-cell equipment scans", "FUN_120688f0/FUN_1207a2a8 bitmask selection", "FUN_1201d244 worn-slot query idiom (vtable +0x1c/+0x24/+0x28/+0x2c)"],
+  "scan_semantics": "NOT bound - no loop walks worn/backpack groups for paired kinds with a one-record index shift",
+  "narrowed_candidates": ["FUN_120683a8", "FUN_12079d60", "FUN_1202d984", "FUN_120688f0", "FUN_1207a2a8"]
+ },
+ "preregistration": "runs/re-2956/r1-preregistration-X.json (written before loading; rival tuples computed with the readers; note: the R3 X2 row list was built from worn rows only, so its recorded X2 tuple omits the bagged partner's dex+2 - the correct R3 X2 prediction is dex 22, int 9)",
+ "cells": {
+  "X1-bothworn": {"content": "E2 + 297 worn + 381 worn, sheet con dword 12 (displayed 14)", "native": [8, 14, 20, 14, 7, 11, 11], "frame_verified": true, "f5_groups": {"297": [1], "381": [2], "76": [1], "6": [2]}, "decision": "worn 297's int+2 applied (11); worn 381's dex+2 did NOT (20); R1 and R2 predicted dex 22 - refuted; R3 predicted int 9 - refuted"},
+  "X2-297worn": {"content": "E2 + 297 worn + 381 bagged, sheet con dword 12 (displayed 14)", "native": [8, 14, 20, 14, 7, 9, 11], "frame_verified": true, "f5_groups": {"297": [1], "381": [1], "76": [1], "6": [2]}, "decision": "worn 297's int+2 did NOT apply (9) with 381 bagged - refutes the worn-normal reading; the bagged partner's dex+2 also did not apply (20) - refutes the shift reading"}
+ },
+ "joined_rule": "over every cell: 297's row enters the sheet iff 381 is worn (Q2/W3/W5/P3/X1), regardless of 297's own group (bagged in Q2/W-cells; crafted worn but re-bagged by the native in X1/X2); 381's own rows never enter in any cell",
+ "placement_note": "297 crafted into a worn cell is returned to the backpack by the native at load in both X cells (F5 resaves), so '297 worn' is never honored - the X cells test 381's presence, not 297's group",
+ "delivery": "the first X1 attempt clicked rows on an empty page II; recovered by overwriting every slot with the variant and reloading (row header time and the sheet gate verified)",
+ "decision": "no fix: the static leg named no scan, so per the r1 decision rule no effect-path change lands; the boundary is recorded with the discriminating cells and the narrowed static candidates joined",
+ "limits": "the sampler's proxy_level reads 21 in these cells (unreliable); the row-to-slot mapping of the picker was not stable across sessions and was bypassed by overwriting all slots",
+ "cleanup": "WM_CLOSE to hwnd 5637894; the native-hold-x runner exited 0; automation.disposable.reset -> baseline_hashes_match true, external_writes false",
+ "state_integrity": {"recorded_at_iteration": 2956}
+}
