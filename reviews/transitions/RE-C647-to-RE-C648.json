@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C647-to-RE-C648",
+  "closed_cycle": "RE-C647",
+  "next_cycle": "RE-C648",
+  "review_path": "reviews/review-RE-C647-r2.md",
+  "review_sha256": "909edff8a415745b412067ec85006d41d4df14569c8c51abf433e9154d52a00e",
+  "next_plan_sha256": "4158c62ab6fe083aa2e5a83205cfaeadb454d46e7722b23c3571e885ab7be9bc",
+  "global_plan_sha256": "c79dee7339616dfb515ed74fb0c55a776a7a79fc0ff8bd5e4dd350d561ee1b0b",
+  "user_actions_sha256": "eb3fe0eb40bd5b04e5f9bad22a3af11ebbd644ec3a47bda49392dd459e8762e8",
+  "reports_sha256": "1d2df36628a6fbd0633f832334f9e49b8d5e5d2c1e61a6c7851472707feb465e",
+  "closure_path": "reviews/archive/RE-C647/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C647/task-plan-r2.md",
+      "sha256": "e7c372f9aeba96afe12ed8056b7cd45d1ce5e9cee952d1ce58c32752e09f22ec"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C647/iteration-reports.md",
+      "sha256": "31d5d6752b3691b680c4caf219dc7294608fdeaebc296419f009153d189ddef2",
+      "kind_note": "verbatim pre-reset active reports (2958 r1 + 2959 r2 counted; header review_baseline 2958 matches archived final r2 plan)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C647/closure.json",
+      "sha256": "1734bc1a3285751de67e818a9a6aa56a4d28580fe658581991f3d566688cd091"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2959 as executed and recorded, with the material qualification that its chain-verified claim holds at the resolver, not at the r2 plan's named simulate_battle consumer. Decide close_partial: RE-C647 closes PARTIAL at revision 2 (two counted starts 2958+2959, both completed legs; r2 interval starts 2960-2964 surrendered at the early boundary review). The COMPLETED branch fails on the plan's own consumer conjunct: combat_sim passes no factor/draw inputs, resolve_entry_cast refuses dark_death_mirror with missing-factor-pct and the hero action falls through to melee (scenario_demo/demo-cast refuses verbatim), and the landed pin supplies factor_pct=100/draw_rng=0.5 test fixtures that no retained native evidence binds - native rolls 2/3/4/5 in [1,11] do not discriminate factor 100 from the native getter percent, so no consumer completion is claimed and no factor was invented into product code, correctly. Continuing 2960-2964 unchanged is rejected (no remaining start under r2 can supply the factor without binding its producer) and an in-cycle r3 revision is rejected for the same reason: binding the FUN_1400a2b8/FUN_14007fb0 producer inputs and wiring the combat site is the reframed successor outcome RE-C648/G4.",
+  "recommended_state_alignment": "- Iteration: 2959 (unchanged header; it already equals the new review baseline 2959 that verify-transition requires).\n- Current NEXT: RE-C647 closed PARTIAL at revision 2 (two counted starts 2958+2959, both completed legs; 2958 EMPTY census corrected by the r1 review to the retained live-formula70-73 captures naming dark_death_mirror; 2959 pre-registered chain joined stage-by-stage - EP exact, priced AP10 bound by capture72's clean second cast, append shape exact, pool write, effect not damage - and the staged resolver pin landed; PARTIAL because simulate_battle/demo consumers refuse this POISON_DMG cast missing-factor-pct (fallthrough to melee / verbatim refusal) and the pin's factor_pct=100 is an unbound test fixture, so the plan's named consumer acceptance was not achieved and no factor was invented; interval starts 2960-2964 surrendered at the early boundary review; evidence rl5-c647-r2-dark-death-mirror-chain-joined-20261222.json, review reviews/review-RE-C647-r2.md); RE-C648/G4 active (baseline 2959, review baseline 2959, N=6, first possible start 2960, review due after 2965 or earlier on acceptance/boundary): (0) pre-begin owner-session gate before begin; (1) bundled first start: bind the id0 factor producer statically (FUN_1400a2b8 getter's FUN_14007fb0 argument/inputs mapped onto port-held target state via effect_rows.physical_resist_pct, or a documented not-derivable proof with producer join tables), pre-register predicted factor/amount range vs retained rolls 2/3/4/5 before wiring, (2) wire only the one implicated site (combat_sim spell site or scenario_demo.spell_cast_projection) computing the bound percent at call time - never a literal - with RED-then-GREEN staged acceptance through simulate_battle hero_spell (or demo-cast if implicated) and natr_acid_cloud/C631 pins as non-change controls; one contingency fresh native cast only if the amount range cannot be discriminated from retained rolls. Carried parked boundaries unchanged: sheet-effect mechanism per C646, 0x20 per C630, Training cross-record per C629, tick tail after C631, trigger_11 per C628, capacity per C627, clock-gated template rows per C633. G4 remains PARTIAL.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C647-to-RE-C648.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C647-to-RE-C648.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C647 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C647",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C647-r2.md",
+    "reviews/archive/RE-C647/closure.json",
+    "reviews/archive/RE-C647/task-plan-r2.md",
+    "reviews/archive/RE-C647/iteration-reports.md",
+    "reviews/transitions/RE-C647-to-RE-C648.json",
+    "reviews/transitions/RE-C647-r1-to-r2.json",
+    "evidence/rl5-c647-r2-dark-death-mirror-chain-joined-20261222.json",
+    "evidence/rl5-c647-r1-cast-chain-census-empty-20261222.json",
+    "runs/formula-100/live-formula71/capture71.json",
+    "runs/formula-100/live-formula72/capture72.json"
+  ],
+  "required_report_content": "RE-C647, старты 2958–2959, закрыт частично (PARTIAL) на двух стартах; пять стартов сданы на ранней проверке. Цель: проверить целиком цепочку заклинания от применения до эффекта и списания очков. Достигнуто: исправленный перебор нашёл заклинание «dark_death_mirror» в сохранённых живых записях, пропущенных первым стартом; заранее записанная цепочка совпала по стадиям (списание энергии точно, цена действий подтверждена чистой записью, эффект записан на цель), поведение закреплено тестом. Главное ограничение: боевой путь порта это заклинание пока не применяет — не хватает одной величины силы воздействия, выдумывать её нельзя. Следующий этап: найти эту величину в игровых данных цели и научить порт её использовать.",
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C648: the native factor_pct/draw for POISON_DMG id0 is unbound (the 2959 pin's factor_pct=100/draw_rng=0.5 are test fixtures; retained native rolls 2/3/4/5 do not discriminate the factor), and neither combat_sim nor the demo-cast projection supplies producer inputs today, so the cast refuses missing-factor-pct at both consumers. RE-C648 binds the producer inputs from port-held state or proves them not derivable and parks the branch; a contingency fresh native cast, if needed, must execute in the session recorded in runs/opencode-control/owner.json (01a29631-a674-713f-b973-51fb33ade9af at review time; STOP absent, both verified by the reviewer) with the pre-begin gate consuming no start on mismatch. UA-C023-ATTACH remains deferred and optional.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (whole, incl. Scope of the next experiment and the closed-cycle protocol), AUTONOMOUS_RE_STATE.md header through Iteration 2959 and its sole NEXT (2959 done line), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (incl. Current strategy and G4 ledger row), AUTONOMOUS_RE_TASK_PLAN.md RE-C647 r2 (whole incl. decision rule and conditional fix/pin), AUTONOMOUS_RE_REPORTS.md (2958+2959, archived verbatim to reviews/archive/RE-C647/iteration-reports.md, sha256 31d5d675..., byte-identical via cmp to the pre-reset active file; final r2 plan archived to reviews/archive/RE-C647/task-plan-r2.md, sha256 e7c372f9..., byte-identical and matching the r1-to-r2 receipt's next-plan hash), AUTONOMOUS_RE_USER_ACTIONS.md, reviews/workflow-status.json and `python tools/re_workflow.py status` (RE-C647 r2, N=6, counted 2958+2959, review pending on acceptance), the C647 r1 review and r1-to-r2 receipt, the C646 closure/receipt as close precedent, the 2959 evidence file, the raw capture70-73 JSONs (pre/post/post_final pools and records re-read directly: capture71 EP 50->45 + Zemfira [0,2,80,8,-1]; capture72 second cast 45/13 -> 40/3 + Ilon record; capture70 unverified-aim control; capture73 [0,5,80,8,-1]), the landed resolver pin (tests/test_magic_entries.py test_resolve_entry_cast_dark_death_mirror_chain incl. its missing-factor-pct refusal assertion and factor_pct=100/draw_rng=0.5 fixtures), the combat_sim spell site and spell_args (~lines 200-365), scenario_demo.spell_cast_projection and input_play.run_demo_cast (no factor/draw inputs at either), and the magic_entries/magic_cost/effect_rows factor paths (missing-factor-pct gate for IDSPEC_DMG_DRAW ids 0/1/2 via elem_factor_mod_result + target_skills -> physical_resist_pct, FUN_1400a2b8-family getter). Owner gate: runs/opencode-control/owner.json names session 01a29631-a674-713f-b973-51fb33ade9af; STOP absent (both verified). Limits: the reviewer did not re-run native casts, tests, game or builds (2959 report records test_magic_entries 27 OK, test_magic_cost OK, test_combat_sim OK; parent runs checks after owners finish) and did not bind the native factor value, which is RE-C648's first leg. Discriminating-power note: stale output or an unchanged input would not explain the native join (records on hover-verified targets with caster debits in the same captures, rolls vary), but the pin's [1,11] amount-range assertion does not discriminate its factor_pct=100 fixture from the native getter percent - hence PARTIAL, successor RE-C648."
+}

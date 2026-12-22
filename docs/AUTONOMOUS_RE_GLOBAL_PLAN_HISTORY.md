@@ -1,3 +1,35 @@
+# 2026-12-22 - RE-C647 closed partial at two starts; the corrected census named dark_death_mirror from the retained live-formula70-73 captures and its chain joined stage-by-stage at the resolver (EP exact, AP bound by the clean second cast, append shape exact), but simulate_battle refuses the POISON_DMG cast missing-factor-pct and falls through to melee, so consumer completion parks to a factor-input bind - successor RE-C648/G4 binds the FUN_1400a2b8/FUN_14007fb0 producer inputs and wires the combat consumer
+
+G4, baseline 2957. [Review r2](../reviews/review-RE-C647-r2.md) ·
+[Closure](../reviews/archive/RE-C647/closure.json) · [r2 final
+plan](../reviews/archive/RE-C647/task-plan-r2.md) · [reports](../reviews/archive/RE-C647/iteration-reports.md).
+Two counted starts (2958 r1 census leg + 2959 r2 corrected
+census/join/pin, both completed; r2 interval starts 2960-2964
+surrendered at the early boundary review). 2958 recorded an EMPTY
+census over its enumerated families; the r1 review corrected it -
+the enumeration omitted runs/formula-100/live-formula70-73, whose
+attempt71 carries EP debit + appended record for dark_death_mirror -
+and revised in-cycle instead of closing on a false boundary. 2959
+pre-registered the chain (scale 1.13: EP5/AP10, pools 50/38 -> 45/28,
+record [0, roll(1,11), 0x50, 8, -1]) and joined it stage-by-stage:
+EP exact, AP priced bound by capture72's clean second cast
+(first-cast -25 named contamination), append shape exact (rolls
+2/3/4/5), pool write, target LIFE unchanged; the staged resolver pin
+landed. PARTIAL rather than COMPLETED because the plan's named
+simulate_battle acceptance was not achieved: combat_sim passes no
+factor/draw inputs, the resolver refuses missing-factor-pct and the
+hero falls through to melee (demo-cast refuses verbatim); the pin's
+factor_pct=100/draw_rng=0.5 are unbound test fixtures and no native
+factor was invented. G4 remains PARTIAL. RE-C648/G4 (baseline/review
+baseline 2959, N=6, first start 2960) binds the POISON_DMG factor
+inputs from the native producer chain (FUN_1400a2b8 getter over the
+explicit FUN_14007fb0 result + target skills, already decoded as
+effect_rows.physical_resist_pct) or proves the input not
+port-derivable, then wires only the implicated consumer site with
+red-then-green acceptance through simulate_battle staged by
+max_rounds. No invented constants, no per-spell special case; 0x20,
+clock-gated, capacity and sheet-effect branches stay parked per
+C630/C633/C627/C646.
 # 2026-12-22 - RE-C646 closed partial at one start; the census named the sole second pair 380/330 and the pre-registered S1/S2 fresh loads refuted the generic-kind reading, proving the 297/381 rule pair-specific, so no fix landed and the mechanism gate parks - successor RE-C647/G4 verifies one spell entry's cast-to-effect-to-pool-write chain through its real consumer
 
 G3, baseline 2956. [Review r1](../reviews/review-RE-C646-r1.md) ·

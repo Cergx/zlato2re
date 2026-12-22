@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C647",
+  "closed_cycle": "RE-C647",
+  "final_revision": 2,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2957,
+  "review_baseline": 2958,
+  "iteration_range": [2958, 2959],
+  "revision_ranges": {
+    "1": [2958],
+    "2": [2959]
+  },
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "surrendered_ceiling_starts": 5,
+  "completed_iterations": [2958, 2959],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C647 closes PARTIAL at revision 2 with two counted starts (2958 r1 census leg + 2959 r2 corrected census/join/pin, both completed; r2 interval starts 2960-2964 surrendered at the early boundary review on the recorded consumer limit). 2958 joined the 97-entry catalog, the 0x100 damage captures, the s55 AP-debit writer and the C630/C631 port simulations and recorded an EMPTY census under the kill criterion; the r1 review corrected that conclusion - the enumeration omitted runs/formula-100/live-formula70-73, whose attempt71 carries EP debit + appended record for dark_death_mirror - and revised the approach in-cycle instead of closing on a false boundary. 2959 recorded the corrected census, pre-registered the chain (intel 11/skill17 1 scale 1.13: EP5/AP10, pools 50/38 -> 45/28, record [0, roll(1,11), 0x50, 8, -1]) and joined it stage-by-stage: EP debit exact (-5 every native cast), AP priced 10 bound by capture72's clean second cast (45/13 -> 40/3; first-cast -25 named driver-sequence contamination), append shape exact (native rolls 2/3/4/5 in [1,11], flags 0x50/duration 8/permanent), pool write at the resolver, target LIFE unchanged (an effect, not damage). The staged pin test_resolve_entry_cast_dark_death_mirror_chain landed at resolver level. The cycle closes PARTIAL rather than COMPLETED because the r2 plan's named consumer acceptance - the pin through simulate_battle(hero_spell='dark_death_mirror') - was not achieved: combat_sim passes no factor/draw inputs, resolve_entry_cast refuses with missing-factor-pct and the hero action falls through to melee (input_play's demo-cast projection refuses verbatim for the same reason); the landed pin supplies test-only factor_pct=100/draw_rng=0.5 fixtures, which are not a native-bound factor, so no consumer completion is claimed and no factor was invented. Successor RE-C648/G4 binds the POISON_DMG factor/draw inputs from the native getter chain and wires them at the combat_sim cast site, with acceptance through simulate_battle.",
+  "accepted": [
+    "2958 (completed, r1 census/selection leg): 97-entry catalog (78 with school/base_ap, all admitted/parsing), the enumerated native sample families (0x100 damage captures, s55 AP-debit writer) and the C630/C631 port simulations joined with both consumers (combat_sim hero_spell, input_play run_demo_cast); EMPTY census within those enumerated families. Material qualification recorded by the r1 review and preserved: the enumeration omitted runs/formula-100/live-formula70-73, so the EMPTY conclusion does not survive the full retained corpus.",
+    "2959 (completed, r2 corrected census + pre-registration + offline join + pin): corrected census for dark_death_mirror (DARK id5, base_ap 10/k_ap 0, base_ep 0/k_ep 5, aimed_cast 1, special IDSPEC_POISON_DMG id0 base 0/k10 flags 65) with capture70-73 read directly (reviewer re-read pre/post pools and records: capture71 EP 50->45 + Zemfira [0,2,80,8,-1] hover-verified; capture72 second cast EP/AP 45/13 -> 40/3 + Ilon [0,2,80,8,-1]; capture70 unverified-aim control record on the hero; capture73 first-cast shape [0,5,80,8,-1]); pre-registered chain (scale 1.13 -> EP5/AP10, pools 50/38 -> 45/28, record [0, roll in [1,11], 0x50, 8, -1]) joined stage-by-stage (EP exact; AP priced bound by the clean second-cast delta, first-cast excess named contamination; append shape exact; pool write; target LIFE unchanged); staged named-stage pin tests/test_magic_entries.py::test_resolve_entry_cast_dark_death_mirror_chain landed green (refusal, priced cost, debit, append, pool/effect asserted separately); test_magic_entries 27 OK, test_magic_cost OK, test_combat_sim OK with the natr_acid_cloud pin and C631 tick points unchanged (as recorded in the 2959 evidence/report; the reviewer did not re-run tests)."
+  ],
+  "remaining": [
+    "Consumer completion through simulate_battle is NOT achieved and is the reason for PARTIAL: replay/combat_sim.py step_attack passes spell_args without factor_pct/draw inputs (and scenario_demo.spell_cast_projection / input_play run_demo_cast likewise), so dark_death_mirror (IDSPEC_POISON_DMG id0, in IDSPEC_DMG_DRAW) is refused with missing-factor-pct - in combat_sim the hero action falls through to melee, in the demo cast it refuses verbatim. The r2 plan required the named-stage pin through simulate_battle hero_spell staged by max_rounds; the landed pin is at resolver level with supplied factor_pct=100/draw_rng=0.5 test fixtures, which no retained native evidence binds (native rolls 2/3/4/5 lie in [1,11] under a range of factors and do not discriminate factor 100 from the native getter percent). No constant was invented into product code, correctly. RE-C648 binds the factor inputs from their native producer (the FUN_1400a2b8-family getter over the explicit FUN_14007fb0 result and target skills, already decoded in replay/effect_rows.physical_resist_pct) or proves from retained evidence that the producer input is not derivable from port-held state, then wires only the implicated site with red-then-green acceptance through simulate_battle.",
+    "First-cast AP excess stands as a named limit, bound only by retention: capture71/72/73 first-cast AP 38->13 (-25 vs priced -10, turn-start pre-read plus driver-sequence navigation); the priced AP cost is bound by capture72's second cast (13->3) and the retained s29/s52 clean deltas, not by an adjacent-read fresh cast (none was needed or run).",
+    "Carried parked boundaries unchanged: sheet-effect mechanism gate parked per C646 (pair-specific boundary, A divergence stands, no same-branch successor without a named native structure); 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into the cast chain; product-level clock-gated template rows PARKED per C633. Spellbook grid geometry for the entry remains an open minor since 2026-12-13. G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C647-r1.md",
+    "reviews/review-RE-C647-r2.md"
+  ],
+  "prior_revision_receipts": [
+    "reviews/transitions/RE-C647-r1-to-r2.json"
+  ],
+  "review_path": "reviews/review-RE-C647-r2.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C647 only (2958-2959, two completed starts; five r2 interval starts surrendered at the early boundary review). Supported: corrected census naming dark_death_mirror from the retained live-formula70-73 captures the 2958 census omitted; pre-registered EP5/AP10 chain joined stage-by-stage (EP exact, AP bound by the clean second cast, append shape exact, pool write, effect not damage); staged resolver pin landed. Limits: the named simulate_battle consumer does not complete this POISON_DMG cast (missing-factor-pct falls through to melee; factor/draw inputs have no bound native source in the port today, so none was invented); first-cast AP excess is driver-sequence contamination bound only by retained clean deltas. G4 remains PARTIAL; successor RE-C648/G4 binds the factor inputs and wires the combat consumer.",
+  "next_cycle": "RE-C648"
+}
