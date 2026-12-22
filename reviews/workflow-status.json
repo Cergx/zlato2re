@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C656",
+    "reason": "RE-C656 r1 early acceptance: GM feet mode-entry bound + transition-free map open, worldmap hook asset0 fix",
+    "agent_id": null
+  }
 }

@@ -991,33 +991,41 @@ class PlacedTerminalSession(PlacedSession):
               'while modal.' % view['current_level'], file=stream)
 
     def walk_globalmap_plan(self, script_name):
-        """Plan to the exact authored L10_1 global-map active-mask hook."""
+        """Plan to the exact authored global-map active-mask hook.
+
+        Edge-flagged to the packaged GM hooks bound natively:
+        l10_1/trigger_3 (C475) and l25_1/trigger_0 (RE-C656: on-foot
+        entry into the L25_1 GM mask opened map mode in place).
+        """
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot enter the world map while a page is open')
         if getattr(self, 'world_map_mode', False):
             raise PlacedSessionRefused('world map mode is already active')
-        if self.level.casefold() != 'l10_1':
+        _gm_assets = {'l10_1': 3, 'l25_1': 0}
+        _level = self.level.casefold()
+        if _level not in _gm_assets:
             raise PlacedSessionRefused(
-                'the world-map hook requires the exact l10_1 level')
+                'the world-map hook requires an exact bound GM level')
         if script_name != 'tg_exit_GM.scr':
             raise PlacedSessionRefused(
-                'the l10_1 world-map hook is exactly tg_exit_GM.scr')
+                'the %s world-map hook is exactly tg_exit_GM.scr' % _level)
         from travel import load_exits
         outgoing = [edge for edge in load_exits(self.levels)[1]
-                    if edge.source_level.casefold() == 'l10_1'
+                    if edge.source_level.casefold() == _level
                     and edge.script_name == script_name]
         if len(outgoing) != 1:
             raise PlacedSessionRefused(
-                'expected one packaged global-map hook %r from l10_1, found %d'
-                % (script_name, len(outgoing)))
+                'expected one packaged global-map hook %r from %s, found %d'
+                % (script_name, _level, len(outgoing)))
         from scene_render import Player
         from travel import native_trigger_domain
         domain = native_trigger_domain(
             self.levels, self.level, script_name)
-        if domain['asset_index'] != 3:
+        if domain['asset_index'] != _gm_assets[_level]:
             raise PlacedSessionRefused(
-                'l10_1 world-map hook is not packaged trigger_3')
+                '%s world-map hook is not packaged trigger_%d'
+                % (_level, _gm_assets[_level]))
         _sx, _sy = ((12, 9) if self.walker.native
                     else (Player.STEP, Player.STEP))
         active = active_trigger_anchors(
@@ -1027,7 +1035,8 @@ class PlacedTerminalSession(PlacedSession):
             step_y=_sy)
         if not active['anchors']:
             raise PlacedSessionRefused(
-                'no reachable active lattice candidate for the l10_1 world map')
+                'no reachable active lattice candidate for the %s world map'
+                % _level)
         plan = self._walk_plan_candidates(
             active['anchors'], 'globalmap:' + script_name,
             (domain['representative_point'][0] // 12,
