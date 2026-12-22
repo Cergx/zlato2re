@@ -92,5 +92,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C655",
+    "reason": "RE-C655 r1 early acceptance: T23 feet entry bound continuous trace + transition, walk_exit_plan asset23 fix",
+    "agent_id": null
+  }
 }

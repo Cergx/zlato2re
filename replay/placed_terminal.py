@@ -5234,6 +5234,12 @@ class PlacedTerminalSession(PlacedSession):
         l13_l12_feet_edge = (self.level.casefold() == 'l1_3'
                              and script_name == 'tg_exit_L1_2.scr'
                              and edge.target_level == 'L1_2')
+        # RE-C655 (2970): T23 feet entry bound natively the same way -
+        # on-foot traversal into active mask cells fired the transition
+        # to the packaged entry; goal a native-free active mask cell.
+        l25_l251_feet_edge = (self.level.casefold() == 'l25_2'
+                              and script_name == 'tg_exit_L25_1.scr'
+                              and edge.target_level == 'L25_1')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5416,6 +5422,36 @@ class PlacedTerminalSession(PlacedSession):
             plan.update({'target_level': edge.target_level,
                          'source_goal': goal, 'active_mask': active})
             return plan
+        if l25_l251_feet_edge:
+            from travel import native_trigger_domain
+            domain = native_trigger_domain(
+                self.levels, self.level, script_name)
+            if domain['asset_index'] != 23:
+                raise PlacedSessionRefused(
+                    'L25_2 exit is not packaged trigger_23')
+            mask_cells = {(x // 12, y // 9)
+                          for x, y in domain['active_points']}
+            entry = sorted(
+                (abs(cx * 12 + 6 - goal['position'][0])
+                 + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
+                for cx, cy in mask_cells
+                if not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
+            if entry:
+                entry_cells = {(cx, cy) for _d, cx, cy in entry}
+                try:
+                    plan = self._walk_plan_candidates(
+                        [(cx * 12 + 6, cy * 9 + 4)
+                         for _d, cx, cy in entry],
+                        'exit:' + script_name, cell)
+                except PlacedSessionRefused:
+                    plan = None
+                if plan is not None:
+                    plan.update(
+                        {'target_level': edge.target_level,
+                         'source_goal': goal,
+                         'approach_cells': entry_cells,
+                         'feet_entry_cells': entry_cells})
+                    return plan
         plan = self._walk_plan_goal(
             lambda x, y: (x // 12, y // 9) == cell,
             'exit:' + script_name, cell)

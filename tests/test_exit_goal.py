@@ -118,6 +118,28 @@ class TestExitGoal(unittest.TestCase):
             [(18, 812, 1000), (25, 1019, 1)])
 
 
+    def test_l25_2_feet_entry_goal_inside_t23_mask(self):
+        # RE-C655 (2970): native feet entry into T23 mask cells fired
+        # the transition (arrival grid (39,41) == packaged entry);
+        # the ordinary walk must goal a native-free ACTIVE mask cell,
+        # not the stored frame cell (162,399) with no active pixel.
+        from travel import entry_point
+        session = PlacedTerminalSession(level='l25_2', target=(309, 274))
+        ep = entry_point(session.levels, 'l25_2', 'L25_2_e_L25_1')
+        session.resumed = True
+        session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
+                               'direction': ep.direction}
+        session.walk_enable()
+        plan = session.walk_exit_plan('tg_exit_L25_1.scr')
+        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
+        domain = native_trigger_domain(
+            session.levels, 'l25_2', 'tg_exit_L25_1.scr')
+        self.assertEqual(domain['asset_index'], 23)
+        mask_cells = {(x // 12, y // 9) for x, y in domain['active_points']}
+        self.assertIn(endpoint_cell, mask_cells)
+        self.assertIn(endpoint_cell, plan['feet_entry_cells'])
+        self.assertIn(endpoint_cell, plan['approach_cells'])
+
     def test_no_free_approach_cell_refuses_and_preserves_state(self):
         # Corpus-wide every blocked stored cell has a ring<=2 approach
         # cell (scan 2026-12-16: zero true refusal legs), so the
