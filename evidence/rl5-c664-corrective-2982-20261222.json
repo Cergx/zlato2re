@@ -1,0 +1,45 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2982},
+ "cycle": "RE-C664",
+ "revision": 2,
+ "iteration": 2982,
+ "date": "2026-12-22",
+ "topic": "native mechanism + player-knowledge checks: one reusable delivery mechanism (automation/native_delivery.py), PK1/PK2/PK4 measured, PK3 not observed, old-vs-new A/B",
+ "verdict": "COMPLETED: mechanism extracted from drive6-drive14 lineage into automation/native_delivery.py (camera-first pan, one long order, observable-state progress with stall reissue, owned sampler, unchanged input gate); PK1 confirmed (pan + ONE click on T11 exit from gate -> hero pathed whole map, transition, arrival (309,51)); PK2 confirmed with target correction (domain rep blocked by temple statue decor - no movement; ONE click on a walker-free mask cell -> immediate transition, arrival (8,324)); PK4 refuted (double-click speed 96.7 px/s vs single 104.4 px/s - no run mode); PK3 NOT OBSERVED (no combat episode on PK1/PK2 walks; no proven combat-entry route in drivers to test wait-turn-reclick against).",
+ "mechanism": {
+  "module": "automation/native_delivery.py (NativeDelivery: snap/screen_of/inside retained; click_screen/click_world settled semantics with pan<=2 + void check; goto one long order + polls + stall reissue; watch_arrival; double_click_screen; start/stop_sampler owning pos_sampler lifecycle; delivery.jsonl audit)",
+  "preserved": "OMP control-state check on every click (require_control_ready), window selected by launcher (pid,hwnd), writable-target assert in drivers, sampler continuous in-driver, gate assert before legs",
+  "audit": "runs/re-2973..2980: drive6 (173 lines) -> drive14 (324 lines) each re-copied ~130 lines scaffolding with per-cycle constants; legs grew drive7-drive14 while gate/stand/watch machinery was duplicated verbatim"
+ },
+ "pk1": {
+  "route": "gate (3354,643)/(279,71) -> pan_toward T11 rep (35,2980) -> ONE click -> watch",
+  "result": "transition fires on hero feet entering mask; midload, then arrival L1_2 (309,51) px (3714,463) confirmed by settle snap; 1 movement order + 1 pan; click->midload ~44s"
+ },
+ "pk2": {
+  "attempt1": "click domain rep (3843,281) screen (835,202) statue feet: hero never moved in 300s watch (blocked scenery point is not a move order)",
+  "attempt2": "ONE click on walker-free mask cell (313,44) centre (3762,400): immediate transition, arrival L1_3 (8,324) px (102,2920), orders=1 pans=0",
+  "rule": "click a walker-free mask cell, not the domain representative pixel (may sit on blocked decor)"
+ },
+ "pk4": {
+  "single": "goto (2670,1195): mean poll speed 104.4 px/s (intervals 101-107)",
+  "double": "double-click goto back to gate: mean 96.7 px/s (incl. arrival decel sample 60); no run mode",
+  "verdict": "double-click run REFUTED in this context (same displacement rate)" 
+ },
+ "pk3": "NOT OBSERVED: no combat entry during PK1/PK2 walks; the drive lineage contains no proven combat-entry route, so wait-hero-turn + re-click remains untested (mechanism goto stall-reissue is the designated path when a route exists)",
+ "ab": {
+  "old_drive14": "gate->T11 arrival 176.3s; 7 waypoint clicks + pans + mask-pan + up to 2 mask clicks (~10 orders)",
+  "new_pk1": "gate->T11 transition ~44s from order click; 1 pan + 1 movement order; same arrival (309,51)/(3714,463) and game state (no dialogue/combat)",
+  "note": "drive14 also asserted intermediate stands (west_end, stand) because its legs needed them; the delivery mechanism needs none for through-movement"
+ },
+ "session": {
+  "pid": 7184, "gate_save": "slot0 Quick save (offline root cell (279,71) match), picker page I row 1 + confirm (618,693)",
+  "runner_note": "interactive runner hit the 300s tool deadline and was killed; game pid survived and was driven directly; terminated by taskkill after PK2b, verified gone, disposable reset verified (runs/re-2982/reset-after.json)",
+  "artifacts": "runs/re-2982/delivery.jsonl, pos.jsonl (sampler), gate/pk1/pk2 frames, probe_*.png (menu/picker coordinates), launch.log"
+ },
+ "limitations": [
+  "PK1 used loaded gate save in L1_3, not the fresh-start post-Kotar moment (same level/exit; fresh-start variant untested this start)",
+  "PK2 distance short (~120px from T11 arrival to mask cell); far-order proof comes from PK1",
+  "PK4 measured on open town ground at walk speed polls (1s); a run toggle affecting only some states is not excluded",
+  "combat re-click (PK3) untested - no route"
+ ]
+}
