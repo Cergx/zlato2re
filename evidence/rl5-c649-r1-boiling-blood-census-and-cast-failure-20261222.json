@@ -1,0 +1,37 @@
+{
+ "title": "RE-C649 r1 (2961): explicit-family census is empty for dark_boiling_blood (capture71 positive control passes), the pair is pre-registered from the port, and the one authorized native cast was a DELIVERY FAILURE - the entry's UI slot was not verified among eight probed dark slots",
+ "date": "2026-12-22",
+ "iteration": "Iteration2961",
+ "cycle": "RE-C649 r1",
+ "census": {
+  "families": [
+   {"family": "runs/formula-100/live-formula70-73", "found": true, "boiling_blood_pair": "none (the casts are dark_death_mirror)", "positive_control": "capture71 re-found (hero EP 50->45 and Zemfira record [0,2,80,8,-1]): PASS"},
+   {"family": "s29/s52 clean priced-delta captures", "found": false, "note": "no artifact by that name under runs/ or evidence/; counts as absent, not as excusing"},
+   {"family": "s54/s55 + evidence/ap-writers-session55-20261213.json", "found": true, "boiling_blood_pair": "none: AP-debit writer only"},
+   {"family": "evidence/magic-cast-endtoend-live-20261215.json", "found": true, "boiling_blood_pair": "none (dark_death_mirror)"},
+   {"family": "evidence/cast-cost-effective-inputs-20261213.json", "found": true, "boiling_blood_pair": "none (cost inputs only)"}
+  ],
+  "result": "empty over these families for dark_boiling_blood"
+ },
+ "catalog": {"school": "DARK", "school_id": 5, "base_ep": 0, "k_ep": 12, "base_ap": 20, "k_ap": 0, "aimed_cast": 1,
+              "special": {"idspec": "IDSPEC_HEALTH_CURRENT", "id": 48, "base_value": -25, "k_value": 0, "flags": 129,
+                           "flag_names": ["SPECF_TIME_PERMANENT", "SPECF_VALUE_CHANGE_RELATIVE"]}},
+ "spellbook": {"port_join": "Cergx slot1 sheet dword 42 = 8195 = bits {0,1,13}; replay/spellbook.py + replay/spells join bit 0 to dark_boiling_blood",
+                "native_probe": "NOT corroborated: eight occupied slots probed by name in the book - Теней (180,333) Запугивание, (165,462) Щит ветров, (463,590) Огненный щит; Тьмы (110,590) Зеркало боли, (215,590) Огненные спирали, (290,460) Жгучая пыль, (463,590) Объятия смерти; prepared row (45,713) Вдохновение - none is boiling_blood"},
+ "preregistration": {
+  "inputs": "intel 11, skill17 1, school_skill 1, hero pools 50/38 (scale 1.13)",
+  "priced": {"ep": 13, "ap": 20},
+  "delta": "RELATIVE -25% of the target's current LIFE: 20 at LIFE 80, 25 at LIFE 99 (-> 74), verified by resolve_entry_cast",
+  "staged_simulate_battle": "casts in rounds 1-3 (EP 50->37->24->11) with the per-turn AP recompute; round 4 EP 11 < 13 refuses and falls back to arrows",
+  "rivals": {"priced_arm": "the prediction above", "fixture_wrong": "the resolver pin's EP13/AP20/delta-20 are carried fixtures; correct only to a bound native pair", "refusal_is_correct": "falsified at fight level by test_hero_spell_boiling_blood; kept as the refusal-before control"}
+ },
+ "native_cast": {
+  "status": "DELIVERY FAILURE - recorded as such, not evidence",
+  "what_ran": "disposable session (pid 4856, hwnd 13305518), slot1 loaded, combat entered, book opened, eight occupied dark slots probed by name",
+  "missing": "a verified UI slot for dark_boiling_blood; therefore no CAST, no aim, no adjacent EP/AP/LIFE pair",
+  "material_method_change_for_a_retry": "locate the slot from the book's memory state or prepare the spell into a quick slot first, instead of probing icon pixels"
+ },
+ "decision": "no bound native pair, so no pin lands and no product change; per the r1 decision rule the cast leg is a delivery failure and the cycle can close PARTIAL at the review with the census tables and the missing observable (native EP/AP/LIFE pair for boiling_blood) named; no second cast without a recorded material method change",
+ "cleanup": "WM_CLOSE to hwnd 13305518; the native-hold-cast runner exited 0; automation.disposable.reset -> baseline_hashes_match true, external_writes false",
+ "state_integrity": {"recorded_at_iteration": 2961}
+}
