@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C646",
+  "closed_cycle": "RE-C646",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G3",
+  "baseline_iteration": 2956,
+  "review_baseline": 2956,
+  "iteration_range": [2957, 2957],
+  "revision_ranges": {
+    "1": [2957]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 3,
+  "completed_iterations": [2957],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C646 closes PARTIAL at revision 1 with one counted start (2957, completed leg; three interval starts 2958-2960 surrendered at the early r1 boundary review the plan pre-registered on acceptance/boundary). The bundled census over the paired family (kinds 11/12/13/14, base slots 0-9) named exactly one second pair: enabler 380 (kind 14, no sheet rows, need con 11) + partner 330 (kind 13, wisdom +2, need con 9), both present in slot2 (level 14, displayed con 12); the pair is absent from the E2 base, so the cells were crafted from slot2.sav - recorded deviation, no records invented. Pre-registered before loading (runs/re-2957/r1-preregistration-S.json; rival tuples by the port's readers): S1 (380 worn, 330 bagged) and S2 (both bagged), fresh loads with the sheet gate verified and F5 placement verified in both cells (380 worn/bagged as intended). S1 native [8,12,19,14,7,9,11] in sheet-draw order (wisdom before intelligence) equals S2 and the base unchanged - the generic-kind prediction (330's wisdom row enters with 380 worn, wisdom 9) is REFUTED, and the current port already predicts this pair's tuples. The cell-swap leg was not run: under the r1 decision rule a generality bind requires cell-following behaviour PLUS the six-cell scan's data flow statically named, and the C645 static leg named no such flow (narrowed candidates FUN_120683a8, FUN_12079d60, FUN_1202d984, FUN_120688f0, FUN_1207a2a8), so no swap outcome available on this evidence could complete the cycle; spending 2958 on the swap alone would refine a parked boundary with no fix path. No fix landed, correctly: without a generality bind any kind-based fix would falsify the demonstrated pair-specific behaviour. The record-specific 297/381 rule remains a named boundary (297's row enters iff 381 is worn; 381's own rows never), the mechanism gate parks until a named native structure appears, and per the r1 close rule no further same-branch successor is scoped. G3 remains PARTIAL; G4 remains PARTIAL untouched by C646 (no calculator/combat scope). Successor RE-C647/G4 opens a genuinely different direction: one admitted spell entry's cast-to-effect-to-pool-write chain verified end-to-end through its real consumer.",
+  "accepted": [
+    "2957 (completed, r1 census + second-pair substitution cells): census-output.txt (runs/re-2957/census-paired-family.py) over kinds 11/12/13/14, base slots 0-9, names enabler 380 (kind 14, rows (), need con 11, con word 7) + partner 330 (kind 13, row (11,+2) wisdom, need con 9), both in slot2 (level 14, displayed con 12); the pair is absent from the E2 base (only 265/297/381 there), so cells were crafted from slot2.sav - deviation recorded in the evidence and pre-registration, no records invented. Pre-registration runs/re-2957/r1-preregistration-S.json written before loading with rival tuples computed by the port's readers. S1 (380 worn, 330 bagged) fresh load, sheet gate verified, F5 placement verified (380 group 2 worn, 330 group 1 bagged): native [8,12,19,14,7,9,11] (attributes_08, sheet-draw order wisdom before intelligence per the 2954 audit; retained samples runs/re-2957/samples-2957.json attributes_08/attributes_c0 match the evidence tuples exactly on the reviewer's independent re-read) - 330's wisdom row never entered with the enabler worn, generic-kind prediction REFUTED. S2 (both bagged): identical native tuple, the predicted control. Cleanup WM_CLOSE, reset baseline_hashes_match true recorded in the evidence."
+  ],
+  "remaining": [
+    "The sheet-effect inclusion mechanism stays unbound and is now demonstrated pair-specific over the only two candidate pairs the saves offer: 297's row enters iff 381 is worn (con gate passing), whatever 297's own group; 381's own rows never enter; 330's row never enters with 380 worn. The mechanism gate parks per the r1 close rule, reopening only on a named native structure identified by other evidence (the modifier-list builder's selection inputs, or a candidate scan's data flow - FUN_120683a8, FUN_12079d60, FUN_1202d984, FUN_120688f0, FUN_1207a2a8 - into the Server summation FUN_14057cf0). The unrun L20 cell-swap leg is parked with it: its bind path required that named flow, which does not exist on current evidence. No further same-branch successor is scoped on this pair-specific outcome; continuing 2958-2960 on this branch was rejected because every remaining same-branch cell either re-tests the refuted generic reading or refines the parked boundary without a fix path.",
+    "Port divergence on the A fixture stands unchanged (port (8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)): hero_card.effect_source_mods still applies worn 381 where the native never does and failing bagged 297 where the native does not in minimal-set cells. No uid/record-specific special case was landed, correctly - the second pair proves such a case for 297/381 would be exemplar fitting against a demonstrated pair-specific boundary. On the 380/330 pair the port already matches native (passing bagged 330 excluded, worn 380 rowless).",
+    "Carried parked boundaries unchanged: product-level clock-gated template rows PARKED per C633 (reopening only on a native discriminant contradicting immunity_sum, a subtype-1 gate-bearing row, or a genuinely new producer with a real consumer); the 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity x1.1 branch PARKED per C627 and not mixed into this divergence; relocation trigger-time named boundary (C617); exemplar-based class model (classes 9/15/17 and header 8 beyond 918 unmeasured; header 17 shares the class-15 parser branch but is unmeasured natively); dexterity/attention failing records sheet-vacuous on the effect layer; RL_24/P55/Diary (C8) and retaliation route parked. G3 remains PARTIAL; G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C646-r1.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C646-r1.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C646 only (2957, one completed start, three interval starts surrendered at the early boundary review). Supported: the census naming the sole second pair 380/330, the pre-registered S1/S2 fresh loads refuting the generic-kind reading (330's row never enters with 380 worn), F5 placement verified in both cells. Limits: mechanism unproven and now demonstrated pair-specific; no fix landed (correctly - the port already matches on this pair); the unrun cell-swap leg parks with the mechanism gate for lack of a named scan data flow. G3 and G4 remain PARTIAL; successor RE-C647/G4 verifies one spell entry's cast-to-effect-to-pool-write chain through its real consumer.",
+  "next_cycle": "RE-C647"
+}

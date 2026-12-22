@@ -1,3 +1,44 @@
+# 2026-12-22 - RE-C646 closed partial at one start; the census named the sole second pair 380/330 and the pre-registered S1/S2 fresh loads refuted the generic-kind reading, proving the 297/381 rule pair-specific, so no fix landed and the mechanism gate parks - successor RE-C647/G4 verifies one spell entry's cast-to-effect-to-pool-write chain through its real consumer
+
+G3, baseline 2956. [Review r1](../reviews/review-RE-C646-r1.md) ·
+[Closure](../reviews/archive/RE-C646/closure.json) · [r1 final
+plan](../reviews/archive/RE-C646/task-plan-r1.md) · [reports](../reviews/archive/RE-C646/iteration-reports.md).
+One counted start (2957, completed leg; interval starts 2958-2960
+surrendered at the early boundary review the r1 plan
+pre-registered on acceptance/boundary). The bundled census over the
+paired family (kinds 11/12/13/14, base slots 0-9) named exactly one
+second pair: enabler 380 (kind 14, no rows, need con 11) + partner
+330 (kind 13, wisdom +2, need con 9), both in slot2 (level 14,
+displayed con 12); the pair is absent from the E2 base, so the cells
+were crafted from slot2.sav - recorded deviation, no records
+invented. Pre-registered before loading, the S1/S2 fresh loads (sheet
+gate verified, F5 placement verified) showed no generalization: S1
+(380 worn, 330 bagged) read the base unchanged in sheet-draw order
+(wisdom stays 7 with the enabler worn - the generic-kind prediction
+of wisdom 9 is refuted) and S2 (both bagged) read the identical
+control tuple; the current port already predicts both cells. The
+cell-swap leg was not run and parks with the mechanism gate: a
+generality bind via cell-following required the six-cell scan's data
+flow statically named, which the C645 static leg did not produce, so
+no swap outcome could complete the cycle on current evidence. No fix
+landed, correctly - a kind-based fix would falsify the demonstrated
+pair-specific behaviour; the A divergence stands (port
+(8,10,22,14,11,9,11) vs native (8,10,20,14,9,7,11)), and per the r1
+close rule no further same-branch successor is scoped. G3 remains
+PARTIAL, G4 PARTIAL untouched. RE-C647/G4 (baseline/review baseline
+2957, N=4, first start 2958) is a genuinely different direction:
+verify ONE admitted spell entry's cast-to-effect-to-pool-write chain
+end-to-end through its real consumer (combat_sim hero_spell /
+input_play demo-cast) - census-selected in the first start from the
+magic catalog joined with retained native cast samples (empty census
+closes the cycle PARTIAL), pre-registered predicted chain, one fresh
+native cast only if a needed observable stage is missing from
+retained samples, and only the implicated fenced fix (or the
+named-stage consumer pin if the chain already verifies) with
+consumer acceptance in the same pass. No seeded records, no
+invented entries, no 0x20 re-apply (C630 parked), no clock-gated
+template rows (C633 parked), capacity branch not mixed in.
+
 # 2026-12-22 - RE-C645 closed partial at one start; the static leg named no paired scan and the pre-registered X1/X2 cells refuted the worn-normal, current-port and paired-shift readings, so no mechanism bound and no fix landed - successor RE-C646/G3 tests generality on a second pair by census or a cell swap at L20
 
 G3, baseline 2955. [Review r1](../reviews/review-RE-C645-r1.md) ·
