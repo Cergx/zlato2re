@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C650",
+  "closed_cycle": "RE-C650",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_partial",
+  "status": "partial",
+  "global_milestone": "G4",
+  "baseline_iteration": 2964,
+  "review_baseline": 2964,
+  "iteration_range": [2965, 2965],
+  "revision_ranges": {
+    "1": [2965]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "completed_iterations": [],
+  "research_only_iterations": [],
+  "partial_iterations": [2965],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C650 closes PARTIAL at revision 1 with one counted start (2965, partial; five interval starts and nine ceiling starts surrendered at the early boundary review on the pre-declared bound park). The standard foreground-allowed owned session reached combat/book (content gate 13.782 s, menu gate 17.021 s, no Popen change from 2964); Server 14016dd8..14016e4e and the live 97-entry registry bind the six school WORDs at actor+0x10a0 to 78 school/bit pairs, and all ten save/live joins agree uniquely (dwords 0..42 and 44..46). DARK bit 7 (dark_boiling_blood, id 0) is absent in all ten reachable slots while bit 0 (dark_death_mirror, id 2, the capture71 positive control) is present on slots 1 and 2 — bound park (a) exactly as the r1 decision rule fixed it. No native cast was attempted, so the pre-registered (13,20) EP/AP and 25%-of-LIFE predictions remain untested and no staged simulate_battle pin landed. The bound port-held source (sheet dwords 44..46) authorized the spellbook correction: known_spells RED [0,1,13] vs native 25 for slot1, now GREEN on all ten books (tests/test_spellbook.py) and at the saved selector in the viewer at both sizes (test_saved_spell_selector); the five Training cast scenarios now run on an explicitly synthetic temporary book and assert no native pair. The derived selector order is ascending SDB (port-only); native UI slot order was not read and is not claimed. G4 remains PARTIAL.",
+  "accepted": [
+    "2965 (partial, r1 sole start, branch (a)): standard owned session (499.98 s launcher wall time, PID 8932/HWND 465700206, content gate 13.782 s/360 colors, menu gate 17.021 s/2772 — not a startup-black or Popen decision) loaded slot1 first, opened combat/book/dark tab, then all remaining slots; Server 14016dd8 (school=entry+0x118 at 14016df7, bit=entry+0x4cc0 at 14016dfd, WORD at actor+0x10a0+2*school, OR-store at 14016e4e — reviewer re-read lines 29143-29175) and the live registry (97 techs; dark_boiling_blood [0,5,7], dark_death_mirror [2,5,0]) bind 78 pairs over ids 0..77; reviewer independently recomputed darklate-1.bin +0x10a0 = (72,563,483,787,152,43) matching sheets.json slot1 dwords 44..46 exactly, and re-hashed registry/join/red to the evidence values (b2ccdf09…, 12e019d3…, f2687d6b…). DARK bit 7 absent in ten of ten, bit 0 present on slots 1/2 (positive control); WM_CLOSE, HKCU restore and baseline hashes verified (launch.log).",
+    "Spellbook correction (2965, consumer-verified): replay/spellbook.py known_spell_ids now derives the six school WORDs from sheet dwords 44..46 via the registry-bound _SCHOOL_SPELLS table; RED recorded ([0,1,13] vs the native 25-entry slot1 list, runs/re-2965/red.json sha256 f2687d6b…), GREEN after (all ten books in tests/test_spellbook.py, 4 tests OK; saved selector at 1280x720 and 1440x1040 in test_saved_spell_selector, 6 viewer tests OK). Correcting to a bound port-held source through the known_spells consumer was the plan's authorized correction on branch (iii).",
+    "Synthetic-mechanics quarantine (2965): the five Training cast scenarios (self-cast/move, refusal/restore, unaffordable, per-entry chain, isolation) now prepare an explicitly synthetic temporary book via _cast_scenario (dwords 44=0, 45=1<<16, 46=(1<<23)|(1<<28)) documented as never representing the saved hero's spells; they pin mechanics only and no fixture was re-pinned to invented native values."
+  ],
+  "remaining": [
+    "Consumer completion is NOT achieved and is the reason for PARTIAL: no reachable hero has dark_boiling_blood learned, so the native EP/AP/LIFE pair is unbound, the (13,20)/25%-of-LIFE predictions are untested, and no staged simulate_battle acceptance for this entry landed (decision rule branch (a); missing observable = a native pair from a hero that has the entry learned).",
+    "Reopening condition (recorded, not scheduled): an independently verified learned source — a hero demonstrably holding school-5 bit 7 in the native WORDs. A crafted bit-7 save alone does not meet it (synthetic state must not be presented as the missing native observable). Native UI slot order remains unread; the port selector order is ascending SDB and is claimed as port-only.",
+    "Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity branch PARKED per C627, not mixed in; product-level clock-gated template rows PARKED per C633. G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": false,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C650.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C650.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C650 only (2965, one counted start; five interval and nine ceiling starts surrendered at the early boundary review). Supported: the standard foreground-allowed session reached combat/book, the Server writer and live registry bind the six school WORDs, all ten save/live joins agree, dark_boiling_blood (DARK bit 7) is learned by no reachable hero while the mirror positive control is present on slots 1/2, and the spellbook correction is RED→GREEN through known_spells and the saved viewer selector at both sizes. Limits: no native cast or pair, no combat pin, native UI slot order unclaimed (port ascending order). G4 remains PARTIAL; successor RE-C651/G4 takes a different learned entry through its real combat consumer.",
+  "next_cycle": "RE-C651"
+}

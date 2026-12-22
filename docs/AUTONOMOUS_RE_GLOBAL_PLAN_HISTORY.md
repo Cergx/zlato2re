@@ -1,3 +1,41 @@
+# 2026-12-22 - RE-C650 closed partial at one start (2965, bound park (a)): the standard foreground-allowed session reached combat/book and the Server writer (14016dd8) plus live 97-entry registry bound the six school WORDs at actor+0x10a0; all ten save/live joins agree, DARK bit 7 (dark_boiling_blood) is absent in every reachable slot while bit 0 (mirror positive control) is present on slots 1/2, so no cast was attempted and no pair/pin landed; the bound sheet-dword 44-46 source corrected known_spells (RED [0,1,13] vs native 25 for slot1, GREEN all ten books and the saved viewer selector at both sizes) and the old Training cast scenarios were quarantined onto an explicit synthetic book - successor RE-C651/G4 takes a different learned entry through its real combat consumer
+
+G4, baseline 2964. [Review](../reviews/review-RE-C650.md) ·
+[Closure](../reviews/archive/RE-C650/closure.json) · [r1 final
+plan](../reviews/archive/RE-C650/task-plan-r1.md) · [reports](../reviews/archive/RE-C650/iteration-reports.md).
+One counted start (2965 partial; five interval starts and nine
+ceiling starts surrendered at the early boundary review on the
+pre-declared bound park). The standard owned session (499.98 s
+launcher; content gate 13.782 s, menu gate 17.021 s; foreground
+allowed on the verified GX window; no Popen change from 2964)
+loaded slot1 first, opened combat/book/dark tab, then the
+remaining nine slots. Server 14016dd8..14016e4e reads school from
+entry+0x118 (14016df7) and bit from entry+0x4cc0 (14016dfd) and
+ORs the WORD at actor+0x10a0+2*school; the live registry maps 97
+techs to 78 (school,bit) pairs over ids 0..77 (dark_boiling_blood
+[0,5,7], dark_death_mirror [2,5,0]). Every save/live join is
+unique (sheet dwords 0..42 and 44..46); DARK bit 7 is absent in
+ten of ten and bit 0 is present on slots 1/2, the capture71
+positive control, so the read path detects a learned dark entry
+when present. No native cast, pair or simulate_battle pin for
+dark_boiling_blood; (13,20) and 25%-of-LIFE remain untested
+predictions. The bound port-held source authorized the
+spellbook fix: replay/spellbook.py now derives six school WORDs
+from sheet dwords 44..46 (RED [0,1,13] vs native 25 slot1;
+GREEN all ten books, test_spellbook 4 OK; saved selector GREEN
+at 1280x720 and 1440x1040). The five Training cast scenarios now
+use _cast_scenario's explicit synthetic temporary book
+(mechanics only, never the saved hero's spells). The derived
+selector order is ascending SDB (port-only); native UI slot
+order was not read. Reopening boiling_blood requires an
+independently verified learned source (a hero holding bit 7),
+not a crafted save. Evidence:
+evidence/rl5-c650-learned-20261222.json. G4 remains PARTIAL;
+carried parked boundaries unchanged (POISON_DMG per C648,
+sheet-effect gate per C646, 0x20 per C630, Training cross-record
+per C629, tick tail after C631, trigger_11 per C628, capacity
+per C627, clock-gated rows per C633).
+
 # 2026-12-22 - RE-C649 closed partial at four starts (2961-2964); the census, catalog bind and pair pre-registration completed but three materially different delivery failures (icon-probe slot, launcher-chain focus refusals, and 2964's pre-post safety stop when the GX window took foreground spontaneously with 0 posts) meant no native cast was ever delivered on the memory-list method, no pair bound and no product change - successor RE-C650/G4 retries via the standard foreground-allowed route with memory-list slot identification, activation now but no start until the operator resumes the loop
 
 G4, baseline 2960. [Review r3](../reviews/review-RE-C649-r3.md) ·

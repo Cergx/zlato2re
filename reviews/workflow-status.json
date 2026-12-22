@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C650",
+  "active_cycle": "RE-C651",
   "last_transition": {
-    "id": "RE-C649-to-RE-C650",
-    "receipt": "reviews/transitions/RE-C649.json"
+    "id": "RE-C650-to-RE-C651",
+    "receipt": "reviews/transitions/RE-C650.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C650",
-    "reason": "RE-C650 r1 early branch (a): all ten saved heroes read, no DARK bit 7; saved spellbook corrected and tested.",
-    "agent_id": null
-  }
+  "review": null
 }

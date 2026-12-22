@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C650-to-RE-C651",
+  "closed_cycle": "RE-C650",
+  "next_cycle": "RE-C651",
+  "review_path": "reviews/review-RE-C650.md",
+  "review_sha256": "2391900720928546b1fb2c92f2748688f412327dd3943c9287bcbd1876b73f97",
+  "next_plan_sha256": "24a6343e99b9beb2e3714e02dce676ad829ed8fa16e619d075b20b310df713d2",
+  "global_plan_sha256": "52435c21379500d2efbd8da274e76004c1c23657bcd0911e75d5b1a2c96b98f5",
+  "user_actions_sha256": "eb5444fb569cf26c86c4510b14d6d09ab87ed0a2f2925e91ec7146fa810d9952",
+  "reports_sha256": "1ad29f8b42e869fb6b419b5cac57427be766cc3773af5e3cfe8602f0a460b93a",
+  "closure_path": "reviews/archive/RE-C650/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C650/task-plan-r1.md",
+      "sha256": "28b8b8ab7d1abe8edc71f81aa012961bd987ae31a94982267d3a80b87986794f",
+      "kind_note": "verbatim final r1 task plan (header names RE-C650 revision 1)"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C650/iteration-reports.md",
+      "sha256": "eb72e6caef98fdd91321143f18822559c739e5023f8f07c902dc8d4423cb6d9d",
+      "kind_note": "verbatim pre-reset active reports (2965; header review_baseline 2964 matches archived final r1 plan)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C650/closure.json",
+      "sha256": "dab095c41cb961e8e76f215f2903801ba9cc6e0a87bb4c2d15c93945bd15b362"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2965 as executed and recorded; close RE-C650 PARTIAL at revision 1 (branch (a), bound not-learned park) with one counted start, five interval starts and nine ceiling starts surrendered at this early boundary review. Independently verified: Server 14016dd8 writer (14016df7 school=entry+0x118, 14016dfd bit=entry+0x4cc0, WORD at actor+0x10a0+2*school, OR-store 14016e4e) and the live 97-entry registry bind 78 school/bit pairs; the reviewer's recomputation of darklate-1.bin +0x10a0 = (72,563,483,787,152,43) matches sheets.json slot1 dwords 44..46 exactly, and registry/join/red re-hash to b2ccdf09…/12e019d3…/f2687d6b…. DARK bit 7 absent in ten of ten slots, bit 0 (mirror positive control) present on slots 1/2, so no cast/pair/pin for dark_boiling_blood — the r1 decision rule's PARTIAL (a). The spellbook correction on the bound sheet-dword 44..46 source is consumer-verified (RED [0,1,13] vs native 25 slot1; GREEN all ten books, test_spellbook 4 OK; saved selector GREEN at both sizes); Training scenarios are quarantined onto an explicit synthetic book. Derived order is ascending SDB (port-only); native UI slot order unclaimed. Successor RE-C651/G4 takes a different learned entry; reopening alternatives (crafted bit-7 save, stat-training mode-0, crit deviation) rejected in the review with reasons.",
+  "recommended_state_alignment": "- Iteration: 2965 (unchanged header; it already equals the new review baseline 2965 that verify-transition requires).\n- Current NEXT: RE-C650 closed PARTIAL at revision 1 (one counted start 2965, branch (a) bound not-learned park: standard foreground-allowed session reached combat/book, all ten joins agree, DARK bit 7 absent everywhere with mirror positive control on slots 1/2, no cast/pair/pin; spellbook corrected RED→GREEN and Training scenarios quarantined to a synthetic book). Apply reviews/transitions/RE-C650.json (verify-transition, activate), dispatch the RE-C650 closed-cycle reporter, then STOP before any successor start (2966) per the operator instruction at this transition; no begin until the operator resumes the loop.\n- Keep mode USER_AWAY_RUNTIME_ALLOWED / CONTINUOUS_PROJECT_WORK_ALLOWED, STOP and owner unchanged (strategist did not touch STATE).",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C650.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C650.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C650 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C650",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2966) per operator instruction; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C650.md",
+    "reviews/archive/RE-C650/closure.json",
+    "reviews/archive/RE-C650/task-plan-r1.md",
+    "reviews/archive/RE-C650/iteration-reports.md",
+    "reviews/transitions/RE-C650.json",
+    "reviews/transitions/RE-C649.json",
+    "evidence/rl5-c650-learned-20261222.json",
+    "runs/re-2965/registry.json",
+    "runs/re-2965/join.json",
+    "runs/re-2965/red.json",
+    "runs/re-2965/sheets.json",
+    "runs/re-2965/darklate-1.bin",
+    "runs/re-2965/step.py",
+    "runs/re-2965/sweep.py",
+    "runs/re-2965/viewer.log",
+    "runs/re-2965/spellbook.log",
+    "runs/re-2965/launch.log",
+    "runs/20261222T122417.461334Z-input-222fd333/manifest.json",
+    "replay/spellbook.py",
+    "tests/test_spellbook.py",
+    "tests/test_skirmish_viewer_path.py"
+  ],
+  "required_report_content": "RE-C650, старт 2965, закрыт частично (PARTIAL) на первом старте; пять стартов интервала и девять стартов потолка сданы на досрочной проверке по заранее объявленной границе. Цель: применить заклинание «dark_boiling_blood» целиком в боевом пути порта, сняв его цены и урон с живой игры. Достигнуто: штатная разрешённая сессия дошла до книги героя, список известных заклинаний живой игры сверен по всем десяти сейвам - этого заклинания не знает ни один герой (контрольное заклинание-зеркало в списках есть, значит чтение верное), а в порту исправлен список заклинаний: раньше он брался не из того места сейва и показывал три неверных записи, теперь совпадает с живой игрой по всем десяти сейвам и в окне просмотра на обоих размерах. Главное ограничение: каст этого заклинания не выполнялся, потому что выполнять некому - герой его не знает; цены (13/20) и урон (четверть текущего здоровья цели) остались непроверенными предсказаниями, боевой проверки заклинания в порту нет, а прежние тренировочные сценарии честно переведены на явно синтетический список заклинаний. Следующий этап RE-C651 берёт другое заклинание из проверенного списка героя. G4 остаётся PARTIAL.",
+  "unresolved_blocker": "None for the closure itself. Carried boundary, not a blocker for RE-C651: the native EP/AP/LIFE pair for dark_boiling_blood is unbound because no reachable hero has the entry learned (all ten slots read in 2965, mirror positive control present); reopening requires an independently verified learned source (a hero demonstrably holding school-5 bit 7), not a crafted save. Per operator instruction, no successor start begins until the operator resumes the loop after transition and reporting. UA-C023-ATTACH remains deferred and optional. POISON_DMG factor branch PARKED per C648; sheet-effect gate per C646; 0x20 branch per C630; Training cross-record stage per C629; tick tail after C631; trigger_11 per C628; capacity branch per C627; clock-gated rows per C633.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2965, RE-C650 r1 early-review NEXT; operator notes by search), AUTONOMOUS_RE_LOOP.md, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C650-active paragraph, Current strategy, G4 ledger), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2965) - both archived verbatim BEFORE any reset to reviews/archive/RE-C650/task-plan-r1.md (sha256 28b8b8ab…) and reviews/archive/RE-C650/iteration-reports.md (sha256 eb72e6ca…), cmp-identical to the pre-reset files - docs/RE_TASKS.md and docs/GLOBAL_AUDIT_2026-12-13.md roadmap for the successor comparison, evidence/rl5-c650-learned-20261222.json, runs/re-2965/{registry,join,red}.json, sheets.json, darklate-1.bin (reviewer recomputed +0x10a0 WORDs = (72,563,483,787,152,43), matching slot1 sheet dwords 44..46; DARK bit 7 absent 10/10, bit 0 present slots 1/2; re-hashed registry/join/red/launch.log to the evidence values), step.py/sweep.py (fresh per-load bins, unique-row join asserts incl. not sheet[46]&(1<<23)), the launcher manifest (content 13.782 s, menu 17.021 s, foreground allowed on verified GX PID 8932/HWND 465700206, COMPLETED, HKCU restored, reset verified), Server disassembly lines 29143-29175 (14016dd8..14016e4e writer), replay/spellbook.py, tests/test_spellbook.py and tests/test_skirmish_viewer_path.py:10251-10294 (_cast_scenario synthetic-book quarantine), and runs/re-2965/{viewer,spellbook,launch}.log (6 viewer tests OK incl. saved selector at both sizes; 4 spellbook tests OK). Discriminator: a stale or field-permuted output would have to coincide on all ten sheet hashes, all ten unique joins and the mirror positive control simultaneously; the derived ascending order is recorded as port-only, not native UI order. No game, debugger, tests or builds were run by the reviewer; parent runs checks after all owners finish. Receipt written last.",
+  "cycle_type": "product integration",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  }
+}
