@@ -343,6 +343,115 @@ class TestExitGoal(unittest.TestCase):
         self.assertEqual(frozen(session), before)
         self.assertEqual(session.level, 'l1_3')
 
+    # RE-C664 corrective (2981): real door-state purity probes. The
+    # shared frozen() helper has no door keys (local helper here, per
+    # review correction - shared FROZEN_KEYS untouched).
+    DOOR_EDGES = (
+        ('tg_exit_L1_2_8.scr', 'door_durazky'),
+        ('tg_exit_L1_2_4.scr', 'door_market'),
+        ('tg_exit_L1_2_5.scr', 'door_kuzna'),
+    )
+
+    def _l1_2_session(self):
+        session = PlacedTerminalSession(level='l1_2', target=(309, 51))
+        ep = entry_point(session.levels, 'l1_2', 'L1_2_e_L1_3')
+        session.resumed = True
+        session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
+                               'direction': ep.direction}
+        session.walk_enable()
+        return session
+
+    def _door_state(self, session, name):
+        layer = getattr(session.walk_scene, 'door_layer', None)
+        self.assertIsNotNone(layer)
+        return layer.doors[name]['state']
+
+    def test_exit_plan_is_pure_for_door_edges(self):
+        for script, door in self.DOOR_EDGES:
+            session = self._l1_2_session()
+            self.assertEqual(self._door_state(session, door), 0)
+            self.assertEqual(session._walker_doors_field(), {})
+            before = frozen(session)
+            plan = session.walk_exit_plan(script)
+            self.assertEqual(plan.get('door_open'), door)
+            self.assertEqual(self._door_state(session, door), 0)
+            self.assertEqual(session._walker_doors_field(), {})
+            self.assertEqual(frozen(session), before)
+            plan2 = session.walk_exit_plan(script)
+            self.assertEqual(plan2.get('door_open'), door)
+            self.assertEqual(self._door_state(session, door), 0)
+
+    def test_exit_plan_refusal_preserves_door_state(self):
+        session = self._l1_2_session()
+        self.assertEqual(self._door_state(session, 'door_durazky'), 0)
+        session._exit_approach_candidates = lambda *a, **k: ([], set())
+        orig_blocked = session.walker.blocked
+        session.walker.blocked = lambda x, y: True
+        try:
+            with self.assertRaisesRegex(
+                    PlacedSessionRefused, 'no free approach cell'):
+                session.walk_exit_plan('tg_exit_L1_2_8.scr')
+        finally:
+            session.walker.blocked = orig_blocked
+        self.assertEqual(self._door_state(session, 'door_durazky'), 0)
+        self.assertEqual(session._walker_doors_field(), {})
+
+    def test_walk_exit_go_all_eight_feet_routes_handoff(self):
+        from travel import exits_from, load_exits
+        routes = (
+            ('l1_3', (284, 68), None, 'tg_exit_L1_2.scr'),
+            ('l25_2', (309, 274), 'L25_2_e_L25_1', 'tg_exit_L25_1.scr'),
+            ('l25_1', (39, 41), 'L25_1_e_L25_2', 'tg_exit_L25_2.scr'),
+            ('l1_2', (309, 51), 'L1_2_e_L1_3', 'tg_exit_L1_3.scr'),
+            ('l1_2', (309, 51), 'L1_2_e_L1_3', 'tg_exit_L1_2_8.scr'),
+            ('l1_2', (309, 51), 'L1_2_e_L1_3', 'tg_exit_L1_2_4.scr'),
+            ('l1_2', (309, 51), 'L1_2_e_L1_3', 'tg_exit_L1_1.scr'),
+            ('l1_2', (309, 51), 'L1_2_e_L1_3', 'tg_exit_L1_2_5.scr'),
+        )
+        for level, target, token, script in routes:
+            session = PlacedTerminalSession(level=level, target=target)
+            if token:
+                ep = entry_point(session.levels, level, token)
+                session.resumed = True
+                session.entry_point = {'name': ep.name, 'x': ep.x, 'y': ep.y,
+                                       'direction': ep.direction}
+            session.walk_enable()
+            edge = next(e for e in exits_from(
+                level, load_exits(session.levels)[0])
+                if e.script_name == script)
+            entry = session.walk_exit_go(script, io.StringIO())
+            self.assertEqual(entry['name'], edge.entry)
+            self.assertEqual(session.level, edge.target_level.casefold())
+            self.assertEqual(session.entry_point['name'], edge.entry)
+
+    def test_walk_exit_go_unsupported_refuses_before_walking(self):
+        session = self._l1_2_session()
+        pos_before = (session.walker.x, session.walker.y)
+        with self.assertRaisesRegex(
+                PlacedSessionRefused, 'exact admitted edges'):
+            session.walk_exit_go('tg_exit_L1_2_3.scr', io.StringIO())
+        self.assertEqual((session.walker.x, session.walker.y), pos_before)
+        self.assertEqual(session.level, 'l1_2')
+        self.assertEqual(session._walker_doors_field(), {})
+
+    def test_blocked_mask_falls_back_to_approach_plan(self):
+        session = self._l1_2_session()
+        domain = native_trigger_domain(
+            session.levels, 'l1_2', 'tg_exit_L1_3.scr')
+        mask_centres = {(x // 12 * 12 + 6, y // 9 * 9 + 4)
+                        for x, y in domain['active_points']}
+        orig_blocked = session.walker.blocked
+        session.walker.blocked = (
+            lambda x, y: (x, y) in mask_centres or orig_blocked(x, y))
+        try:
+            plan = session.walk_exit_plan('tg_exit_L1_3.scr')
+        finally:
+            session.walker.blocked = orig_blocked
+        self.assertNotIn('feet_entry_cells', plan)
+        self.assertIn('approach_cells', plan)
+        endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
+        self.assertIn(endpoint_cell, plan['approach_cells'])
+
 
 if __name__ == '__main__':
     unittest.main()

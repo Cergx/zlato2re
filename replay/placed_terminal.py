@@ -184,6 +184,14 @@ WALK_EDGE_DESTINATIONS = {
     ('l19', 'tg_exit_L19_4.scr', 'l19_4'),
     ('l19', 'tg_exit_L19_2.scr', 'l19_2'),
     ('l1_2', 'tg_exit_L1_2_2.scr', 'l1_2_2'),
+    # RE-C664 corrective (2981): exact feet-entry edges whose native
+    # firing is bound (C655 asset23, C657 asset1, C659 asset42,
+    # C660 asset39, C662 asset49); admitted only as exact tuples.
+    ('l1_2', 'tg_exit_L1_2_8.scr', 'l1_2_8'),
+    ('l1_2', 'tg_exit_L1_2_4.scr', 'l1_2_4'),
+    ('l1_2', 'tg_exit_L1_2_5.scr', 'l1_2_5'),
+    ('l25_2', 'tg_exit_L25_1.scr', 'l25_1'),
+    ('l25_1', 'tg_exit_L25_2.scr', 'l25_2'),
     ('l14_2', 'tg_exit_L14_1.scr', 'l14_1'),
     ('l42_1', 'tg_exit_L42.scr', 'l42'),
     ('l19_2', 'tg_exit_L19.scr', 'l19'),
@@ -5345,98 +5353,108 @@ class PlacedTerminalSession(PlacedSession):
         # fallback unchanged if it refuses).
         if not active_edge and (self.walker.blocked(*center)
                                 or l12_l11_feet_edge):
-            if (l13_l12_feet_edge or l251_l252_feet_edge
-                    or l12_l13_feet_edge or l12_l128_feet_edge
-                    or l12_l124_feet_edge or l12_l11_feet_edge
-                    or l12_l125_feet_edge):
-                from travel import native_trigger_domain
-                domain = native_trigger_domain(
-                    self.levels, self.level, script_name)
-                _feet_asset = (57 if l12_l13_feet_edge
-                               else 42 if l12_l128_feet_edge
-                               else 39 if l12_l124_feet_edge
-                               else 49 if l12_l125_feet_edge
-                               else 51 if l12_l11_feet_edge
-                               else 1 if l251_l252_feet_edge else 11)
-                if domain['asset_index'] != _feet_asset:
-                    raise PlacedSessionRefused(
-                        'exit is not packaged trigger_%d' % _feet_asset)
-                _feet_door = ('door_durazky' if l12_l128_feet_edge
-                              else 'door_market' if l12_l124_feet_edge
-                              else 'door_kuzna' if l12_l125_feet_edge
-                              else None)
-                if _feet_door is not None:
-                    # RE-C659 (2976) / RE-C660 (2977) binding: the mask
-                    # cells sit behind a closed-door CG passage. At
-                    # C659 the door was frame-proven open after the
-                    # rep-click leg; at C660 the door state at the
-                    # feet click was not frame-separated (rep-opened
-                    # vs native feet-walk admitting through the CG
-                    # cells stay unseparated rivals), and no
-                    # transition came from any door-area click itself.
-                    # Ordinary-walk planning for this edge therefore
-                    # applies the opened-door state (PORT_ONLY
-                    # door-opening model).
-                    _doors = getattr(self.walker.scene, 'door_layer', None)
-                    if _doors is not None and _feet_door in _doors.doors:
-                        _doors.set_state(_feet_door, 1)
-                mask_cells = {(x // 12, y // 9)
-                              for x, y in domain['active_points']}
-                entry = sorted(
-                    (abs(cx * 12 + 6 - goal['position'][0])
-                     + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
-                    for cx, cy in mask_cells
-                    if not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
-                if entry:
-                    entry_cells = {(cx, cy) for _d, cx, cy in entry}
-                    try:
-                        plan = self._walk_plan_candidates(
-                            [(cx * 12 + 6, cy * 9 + 4)
-                             for _d, cx, cy in entry],
-                            'exit:' + script_name, cell)
-                    except PlacedSessionRefused:
-                        plan = None
-                    if plan is not None:
-                        plan.update(
-                            {'target_level': edge.target_level,
-                             'source_goal': goal,
-                             'approach_cells': entry_cells,
-                             'feet_entry_cells': entry_cells})
-                        return plan
-            # Stored exit cell is admission-blocked (e.g. MHDR cell in
-            # a doorway threshold): approach from a free neighbor cell
-            # instead of refusing outright (PORT approach rule).
-            pxs, cells = self._exit_approach_candidates(
-                {cell}, goal['position'])
-            if not pxs:
-                # Stored cell sits deep in a blocked block: approach
-                # from free neighbors of the trigger mask cells.
-                try:
+            _feet_door = ('door_durazky' if l12_l128_feet_edge
+                          else 'door_market' if l12_l124_feet_edge
+                          else 'door_kuzna' if l12_l125_feet_edge
+                          else None)
+            # RE-C664 corrective (2981): planning is pure. The
+            # opened-door assumption is snapshotted before the
+            # feet/approach computation and restored exactly after it
+            # (record write, incl. None; set_state would coerce).
+            # The returned plan carries 'door_open'; walk_exit_go
+            # applies it at execution only (PORT_ONLY door-opening
+            # model). RE-C659 (2976) / RE-C660 (2977) binding: the
+            # mask cells sit behind a closed-door CG passage; no
+            # transition came from any door-area click itself.
+            _doors = getattr(self.walker.scene, 'door_layer', None)
+            _door_snap = None
+            if (_feet_door is not None and _doors is not None
+                    and _feet_door in _doors.doors):
+                _door_snap = (_doors, _feet_door,
+                              _doors.doors[_feet_door].get('state'))
+                _doors.set_state(_feet_door, 1)
+            try:
+                if (l13_l12_feet_edge or l251_l252_feet_edge
+                        or l12_l13_feet_edge or l12_l128_feet_edge
+                        or l12_l124_feet_edge or l12_l11_feet_edge
+                        or l12_l125_feet_edge):
                     from travel import native_trigger_domain
-                    mask_cells = {
-                        (x // 12, y // 9) for x, y in
-                        native_trigger_domain(
-                            self.levels, self.level,
-                            script_name)['active_points']}
-                except (KeyError, ValueError):
-                    mask_cells = set()
-                if mask_cells:
-                    pxs, cells = self._exit_approach_candidates(
-                        mask_cells, goal['position'])
-                if not pxs and mask_cells:
-                    pxs, cells = self._exit_approach_candidates(
-                        mask_cells, goal['position'], max_ring=2)
-            if not pxs:
-                raise PlacedSessionRefused(
-                    'source exit goal cell %s (stored %s) is blocked under '
-                    'the port footprint and has no free approach cell; '
-                    'no source approach or handoff'
-                    % (cell, goal['position']))
-            plan = self._walk_plan_candidates(pxs, 'exit:' + script_name,
-                                              cell)
-            plan.update({'target_level': edge.target_level,
-                         'source_goal': goal, 'approach_cells': cells})
-            return plan
+                    domain = native_trigger_domain(
+                        self.levels, self.level, script_name)
+                    _feet_asset = (57 if l12_l13_feet_edge
+                                   else 42 if l12_l128_feet_edge
+                                   else 39 if l12_l124_feet_edge
+                                   else 49 if l12_l125_feet_edge
+                                   else 51 if l12_l11_feet_edge
+                                   else 1 if l251_l252_feet_edge else 11)
+                    if domain['asset_index'] != _feet_asset:
+                        raise PlacedSessionRefused(
+                            'exit is not packaged trigger_%d' % _feet_asset)
+                    mask_cells = {(x // 12, y // 9)
+                                  for x, y in domain['active_points']}
+                    entry = sorted(
+                        (abs(cx * 12 + 6 - goal['position'][0])
+                         + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
+                        for cx, cy in mask_cells
+                        if not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
+                    if entry:
+                        entry_cells = {(cx, cy) for _d, cx, cy in entry}
+                        try:
+                            plan = self._walk_plan_candidates(
+                                [(cx * 12 + 6, cy * 9 + 4)
+                                 for _d, cx, cy in entry],
+                                'exit:' + script_name, cell)
+                        except PlacedSessionRefused:
+                            plan = None
+                        if plan is not None:
+                            plan.update(
+                                {'target_level': edge.target_level,
+                                 'source_goal': goal,
+                                 'approach_cells': entry_cells,
+                                 'feet_entry_cells': entry_cells})
+                            if _door_snap is not None:
+                                plan['door_open'] = _feet_door
+                            return plan
+                # Stored exit cell is admission-blocked (e.g. MHDR cell in
+                # a doorway threshold): approach from a free neighbor cell
+                # instead of refusing outright (PORT approach rule).
+                pxs, cells = self._exit_approach_candidates(
+                    {cell}, goal['position'])
+                if not pxs:
+                    # Stored cell sits deep in a blocked block: approach
+                    # from free neighbors of the trigger mask cells.
+                    try:
+                        from travel import native_trigger_domain
+                        mask_cells = {
+                            (x // 12, y // 9) for x, y in
+                            native_trigger_domain(
+                                self.levels, self.level,
+                                script_name)['active_points']}
+                    except (KeyError, ValueError):
+                        mask_cells = set()
+                    if mask_cells:
+                        pxs, cells = self._exit_approach_candidates(
+                            mask_cells, goal['position'])
+                    if not pxs and mask_cells:
+                        pxs, cells = self._exit_approach_candidates(
+                            mask_cells, goal['position'], max_ring=2)
+                if not pxs:
+                    raise PlacedSessionRefused(
+                        'source exit goal cell %s (stored %s) is blocked under '
+                        'the port footprint and has no free approach cell; '
+                        'no source approach or handoff'
+                        % (cell, goal['position']))
+                plan = self._walk_plan_candidates(pxs, 'exit:' + script_name,
+                                                  cell)
+                plan.update({'target_level': edge.target_level,
+                             'source_goal': goal, 'approach_cells': cells})
+                if _door_snap is not None:
+                    plan['door_open'] = _feet_door
+                return plan
+            finally:
+                if _door_snap is not None:
+                    _layer, _name, _prev = _door_snap
+                    _layer.doors[_name]['state'] = _prev
         if active_edge:
             from scene_render import Player
             from travel import native_trigger_domain
@@ -5563,7 +5581,30 @@ class PlacedTerminalSession(PlacedSession):
 
     def walk_exit_go(self, script_name, stream):
         """Walk to the source goal, gate on arrival, then invoke staged travel."""
+        # RE-C664 corrective (2981): admissibility fail-fast - refuse
+        # unsupported targets before planning or walking (previously
+        # the walk completed and walk_travel refused at handoff).
+        # Geometry stays in walk_exit_plan; the walk_travel gate
+        # remains as backstop.
+        edge = self._walk_exit_edge(script_name)
+        if not walk_target_supported(edge.source_level, edge.script_name,
+                                      edge.target_level):
+            raise PlacedSessionRefused(
+                'walk mode supports only exact admitted edges, including '
+                'l3_1 tg_exit_L3_3.scr -> l3_3, not %s'
+                % str(edge.target_level).casefold())
+
+        def _apply_plan_door(plan):
+            # Execution-only application of the plan's opened-door
+            # assumption (planning itself is pure; see walk_exit_plan).
+            door = plan.get('door_open')
+            if door:
+                layer = getattr(self.walker.scene, 'door_layer', None)
+                if layer is not None and door in layer.doors:
+                    layer.set_state(door, 1)
+
         plan = self.walk_exit_plan(script_name)
+        _apply_plan_door(plan)
         moved = 0
         replans = 0
         while True:
@@ -5606,6 +5647,7 @@ class PlacedTerminalSession(PlacedSession):
             print('Replanning exit route after %d steps (attempt %d)'
                   % (moved, replans), file=stream)
             plan = self.walk_exit_plan(script_name)
+            _apply_plan_door(plan)
         cell = (self.walker.x // 12, self.walker.y // 9)
         active = plan.get('active_mask')
         if active is not None:

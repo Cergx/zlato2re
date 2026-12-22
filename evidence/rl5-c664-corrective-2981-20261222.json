@@ -1,0 +1,29 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2981},
+ "cycle": "RE-C664",
+ "revision": 2,
+ "iteration": 2981,
+ "date": "2026-12-22",
+ "topic": "corrective code pass: walk_exit_plan door purity, walk_exit_go fail-fast admissibility, five exact edge tuples, blocked-mask fallback pins, 8-route end-to-end handoff",
+ "verdict": "COMPLETED (code/tests, no native): planning pure (door states + checkpoint doors field unchanged on success, refusal and re-planning); admissibility separated (geometry in walk_exit_plan, fail-fast gate in walk_exit_go, backstop in walk_travel); all eight native-bound feet routes now handoff end-to-end in-process; blocked-mask fallback pinned (approach plan when mask centres blocked, refusal when nothing free).",
+ "reproduction": {
+  "script": "runs/re-2981/repro_walk.py",
+  "before": "runs/re-2981/repro_before.json (HEAD placed_terminal): door_durazky/door_market/door_kuzna 0->1 after mere walk_exit_plan and after forced refusal; frozen(session) unchanged (no door keys); _walker_doors_field() leaked {\"doors\":{door:1}}; supported 3/8 (assets 11/57/51 via WALK_DESTINATIONS); other five routes walked then refused at walk_travel gate",
+  "after": "runs/re-2981/repro_after.json: doors 0->0 on plan and refusal; doors field {} throughout; supported 8/8; handoffs exact: L1_2_e_L1_3 (309,51), L25_1_e_L25_2 (39,41), L25_2_e_L25_1 (173,389), L1_3_e_L1_2 (8,324), L1_2_8_e_L1_2 (45,84), L1_2_4_e_L1_2 (32,56), L1_1_e_L1_2 (36,60), L1_2_5_e_L1_2 (49,64)"
+ },
+ "fix": {
+  "planning_purity": "replay/placed_terminal.py walk_exit_plan: opened-door assumption snapshotted (record state incl. None) before feet+approach computation, restored exactly in finally (direct record write; set_state coerces 0/1 and would materialise absent doors); plan carries door_open binding on both feet and approach plan kinds",
+  "execution_application": "walk_exit_go applies plan door_open via set_state(1) at execution only (initial plan and each replan); a refused execution may leave the door open (execution side effect, PORT_ONLY model; planning alone never does)",
+  "admissibility": "walk_exit_go fail-fast: exact-edge walk_target_supported check before planning/walking (no walk-then-refuse); walk_exit_plan stays geometry-only (available to census); walk_travel gate kept as backstop",
+  "tuples_added": ["('l25_2','tg_exit_L25_1.scr','l25_1') asset23 C655", "('l25_1','tg_exit_L25_2.scr','l25_2') asset1 C657", "('l1_2','tg_exit_L1_2_8.scr','l1_2_8') asset42 C659", "('l1_2','tg_exit_L1_2_4.scr','l1_2_4') asset39 C660", "('l1_2','tg_exit_L1_2_5.scr','l1_2_5') asset49 C662"],
+  "widening": "none generic: no WALK_DESTINATIONS change; each added tuple exact (source, script, target) with bound native firing and resolvable destination entry proven by in-process handoff"
+ },
+ "fallback": "feet entry empty (all mask centres blocked) -> approach-candidates plan without feet_entry_cells (pinned by test_blocked_mask_falls_back_to_approach_plan, asset57); fully blocked -> refusal with door preserved (test_exit_plan_refusal_preserves_door_state + pre-existing test_no_free_approach_cell_refuses_and_preserves_state)",
+ "tests": {
+  "tests/test_exit_goal.py": "17 OK in 24.8s (5 new: door purity success+replan, refusal purity, 8-route handoffs, unsupported fail-fast before walking, blocked-mask fallback)",
+  "tests/test_door_triggers.py": "5 OK",
+  "tests/test_farewell_walk_checkpoint.py": "3 OK",
+  "tests/test_palace_walk.py (3 walk_exit_go consumer tests)": "OK in 14.6s"
+ },
+ "non_goals_respected": "no native runs this start; no new exit-edge binds; asset36 census deferred to successor after mechanism (per r2 plan); historical evidence untouched; shared frozen()/FROZEN_KEYS untouched (local door helper in tests)"
+}
