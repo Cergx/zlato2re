@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "kind": "in_cycle_plan_revision",
+ "transition_id": "RE-C665-r1-to-r2",
+ "closed_cycle": null,
+ "cycle_remains_open": true,
+ "cycle_id": "RE-C665",
+ "next_cycle": "RE-C665",
+ "decision": "revise_approach",
+ "review_budget": 6,
+ "review_baseline": 2983,
+ "preserved_iterations": [],
+ "review_path": "reviews/review-RE-C665-r1.md",
+ "review_sha256": "ee365b3d990de115c065924b5e17f417fd89dcb27a3b7df615c7f84d206416ea",
+ "disposition_path": "reviews/archive/RE-C665/revision-r1-to-r2.json",
+ "disposition_sha256": "948de18b05c736300d84d097618ccb7fe7d48d082d1199d966be88d71cd8d290",
+ "next_plan_sha256": "e9dc164477551f218f9f6b6e06d302ad131d69666d0f8cb438bed85b29f11fcf",
+ "global_plan_sha256": "2ebc2d411059a4f96414b124f9c6a83afcf77ce26469cd21e53606e909a1b46c",
+ "user_actions_sha256": "c415c402c83593b52b3aadb6198fd3e0e428a3e16895f07daef8dd767ea2654f",
+ "reports_sha256": "3598272c2d63b0652c33bb60abdad7aac96ff228731a0ddf144fa81a534d75dd",
+ "archives": [
+  {"kind": "task_plan", "path": "reviews/archive/RE-C665/task-plan-r1.md", "sha256": "4195d53b611c51af803a6872e873dfb5be40bda4dc23767657f8b2752748d343"},
+  {"kind": "reports", "path": "reviews/archive/RE-C665/iteration-reports-before-revision.md", "sha256": "24814fe159fbc1977d891a59b73823123ac90ed674961c12c4c044a8714c2c8b"},
+  {"kind": "closure", "path": "reviews/archive/RE-C665/revision-r1-to-r2.json", "sha256": "948de18b05c736300d84d097618ccb7fe7d48d082d1199d966be88d71cd8d290"}
+ ],
+ "reporter_required": false,
+ "reports_reset": false,
+ "activation_required": false,
+ "verdict": "REVISE_APPROACH r1->r2 in-cycle (not close-empty+successor): r1 executed zero starts; same G2 outcome, baseline/review_baseline 2983 preserved, N=6, hard max 10 intact. One corrective start (2984) inserted before the asset36 census, which resumes unchanged at 2985 through the corrected NativeDelivery. Verified from code+registry: 2982 PK4 refutation invalid three times over (>=650ms DOWN->DOWN vs HKCU DoubleClickSpeed 500ms; reverse-direction decel-contaminated poll-speed comparison; intervals never emitted) and watch_arrival returns 'midload' on the first hero-absent poll. Corrections to parent intent in reviews/review-RE-C665-r1.md (triple flaw, recorded-not-parametric intervals, OS threshold necessary-not-sufficient with inconclusive-no-response branch, watch_arrival contract, prep-only run wiring, interleaved fixed sequence).",
+ "recommended_state_alignment": "- Iteration: 2983 (unchanged; equals review_baseline 2983 that verify-revision requires).\n- Current NEXT: Verify reviews/transitions/RE-C665-r1-to-r2.json with verify-revision (never activate), align STATE, apply revise + status, then begin 2984 under RE-C665 r2/G2 (PK4 corrective: fast recorded double-click + watch_arrival settle fixes, then the discriminating native run experiment; asset36 census resumes at 2985). Cycle remains open, baseline/review_baseline 2983, N=6, 0/6 interval, 0/10 cycle, first start 2984. No reporter for r1 (superseded-before-iteration).",
+ "default_commands": [
+  "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C665-r1-to-r2.json",
+  "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C665-r1-to-r2.json",
+  "python tools/re_workflow.py status"
+ ],
+ "closed_cycle_reporter_input_paths": [],
+ "unresolved_blocker": "None for the revision itself. Priced r2 risks: DXWnd/game-side double-click recognition may differ from the OS path (inconclusive branch with named reopening: operator human-input control under sampler or game-side input observer); 2982 PK4 segment must re-identify exactly (kill K2); goto hero-absent immediate-False adjacent defect recorded if traces show it (priced in plan, not redesigned in 2984). Foreign dirty files untouched (AGENTS.md incl. parent C664 section + one foreign unrecorded line — parent edits only the double-click claim lines in 2984; docs/GLOBAL_AUDIT_2026-12-13.md, docs/RE_TASKS.md, runs/movement*, tests/_tmp_exits_*.png).",
+ "reviewer_verification": "Read AGENTS.md; workflow ranges 14-61, 182-207, 242-331, 332-443, 562-585; skill zlato2re-in-cycle-plan-revision; LOOP charter; STATE header through sole NEXT (Iteration 2983, C664-closed NEXT; C665 already active r1); active r1 plan/reports/global/user-actions (hashes match RE-C664 transition receipt: plan 4195d53b, reports 24814fe1, global 123ed769, user f71c517c — r1 untouched, zero starts); automation/native_delivery.py double_click_screen/goto/watch_arrival and automation/native_pointer.py click_settled/hold_input/wait_checked by direct read; evidence/rl5-c664-corrective-2982-20261222.json in full (PK4 single outbound vs double reverse, decel sample admitted, key1/key2 only); HKCU DoubleClickSpeed=500/Width=Height=4 read this review; retained driver runs/re-2982/drive15.py watch_arrival consumption; tools/re_workflow.py verify_revision/revise requirements by direct read; precedent RE-C664 r1-to-r2 receipt/disposition/pre-revision formats; tests grep (no consumer imports native_delivery). Archives byte-identical pre-replacement (sha256 verified); STATE/workflow-status/AGENTS unchanged by this revision (preimage hashes in the .pre-revision.json). No tests/builds/games launched (strategist boundary); parent runs verify-revision/revise/status after receipt.",
+ "cycle_type": "investigation+corrective fix",
+ "counts": {
+  "counted_starts": 0,
+  "interval_N_r2": 6,
+  "review_baseline": 2983,
+  "ceiling_used": 0,
+  "ceiling_remaining": 10
+ }
+}

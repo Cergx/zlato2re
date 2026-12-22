@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "kind": "pre_revision_recovery",
+ "cycle_id": "RE-C665",
+ "from_revision": 1,
+ "to_revision": 2,
+ "decision": "revise_approach",
+ "cycle_closed": false,
+ "cycle_remains_open": true,
+ "baseline_iteration": 2983,
+ "review_baseline": 2983,
+ "N": 6,
+ "preserved_iterations": [],
+ "first_unused_iteration": 2984,
+ "archives": [
+  {"source": "AUTONOMOUS_RE_TASK_PLAN.md", "path": "reviews/archive/RE-C665/task-plan-r1.md", "sha256": "4195d53b611c51af803a6872e873dfb5be40bda4dc23767657f8b2752748d343"},
+  {"source": "AUTONOMOUS_RE_REPORTS.md", "path": "reviews/archive/RE-C665/iteration-reports-before-revision.md", "sha256": "24814fe159fbc1977d891a59b73823123ac90ed674961c12c4c044a8714c2c8b"},
+  {"source": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "path": "reviews/archive/RE-C665/global-plan-before-r2.md", "sha256": "123ed7695acaad972014556317ac7740346792e4d50a875aee3f64fbd3f3f9cf"},
+  {"source": "AUTONOMOUS_RE_USER_ACTIONS.md", "path": "reviews/archive/RE-C665/user-actions-before-r2.md", "sha256": "f71c517c0f9c8bbd24aab50e2c79ad522496256afea1bda5052a91a7f2368e41"}
+ ],
+ "closure_path": "reviews/archive/RE-C665/revision-r1-to-r2.json",
+ "unchanged_preimage_hashes": {
+  "AUTONOMOUS_RE_STATE.md": "f69646da9f2378aa6d245d5654294bff0632e5d684e836e6db5f79215f40c2fc",
+  "reviews/workflow-status.json": "377bd95b00e722b7b5bc319f1037fd276af860426d15123b2b615d7205cd205e",
+  "AGENTS.md": "d9b6f72fb6ea7f2ee924ed1ea131df2ad4d85e665a79aeef22802b7b9b2a81d4"
+ },
+ "recovery": "Archives above are verbatim pre-revision copies (byte-identical, verified by sha256 before replacement). AGENTS.md hash is the revision-time preimage including the parent C664 section and one foreign unrecorded line; neither is reverted by this revision (parent edits the double-click claim in the corrective start). Restore a needed preimage only through its owner after reconciling intervening changes; never overwrite a different immutable archive. Complete the same r1-to-r2 revision; do not activate a closed cycle, reset reports, create a reporter, or begin RE from this record. Parent applies it with verify-revision then revise (never activate)."
+}
