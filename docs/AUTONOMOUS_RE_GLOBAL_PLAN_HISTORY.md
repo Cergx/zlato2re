@@ -1,3 +1,18 @@
+# 2026-12-22 - RE-C651 closed COMPLETED at one start (2966): census-first over slot1's 25 learned entries (14 executable before native skill gates; retained families carry no eligible pair, capture71 mirror positive control) native-screened the first selection Щит ветров 65 out on its red shadow-skill-4 tooltip (slot1 skill 1; no arm/cast) and switched pre-arm to learned Огненный щит 67 (shad_fireguard), whose EP5/AP10 price and [5,28,1104,2560] row were frozen pre-load; one tooltip- and hit-pointer-verified cast on Земфира debited adjacent EP/AP 50/23 -> 45/13, LIFE unchanged, record [5,28,1104,2560,-1] appended by 6.110 s (separate 15 AP arm debit unassigned, not charged to the cast); staged step_attack acceptance passed with no product change, 227 tests OK - successor RE-C652/G2 binds wounded rest healing through the kotar_terminal rest consumer.
+
+G2, baseline 2965.
+[Review](../reviews/review-RE-C651.md) ·
+[Closure](../reviews/archive/RE-C651/closure.json) · [r1 final
+plan](../reviews/archive/RE-C651/task-plan-r1.md) · [reports](../reviews/archive/RE-C651/iteration-reports.md).
+One counted start (2966 completed; five interval starts and nine
+ceiling starts surrendered at the early acceptance review). The
+census was frozen pre-load (78 catalog joined to the C650-bound
+WORDs; verdicts 14 eligible / 9 refused / 2 excluded), and the
+65->67 switch followed the plan's named contingency on a native
+skill gate recorded before arming. Downstream FIRE_RES mitigation,
+live tick expiry and the 15 AP arm cause remain unobserved; G4
+remains PARTIAL.
+
 # 2026-12-22 - RE-C650 closed partial at one start (2965, bound park (a)): the standard foreground-allowed session reached combat/book and the Server writer (14016dd8) plus live 97-entry registry bound the six school WORDs at actor+0x10a0; all ten save/live joins agree, DARK bit 7 (dark_boiling_blood) is absent in every reachable slot while bit 0 (mirror positive control) is present on slots 1/2, so no cast was attempted and no pair/pin landed; the bound sheet-dword 44-46 source corrected known_spells (RED [0,1,13] vs native 25 for slot1, GREEN all ten books and the saved viewer selector at both sizes) and the old Training cast scenarios were quarantined onto an explicit synthetic book - successor RE-C651/G4 takes a different learned entry through its real combat consumer
 
 G4, baseline 2964. [Review](../reviews/review-RE-C650.md) ·

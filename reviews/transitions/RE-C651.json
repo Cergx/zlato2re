@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C651-to-RE-C652",
+  "closed_cycle": "RE-C651",
+  "next_cycle": "RE-C652",
+  "review_path": "reviews/review-RE-C651.md",
+  "review_sha256": "efa497062bcd34939b03ae1fc326ce2cc72e419dd5cfe56b36d8dc684fd222d5",
+  "next_plan_sha256": "1e784dfdc4b1a04a4181118c06ac56f901d03deb259ef3a1873523f3c250afdd",
+  "global_plan_sha256": "b5a6184b00783541faaaf17a8b9a7e7a3024968ed1b60dd3a4115f218198c7fe",
+  "user_actions_sha256": "a5a0a32a6f953d457d872e9747bbd2a83a6f2e318cd06c2bf1b9d425af5f1824",
+  "reports_sha256": "3abad4e38473160c973ad435895fafb48313c7b9ae7ffa254536a457e6c17578",
+  "closure_path": "reviews/archive/RE-C651/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C651/task-plan-r1.md",
+      "sha256": "24a6343e99b9beb2e3714e02dce676ad829ed8fa16e619d075b20b310df713d2",
+      "kind_note": "verbatim final r1 task plan (header names RE-C651 revision 1)"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C651/iteration-reports.md",
+      "sha256": "b99e858742f3c47a2ce00ef27046e37b3e5c2f04e67f62202e81e85ed2d1b0b6",
+      "kind_note": "verbatim pre-reset active reports (2966; header review_baseline 2965 matches archived final r1 plan)"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C651/closure.json",
+      "sha256": "4caa67c75606635ed479126aa7c18bae923d1de8b6cb436e9793086ae4424655"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "ACCEPT 2966 as executed and recorded; close RE-C651 COMPLETED at revision 1 with one counted start, five interval starts and nine ceiling starts surrendered at this early acceptance review. The r1 decision rule is met: exactly one eligible learned entry (slot1 Огненный щит 67, shad_fireguard) has its debit+effect observables natively bound (adjacent EP/AP 50/23 -> 45/13, LIFE unchanged, delayed record [5,28,1104,2560,-1] on Земфира, tooltip and hit-pointer gates, one cast) and the staged consumer acceptance passes against the bound values with non-change controls intact (known_spells join, projection, actual step_attack hero->zem, refusal/turn-recompute, model-only scripted tick continuation; 227 tests OK; no product change). The 65->67 switch followed a native red skill tooltip (shadow 4 vs slot1 skill 1) recorded before arming, with the 67 prediction frozen pre-load in the census catalog — no fitting. The separate 15 AP arm debit before aim is unassigned and not charged to the cast (quick-slot ОД:10 label, frozen prediction and adjacent debit isolate the priced 10); downstream FIRE_RES mitigation, live tick expiry and append-latency timing are unobserved limits. Successor RE-C652/G2 takes the distinct player action of wounded rest healing through the kotar_terminal rest consumer (another spell same consumer, downstream mitigation without a native fire source, live-tick continuation and unobserved global-map selection compared and rejected in the review).",
+  "recommended_state_alignment": "- Iteration: 2966 (unchanged header; it already equals the new review baseline 2966 that verify-transition requires).\n- Current NEXT: RE-C651 closed COMPLETED at revision 1 (one counted start 2966: learned Огненный щит 67 cast bound adjacent EP/AP 50/23->45/13 with delayed FIRE_RES record [5,28,1104,2560,-1] on Земфира key2, LIFE unchanged; staged step_attack acceptance, no product change; Щит ветров 65 screened out pre-arm on red shadow-skill-4 tooltip for slot1; separate 15 AP arm debit unassigned; downstream mitigation/live tick unobserved). Apply reviews/transitions/RE-C651.json (verify-transition, activate), dispatch the RE-C651 closed-cycle reporter, then STOP before any successor start (2967) per the assignment for this dispatch chain; no begin until the operator resumes the loop. Successor prepared: RE-C652/G2 r1 (wounded rest healing: Dec-12/guardhouse census first, R1 preserved-credit vs R2 rest-quantized pre-registration from the bound sheet, one clean idle+rest native measurement on the proven route, staged kotar_terminal rest pin; N=6, review baseline 2966). Do not edit reviewer-owned plan/global/user-actions files during alignment.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C651.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C651.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C651 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C651",
+    "python tools/re_workflow.py status",
+    "STOP before any successor start (2967) per assignment; no begin until the operator resumes the loop"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C651.md",
+    "reviews/archive/RE-C651/closure.json",
+    "reviews/archive/RE-C651/task-plan-r1.md",
+    "reviews/archive/RE-C651/iteration-reports.md",
+    "reviews/transitions/RE-C651.json",
+    "reviews/transitions/RE-C650.json",
+    "evidence/rl5-c651-fireguard-20261222.json",
+    "runs/re-2966/census.py",
+    "runs/re-2966/pre.json",
+    "runs/re-2966/selection.txt",
+    "runs/re-2966/step.py",
+    "runs/re-2966/check.py",
+    "runs/re-2966/one.jsonl",
+    "runs/re-2966/one-before-1.bin",
+    "runs/re-2966/one-5-2.bin",
+    "runs/re-2966/mirror.png",
+    "runs/re-2966/shield.png",
+    "runs/re-2966/fire.png",
+    "runs/re-2966/firelate.png",
+    "runs/re-2966/final-combat_sim.log",
+    "runs/re-2966/final-magic_entries.log",
+    "runs/re-2966/final-magic_cost.log",
+    "runs/re-2966/final-spellbook.log",
+    "runs/re-2966/final-scenario_demo.log",
+    "runs/20261222T131653.530217Z-input-df586a45/manifest.json",
+    "replay/combat_sim.py",
+    "tests/test_combat_sim.py",
+    "tests/test_scenario_demo.py",
+    "tests/test_magic_entries.py"
+  ],
+  "required_report_content": "RE-C651, старт 2966, закрыт полностью (COMPLETED) на первом старте; пять стартов интервала и девять стартов потолка сданы на досрочной проверке по достигнутому результату. Цель: применить другое выученное заклинание героя целиком через настоящий боевой путь порта, не подгоняя значения. Достигнуто: сначала по заранее замороженному каталогу выбрали заклинание «Щит ветров», но в живой игре его подсказка оказалась красной — герою не хватает навыка магии теней (нужно 4, есть 1), поэтому его не применяли; до взятия в руки выбрали другое выученное заклинание того же раздела — «Огненный щит», чьё заранее записанное предсказание (5 энергии и 10 очков действия, эффект +28 к сопротивлению огню на 10 ходов) уже лежало в каталоге до загрузки. В живой игре выполнен ровно один каст по союзнице Земфире с проверкой по подсказке и указателю цели: цены списались точно 50/23 -> 45/13, здоровье всех участников не изменилось, а с небольшой задержкой появилась ровно предсказанная запись эффекта. В порту тот же каст воспроизведён настоящим боевым шагом на ту же союзницу с теми же ценами и записью, отказ при нехватке энергии и пересчёт очков в начале хода тоже проверены; менять код порта не понадобилось, всего 227 тестов зелёные. Честные границы: отдельный расход 15 очков действия при взятии заклинания в руку не объяснён и в цену заклинания не входит; будет ли щит на самом деле снижать входящий огненный урон и как запись тикает по ходам в живой игре — не наблюдалось. Следующий этап RE-C652/G2 берёт другое действие игрока — отдых раненого героя — и сверяет лечение при ожидании и отдыхе с портом на настоящем потребителе отдыха в терминале Котара.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C652: the 15 AP arm-step debit cause is unassigned (adjacent debit + quick-slot ОД:10 + frozen prediction isolate the cast price of 10); shad_airshit 65 is refuted only for slot1's skill (shadow 1 < 4) — another hero with the entry and skill is untested; downstream FIRE_RES mitigation and live tick expiry are unobserved (no native fire source against the buffed ally in the supported scene; scripted-tick assertions are model-only); native append latency (~6.110 s) vs immediate model append is a timing limit, fields exact. Per assignment for this dispatch chain, no successor start begins until the operator resumes the loop after transition and reporting. UA-C023-ATTACH remains deferred and optional. POISON_DMG factor branch PARKED per C648; sheet-effect gate per C646; 0x20 branch per C630; Training cross-record stage per C629; tick tail after C631; trigger_11 per C628; capacity branch per C627; clock-gated rows per C633; dark_boiling_blood reopening only on an independently verified learned source per C650.",
+  "reviewer_verification": "Read AGENTS.md, docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md (Scope of the next experiment, Ownership, Original-runtime evidence trigger, Review decisions, Fresh dispatch, Strategic transition incl. closed-cycle protocol and in-cycle revision, Machine-readable headers, Optimization restraint), AUTONOMOUS_RE_STATE.md header through its sole NEXT (Iteration 2966, RE-C651 r1 early-review NEXT; operator notes by search in assignment), AUTONOMOUS_RE_LOOP.md, skill://zlato2re-native-cast-slot-verification and skill://model-mechanism-product-observability, AUTONOMOUS_RE_GLOBAL_PLAN.md (top C650-closed/C651-active paragraphs, Current strategy, G4 ledger), the active r1 AUTONOMOUS_RE_TASK_PLAN.md and AUTONOMOUS_RE_REPORTS.md (2966) — both archived verbatim BEFORE any reset to reviews/archive/RE-C651/task-plan-r1.md (sha256 24a6343e…, byte-identical to the active plan at copy time) and reviews/archive/RE-C651/iteration-reports.md (sha256 b99e8587…, byte-identical at copy time); closure.json written beside them. Independently checked the decisive claims against raw artifacts: pre.json freeze (mtime before stage1; all pre['hashes'] re-verify; verdict counts recounted 14/9/2 over 25 learned); selection.txt mtime before arm.jsonl first event; shield.png red shadow-skill-4 tooltip vs bound skill 1; fire.png/firelate.png Огненный щит tooltips and right-panel selection; armed.png purple quick-slot icon labelled ОД:10; one.jsonl hit==placement==278426184, adjacent 50/23 (one-before-1.bin pools 80/50/23, count 0) -> 45/13 with record (5,28,1104,2560,-1) decoded directly from one-5-2.bin (count 1) by 6.110 s and LIFE unchanged; exactly one cast action across all 23 run jsonl labels (timeline census); launcher manifest re-hashed to d98b2f4b… matching evidence (COMPLETED/focused, menu gate 2742/17.001 s, window_closed, disposable reset, baseline_hashes_match x2); evidence sha256 set re-verifies. Read the actual consumers: tests/test_combat_sim.py test_learned_fireguard_cast (learned join -> projection -> real step_attack hero->zem with bound target_energy 86/life 44 -> begin_turn recompute; scripted Ilon stages labelled model-only), tests/test_scenario_demo.py projection dicts, replay/combat_sim.py step_attack/simulate_battle/new_battle_state spell_args defaults, and the brick-wall row pin context in tests/test_magic_entries.py; final logs re-read (138/27/49/4/9 = 227 OK). Discriminating reading: a stale or field-permuted output would have to coincide on frozen catalog, tooltip/price-label frames, adjacent debit and raw record bytes; the pre-aim 15 AP is separated by three independent discriminators and recorded unassigned. Successor comparison recorded in the review (spell repeat / downstream mitigation / live tick / global-map rejected with reasons; wounded rest chosen: proven Dec-12 route runs/experimental-rest/result.json + runner manifest re-read, guardhouse points in replay/life_regen.py docstring, kotar_terminal rest consumer read — LifeRegen.advance_rest_hours behind the PORT_ONLY-labelled regen print — and rest_advance.py clock-only consumer). GLOBAL_PLAN (title 2966, C651-closed paragraph prepended, C652/G2 strategy line, G4 ledger clause) and GLOBAL_PLAN_HISTORY (C651 entry prepended, prior bytes preserved) updated; USER_ACTIONS refreshed in Russian (help not required, UA-C023 still deferred in its carried line); REPORTS reset to the RE-C652 header (review_baseline 2966, N=6) only after archives verified; this receipt written last. No STATE, workflow-status, product, evidence, launch, test, git staging/commit or successor-start actions taken by the reviewer.",
+  "cycle_type": "product integration",
+  "counts": {
+    "counted_starts": 1,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 1,
+    "ceiling_surrendered": 9
+  }
+}

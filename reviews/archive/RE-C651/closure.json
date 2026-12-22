@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C651",
+  "closed_cycle": "RE-C651",
+  "final_revision": 1,
+  "cycle_closed": true,
+  "decision": "close_completed",
+  "status": "completed",
+  "global_milestone": "G4",
+  "baseline_iteration": 2965,
+  "review_baseline": 2965,
+  "iteration_range": [2966, 2966],
+  "revision_ranges": {
+    "1": [2966]
+  },
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "surrendered_ceiling_starts": 9,
+  "surrendered_interval_starts": 5,
+  "completed_iterations": [2966],
+  "research_only_iterations": [],
+  "partial_iterations": [],
+  "late_starts": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "outside_ledger_disclosed_iterations": [],
+  "outcome": "RE-C651 closes COMPLETED at revision 1 with one counted start (2966, completed; five interval starts and nine ceiling starts surrendered at the early acceptance review). The census-first bundled start joined slot1's C650-bound 25-entry learned list to the 78-entry catalog (14 executable in both consumers before native skill gates; retained families formula70-73, s54/s55, ap-writers/cost/endtoend evidence and task-ilon-retaliation carry no eligible pair, with capture71 mirror as positive control), pre-registered every candidate's observables before any load, and recorded the native skill gate that made the first selection (shad_airshit 65, red shadow-skill 4 tooltip vs slot1 skill 1) unusable before any arming. Selection switched in-session before arming to learned shad_fireguard 67 (Огненный щит), whose EP5/AP10 price and effect row [5,28,1104,2560] were already frozen pre-load in the census catalog; one tooltip-verified, hit-pointer-verified aimed cast on Земфира debited adjacent EP/AP 50/23 -> 45/13, left all LIFE unchanged, and appended exactly [5,28,1104,2560,-1] to Земфира by 6.110 s. The staged consumer acceptance (known_spells join, spell_cast_projection price/row, actual step_attack hero->zem pools/record/life, begin_turn recompute, EP4 refusal fallback, model-only scripted tick continuation) passed with no product change; 227 tests OK across combat_sim/magic_entries/magic_cost/spellbook/scenario_demo. A separate 15 AP debit between book exit/arm and aim (AP38->23) is unassigned and not charged to the cast; the adjacent pre-click read isolates the priced debit. G4 remains PARTIAL.",
+  "accepted": [
+    "2966 (completed, r1 sole start): pre-load census (runs/re-2966/pre.json frozen before stage1, reviewer rechecked mtime 1797945403 < 1797945488 and all source hashes) joined the 78 school/AP catalog to slot1's bound WORDs [72,563,483,787,152,43] (reviewer rechecked verdict counts: 14 eligible, 9 refused, 2 excluded over 25 learned; 53 catalog entries have no verdict); retained families were each checked with the capture71 mirror pair ([0,2,80,8,-1], EP50->45) as positive control and none carries an eligible paired sample (s54/s55 are separate single-pool watchpoint hits without paired records; retaliation live* are weapon/Space gestures).",
+    "Native selection gate and switch (no fitting): shield.png tooltip for Щит ветров (65) is red — «Требование навыка магии теней: 4» vs slot1 skill 1 from the bound sheet inputs [intel 11, skill17 1, school skill 1, scale 1.13]; no arm or cast was attempted for 65. selection.txt (reviewer rechecked mtime 1797945591 < arm.jsonl first event 1797945601) records the switch before arming to the same-school learned Огненный щит (67), whose exact prediction (EP5/AP10, row [5,28,1104,2560], zero damage) was computed pre-load in catalog.shad_fireguard.demo; the plan's named contingency (another eligible entry on a changed census verdict) covers the branch.",
+    "Slot verification by name (native-cast-slot skill): mirror.png is the positive control (Зеркало боли, AP10/EP5); fire.png tooltip reads Огненный щит AP10/EP5/+28 fire resistance/10 turns; the late frame firelate.png shows Огненный щит selected in the right panel with the same values (one-frame-late UI read correctly); armed.png shows the purple fireguard quick-slot icon labelled ОД:10 in combat — discriminating the cast entry from the previously selected airshit (AP15) by both name and price label.",
+    "Cast bind (PROVEN_RUNTIME, one cast): runs/re-2966/one.jsonl hit==placement==278426184 (key2 Земфира), one settled click, exactly one cast action across all run jsonl (reviewer timeline census over 23 labels); adjacent EP/AP 50/23 -> 45/13 by tag0 (0.476 s from pre-read), no record through tag4 (4.101 s), record [5,28,1104,2560,-1] on Земфира by tag5 (6.110 s) and still present at settled; reviewer decoded one-before-1.bin (count 0, pools LIFE/EP/AP 80/50/23) and one-5-2.bin (count 1, 44/86/27, record exactly (5,28,1104,2560,-1)); LIFE 80/44/99 unchanged; launcher manifest sha256 d98b2f4b… (reviewer re-hashed, matches evidence) COMPLETED/focused, menu gate 2742 colors in 17.001 s, window_closed, disposable_reset_after, baseline_hashes_match twice in launch.log; interactive session 147.564 s.",
+    "Consumer acceptance (staged, real consumer, no product change): tests/test_combat_sim.py test_learned_fireguard_cast derives the entry from the slot1 save through known_spells (id 67), asserts projection price/row, then runs the actual step_attack hero->zem with bound inputs (pools 50/23, target_energy 86 = Земфира's native EP, life 44) asserting pools 45/13, records zem [row], life unchanged, and begin_turn recompute to the bound fresh-turn AP 38; simulate_battle refusal (EP4 -> fallback arrow spends 12 only) and the scripted Ilon continuation (durations 9, then 8/9 ticks) are asserted as model-only stages, explicitly not native aim/tick claims. tests/test_scenario_demo.py's three stale projection dicts were extended with effect_row/side_row/result_flags per the no-row contract and the independently test_magic_entries-pinned brick-wall row (19,16,0x450,0x200), prior assertions retained. Final logs: combat_sim 138, magic_entries 27, magic_cost 49, spellbook 4, scenario_demo 9 — 227 OK."
+  ],
+  "remaining": [
+    "The separate 15 AP debit between firelate (AP38, book open) and armed (AP23, book exited/spell armed) is unassigned: it is not part of the bound cast price (quick-slot label ОД:10, frozen prediction, and the adjacent pre-click debit 50/23 -> 45/13 all isolate 10), and no cause is claimed; capture71's first-cast excess has the same shape (arm-step overhead before a clean second cast in capture72), but that is correlation, not a bound cause.",
+    "65 (shad_airshit) usability is refuted only for slot1 (shadow skill 1 < required 4, red tooltip natively); another hero carrying both the entry and the skill is untested. The native append latency (~6.110 s to tag5 vs the model's immediate append in step_attack) is a timing limit, not a field discrepancy: record fields/target are exact, wall-clock staging is not modeled and not claimed.",
+    "Downstream FIRE_RES mitigation is unobserved and unmodeled: no native fire-damage source against the buffed ally exists in the supported Training scene, and no live tick/expiry or second cast was observed (scripted Ilon ticks in the test are model-only). Reopening either needs a supported native fire source or a live multi-round trace, not another scripted assertion.",
+    "Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648 (no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20 status-record branch PARKED per C630; Training cross-record stage unobservable per C629 (consumer tick assertion landed in C631); tick tail parked after C631; trigger_11 PARKED per C628; capacity branch PARKED per C627, not mixed in; product-level clock-gated template rows PARKED per C633; dark_boiling_blood reopening only on an independently verified learned source per C650. G4 remains PARTIAL (connected progression and ending open)."
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "interval_reviews": [
+    "reviews/review-RE-C651.md"
+  ],
+  "prior_revision_receipts": [],
+  "review_path": "reviews/review-RE-C651.md",
+  "reporter_required": true,
+  "reporting_note": "RE-C651 only (2966, one counted start; five interval and nine ceiling starts surrendered at the early acceptance review). Supported: a different learned entry (slot1 Огненный щит 67) completed through its real combat consumer with a pre-registered prediction, adjacent native debit and exact delayed record, staged step_attack acceptance and no product change. Limits: one cast/one hero state; the 15 AP arm debit unassigned; 65 refuted for slot1 skill only; downstream resistance mitigation and live tick unobserved. G4 remains PARTIAL; successor RE-C652/G2 binds wounded rest healing through the kotar_terminal rest consumer.",
+  "next_cycle": "RE-C652"
+}

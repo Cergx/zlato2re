@@ -1,161 +1,179 @@
-<!-- re-plan {"cycle_id":"RE-C651","revision":1,"status":"active","type":"product integration: take exactly one different entry from slot1's bound learned list through its real combat consumer - census retained native samples first, else one pre-registered fresh native cast on the proven standard foreground-allowed route, bound pair/record joined stage-by-stage, staged consumer acceptance on bound values, or a named bound park with join tables","global_milestone":"G4","baseline_iteration":2965,"review_baseline":2965,"N":6,"latest_review":"reviews/review-RE-C650.md"} -->
-# RE-C651/G4 r1 - A different learned entry completes through its real combat consumer: census first, fresh cast only if no sample carries the observables
+<!-- re-plan {"cycle_id":"RE-C652","revision":1,"status":"active","type":"product integration: bind wounded rest healing (idle control vs native 1h rest) on one native actor in a restable zone, pre-registered rivals from the bound sheet, staged acceptance through the kotar_terminal rest consumer, or a named bound park","global_milestone":"G2","baseline_iteration":2966,"review_baseline":2966,"N":6,"latest_review":"reviews/review-RE-C651.md"} -->
+# RE-C652/G2 r1 - Отдых раненого героя: idle-контроль против нативного отдыха, предсказания записаны до загрузки
 
-[Review C650](reviews/review-RE-C650.md) · [C650 closure](reviews/archive/RE-C650/closure.json) · [C650 r1 final plan](reviews/archive/RE-C650/task-plan-r1.md) · [C650 reports](reviews/archive/RE-C650/iteration-reports.md) · [2965 learned bind](evidence/rl5-c650-learned-20261222.json) · [Spellbook](replay/spellbook.py) · [Spells](replay/spells.py) · [Magic cost/resolver](replay/magic_cost.py) · [Combat sim](replay/combat_sim.py)
+[Review C651](reviews/review-RE-C651.md) · [C651 closure](reviews/archive/RE-C651/closure.json) · [C651 r1 final plan](reviews/archive/RE-C651/task-plan-r1.md) · [C651 reports](reviews/archive/RE-C651/iteration-reports.md) · [2966 fireguard bind](evidence/rl5-c651-fireguard-20261222.json) · [Life regen](replay/life_regen.py) · [Kotar terminal](replay/kotar_terminal.py) · [Rest clock](replay/rest_advance.py) · [Dec-12 experimental rest](runs/experimental-rest/result.json) · [Life regen evidence](evidence/life-regen-20261212.json)
 
-**RE-C650 closed PARTIAL at revision 1 (one counted start 2965; five interval
-starts and nine ceiling starts surrendered at the early boundary review on the
-pre-declared bound park): the standard foreground-allowed session reached
-combat/book, Server 14016dd8 and the live registry bound the six school WORDs
-at actor+0x10a0, all ten save/live joins agree, and DARK bit 7
-(dark_boiling_blood) is absent in every reachable slot (bit 0 mirror positive
-control present on slots 1/2), so no cast/pair/pin for that entry; the bound
-sheet-dword 44-46 source corrected `known_spells` (RED [0,1,13] vs native 25
-for slot1; GREEN all ten books and the saved viewer selector at both sizes)
-and the Training cast scenarios were quarantined onto a synthetic book.
-RE-C651 compares distinct deliverables (C650 review) and rejects reopening
-boiling_blood without an independently verified learned source; it takes a
-different learned entry instead. Carried parked boundaries unchanged:
-POISON_DMG factor branch PARKED per C648 (no return in any outcome);
-sheet-effect mechanism gate parked per C646; 0x20 status-record branch
-PARKED per C630; Training cross-record stage unobservable per C629 (consumer
-tick assertion landed in C631); tick tail parked after C631; trigger_11
-PARKED per C628; capacity branch PARKED per C627, not mixed in; product-level
-clock-gated template rows PARKED per C633. G3 remains PARTIAL; G4 remains
-PARTIAL (connected progression and ending open).
+**RE-C651 closed COMPLETED at revision 1 (one counted start 2966; five interval
+starts and nine ceiling starts surrendered at the early acceptance review): a
+different learned entry (slot1 Огненный щит 67, shad_fireguard) completed through
+its real combat consumer — census frozen pre-load (14/25 executable before native
+skill gates; retained families empty with capture71 mirror positive control), the
+first selection Щит ветров 65 native-screened out on its red shadow-skill-4
+tooltip before any arming, the switch to 67 covered by the plan's named
+contingency with its EP5/AP10 + [5,28,1104,2560] prediction already frozen, one
+tooltip/hit-pointer-verified cast on Земфира debiting adjacent EP/AP
+50/23 -> 45/13 with LIFE unchanged and the exact delayed record appended by
+6.110 s; staged known_spells/projection/step_attack acceptance passed with no
+product change (227 tests OK). Limits carried: the separate 15 AP arm debit is
+unassigned (not the cast price), downstream FIRE_RES mitigation and live tick
+expiry are unobserved, 65 is refuted for slot1's skill only. RE-C652 compares
+distinct deliverables (C651 review) and rejects another spell through the same
+consumer, downstream mitigation without a native fire source, live-tick
+continuation of the same outcome, and the global-map transfer with unobserved
+map selection; it takes the distinct player action of resting while wounded.
+Carried parked boundaries unchanged: POISON_DMG factor branch PARKED per C648
+(no return in any outcome); sheet-effect mechanism gate parked per C646; 0x20
+status-record branch PARKED per C630; Training cross-record stage unobservable
+per C629 (consumer tick assertion landed in C631); tick tail parked after C631;
+trigger_11 PARKED per C628; capacity branch PARKED per C627, not mixed in;
+product-level clock-gated template rows PARKED per C633; dark_boiling_blood
+reopening only on an independently verified learned source per C650. G2 remains
+PARTIAL; G4 remains PARTIAL (connected progression and ending open).
 
 ## Outcome
 
-Make exactly one spell entry's cast complete through its real consumer with a
-natively bound observable set (EP/AP debit plus its target/pool/record effect
-for that entry's IDSPEC arm), where the entry is learned by a reachable hero
-per the C650-bound WORDs — or prove the candidate set empty under the stated
-criteria and park with join tables. One coherent outcome; census bundled in
-the first start before any native load; no prep-only starts (each start
-bundles selection/pre-registration, the cast or sample join, and consumer
-acceptance, or the bound park); no invented values (expected debit/effect
-must be the bound native observables, replay-derived predictions recorded
-before loading); no fixture re-pin to a fit.
+Make wounded rest healing bound end-to-end: exactly one wounded native
+actor/state in a restable zone, with idle-control healing over a measured
+game-time span **and** native-rest healing over one nominal hour adjacent-joined
+(LIFE/clock/rate reads), port predictions pre-registered from the bound sheet
+before any load, and the staged pin landed through the arm's actual consumer —
+the kotar_terminal `rest <hours>` command state (`LifeRegen`) — or prove the
+named boundary and park. One coherent outcome; census bundled in the first start
+before any native load; no prep-only starts (each start bundles
+census/pre-registration, the measurement or retained join, and consumer
+acceptance, or the bound park); no invented values (expected heal counts must
+be computed from the bound sheet by the existing formula before loading); the
+wounded starting LIFE may be installed only through the proven Dec-12
+save_editor experimental route on the disposable work copy, labelled as an
+input state with hashes — never presented as a found save state, and baseline
+saves are never touched.
 
-- **Candidate criteria (fixed before the first start).** Slot1's bound learned
-  list is [2,5,9,10,13,14,21,24,25,37,38,39,44,46,48,50,52,56,58,59,63,64,65,67,73]
-  (evidence/rl5-c650-learned-20261222.json; `known_spells` derives it from
-  sheet dwords 44-46). Eligible: admitted/parsed by `load_magic_entries`,
-  executes in its consumer without seeding, and NOT excluded: id 2
-  dark_death_mirror (chain-pinned C647 — non-change control), id 0
-  dark_boiling_blood (not learned, C650), any POISON_DMG (IDSPEC 0) entry
-  (parked C648), C631 tick-pinned entries dark_imbecility/gods_ice_blood
-  points as objective (controls only). Prefer an entry whose IDSPEC arm
-  differs from mirror's appended-record damage arm, so the acceptance
-  exercises a distinct pool/record write; if only mirror-arm entries qualify,
-  say so in the evidence and proceed with the best-supported one.
-- **Census leg (first start, before any load).** Enumerate: the 78-entry
-  catalog joined to slot1's learned list; retained native cast families
-  (runs/formula-100/live-formula70-73, s54/s55, ap-writers session55,
-  endtoend/cost evidence, task-ilon-retaliation) for a sample of an eligible
-  entry carrying EP/AP debit + effect observable; both consumers
-  (`combat_sim` hero_spell path and `scenario_demo.spell_cast_projection` /
-  Training cast path, whichever the arm actually feeds). Record per-candidate
-  verdicts with the discriminating observable or its absence. A clean zero
-  from an unvalidated family is a scanner property, not a boundary: each
-  family needs a positive control (mirror pair in capture71) before its
-  emptiness counts.
-- **Pre-registration (before any fresh load, carried shapes).** For the
-  selected entry at the bound inputs (hero sheet stats/pools from the loaded
-  save, school skill, scale via `magic_cost`): predicted EP/AP debit, and the
-  arm's effect (pool write amounts, appended record fields, or transfer
-  amounts) computed by the existing resolver — recorded before loading.
-  Rivals: priced-arm reading (bound by the fresh/retained native observables);
-  fixture-wrong reading (correct only to a bound native pair, never to a
-  fit); refusal-is-correct (hero EP/pool below price — the refusal-before
-  control); not-learned reading (already falsified for slot1's list by C650,
-  kept only if a different hero is loaded).
-- **Native cast leg (same or later start, only if the census finds no
-  qualifying retained sample).** Standard owned launcher route proven in
-  2961/2965 (foreground permitted for the verified owned GX window under
-  standing authorization; verified-window and positive-control gates; no
-  global unlock keys, no security-policy change, no elevation). Load slot1
-  first (its list is bound); if the selected entry is not in the loaded
-  hero's WORDs, another reachable hero whose bound list contains it is the
-  named branch (same consumer, no new cycle). Slot identification: hover
-  tooltip name verified by screenshot (positive control: a known slot's
-  tooltip read correctly first), never icon guessing alone; native UI slot
-  order is not claimed from the port's ascending derived order — if tooltip
-  identification fails for every occupied slot, that is a delivery boundary
-  for this start, recorded with frames. Exactly one fresh cast: book ->
-  school tab -> tooltip-verified slot -> CAST -> hover-verified aim (capture71
-  gate: hit pointer equal to the target's placement pointer) -> click;
-  adjacent pre/post EP/AP and target/pool reads with NO navigation between
-  (the attempt71 first-cast AP excess is the contamination mode). Owner
-  session only per the pre-begin gate; WM_CLOSE; verified reset. Two reads
-  of one cast are not two casts.
+- **Candidate state criteria (fixed before the first start).** One hero actor
+  whose bound sheet has native skill 20 (sheet dword 31) > 0, so the proven
+  regeneration gate is open, and whose LIFE sits below max by more than the
+  largest predicted heal in the measurement (cap must not mask the count), in
+  an area proven restable by retained evidence. Primary route: the Dec-12
+  experimental-rest route (slot10-installed wounded copy loaded into L1_2_10,
+  runner runs/20261212T085909.414365Z-input-f1e4df86) if its joins name the
+  exact install/load/rest inputs. Named pivot: the slot4 guardhouse route of
+  runs/regen-watch/exp*.json (same consumer, no new cycle). Excluded as the
+  measured hero: sheet-parameter variants (crafted con/skill20 edits are Dec-12
+  controls, not the hero), skill20=0 states (gate closed; retained control
+  only), and any state whose wounded install cannot be hash-verified in the
+  work copy before load.
+- **Census leg (first start, before any load).** Join: the Dec-12 experimental
+  result + runner manifest (segments classified: load-transition contamination
+  with 162 rejected samples, idle 59.9893 real s / 3599.94 game s LIFE 4->16,
+  rest 0.9986–1.0052 real s / 3596–3715 game s LIFE 6->16, rates 1->60->1); the
+  guardhouse points (edi 306 -> ~360 spacing / 10 per rest hour; 228 -> ~240;
+  168 -> 240 / 15 per hour; 114 -> ~120; skill20=0 never); evidence/
+  life-regen-20261212.json; and both consumers (`LifeRegen.advance_rest_hours`
+  behind kotar_terminal `rest`, whose print is labelled PORT_ONLY today, and
+  the clock-only `advance_rest` projection in scenario_demo). Positive control
+  required before any emptiness claim: the guardhouse edi-306 rest point
+  (10/hour) must be re-found in the retained joins. Record what Dec-12 does not
+  discriminate: sequential idle-then-rest segments on one actor with a
+  contaminated load transition and no per-tick LIFE trace.
+- **Pre-registration (before any fresh load).** From the measured hero's bound
+  sheet (constitution dword 1, skill20 dword 31, LIFE/max via the bound
+  FUN_1400c304 formula): edi = `regen_interval_seconds(con, skill20)`, and the
+  predicted LIFE after exactly 3600 game-seconds idle and after one nominal
+  rest hour under each rival: (R1) preserved-credit — heals = elapsed//edi
+  with remainder carried across segments (edi 306: 11/hour idle and rest);
+  (R2) rest-quantized — during accelerated rest the clock advances in ~120
+  game-second ticks and each heal resets the pending elapsed, spacing
+  ceil(edi/120)*120 (edi 306: 10/rest hour; this is the port's current rest
+  model — state the exact code reading in the evidence, including what
+  `advance_rest_seconds` does with remainders outside rest); (R3)
+  rest-is-clock-only (no heal while resting; falsified if the Dec-12 rest
+  segment joins cleanly, kept until then); (R4) the x0.85/x0.55 mode branches
+  behind the unidentified global flag (invoke only if a measured ratio matches
+  their spacing; then the missing observable is the flag/mode source, named).
+  A count is discriminating only if R1 and R2 predictions differ for the chosen
+  sheet (edi not a multiple of 120 within the span); if they coincide, that is
+  recorded and the second-duration branch (3h) is the named discriminator.
+- **Native measurement leg (same or later start, only if the census leaves a
+  rival undiscriminated — expected).** Standard owned launcher route under
+  standing authorization (verified-window and positive-control gates; no global
+  unlock keys, no security-policy change, no elevation). Install the wounded
+  copy only via the proven save_editor experimental route on the disposable
+  work slot (hash recorded, labelled input state); load; verify actor sheet
+  dwords, LIFE, area and clock rate adjacent before any segment. Idle control:
+  rate-1 observation over >=3600 game seconds with periodic LIFE/clock reads
+  and no input but focus gates. Rest segment: native rest UI 1h with the rate
+  bracket (1->60->1) bracketed by reads, adjacent pre/post LIFE+clock. A
+  per-tick LIFE trace segment is authorized **only** if the counts contradict
+  both R1 and R2 (that contradiction is the named trigger). WM_CLOSE; verified
+  reset; baseline hashes match. Two segments on one actor are one measurement
+  of two modes, not two independent samples — stated in the evidence.
 - **Consumer acceptance leg (same bundled start as the binding).** Join
-  stage-by-stage (price, debit, effect write/record, pool totals) against
-  the native observables, then land the staged acceptance through the arm's
-  actual consumer (`simulate_battle(hero_spell=...)` by max_rounds
-  truncation where the arm is a hero_spell arm; the Training/demo cast
-  consumer where the arm feeds it): refusal-before (unaffordable -> fallback,
-  no debit), priced cost, per-cast debit with turn recompute, effect
-  write/record exactly as bound, pools in the result — each stage asserted
-  separately. RED before any consumer fix through the intended consumer;
-  GREEN after, with test_magic_entries, test_magic_cost, test_combat_sim
-  green and non-change controls intact: mirror chain pin (C647 values),
-  boiling_blood absence from slot1's list and unpinned pair (C650),
-  natr_acid_cloud resolver pin, C631 tick points, spellbook ten-book lists.
-  Fix only the implicated site on a bound divergence; if the consumer
-  already reproduces the bound observables, the staged pin itself is the
-  acceptance (C631 shape) and no product code changes.
-- **Decision rule (fixed before the first start).** COMPLETED iff exactly one
-  eligible entry's debit+effect observables are bound (retained native sample
-  with positive control, or the one fresh cast) AND the staged consumer
-  acceptance passes against the bound values with non-change controls intact
-  (a refuted pre-registered prediction corrected to the bound observables
-  still completes; re-pinning fixture values to a fit does not). PARTIAL
-  otherwise, with exactly one named boundary: (a) the census proves no
-  eligible entry is both learned by a reachable hero and observable (missing
-  observable = a native debit+effect pair for any eligible entry);
-  (b) delivery failure on the standard route after the one named pivot to
-  the direct disposable launch of 2964 (missing observable = a native
-  session in which the cast can be delivered); (c) tooltip slot
-  identification fails for every candidate entry (missing observable = a
-  verified slot for an eligible entry).
+  stage-by-stage (sheet gate -> edi -> idle count -> rest count -> nominal
+  clock -> cap behaviour) against the native observables, then land the staged
+  acceptance through the kotar_terminal rest consumer: terminal state built
+  from the bound sheet/LIFE, `rest 1` healing exactly the bound count (or the
+  implicated site in `replay/life_regen.py` fixed on a bound divergence),
+  clock `finish_rest` semantics unchanged, and the healed LIFE surviving the
+  existing save/load checkpoint path only if that path already carries it
+  (otherwise name the boundary; do not invent persistence). RED before any
+  consumer fix through the intended consumer; GREEN after, with the life-regen
+  tests, kotar-terminal tests and test_scenario_demo green and non-change
+  controls intact: guardhouse interval points, skill20=0 never-heals, rest
+  hour choices {1,3,6,12,24}, C651 fireguard pin, C650 spellbook lists. If the
+  port already reproduces the bound counts, the staged pin itself is the
+  acceptance (C631 shape) and the PORT_ONLY label on the regen print is
+  revisited only insofar as the bound rest segment supports it.
+- **Decision rule (fixed before the first start).** COMPLETED iff idle+rest
+  heal counts are bound on one wounded native actor/state (fresh measurement,
+  or a retained join the census proves already discriminates R1/R2 with the
+  guardhouse positive control) **and** the staged kotar_terminal rest pin
+  passes against the bound counts with controls intact (a refuted
+  pre-registered rival corrected to the bound observables still completes;
+  re-pinning the model to a fit does not). PARTIAL otherwise, with exactly one
+  named boundary: (a) the counts cannot separate R1/R2/R4 because per-tick
+  heal spacing was not observed (missing observable = timestamped LIFE
+  increments during rest, after the one authorized trace branch); (b) delivery
+  failure on the proven route and the slot4 pivot (missing observable = a
+  native wounded actor in a restable zone); (c) the installed wounded state is
+  unloadable or its sheet/LIFE cannot be verified adjacent on the standard
+  route (missing observable = a loadable wounded actor with bound sheet).
 - **Pre-begin gate (consumes no start).** Before `begin`, re-read STATE mode,
-  STOP, owner and workflow status; executing session must equal
-  `session_id` in `runs/opencode-control/owner.json`. On mismatch: no begin,
-  no launch, no start consumed. Runtime scope derives afresh from AGENTS.md
-  and live STATE; no inherited launch cap, offline limit, or
-  never-foreground precondition is carried.
+  STOP, owner and workflow status; executing session must equal `session_id`
+  in `runs/opencode-control/owner.json`. On mismatch: no begin, no launch, no
+  start consumed. Runtime scope derives afresh from AGENTS.md and live STATE;
+  no inherited launch cap, offline limit, or never-foreground precondition is
+  carried.
 
 ## Work
 
 1. Pre-begin gate (above) before the first start.
-2. Start 2966 (bundled): census over the eligible set with positive controls;
-   select exactly one entry; pre-register its predicted observables; if a
-   retained native sample qualifies, join it stage-by-stage and land the
-   staged consumer acceptance in the same start; else run the one fresh cast
-   leg (standard route, tooltip-verified slot, adjacent reads), join, and
-   land acceptance; WM_CLOSE, verified reset.
-3. Contingency starts within N=6 only for the named branches: another
-   eligible entry (census verdict changes), another reachable hero carrying
-   the entry, the one delivery pivot to direct launch, or a second fresh
-   cast only when the first cast's observables are contaminated/misread
-   (named discriminator recorded). Each contingency is a different sample or
-   method for the same consumer.
-4. Review due after 2971 (N=6 exhausted) or earlier on acceptance, on a bound
-   park, or on material invalidation (second equivalent delivery failure
-   after the pivot). Unused ceiling starts are surrendered at the close.
-   N=6 is the workflow default for a new ordinary interval; the census +
-   cast + contingency branches above are the bounded reason it is not
-   shortened.
+2. Start 2967 (bundled): census over the Dec-12/guardhouse joins with positive
+   control; choose the primary route; pre-register R1–R4 counts from the bound
+   sheet; if the retained joins already discriminate, join stage-by-stage and
+   land the staged consumer acceptance in the same start; else run the clean
+   measurement leg (installed wounded state labelled, idle control + 1h rest,
+   adjacent reads), join, and land acceptance; WM_CLOSE, verified reset.
+3. Contingency starts within N=6 only for the named branches: a second rest
+   duration (3h) when the 1h count cannot separate R1/R2 for the chosen edi,
+   the slot4 guardhouse pivot route, or the per-tick trace segment only on an
+   R1/R2 contradiction. Each contingency is a different sample or method for
+   the same consumer.
+4. Review due after 2972 (N=6 exhausted) or earlier on acceptance, on a bound
+   park, or on material invalidation (delivery failure on both routes without
+   a remaining named branch). Unused ceiling starts are surrendered at the
+   close. N=6 is the workflow default for a new ordinary interval; the census +
+   measurement + contingency branches above are the bounded reason it is not
+   shortened (expected consumption 1–2 starts).
 
 ## Boundaries
 
-- No POISON_DMG factor return in any outcome. No boiling_blood cast leg
-  (not learned; reopening needs an independently verified learned source,
-  not a crafted save). No spellbook list change (C650 lists are controls).
-  Placement path, sheet-effect inclusion (`hero_card`) and the capacity
-  branch are untouched and never conflated with the cast chain.
-- Evidence labels stay honest: retained-sample joins are PROVEN_RUNTIME for
-  the sampled call only; a fresh cast binds one hero/state; port-only
-  derivations (ascending selector order, synthetic Training books) are
-  labelled as such and never presented as native observables.
+- No spell/combat work mixed in (C651 items are non-change controls only). No
+  sheet-parameter variant as the measured hero. No invented flag/mode for the
+  R4 branches. The installed wounded LIFE is a labelled input setter on the
+  disposable work copy only; baseline and authoritative saves are untouched
+  and reset is verified. Rest-clock nominal semantics (`advance_rest`,
+  `finish_rest`) change only at an implicated site on a bound divergence.
+- Evidence labels stay honest: installed-state heal counts are PROVEN_RUNTIME
+  for the sampled actor/mode only; Dec-12 segment joins are retained-sample
+  evidence with their contamination recorded; port derivations (exact 120 s
+  rest quanta, preserved idle credit) are labelled as model until the bound
+  segment discriminates them.

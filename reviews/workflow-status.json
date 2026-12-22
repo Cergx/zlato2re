@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C651",
+  "active_cycle": "RE-C652",
   "last_transition": {
-    "id": "RE-C650-to-RE-C651",
-    "receipt": "reviews/transitions/RE-C650.json"
+    "id": "RE-C651-to-RE-C652",
+    "receipt": "reviews/transitions/RE-C651.json"
   },
   "unconfirmed_review_dispatches": [
     {
@@ -92,10 +92,5 @@
       }
     }
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C651",
-    "reason": "RE-C651 r1 early acceptance: learned fireguard debit and delayed allied record joined through consumer in 2966",
-    "agent_id": null
-  }
+  "review": null
 }
