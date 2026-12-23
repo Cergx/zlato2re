@@ -15,3 +15,17 @@ Outcome: completed with named boundary on the reverse leg.
 
 Evidence: `evidence/rl5-c666-return36-2990-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2991, "iteration_id": "Iteration2991", "cycle_id": "RE-C666", "started_utc": "2026-12-23T17:07:57.755490+00:00"} -->
+
+<!-- re-report {"iteration": 2991, "iteration_id": "Iteration2991", "cycle_id": "RE-C666", "outcome": "completed", "body_sha256": "2daad9d5a7038e3f5258ba858f0507d8d4780acacfcc2aff010afdf6c72d2bd8"} -->
+# RE-C666 start 2991 — return L1_2_10→L1_2 confirmed + admission + pin
+
+Outcome: completed. First reverse edge bound end-to-end.
+
+**Native leg:** outbound repro reached the tl29 interior (714,625). Separating reverse legs: hover cursor-only; closed-phase feet control, rep click and goto all delivered but the hero stayed pinned at the landing anchor (direct orders inert, as in 2990). The interior door `door_to_street` route worked: sprite click (641,540) walked the hero to the door stand, passage clicks through the doorway reached (703,634) — inside the reverse rect, 2 px north of the active bbox — and micro-step (720,650) **fired the transition to L1_2 grid (203,313), pos (2442,2821)**. Tosast foreground thefts interrupted the session twice (ShellExperienceHost restarted, focus restored, follow-ups attached live; mechanism refused all input while unfocused).
+
+**Port:** tuple `('l1_2_10', 'tg_exit_L1_2.scr', 'l1_2')` admitted; round-trip probe lands pixel-identical (2442,2821). Pin `test_walk_return_asset45_l1_2_10_to_l1_2` green, FLOORS 199→200. Per plan no second return edge this start; the L1_2_6 boundary (2990, interior-door route untried there) remains open.
+
+Evidence: `evidence/rl5-c666-return45-2991-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
