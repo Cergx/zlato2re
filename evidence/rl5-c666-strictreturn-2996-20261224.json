@@ -1,0 +1,24 @@
+{
+ "state_integrity": {
+  "recorded_at_iteration": 2996
+ },
+ "cycle": "RE-C666",
+ "revision": 2,
+ "iteration": 2996,
+ "date": "2026-12-24",
+ "topic": "Corrective revision r2 first start: strict tuple-selected active-centre ordinary exit-go returns for L1_2_10/1/2; delivery caller order_or_watch; save refusal documented",
+ "verdict": "COMPLETED (port correction): interval review revise_approach applied (03fe1f965f). walk_exit_plan gains STRICT_RETURN_EDGES exact-tuple selection (assets 5/4/0): candidates restricted to cell centres that are actual active mask pixels and walker-free; plan carries active_mask with no approach_cells, so walk_exit_go's existing gate (endpoint equality + native_trigger_point hit) refuses late misses with no handoff and no fallback. Removing a tuple reverts that edge to the generic stored-goal walk. check.py now discriminates: current active_hits 2/1/3 (endpoints (702,670)/(774,706)/(234,688)) vs minus-three 0/0/0 with old endpoints; interior 6 unchanged (0 hits, (954,688), PORT_ONLY generic). Native bindings 2991-2993 stand as observations; only 2992 directly captured an active pre-transition anchor - feet-vs-order for 10/2 stays unresolved, strict rule is a scoped PORT_ONLY route model.",
+ "legs": [
+  "weight: reviewer reproduced all 8 check rows; parent check.py current/minus_three identical pre-fix",
+  "implementation: replay/placed_terminal.py STRICT_RETURN_EDGES + strict branch in walk_exit_plan (pure planning, no door forcing)",
+  "discrimination: python -B runs/re-c666-independent/check.py post-fix (above)",
+  "tests: tests/test_exit_goal.py TestStrictReturnExitGo (3 tests: strict hit+arrival cells/pos, minus-tuple loses departure per edge, interior6 generic) PASS; full file 20 tests PASS",
+  "adjacent: test_kotar_terminal_checkpoint 50 PASS; exit_point/ground_movement targeted logs (see finish)",
+  "delivery caller: automation/native_delivery.py order_or_watch consumes click_world return, distinguishes unsent(outside/void) with no arrival wait from delivered-no-transition; click_world skip reason recorded without weakening protections",
+  "save attempt: earned outbound walk_exit_go into L1_2_1 then run() 'save <path>' refused exactly: 'no earned calculated Hero owner is available to save; state unchanged' (session walker (774,688)); checkpoint suites green separately - documented refusal branch per r2 plan"
+ ],
+ "boundary": "Feet-vs-order activation for interiors 10/2 not separated natively (2991/2993 arrivals lacked continuous final sampler); strict active-centre departure is PORT_ONLY modelling of the captured returns, interior 1 anchored by 2992 inactive/active contrast. Interior 6 remains generic PORT_ONLY with no native return bound (delivery boundary 2990/2994/2995).",
+ "session": {
+  "gryn_suite": "test_gryn_first_entry_generation 202 tests OK (runs/test-battery/runs/re-2996/log-gryn.txt)"
+ }
+}

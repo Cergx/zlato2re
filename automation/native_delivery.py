@@ -214,17 +214,42 @@ class NativeDelivery:
                       hero_pos=hero['pos'] if hero else None)
         if not self.inside(pt):
             self.emit(event='click_skipped_outside', tag=tag, pt=pt)
+            self._last_skip_reason = 'outside'
             return None, snap, hero
         im = n._grab(self.hwnd)
         if im.getpixel((int(pt[0]), int(pt[1]))) == (0, 0, 0):
             self.emit(event='click_skipped_void', tag=tag, pt=pt)
+            self._last_skip_reason = 'void'
             return None, snap, hero
+        self._last_skip_reason = None
         if double:
             self.double_click_screen(pt, tag, interval_ms=double_interval_ms,
                                      hold_ms=double_hold_ms)
         else:
             self.click_screen(pt, tag)
         return pt, snap, hero
+
+    def order_or_watch(self, world, tag, scene_size, watch_grid=None,
+                       watch_s=40, **kw):
+        """One delivered order; never wait on an unsent one (RE-C666 r2).
+
+        Consumes click_world's return: a skipped click (derived pixel
+        outside the client rect or black/void) sent NOTHING, so an
+        arrival wait would only burn time and then misreport as
+        no-transition. Returns ('unsent', reason) without waiting,
+        ('delivered', watch_result) after a real wait, or
+        ('delivered', None) when no watch was requested. Input
+        protections inside click_world/click_screen are unchanged.
+        """
+        pt, _snap, _hero = self.click_world(world, tag, scene_size, **kw)
+        if pt is None:
+            reason = getattr(self, '_last_skip_reason', 'unknown')
+            self.emit(event='order_unsent', tag=tag, reason=reason)
+            return ('unsent', reason)
+        if watch_grid is None:
+            return ('delivered', None)
+        return ('delivered', self.watch_arrival(watch_grid, tag + '_watch',
+                                                 watch_s))
 
     # --- movement ----------------------------------------------------
     def goto(self, world, tag, scene_size, timeout=120, tol=24,

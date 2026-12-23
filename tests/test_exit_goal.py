@@ -10,6 +10,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay')]
 from replay.placed_terminal import (PlacedTerminalSession,  # noqa: E402
                                     PlacedSessionRefused)
 from tests.test_farewell_walk_checkpoint import FROZEN_KEYS, frozen  # noqa: E402
+from unittest.mock import patch
+
 from travel import exit_source_goal, native_trigger_domain, entry_point  # noqa: E402
 
 
@@ -451,6 +453,82 @@ class TestExitGoal(unittest.TestCase):
         self.assertIn('approach_cells', plan)
         endpoint_cell = (plan['endpoint'][0] // 12, plan['endpoint'][1] // 9)
         self.assertIn(endpoint_cell, plan['approach_cells'])
+
+
+class TestStrictReturnExitGo(unittest.TestCase):
+    """RE-C666 r2 (2996): ordinary walk_exit_go returns from the
+    natively captured interiors must reach an actual active mask
+    pixel (strict tuple-selected rule); removing a tuple reverts
+    that edge to the generic stored-goal walk with inactive
+    endpoints; interior 6 stays generic PORT_ONLY."""
+
+    CASES = {
+        '10': (5, (203, 313), (2442, 2821)),
+        '1': (4, (101, 68), (1218, 616)),
+        '2': (0, (89, 196), (1074, 1768)),
+    }
+
+    def _round_trip(self, tail):
+        session = PlacedTerminalSession(level='l1_2', target=(309, 51))
+        ep = entry_point(session.levels, 'l1_2', 'L1_2_e_L1_3')
+        session.resumed = True
+        session.entry_point = dict(name=ep.name, x=ep.x, y=ep.y,
+                                   direction=ep.direction)
+        session.walk_enable()
+        session.walk_exit_go('tg_exit_L1_2_' + tail + '.scr',
+                             io.StringIO())
+        self.assertEqual(session.level, 'l1_2_' + tail)
+        points = [(session.walker.x, session.walker.y)]
+        original = session.walk_run
+
+        def trace(dx, dy, count):
+            result = original(dx, dy, count)
+            points.append((session.walker.x, session.walker.y))
+            return result
+
+        mask = set(native_trigger_domain(
+            session.levels, session.level,
+            'tg_exit_L1_2.scr')['active_points'])
+        stream = io.StringIO()
+        with patch.object(session, 'walk_run', trace):
+            session.walk_exit_go('tg_exit_L1_2.scr', stream)
+        return session, points, mask, stream.getvalue()
+
+    def test_strict_returns_hit_active_and_arrive_native(self):
+        for tail, (asset, cell, pos) in self.CASES.items():
+            with self.subTest(tail=tail):
+                session, points, mask, out = self._round_trip(tail)
+                domain = native_trigger_domain(
+                    session.levels, 'l1_2_' + tail, 'tg_exit_L1_2.scr')
+                self.assertEqual(domain['asset_index'], asset)
+                self.assertIn(points[-1], mask)
+                self.assertGreater(
+                    sum(p in mask for p in points), 0)
+                self.assertIn('mask=hit', out)
+                self.assertEqual(session.level, 'l1_2')
+                self.assertEqual((session.walker.x, session.walker.y), pos)
+                self.assertEqual(
+                    (session.walker.x // 12, session.walker.y // 9), cell)
+
+    def test_removing_tuple_loses_strict_departure(self):
+        from replay import placed_terminal as terminal
+        full = terminal.WALK_EDGE_DESTINATIONS
+        for tail in self.CASES:
+            with self.subTest(tail=tail):
+                removed = {('l1_2_' + tail, 'tg_exit_L1_2.scr', 'l1_2')}
+                with patch.object(terminal, 'WALK_EDGE_DESTINATIONS',
+                                  set(full) - removed):
+                    session, points, mask, _out = self._round_trip(tail)
+                self.assertEqual(sum(p in mask for p in points), 0)
+                self.assertNotIn(points[-1], mask)
+                self.assertEqual(session.level, 'l1_2')
+
+    def test_interior6_stays_generic_port_only(self):
+        session, points, mask, _out = self._round_trip('6')
+        self.assertEqual(points[-1], (954, 688))
+        self.assertNotIn(points[-1], mask)
+        self.assertEqual(session.level, 'l1_2')
+        self.assertEqual((session.walker.x, session.walker.y), (1482, 2650))
 
 
 if __name__ == '__main__':

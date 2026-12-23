@@ -276,6 +276,24 @@ def _centre_line_cells(a, b):
              a[1] + (2 * j * dy + n) // (2 * n)) for j in range(1, n + 1)]
 
 
+# RE-C666 r2 (2996): exact-tuple-selected strict return rule. The
+# three natively captured returns (2991-2993) depart on foot only
+# when the hero point reaches an actual active mask pixel; ordinary
+# exit-go for these edges must goal a reachable unblocked cell
+# CENTRE that is itself an active pixel and refuse (no handoff, no
+# stored-cell/approach/radius fallback) when it cannot. Selecting
+# the rule by exact (source, script, target) tuple membership makes
+# the tuples load-bearing: remove one and that edge falls back to
+# the generic stored-goal walk. Interior 6 (asset18) stays generic
+# PORT_ONLY (no native return bound); the global l1_2 target
+# allowance is unchanged.
+STRICT_RETURN_EDGES = {
+    ('l1_2_10', 'tg_exit_L1_2.scr', 'l1_2'): 5,
+    ('l1_2_1', 'tg_exit_L1_2.scr', 'l1_2'): 4,
+    ('l1_2_2', 'tg_exit_L1_2.scr', 'l1_2'): 0,
+}
+
+
 def walk_target_supported(source_level, script_name, target_level):
     target = str(target_level).casefold()
     return (target in WALK_DESTINATIONS
@@ -5371,6 +5389,51 @@ class PlacedTerminalSession(PlacedSession):
                          if self.level.casefold() == lvl
                          and script_name == scr
                          and edge.target_level == tgt), None)
+        # RE-C666 r2 (2996): strict active-centre return for the
+        # natively captured interiors (see STRICT_RETURN_EDGES).
+        # Planning stays pure: no door assumption is touched here.
+        _strict_asset = STRICT_RETURN_EDGES.get(
+            (self.level.casefold(), script_name,
+             str(edge.target_level).casefold()))
+        if (_strict_asset is not None
+                and (self.level.casefold(), script_name,
+                     str(edge.target_level).casefold())
+                in WALK_EDGE_DESTINATIONS):
+            from travel import native_trigger_domain
+            domain = native_trigger_domain(
+                self.levels, self.level, script_name)
+            if domain['asset_index'] != _strict_asset:
+                raise PlacedSessionRefused(
+                    'return exit is not packaged trigger_%d' % _strict_asset)
+            _active = set(domain['active_points'])
+            _cells = {(x // 12, y // 9) for x, y in _active}
+            _entry = sorted(
+                (abs(cx * 12 + 6 - goal['position'][0])
+                 + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
+                for cx, cy in _cells
+                if (cx * 12 + 6, cy * 9 + 4) in _active
+                and not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
+            if not _entry:
+                raise PlacedSessionRefused(
+                    'no reachable active-centre candidate for the '
+                    'strict return mask; no handoff')
+            try:
+                plan = self._walk_plan_candidates(
+                    [(cx * 12 + 6, cy * 9 + 4) for _d, cx, cy in _entry],
+                    'exit:' + script_name, cell)
+            except PlacedSessionRefused as exc:
+                raise PlacedSessionRefused(
+                    'strict return route refused (%s); no fallback, '
+                    'no handoff' % exc)
+            # Execution gate lives in walk_exit_go's active_mask
+            # branch: endpoint equality + native hit required, and
+            # no approach_cells means a miss refuses instead of
+            # degrading to the PORT approach arrival.
+            plan.pop('approach_cells', None)
+            plan.update({'target_level': edge.target_level,
+                         'source_goal': goal,
+                         'active_mask': {'point': plan['endpoint']}})
+            return plan
         active_edge = (cave_edge or p344_edge or l31_l33_edge
                        or l33_return or l38_edge or l33_l32_edge
                        or l122_l123_edge or l42_l41_edge
