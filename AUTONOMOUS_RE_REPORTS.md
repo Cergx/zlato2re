@@ -43,3 +43,17 @@ Outcome: completed. Second reverse edge bound end-to-end in a single clean drive
 
 Evidence: `evidence/rl5-c666-return26-2992-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2993, "iteration_id": "Iteration2993", "cycle_id": "RE-C666", "started_utc": "2026-12-23T17:35:20.373752+00:00"} -->
+
+<!-- re-report {"iteration": 2993, "iteration_id": "Iteration2993", "cycle_id": "RE-C666", "outcome": "completed", "body_sha256": "c97425960426d7c650172e769556e55be81f4879a486277c8189912b3d30af47"} -->
+# RE-C666 start 2993 — return L1_2_2→L1_2 confirmed on feet control + pin
+
+Outcome: completed. Third reverse edge bound; the direct-departure case contrasts with the pinned tl29/tl19 landings.
+
+**Native leg:** outbound repro to the l7_2_1 shop interior (354,643) — feet2 fired this session where 2989 needed aim2 (anchor sensitivity again). Separating reverse legs: hover cursor-only; the **closed-phase feet-control click (315,664) itself fired the transition** — the hero walked from the (port-free) landing onto active mask en route, arriving **L1_2 grid (89,196), pos (1074,1768)** within ~2 s, before any rep/sprite click. One toast-focus runner failure recovered by shell restart before launch; no input while unfocused.
+
+**Port:** tuple `('l1_2_2', 'tg_exit_L1_2.scr', 'l1_2')` admitted; round-trip probe pixel-identical. Pin `test_walk_return_asset33_l1_2_2_to_l1_2` green, FLOORS 201→202; P570 merchant pins re-verified.
+
+Evidence: `evidence/rl5-c666-return33-2993-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
