@@ -1,0 +1,22 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2995},
+ "cycle": "RE-C666",
+ "revision": 1,
+ "iteration": 2995,
+ "date": "2026-12-23",
+ "topic": "L1_2_6 return third attempt: hero traverses interior to street doorway threshold but cannot cross onto active mask - boundary exhausted across 2990/2994/2995, no admission",
+ "verdict": "PARTIAL (boundary, third session): reverse L1_2_6->L1_2 NOT bound. Progress this start: minimap clicks in tl2 interior act as hero walk orders (camera unchanged) and walked hero (1004,599)->(900,602)->(1065,476)->(1305,397); leaf click (1002,672) brought him to threshold (1002,670); south3 (1002,710) crossed to (1002,705) grid (83,78) inside reverse rect; subsequent active clicks (1002,726 void-skip / 995,726 delivered) inert; leaf click (1002,700) walked him BACK to landing cell (1002,695)/(83,77). Street-door leaf from inside has no deliverable/toggle pixel found (tl2 SDSC absent for street door; derived pixels void or inert). Returns 45/26/33 remain bound; cycle review due after this start.",
+ "legs": [
+  "outbound repro: feet1 inert anchor (1459,2668); feet2 (1448,2620) ARRIVED (83,77) - outbound sensitivity again",
+  "Lux sprite (1078,373): hero -> (1074,373)",
+  "passage (1002,600): hero -> middle room (1004,599)",
+  "minimap clicks (870,185)/(870,205)/(855,220): CAMERA UNCHANGED [476,169,119,42]; hero walked as orders to (900,602)/(1065,476)/(1305,397) - interior minimap click = walk order, not pan",
+  "domain clicks from (1305,397): inert; leaf (1002,672): hero -> threshold (1002,670) grid (83,74)",
+  "south1 (1002,726) void-skip; south2 (995,726) delivered inert; south3 (1002,710) delivered -> (1002,705) grid (83,78) INSIDE rect, inactive hole",
+  "act1 (1002,726) void-skip; act2 (995,726) delivered inert at (1002,705); act3 (1002,740) void-skip",
+  "leaf_here (1002,700): hero BACK to (1002,695) grid (83,77) landing cell; act_south/leaf_here2 inert"
+ ],
+ "boundary": "Street-door threshold from inside tl2: hero point can reach doorway cells (83,74)/(83,77)/(83,78) but every southward step onto active mask pixels (726+) is either undeliverable (void/outside derived pixels) or walker-inert (delivered clicks at (995,726) from (1002,705)); leaf-toggle pixel from inside not identified (no tl2 SDSC for street door; door belongs to L1_2 door_supracseno). Three sessions (2990 direct, 2994 Lux route, 2995 minimap-walk + threshold) exhaust the priced delivery space found so far. NOT a no-trigger claim.",
+ "sampler": "driver1 continuous; follow-ups attached live (gaps disclosed)",
+ "session": {"pid": 4644, "cleanup": "service gl2995 stopped; reset verified (runs/re-2995/reset-after.json)"}
+}
