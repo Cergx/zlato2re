@@ -1,0 +1,39 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2989},
+ "cycle": "RE-C665",
+ "revision": 2,
+ "iteration": 2989,
+ "date": "2026-12-23",
+ "topic": "asset33 tg_exit_L1_2_2 (door_rasliny): native trip CONFIRMED (corroborates already-admitted tuple + merchant pin); census frozen order closed",
+ "verdict": "COMPLETED: native door leg trips l1_2 -> L1_2_2 (arrival grid (29,71) pos (354,643) on aim2 click (1096,1737)); port arrival identical (handoff x=29 y=71 dir=7, walker (354,643)); pre-existing tuple + P570 merchant pin re-verified green. No code change this start. Frozen census order (asset36/45/26/33) exhausted.",
+ "native_leg": {
+  "sequence": [
+    "load gate asserted; carrier anchor-click -> L1_2 (309,51)",
+    "feet control goto (1096,1810): ok dist 2.0px at (1096,1812) grid (91,201)",
+    "sprite click SDSC (1070,1650): hero unmoved",
+    "feet1 (1089,1748): anchor (1086,1748) grid (90,194) INACTIVE mask pixel, no fire 60s",
+    "feet2 (1087,1740): anchor (1086,1743) grid (90,193) INACTIVE (x1086 active y1734-1741), no fire 90s",
+    "feet3 (1085,1732): unmoved 90s",
+    "aim1 (1087,1735): unmoved 60s",
+    "aim2 (1096,1737): ARRIVED grid (29,71) pos (354,643) on L1_2_2"
+  ],
+  "sampler": "mechanism-owned 0.1s first driver (runs/re-2989/pos.jsonl); follow-up driver same session (sampler from first driver terminated at its end - continuity gap disclosed: follow-up attached live without sampler restart)"
+ },
+ "offline_facts": {
+  "edge": {"source": "l1_2", "script": "tg_exit_L1_2_2.scr", "target": "L1_2_2", "entry_cell": [29, 71], "direction": 7, "asset_index": 33},
+  "geometry_parent": "l7_2_1 (SEF pack)",
+  "door": {"name": "door_rasliny", "cg": "CG_rasliny (22 cells, 10 overlap door cells)", "sef_opened": 1, "static": "L1_2_static_6", "sdsc_px": [1070, 1650], "open_at": [1062, 1661], "rect_px": [1078, 1722, 36, 65], "active_bbox": [1079, 1723, 1112, 1755]}
+ },
+ "port_state": {
+  "tuple": "pre-existing ('l1_2','tg_exit_L1_2_2.scr','l1_2_2')",
+  "probe": "exit-select 1112,1723 -> trigger_33.csx, handoff x=29 y=71 direction=7, Walker x=354 y=643 cell=29,71 (identical to native)",
+  "pin": "test_walk_p570_l1_2_2_generated_chained re-run OK (2 tests matched -k)"
+ },
+ "census_close": "Frozen order asset36 (2985-2986), asset45 (2987), asset26 (2988), asset33 (2989) all bound: three new admissions + one corroborated pre-admission. Part B census legs complete; cycle review due after 2989 per plan (starts_since_review will be 6).",
+ "limitations": [
+  "Opener unseparated (sprite+feet sequence; SEF starts open). Decisive factor this leg was ANCHOR on active mask pixel: two in-door-cell stands on inactive pixels ((1086,1748),(1086,1743)) never fired across 240s; aim2 landing anchor on active ((1093,1740) class) fired. Activation = hero point on active mask pixel (consistent 2985-2989)",
+  "Follow-up driver ran without sampler (first driver stopped its sampler at exit) - pos continuity for aim legs rests on delivery.jsonl snap polls, disclosed",
+  "Return edges of the four interiors not examined"
+ ],
+ "session": {"pid": 11676, "cleanup": "service gl2989 stopped; reset verified (runs/re-2989/reset-after.json)"}
+}
