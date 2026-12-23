@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C667","revision":1,"review_baseline":2997,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C667","revision":2,"review_baseline":2999,"N":6} -->
 
 # Active autonomous RE iteration reports
 
@@ -36,4 +36,18 @@ Outcome: все дискриминирующие контроли плана r1 
 Тесты: lattice OK; test_exit_goal OK; test_tk_journey_panel 64 OK (62 gated skip).
 
 Evidence: `evidence/rl5-c667-runcontrols-2999-20261224.json`. Далее по плану — acceptance review (review early on achieved outcome) перед следующими стартами.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 3000, "iteration_id": "Iteration3000", "cycle_id": "RE-C667", "started_utc": "2026-12-23T19:52:21.412583+00:00"} -->
+
+<!-- re-report {"iteration": 3000, "iteration_id": "Iteration3000", "cycle_id": "RE-C667", "outcome": "completed", "body_sha256": "d0283bd6c5e3d9251590a5471e8b378b18df4f710e02fa3df34400701f830ebe"} -->
+# RE-C667 r2, старт 3000 — закрыты пробелы ревью r1
+
+Outcome: все четыре замечания интервального ревью r1 устранены и проверены.
+
+**Stop сбрасывает pairing:** `journey_cancel_motion` clears `last_ground_click`; контроль: клик → Stop → немедленный клик той же цели идёт шагом (1200 мс) и доходит. **Подсказка на панели:** «Click open ground to walk; double-click it to run (PORT_ONLY pace). Right-click selects a marker.» — жест теперь обучаем прямо на карте. **Ablation темпа:** та же пара кликов с интервалом >500 мс теряет ускорение полностью (slow > 1.4×run по времени при том же endpoint) — различение темпа несущее. **Видимый маршрут:** реальные скриншоты панели посреди бега и по прибытии различаются (mid/end PNG в артефакте harness). **Цепочка goto:** тест гоняет реальную цепочку goto→order_or_watch→click_world со стабами только на уровне экрана (6 тестов OK).
+
+Тесты: lattice OK (65 с, real Tk), native_delivery_order 6 OK.
+
+Evidence: `evidence/rl5-c667-r2gaps-3000-20261224.json`. Далее — ревью приёмки r2 по достижении результата.
 <!-- /re-report -->
