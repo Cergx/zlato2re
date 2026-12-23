@@ -190,6 +190,9 @@ WALK_EDGE_DESTINATIONS = {
     # RE-C665 r2 (2987): asset45 native trip bound (door_reshetka);
     # geometry parent tl29 via SEF pack fallback (no own .lvl).
     ('l1_2', 'tg_exit_L1_2_10.scr', 'l1_2_10'),
+    # RE-C665 r2 (2988): asset26 native trip bound (door_high);
+    # geometry parent tl19 via SEF pack fallback (no own .lvl).
+    ('l1_2', 'tg_exit_L1_2_1.scr', 'l1_2_1'),
     # RE-C664 corrective (2981): exact feet-entry edges whose native
     # firing is bound (C655 asset23, C657 asset1, C659 asset42,
     # C660 asset39, C662 asset49); admitted only as exact tuples.

@@ -1,0 +1,35 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2988},
+ "cycle": "RE-C665",
+ "revision": 2,
+ "iteration": 2988,
+ "date": "2026-12-23",
+ "topic": "asset26 tg_exit_L1_2_1 (door_high) native trip CONFIRMED (feet3) + port admission + arrival pin",
+ "verdict": "COMPLETED: native trip l1_2 --tg_exit_L1_2_1.scr--> L1_2_1 confirmed (feet1/feet2 failed 60/90s unmoved, feet3 (1188,586) arrived grid (64,76) pos (774,688)); exact tuple admitted; arrival pin green (floor 198).",
+ "native_leg": {
+  "sequence": [
+    "load gate asserted; carrier anchor-click -> L1_2 (309,51) pos (3714,463)",
+    "feet control goto (1199,660): ok dist 7.0px at (1192,660) grid (99,73)",
+    "sprite click SDSC (1172,495): hero unmoved",
+    "feet1 (1192,600): no_transition 60s unmoved; feet2 (1190,592): no_transition 90s unmoved",
+    "feet3 (1188,586): ARRIVED grid (64,76) pos (774,688) on L1_2_1"
+  ],
+  "sampler": "mechanism-owned 0.1s throughout (runs/re-2988/pos.jsonl)"
+ },
+ "offline_facts": {
+  "edge": {"source": "l1_2", "script": "tg_exit_L1_2_1.scr", "target": "L1_2_1", "entry_cell": [64, 76], "asset_index": 26},
+  "geometry_parent": "tl19 (SEF pack, no own .lvl)",
+  "door": {"name": "door_high", "cg": "CG_high (9 cells x98-100 y64-67)", "sef_opened": 1, "static": "L1_2_static_4", "sdsc_px": [1172, 495], "open_at": [1177, 505], "rect_px": [1177, 573, 45, 62], "active_bbox": [1179, 575, 1218, 607]}
+ },
+ "port_admission": {
+  "tuple": "('l1_2', 'tg_exit_L1_2_1.scr', 'l1_2_1') in WALK_EDGE_DESTINATIONS",
+  "probe": "CLI: trigger_26.csx point (1188,586), handoff x=64 y=76, Walker x=774 y=688 cell=64,76 (identical to native)",
+  "pin": "test_walk_asset26_arrival_l1_2_1 green; FLOORS 197->198"
+ },
+ "limitations": [
+  "Opener unseparated (sprite + feet sequence; SEF door starts open). Feet1/feet2 pixels unmoved-hero: depth matters - feet3 14px north of feet1 fired; exact activation pixel rule unresolved",
+  "Arrival-only pin (no merchant on L1_2_1); save/resume not pinned in this walk context",
+  "Return edge L1_2_1 -> L1_2 not examined"
+ ],
+ "session": {"pid": 14548, "cleanup": "service gl2988 stopped; reset verified (runs/re-2988/reset-after.json)"}
+}
