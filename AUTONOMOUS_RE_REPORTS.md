@@ -63,3 +63,17 @@ Outcome: completed. Second census edge bound end-to-end in one start.
 
 Evidence: `evidence/rl5-c665-asset45trip-2987-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2988, "iteration_id": "Iteration2988", "cycle_id": "RE-C665", "started_utc": "2026-12-23T16:24:30.175570+00:00"} -->
+
+<!-- re-report {"iteration": 2988, "iteration_id": "Iteration2988", "cycle_id": "RE-C665", "outcome": "completed", "body_sha256": "e12b688cfc8df000eb82038503640836371422a3bc01060752e87f6245a17af5"} -->
+# RE-C665 r2 start 2988 — asset26 trip confirmed + admission + pin
+
+Outcome: completed. Third census edge bound end-to-end.
+
+**Native leg:** carrier to L1_2 (309,51); feet control passed (dist 7.0 px at (1192,660)); sprite click (1172,495) left the hero standing; feet1 (1192,600) and feet2 (1190,592) produced no movement in 60/90 s; **feet3 (1188,586) arrived at grid (64,76), pos (774,688) on L1_2_1**. Door decoded: CG_high (9 cells), SEF opened=1, geometry parent `tl19`. Depth pattern repeats 2986: the deepest/northmost feet pixel is the one that fires; opener still unseparated (sprite+feet pair, SEF starts open).
+
+**Port:** tuple `('l1_2', 'tg_exit_L1_2_1.scr', 'l1_2_1')` admitted. CLI probe: trigger_26.csx, handoff x=64 y=76, walker (774,688) — identical to native. Pin `test_walk_asset26_arrival_l1_2_1` green, FLOORS 197→198.
+
+Evidence: `evidence/rl5-c665-asset26trip-2988-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
