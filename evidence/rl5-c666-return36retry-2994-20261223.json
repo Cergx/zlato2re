@@ -1,0 +1,30 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2994},
+ "cycle": "RE-C666",
+ "revision": 1,
+ "iteration": 2994,
+ "date": "2026-12-23",
+ "topic": "L1_2_6 return boundary retry with tl2 interior-door route: hero CAN leave landing via Lux door sprite and traverse to middle room, but street doorway south is undeliverable/pinned - boundary refined, no admission",
+ "verdict": "PARTIAL (boundary): reverse L1_2_6->L1_2 NOT bound. New facts vs 2990: landing anchor is NOT absolutely pinned - door_Lux sprite click (1078,373) walked hero across the interior to (1074,373); corridor passage click (1002,600) moved him to middle room (1004,599). But the street doorway south from the middle room is undeliverable: leaf pixels (1002,672)/(1002,685) click_skipped_void, domain pixels (995,726)/(1002,726) click_skipped_outside after pan saturation, delivered clicks (1002,660)/(1002,700) inert. No port admission (no native firing).",
+ "legs_tried_after_landing": [
+  "hover rep (1093,689) 6s: cursor-only",
+  "closed-phase feet control (995,726) delivered: inert (as 2990)",
+  "rep click: inert/void as 2990",
+  "door_Lux sprite (1078,373): hero WALKED (1002,697)->(1074,373) grid (89,41) - first movement off landing in either session",
+  "trety sprite (762,341) + lux_open (1081,372) + wtory (481,455) + pershy (215,559) from Lux stand: all inert (doors unreachable from Lux stand)",
+  "goto (1002,726): click_skipped_void (526,557 black)",
+  "passage (1050,500): outside after pan; (1002,600): hero -> (1004,599) middle room grid (83,66)",
+  "steps south (1002,660)/(1002,700) DELIVERED: hero unmoved at (1004,599) (threshold blocked)",
+  "leaf clicks (1002,672)/(1002,685): click_skipped_void (derived pixels black)",
+  "domain clicks (995,726)/(1002,726): click_skipped_outside after pan_for (camera pan saturated)"
+ ],
+ "census": {
+  "reverse_edge": "l1_2_6 --tg_exit_L1_2.scr--> L1_2 (asset18), entry cell (123,294) dir5",
+  "rect_tl2": [942, 688, 160, 104],
+  "tl2_doors": "door_pershy (215,559), door_wtory (481,455), door_trety (762,341), door_Lux (1078,373), door_Lux_lest (538,575); NO door CG overlaps reverse domain cells; SEF opened map has no tl2 entries (None)",
+  "outbound_repro": "carrier->L1_2; feet (1454,2670); sprite (1422,2513); feet1 (1454,2630) anchor (1458,2632) inert; feet2 (1448,2620) inert this session; deep (1446,2618) arrived (83,77) - driver1 did not reach deep in main run? see delivery: out_deep arrived"
+ },
+ "boundary_statement": "Departure from L1_2_6 landing is possible only via far interior door sprites (Lux proven); the final street doorway (middle room -> landing cell -> active mask) has no deliverable click pixel from the middle room (void/outside) and delivered threshold clicks are walker-inert. Street-door leaf from inside has no SDSC entry in tl2 (door belongs to L1_2 door_supracseno). Unresolved: pan-saturated delivery to (1002,726) from middle-room camera, or leaf pixel that renders non-black. NOT a no-trigger claim - reverse domain/entry packaged and outbound firing proven.",
+ "sampler": "driver1 continuous through outbound+Lux walk; follow-ups attached live (gaps disclosed)",
+ "session": {"pid": 17028, "cleanup": "service gl2994 stopped; reset verified (runs/re-2994/reset-after.json)"}
+}
