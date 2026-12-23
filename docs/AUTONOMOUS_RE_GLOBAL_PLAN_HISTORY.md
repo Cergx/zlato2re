@@ -1,3 +1,36 @@
+# 2026-12-24 - RE-C666/G2 closed PARTIAL at revision 2 (2990–2997)
+
+Return from an L1_2 interior on foot. Baseline 2989. R1 used six starts
+through 2995; `revise_approach` retained them all. R2 used two of N=4
+after 2995. Eight settled starts, two surrendered at close, no reset between
+revisions. G2 and the project remain incomplete.
+
+2990 corrected ordinary outbound `exit-go` on 36/45; 26/33 already hit.
+2991–2993 captured returns from 10/1/2, but the explicit-point arrival pins
+did not show a changed walk. Town was already globally supported. In 2996
+the exact reverse edges select active-centre planning on assets 5/4/0.
+Reviewer round trips reached (702,670), (774,706), (234,688) before travel.
+Disabling the three tuples changed active source run-boundary counts from
+2/1/3 to 0/0/0, **not** the arrivals (2442,2821), (1218,616), (1074,1768).
+Interior 6 stayed generic in both modes. Keep these departures PORT_ONLY:
+2992 sampled (774,705) before the switch but order and foot both hit.
+10/2 need matched order versus crossing controls before promotion. 6 reached
+a threshold in 2995 after 2990/2994, not a proven ban; require a new
+deliverable target or verified door state. Skipped orders are not no-fires.
+
+2997 documented the context refusal at L1_2_1 with an earned owner, unlike
+2996's ownerless attempt. No checkpoint recovery there. The shared delivery
+helper skips waits on unsent targets but its new `goto` caller reads an
+unassigned local after delivery. Do not retry possibly delivered input.
+Incomplete strict refusal/CLI proof and that defect preclude full acceptance.
+
+[Review](../reviews/review-RE-C666.md) · [R1 correction](../reviews/review-RE-C666-r1.md) ·
+[Closure](../reviews/archive/RE-C666/closure.json) · [Final plan](../reviews/archive/RE-C666/task-plan-r2.md) ·
+[Reports](../reviews/archive/RE-C666/iteration-reports.md).
+Successor RE-C667/G2 r1, baseline/review baseline 2997, N=6: give the
+player the 2984 walk/run choice on the calculated Journey map. Repair
+delivered movement before live comparison. Prepared without a start.
+
 # 2026-12-23 - RE-C665 closed COMPLETED at revision 2 with six counted starts (2984-2989): Part A PK4 corrective — 2982's double-click-run refutation invalid three times over (>=650ms DOWN->DOWN from two 0.35s settled holds + 0.3s pause vs HKCU DoubleClickSpeed 500ms width/height 4; reverse-direction double leg against the outbound single; admitted arrival-decel sample in the mean; intervals never emitted) withdrawn without rewriting 2982 evidence; NativeDelivery double_click_screen now fast (40ms holds, second DOWN scheduled from first DOWN actual, emits actual down/up + down_down_ms/up_down_ms), watch_arrival settles after midload inside its budget (arrived only on grid match), goto(run_interval_ms) wired prep-only; discriminating native redo on the locked 2982 segment (singles x3 + doubles @100/150/200/250ms x2 interleaved, sampler common-middle-60%) confirms run at all intervals: doubles 205.3-210.2 px/s vs singles 104.1-105.3, leave->arrive 8.21s -> 4.15s; AGENTS.md/skill claims corrected to the recorded-interval scope, PK3 still not observed.
 
 Part B census frozen order closed: asset36 tg_exit_L1_2_6 -> L1_2_6 — 2985 honest partial (anchor-offset carrier click (23,3014) fired L1_3 -> L1_2 (309,51); inactive pixel stands inert; EntryPoint x/y corrected to cells, L1_2_6 entry cell (83,77)) then 2986 trip confirmed (sprite (1422,2513) + feet1 (1454,2630) fail 60s + deeper feet2 (1448,2620) fired, arrival (83,77)/(1002,697) identical native/port), exact tuple admitted, arrival pin (floor 196, parent tl2); asset45 -> L1_2_10 confirmed+admitted 2987 (door_reshetka sprite + feet1 (2397,2796), (59,69)/(714,625), tl29, floor 197); asset26 -> L1_2_1 confirmed+admitted 2988 (door_high sprite + feet1/feet2 unmoved + feet3 (1188,586), (64,76)/(774,688), tl19, floor 198); asset33 -> L1_2_2 natively corroborated 2989 (inactive-pixel stands (1086,1748)/(1086,1743) inert 240s, aim2 (1096,1737) active-anchor fired, (29,71)/(354,643) identical to port; pre-existing tuple + P570 merchant pin re-verified, no code change, follow-up-driver sampler gap disclosed). Review limits: door opener unseparated on all four edges (sprite-first order, SEF opened=1, no readable message frame — PORT_ONLY door model, no opener claimed); ordinary walk_exit_go feet-goal for the new tuples unverified (generic stored-goal/approach gate; exit-select pins exercise the tuple gate via walk_travel); save/resume not pinned in the new walk contexts (arrival-only pins); return edges unexamined — RE-C666 binds the on-foot return from the interiors and checks the outbound walk consumer in its first start.

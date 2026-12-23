@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C666-to-RE-C667",
+  "closed_cycle": "RE-C666",
+  "next_cycle": "RE-C667",
+  "review_path": "reviews/review-RE-C666.md",
+  "review_sha256": "095584cafa1bf5a732337861f9cae2e86c8d3681f8e09311ffe9623a23b8c4ea",
+  "next_plan_sha256": "7033b88eb6c7ff3f3583b09379060f99375957acb5725a6afc0a6d684e9c1457",
+  "global_plan_sha256": "ee8f89088104a742fed738a683c9b430c6c072b78a17d89f12eadff370b47906",
+  "user_actions_sha256": "54aadcc0d2f4e5a153c3794c7e46168afe79207ee4d8a865fbf946a2a8494ed3",
+  "reports_sha256": "75065c5e9fa2e8d33f72ef655c289b4d625443881a66368215e778a65113cfb6",
+  "closure_path": "reviews/archive/RE-C666/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C666/task-plan-r2.md",
+      "sha256": "e216400615ac399c0c9dde1ba2a7f5483be89a4497f2a71e96609bd48bd452cc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C666/iteration-reports.md",
+      "sha256": "2abc476a930926f9dfe6f674cb65a2742cc5827144bc4045f3063fce9281123d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C666/closure.json",
+      "sha256": "1ad236731e67aabe8fa74bbcfe7317c829eb523cea9bb43ae54659376f052b3b"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "9cf7a7ed8acff765819d85a9b44b2c2c4e222745ae69682f71037e907c4f9d5b",
+  "history_previous_sha256": "3a75950ba94bc2eb161c20e6fc6b63582c1ea2fc59bb7991cc9d1fd672bfc3b9",
+  "owner_paths": [
+    "reviews/review-RE-C666.md",
+    "reviews/archive/RE-C666/task-plan-r2.md",
+    "reviews/archive/RE-C666/iteration-reports.md",
+    "reviews/archive/RE-C666/closure.json",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/transitions/RE-C666.json"
+  ],
+  "closure_status": "partial",
+  "verdict": "Ordinary exit-go now uses active centres for outbound 36/45 and for the three exact returns from L1_2_10/1/2 (reverse assets 5/4/0). Removing the reverse tuples loses the active departures, not the town arrivals. Earned-owner save refused in L1_2_1 before writing. Native arrivals captured; departure policy PORT_ONLY. The delivered NativeDelivery.goto path reads an unassigned hero after input. Not full acceptance.",
+  "counts": {
+    "counted_starts": 8,
+    "interval_N": 4,
+    "interval_used": 2,
+    "interval_surrendered": 2,
+    "ceiling_used": 8,
+    "ceiling_surrendered": 2
+  },
+  "reporter_required": true,
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C666.md",
+    "reviews/archive/RE-C666/closure.json",
+    "reviews/archive/RE-C666/task-plan-r2.md",
+    "reviews/archive/RE-C666/iteration-reports.md",
+    "reviews/review-RE-C666-r1.md",
+    "reviews/archive/RE-C666/revision-r1-to-r2.json",
+    "evidence/rl5-c666-return36-2990-20261223.json",
+    "evidence/rl5-c666-return45-2991-20261223.json",
+    "evidence/rl5-c666-return26-2992-20261223.json",
+    "evidence/rl5-c666-return33-2993-20261223.json",
+    "evidence/rl5-c666-return36retry-2994-20261223.json",
+    "evidence/rl5-c666-return36third-2995-20261223.json",
+    "evidence/rl5-c666-strictreturn-2996-20261224.json",
+    "evidence/rl5-c666-closeout-2997-20261224.json",
+    "runs/re-2997/earned-save.txt",
+    "runs/re-c666-independent/check.py",
+    "automation/native_delivery.py",
+    "tests/test_native_delivery_order.py",
+    "replay/placed_terminal.py",
+    "tests/test_exit_goal.py"
+  ],
+  "required_report_content": "RE-C666, 2990–2997, частично. В порту при обычном выходе герой идёт к активной точке перед возвратом из трёх помещений. Прибытия совпадают с оригиналом, но точное условие срабатывания не доказано. Для четвёртого помещения обратный переход в оригинале не подтверждён. Сохранение в L1_2_1 с полученными у Котара предметами отклонено. После отправки команды помощник движения обращается к неинициализированной переменной; до исправления не использовать. Не выдавать запланированный бег в интерфейсе за выполненную работу. Ссылка на итоговый разбор.",
+  "reviewer_verification": "python -B runs/re-c666-independent/check.py returned 0: ordinary source boundary hits 2/1/3 compared with 0/0/0 after ablation; 6 unchanged. Checked native key/grid/XY, earned-save refusal and delivered goto control flow against consumers. No tests, game, activation or begin by reviewer. Producer-only test results identified in review. Byte comparisons before replacement; archive pairs and history suffix verified before fresh REPORTS.",
+  "next_plan": {
+    "cycle_id": "RE-C667",
+    "revision": 1,
+    "status": "active",
+    "type": "investigation+gameplay integration",
+    "global_milestone": "G2",
+    "baseline_iteration": 2997,
+    "review_baseline": 2997,
+    "N": 6,
+    "latest_review": "reviews/review-RE-C666.md"
+  },
+  "next_iteration": 2998,
+  "successor_started": false,
+  "recommended_state_alignment": "- Current NEXT: RE-C666 r2 closed PARTIAL (2990–2997): ordinary exit-go returns corrected for L1_2_10/1/2 (PORT_ONLY departures), 6 generic; earned-owner save refused. RE-C667 r1/G2 prepared, not begun (baseline/review baseline 2997, N=6): walk or run by single/double-click on open Journey ground. Parent reserves 2998 until activation and verified C666 reporting/acknowledgement; repair NativeDelivery.goto delivered-path hero use before any live drive. reviews/review-RE-C666.md",
+  "unresolved_blocker": "None for transition. Do not use NativeDelivery.goto live until the sent-order regression at line 285 is repaired and checked offline. Never replay potentially delivered input.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C666.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C666.json",
+    "python tools/re_workflow.py reported --cycle RE-C666",
+    "python tools/re_workflow.py status"
+  ],
+  "handoff": "Default verifies bridge and transition, keeps Iteration: 2997 and aligns sole NEXT, activates, then supplies a fresh parent UTC to one verified re-results-reporter for RE-C666 before reported. Do not begin RE-C667 in this dispatch."
+}

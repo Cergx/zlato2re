@@ -281,6 +281,7 @@ class NativeDelivery:
         if status == 'unsent':
             _s, _k, hero = self.snap()
             return False, hero
+        _s, _k, hero = self.snap()
         issues += 1
         last_pos = tuple(hero['pos']) if hero else None
         last_move = time.monotonic()

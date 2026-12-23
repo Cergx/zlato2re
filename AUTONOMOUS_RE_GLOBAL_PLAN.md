@@ -1,36 +1,32 @@
-# Autonomous RE global plan - 2026-12-23 - Iteration 2995
+# Autonomous RE global plan - 2026-12-24 - Iteration 2997
 
 ## Current strategy
 
-**RE-C666/G2 r2 — Return on foot to L1_2 through ordinary `exit-go`.**
-[Interval review](reviews/review-RE-C666-r1.md) · [Active plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R1 disposition](reviews/archive/RE-C666/revision-r1-to-r2.json).
-The cycle stays open. Baseline 2989; six starts retained (2990–2995);
-review baseline 2995, N=4, review on acceptance or by 2999.
+**RE-C667/G2 r1 — Walk or run to open ground in the calculated Journey map.**
+[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [C666 review](reviews/review-RE-C666.md) ·
+[Closure](reviews/archive/RE-C666/closure.json). Baseline and review baseline
+2997, N=6, zero starts at preparation. Review on acceptance or by 3003.
+Default verifies, aligns STATE, activates and settles C666 reporting first.
 
-C665 closed completed with four outbound native arrivals. In 2990 the
-ordinary port route to interiors 6 and 10 changed from inactive to active
-endpoints; 1 and 2 were already active. The original returned from 10, 1
-and 2 in 2991–2993. Those arrival captures and the port's explicit-point
-selection tests are useful, but the three reverse tuples do not change
-ordinary play: `l1_2` is already a supported destination. The live return
-walks all miss the active pixels, including the still-unbound 6.
+The original covers the same L1_3 course in about half the time on a fast
+double-click (2984). The player's Journey map still processes repeated ground
+clicks as walking orders. Give the player one faster route, with visible pace,
+the same collision checks, exact arrival and working Stop and retarget.
+Compare actual progress, not flags or a button label. Keep the port schedule
+distinct from native timing. Before any live delivery, repair the 2997
+sent-order regression in `NativeDelivery.goto` and prove both sent and
+skipped paths without input. A failure after a click is not an unsent click.
 
-Correct the **source walk** for supported cases. Start from the witnessed
-inactive/active contrast in 1. Compare actual orders, attained points and
-map switches in 10 and 2 before attributing the same firing rule. Preserve
-generic travel and distinguish modelled approaches from native evidence.
-Require useful play after the staged handoff, real refusal controls and an
-earned-owner save/resume or reproducible refusal. Do not equate the
-mouse mask with a universal server predicate. Treat a skipped pointer
-target as unsent; preserve the input guard. Park 6 at the delivery boundary
-until a new discriminating hit or door state is independently available.
-
-G2 and G4 remain partial. Prior parks, including asset30 (C663), L25_1
-global-map entry (C656) and the separate L1_2_10 ground detour (C653),
-retain their reopening conditions. The [verbatim pre-r2 global plan](reviews/archive/RE-C666/global-plan-before-r2.md)
-preserves the detailed earlier decisions and their limits; old active
-labels and session restrictions are historical. See also the
-[C665 closure](reviews/archive/RE-C665/closure.json).
+**RE-C666 closed PARTIAL**, eight starts 2990–2997. Ordinary `exit-go` changed
+the outbound walk on 36/45 and the source approach on returns from L1_2_10,
+L1_2_1 and L1_2_2. The town target was already supported. Native arrivals
+match; departures are scoped PORT_ONLY models. Only 1 has a sampled active
+foot before transition. Require synchronized order/path controls before
+promoting 10/2. Keep 6 generic until a new deliverable hit or verified door
+state. L1_2_1 refused save even with the earned owner; no resume there.
+Earlier parks including asset30, L25_1 map entry and the L1_2_10 ground
+detour keep their [previous reopening conditions](reviews/archive/RE-C666/global-plan-before-r2.md).
+The ledger below records bounded results, not old next-task assignments.
 
 ## System and blocker ledger — all milestones PARTIAL
 

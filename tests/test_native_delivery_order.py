@@ -47,6 +47,18 @@ class TestOrderOrWatch(unittest.TestCase):
         self.assertEqual((status, result), ('delivered', 'arrived'))
         self.assertEqual(len(calls), 1)
 
+    def test_goto_delivered_path_initializes_hero(self):
+        # RE-C666 closing review (2997): delivered goto must not read
+        # an unassigned hero before the first poll.
+        d = _bare()
+        hero = {'pos': [500, 500], 'grid': [41, 55]}
+        d.snap = lambda: ({}, 'k', hero)
+        d.order_or_watch = lambda *a, **k: ('delivered', None)
+        d.dist = lambda h, w: 0
+        ok, final = d.goto((500, 500), 't', (1000, 1000), timeout=30)
+        self.assertTrue(ok)
+        self.assertIs(final, hero)
+
     def test_goto_unsent_returns_without_polling(self):
         d = _bare()
         hero = {'pos': [0, 0], 'grid': [0, 0]}
