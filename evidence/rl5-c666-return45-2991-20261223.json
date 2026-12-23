@@ -1,0 +1,38 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2991},
+ "cycle": "RE-C666",
+ "revision": 1,
+ "iteration": 2991,
+ "date": "2026-12-23",
+ "topic": "Reverse L1_2_10 -> L1_2 on-foot return CONFIRMED natively + admission + round-trip pin; L1_2_6 boundary (2990) contrasted",
+ "verdict": "COMPLETED: native return through interior door_to_street passage + active-pixel step fired (arrival L1_2 grid (203,313) pos (2442,2821)); exact tuple admitted; port round-trip pin green (floor 200), arrival identical native/port. Per plan, no second return edge this start (L1_2_6 boundary from 2990 remains the open candidate class).",
+ "native_leg": {
+  "outbound": "carrier->L1_2 (309,51); feet control (2404,2850) ok; sprite (2374,2682); feet1 (2397,2796) arrived (59,69) pos (714,625) in tl29",
+  "reverse_separating": [
+    "hover rep (754,636) 6s: cursor-only, no move",
+    "closed-phase feet control click (708,648) DELIVERED: hero unmoved (landing anchor pinned for direct orders, cf. 2990)",
+    "rep click (754,636) DELIVERED: unmoved",
+    "goto (715,648): stall, unmoved",
+    "interior door route: sprite click SDSC (641,540) -> hero walked to door stand (642,544); open_at click (701,547) -> stand (701,544); feet clicks from stands inert",
+    "sprite again -> stand (642,544); passage clicks (660,600) -> (667,601), (700,635) -> (703,634) inside reverse rect 2px north of active bbox",
+    "micro-steps: (715,648)/(710,645) delivered unmoved; (720,650) ARRIVED L1_2 grid (203,313) pos (2442,2821)"
+  ],
+  "door_facts": {"interior_door": "door_to_street (tl29)", "cg": "for_perehod_cell", "sdsc_px": [641, 540], "open_at": [701, 547], "close_at": [646, 542], "reverse_asset": 5, "reverse_rect": [689, 627, 107, 89], "entry_cell_L1_2": [203, 313]},
+  "contrast_2990": "L1_2_6 landing neighbourhood port-blocked everywhere (0 walker-free active px) and native-pinned without an interior-door route tried; tl29 landing is port-free (560 walker-free active px) yet direct orders from the anchor still inert - departure required the interior door passage + micro-step. Opener (sprite approach vs passage clicks) unseparated."
+ },
+ "port_admission": {
+  "tuple": "('l1_2_10', 'tg_exit_L1_2.scr', 'l1_2') in WALK_EDGE_DESTINATIONS",
+  "probe": "round trip l1_1->L1_2->L1_2_10 (59,69) -> reverse trigger_5.csx (720,650) -> handoff x=203 y=313 dir=5, walker (2442,2821) identical to native",
+  "pin": "test_walk_return_asset45_l1_2_10_to_l1_2 green; FLOORS 199->200"
+ },
+ "session_incidents": [
+  "Runner failed twice on toast foreground theft (ShellExperienceHost 'Новое уведомление', HWND 66276/131806); recovered per windows-toast-foreground-recovery (restart ShellExperienceHost + SetForegroundWindow; third launch won focus). Driver1 died ForegroundRefused at door feet; follow-ups attached live with restarted samplers (continuity gaps disclosed).",
+  "All input went through NativeDelivery _check; no input delivered while unfocused (mechanism refused, recorded)."
+ ],
+ "limitations": [
+  "Interior door opener unseparated (sprite approach + passage clicks)",
+  "L1_2_6 reverse boundary (2990) not retried with interior-door route (tl2 has 4 doors incl. door_Lux; candidate for a later start)",
+  "Save/resume in walk context not pinned (refusal observed 2986/2990)"
+ ],
+ "session": {"pid": 21408, "cleanup": "service gl2991c stopped; reset verified (runs/re-2991/reset-after.json)"}
+}
