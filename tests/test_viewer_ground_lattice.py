@@ -433,23 +433,58 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             artifact['intervening_action_clears_pairing'] = {
                 'interval_ms': 1200}
 
-            # RE-C667 r3: same-input pace ablation - the identical
-            # fast pair with the pace distinction disabled by env
-            # control loses the speedup (arrival unchanged).
+            # RE-C667 r4 (3002): intervening M-key action breaks
+            # pairing (ownership: previous press must be the live
+            # MOVING token with no action between).
             session.walker.x, session.walker.y = start
             panel.update()
-            os.environ['ZLATO2RE_JOURNEY_RUN_DISABLE'] = '1'
+            click(rpoint)
+            panel.update()
+            panel.event_generate('<KeyPress-m>')
+            panel.update()
+            click(rpoint)
+            m_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(m_token)
+            self.assertEqual(m_token.get('interval_ms', 1200), 1200)
+            settle(m_token)
+            self.assertEqual(m_token['state'], 'REACHED')
+            panel.event_generate('<KeyPress-m>')
+            panel.update()
+            artifact['m_key_clears_pairing'] = {'interval_ms': 1200}
+
+            # RE-C667 r4: same-input pace ablation via observer -
+            # identical fast presses, but the recognizer clock is
+            # advanced 5 s between them, so no pairing forms and the
+            # registered interval stays at walk pace (no production
+            # override switch).
+            session.walker.x, session.walker.y = start
+            panel.update()
+
+            class _FakeClock:
+                def __init__(self):
+                    self.calls = 0
+
+                def monotonic(self):
+                    self.calls += 1
+                    return 1000.0 if self.calls == 1 else 1005.0
+
+                def sleep(self, s):
+                    return time.sleep(s)
+
+            _real_time_mod = input_play.time
+            _fake = _FakeClock()
+            input_play.time = _fake
+            abl_t0 = time.monotonic()
             try:
-                abl_t0 = time.monotonic()
                 click(rpoint)
                 click(rpoint)
-                abl_token = getattr(panel, 'journey_motion', None)
-                self.assertIsNotNone(abl_token)
-                self.assertEqual(abl_token.get('interval_ms', 1200), 1200)
-                settle(abl_token)
-                abl_elapsed = time.monotonic() - abl_t0
             finally:
-                os.environ.pop('ZLATO2RE_JOURNEY_RUN_DISABLE', None)
+                input_play.time = _real_time_mod
+            abl_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(abl_token)
+            self.assertEqual(abl_token.get('interval_ms', 1200), 1200)
+            settle(abl_token)
+            abl_elapsed = time.monotonic() - abl_t0
             self.assertEqual(abl_token['state'], 'REACHED')
             self.assertEqual((session.walker.x, session.walker.y),
                              tuple(rexact['endpoint']))
@@ -458,7 +493,8 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             artifact['pace_ablation_same_input'] = {
                 'ablated_s': round(abl_elapsed, 2),
                 'walk_s': round(walk_elapsed, 2),
-                'run_s': round(run_elapsed, 2)}
+                'run_s': round(run_elapsed, 2),
+                'fake_press_delta_s': 5.0}
 
             # Door click parity with the terminal `door` command: the same
             # proximity-first interaction-cell ranking and one toggle.
@@ -515,9 +551,12 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                 'state': toggles[0]['state']}
             # RE-C667 (2999): a fast second click on the door goal
             # must not toggle twice (one toggle, door ends open).
+            # MOVING door approach (2999 scenario under the r4
+            # ownership rule): the live token owns the toggle, a
+            # fast second press on the same door goal is ignored.
             ranked = session.door_interaction_cells('door_sklad')
-            session.walker.x = ranked[0][0] * 12 + 6
-            session.walker.y = ranked[0][1] * 9 + 4
+            session.walker.x = (ranked[0][0] + 2) * 12 + 6
+            session.walker.y = (ranked[0][1] + 2) * 9 + 4
             panel.update()
             click(door_cell[1])
             click(door_cell[1])
@@ -532,6 +571,32 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             self.assertTrue(layer.is_open('door_sklad'))
             artifact['door_double_click_single_toggle'] = {
                 'toggles': len(toggles), 'state': toggles[0]['state']}
+            # RE-C667 r4 (3002): a door is not its approach point.
+            # The zero-step door toggle REACHED the first motion, so
+            # no pairing is armed: an immediate second click on the
+            # same door goal is a NEW intentional order and toggles
+            # again (not discarded as a pair).
+            ranked = session.door_interaction_cells('door_sklad')
+            session.walker.x = ranked[0][0] * 12 + 6
+            session.walker.y = ranked[0][1] * 9 + 4
+            panel.update()
+            _door_before = layer.is_open('door_sklad')
+            click(door_cell[1])
+            first_door = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(first_door)
+            self.assertEqual(first_door['state'], 'REACHED')
+            self.assertEqual(layer.is_open('door_sklad'), not _door_before)
+            click(door_cell[1])
+            second_door = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(second_door)
+            settle(second_door)
+            self.assertEqual(second_door['state'], 'REACHED')
+            toggles2 = [event for event in second_door['events']
+                        if event.get('event') == 'door_toggle']
+            self.assertEqual(len(toggles2), 1)
+            self.assertEqual(layer.is_open('door_sklad'), _door_before)
+            artifact['door_after_reached_not_paired'] = {
+                'second_toggles': len(toggles2)}
 
             out_dir = os.path.join(_acquisition(), 'viewer-ground-lattice')
             os.makedirs(out_dir, exist_ok=True)

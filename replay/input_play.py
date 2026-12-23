@@ -8646,6 +8646,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             combo.current(match)
 
     def journey_select_exit(_event=None):
+        journey_panel.pop('last_ground_click', None)
         combo = journey_panel.get('exit_selector')
         if combo is None:
             return
@@ -9663,6 +9664,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and _walker_action_refused('actor selection')):
             return
 
+        journey_panel.pop('last_ground_click', None)
         combo = journey_panel.get('actor_selector')
         if combo is None:
             return
@@ -9964,6 +9966,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        journey_panel['session'].walker.y]})
 
     def journey_retire_token(token, reason):
+        journey_panel.pop('last_ground_click', None)
         if token is None:
             return
         after_id = token.get('after_id')
@@ -10663,27 +10666,43 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # <Double-Button-1> (synthetic events carry time 0 and would
         # pair spuriously). Pace is local to this order (PORT_ONLY
         # ~2:1 from native 2984); the next ordinary order walks again.
+        # RE-C667 r4 (3002): ownership rule, applied once. A pairing
+        # is valid only when the previous ground press is the
+        # immediately preceding player action: its motion is still
+        # the panel's live MOVING ground token, the goal matches,
+        # and the door identity matches (a door is not its approach
+        # point). Any other publication, retirement, key action or
+        # selection replaces/clears the token and so breaks pairing
+        # structurally - no per-callback clear list to drift.
         _now = time.monotonic()
         _prev = journey_panel.get('last_ground_click')
+        _token = journey_panel.get('motion')
         if (_prev is not None and _now - _prev[0] <= 0.5
                 and _prev[1] == list(plan['cell'])
-                and _prev[2] == list(plan['endpoint'])):
+                and _prev[2] == list(plan['endpoint'])
+                and _prev[3] == plan.get('door_interact')
+                and _prev[4] is _token
+                and _token is not None
+                and _token.get('state') == 'MOVING'
+                and _token.get('kind') == 'ground'):
             run = True
             if plan.get('door_interact'):
-                # RE-C667 (2999): a fast second press on a door goal
-                # must not duplicate the toggle; the first motion
-                # owns the single arrival toggle.
+                # Fast second press on the SAME door goal: the live
+                # motion owns the single arrival toggle.
                 return
         _interval = JOURNEY_RUN_INTERVAL_MS if run else 1200
-        if os.environ.get('ZLATO2RE_JOURNEY_RUN_DISABLE') == '1':
-            # Test ablation control only (no player UI): same input,
-            # pace distinction disabled.
-            _interval = 1200
         _ok = journey_publish_motion(
             plan, 'ground', previous_motion, interval_ms=_interval)
-        if _ok:
+        _new_token = journey_panel.get('motion')
+        if (_ok and _new_token is not None
+                and _new_token.get('state') == 'MOVING'):
             journey_panel['last_ground_click'] = (
-                _now, list(plan['cell']), list(plan['endpoint']))
+                _now, list(plan['cell']), list(plan['endpoint']),
+                plan.get('door_interact'), _new_token)
+        else:
+            # A reached/zero-step or refused publication arms no
+            # pairing for the next press.
+            journey_panel.pop('last_ground_click', None)
 
     def journey_stop_motion():
         motion = journey_panel.get('motion')
@@ -11689,10 +11708,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # The window is grid-managed; the hint packs into the
         # pack-managed actions frame (a window-level pack mixed
         # managers and the exception was swallowed in r2).
-        tkinter.Label(
-            actions,
-            text='Click open ground to walk; double-click it to run '
-                 '(PORT_ONLY pace). Right-click selects a marker.').pack(fill='x')
+        if getattr(session, 'walker', None) is not None:
+            tkinter.Label(
+                actions,
+                text='Click open ground to walk; double-click it to run '
+                     '(PORT_ONLY pace). Right-click selects a marker.').pack(fill='x')
         label.bind('<Button-1>', journey_marker_click)
         label.bind('<Button-3>', journey_marker_select)
         journey_panel.update({'window': window, 'session': session,
@@ -11819,6 +11839,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if key in held_journey_keys:
                 return 'break'
             held_journey_keys.add(key)
+            journey_panel.pop('last_ground_click', None)
             journey_key_actions[key]()
             return 'break'
 

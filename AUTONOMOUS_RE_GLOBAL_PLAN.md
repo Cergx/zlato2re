@@ -1,23 +1,23 @@
-# Autonomous RE global plan - 2026-12-24 - Iteration 3000
+# Autonomous RE global plan - 2026-12-24 - Iteration 3001
 
 ## Current strategy
 
-**RE-C667/G2 r3 — Teach and recognize one walk or run order on the Journey map.**
-[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R2 review](reviews/review-RE-C667-r2.md) ·
-[Revision](reviews/archive/RE-C667/revision-r2-to-r3.json). Same outcome,
-baseline 2997, three starts 2998–3000 retained, review baseline 3000, N=6.
-Review on acceptance or after 3006. Default verifies and applies `revise`;
-no reset, activation or reporter.
+**RE-C667/G2 r4 — Walk, run or interact without reusing an earlier click.**
+[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R3 review](reviews/review-RE-C667-r3.md) ·
+[Revision](reviews/archive/RE-C667/revision-r3-to-r4.json). Same outcome,
+baseline 2997, four completed starts 2998–3001 retained. Review baseline
+3001, N=6. Review on acceptance or after 3007, the ten-start ceiling.
+Default verifies and applies `revise`; no reset, activation or reporter.
 
-Stop now clears the pairing. In the retained generated-event comparison the
-hero reached (3354,688) in 6.46 s walking and 3.47 s running. Two frames show
-movement, but the visible map instruction still omits running. Replace the
-actual hint and bind the gesture to consecutive presses on one live order,
-not matching approach coordinates across actions. Demonstrate a complete
-visible route and replay the same fast pair with only the pace neutralized.
-Native 2984 supports the approximate ratio; the scheduler is PORT_ONLY.
-The ordinary sent `goto` chain has a check. Finish the offline prep, pan
-and skipped-order cases before live use.
+The ordinary map now teaches running. Captured walk/run/disabled times
+were 6.46/3.46/6.53 s to (3354,688). The hero moved on screen. Stop and
+right-click clear pairing. But an intervening Local map action can leave
+a click eligible, and a door can be mistaken for its approach ground.
+Bind the gesture to consecutive input on one live order, not a destination.
+Teach it only where movement is available. Verify the resulting controls,
+single route and recovery together. Finish offline post-pan and skip
+coverage before live delivery. Native 2984 supports an approximate ratio,
+not the PORT_ONLY timing policy or persistence.
 
 **RE-C666 closed PARTIAL**, eight starts 2990–2997. Ordinary `exit-go` changed
 the outbound walk on 36/45 and the source approach on returns from L1_2_10,

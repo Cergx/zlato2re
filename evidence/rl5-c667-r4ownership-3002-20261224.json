@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3002},
+ "cycle": "RE-C667",
+ "revision": 4,
+ "iteration": 3002,
+ "date": "2026-12-24",
+ "topic": "r4 ownership rule: pairing only with live MOVING ground token + same door identity; hint gated to walking panels; observer ablation replaces env switch; strengthened goto chain tests",
+ "verdict": "COMPLETED: acceptance review r3 revise_approach applied (r4, N=6, baseline 3001). Ownership applied once in journey_ground_move: pairing armed only after a MOVING publication, valid only while that exact token is the panel's live MOVING ground motion, same cell/endpoint and same door_interact identity; any other publication/retirement/key/selection structurally breaks it (clears/tokens replaced). Door: MOVING approach double-click = single toggle (live token owns it); zero-step REACHED door arms no pairing, an immediate second intentional click toggles again (not discarded) - both pinned in lattice (relative door-state expectations). Hint gated on session.walker present (nonwalking panel shows no run instruction). Env ablation switch removed from production; same-input ablation now via recognizer-clock observer (fake monotonic advancing 5 s between identical fast presses -> 1200 walk, >0.8x walk elapsed). M-key intervening control walks. Delivery tests strengthened: geometry-based pan (world-camera projection, click lands (700,500)), prep-run progression, skipped-reissue exact issue count 2.",
+ "legs": [
+  "replay/input_play.py: ownership record (t,cell,endpoint,door,token); clears in retire/select-exit/select-actor/key-press; hint walker gate; env branch removed",
+  "tests/test_viewer_ground_lattice.py: m_key_clears_pairing, door_after_reached_not_paired, observer ablation; 2999 door control moved to MOVING approach - full run OK (86 s)",
+  "tests/test_native_delivery_order.py: geometry pan test, exact reissue counts (9 OK)",
+  "adjacent: test_exit_goal OK re-run"
+ ],
+ "boundary": "Pairing window 500 ms remains a PORT_ONLY tolerance; ownership is structural (token identity), not callback list. Giant gated scenario env failure unchanged (pre-existing).",
+ "session": {"tk": "ZLATO2RE_TK_IDLE_BYPASS=1 generated events"}
+}

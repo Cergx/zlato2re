@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C667",
+  "from_revision": 3,
+  "to_revision": 4,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 2997,
+  "review_baseline": 3001,
+  "N": 6,
+  "preserved_iterations": [2998, 2999, 3000, 3001],
+  "first_unused_iteration": 3002,
+  "archives": [
+    {"source": "AUTONOMOUS_RE_TASK_PLAN.md", "path": "reviews/archive/RE-C667/task-plan-r3.md", "sha256": "84b2f36aa2eb51b36aa323f9ebb102ae93254ada214781c76ae75509277f6aa1"},
+    {"source": "AUTONOMOUS_RE_REPORTS.md", "path": "reviews/archive/RE-C667/iteration-reports-before-r4.md", "sha256": "2fa4730662bbe8fdfbb9bb0da3686ff8fda8b966be627d0fe04033449949c521"},
+    {"source": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "path": "reviews/archive/RE-C667/global-plan-before-r4.md", "sha256": "bf1c353155923de09d2095888b348622098ef66eb35d8f2b2beb9c7b76f9a07b"},
+    {"source": "AUTONOMOUS_RE_USER_ACTIONS.md", "path": "reviews/archive/RE-C667/user-actions-before-r4.md", "sha256": "a49ee966942b4588bb91e39d695f9bea024b571495a0559ca6261f60db0c44f0"}
+  ],
+  "closure_path": "reviews/archive/RE-C667/revision-r3-to-r4.json",
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "3c9b93cabce19fd7ac19d1b05b2baa63f7c745bf94011e109bd5d847eb75bf2b",
+    "reviews/workflow-status.json": "f808793ae75bfc9c804d5437cf8ea3d04042f2ad3b430bed866cb77ae6cfd011",
+    "AGENTS.md": "382d4991cc4050934a5ba23ca01ec04d7ca4650c2a4d7335a77f2f66101a3697"
+  },
+  "recovery": "Verified byte-identical preimages and four report body hashes. Preserve the pending review. Resume only missing r4 owner work against these immutable preimages; never overwrite a differing archive. Preserve the entire CRLF REPORTS body. No reset, activation, reporter or begin. This is not a ready receipt."
+}

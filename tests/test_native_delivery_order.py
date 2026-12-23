@@ -192,15 +192,26 @@ class TestOrderOrWatch(unittest.TestCase):
 
         d = _bare()
         d.hwnd = 1
-        hero = {'pos': [500, 500], 'grid': [41, 55]}
-        d.snap = lambda: ({'camera': [0, 0, 0, 0]}, 'k', hero)
-        pts = iter([(-50, -50), (10, 10), (10, 10), (10, 10)])
-        d.screen_of = lambda world, s: next(pts, (10, 10))
-        d.inside = lambda pt: pt[0] >= 0 and pt[1] >= 0
+        cam = {'xy': [0, 0]}
+        hero = {'pos': [900, 500], 'grid': [75, 55]}
+
+        def snap():
+            return {'camera': [cam['xy'][0], cam['xy'][1], 0, 0]}, 'k', hero
+
+        d.snap = snap
+        # Real projection shape: world - camera, client 800x600.
+        d.screen_of = lambda world, s: (world[0] - s['camera'][0],
+                                        world[1] - s['camera'][1])
+        d.inside = lambda pt: 12 <= pt[0] < 800 and 12 <= pt[1] < 600
+
+        def pan_toward(world, scene):
+            cam['xy'] = [200, 0]
+            return snap()
+
         pans = []
-        d.pan_toward = lambda world, scene: (
-            pans.append(world), ({'camera': [0, 0, 0, 0]}, 'k', hero))[1]
-        d.dist = lambda h, w: 0
+        d.pan_toward = lambda world, scene: (pans.append(world),
+                                             pan_toward(world, scene))[1]
+        d.dist = lambda h, w: abs(h['pos'][0] - w[0]) + abs(h['pos'][1] - w[1])
         clicks = []
         d.click_screen = lambda pt, tag: clicks.append(pt)
 
@@ -209,10 +220,10 @@ class TestOrderOrWatch(unittest.TestCase):
                 return (255, 255, 255)
 
         with mock.patch.object(nd.n, '_grab', return_value=Img()):
-            ok, _f = d.goto((500, 500), 't', (1000, 1000), timeout=30)
+            ok, _f = d.goto((900, 500), 't', (2000, 1000), timeout=30)
         self.assertTrue(ok)
         self.assertEqual(len(pans), 1)
-        self.assertEqual(len(clicks), 1)
+        self.assertEqual(clicks, [(700, 500)])
 
     def test_goto_skipped_reissue_stops_without_polling(self):
         # Stationary -> stall -> reissue is UNSENT (void): goto
@@ -238,8 +249,14 @@ class TestOrderOrWatch(unittest.TestCase):
             return {}, 'k', hero
 
         seq = iter([('delivered', None), ('unsent', 'void')])
+        issues = {'n': 0}
+
+        def issue(*a, **k):
+            issues['n'] += 1
+            return next(seq)
+
         d.snap = snap
-        d.order_or_watch = lambda *a, **k: next(seq)
+        d.order_or_watch = issue
         d.dist = lambda h, w: 9999
         real_time = nd.time
         nd.time = FakeTime()
@@ -249,8 +266,10 @@ class TestOrderOrWatch(unittest.TestCase):
         finally:
             nd.time = real_time
         self.assertFalse(ok)
-        # initial snap + unsent-path snap; poll snaps stop at reissue.
-        self.assertLessEqual(snap_calls['n'], 10)
+        self.assertEqual(issues['n'], 2)
+        # post-send snap (1) + polls until stall at t=7 (7) + the one
+        # unsent-path snap; no poll may follow the unsent reissue.
+        self.assertLessEqual(snap_calls['n'], 9)
 
 
 if __name__ == '__main__':
