@@ -71,3 +71,17 @@ Outcome: completed with refined boundary; the reverse trip is **not** bound and 
 
 Evidence: `evidence/rl5-c666-return36retry-2994-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2995, "iteration_id": "Iteration2995", "cycle_id": "RE-C666", "started_utc": "2026-12-23T18:02:32.136326+00:00"} -->
+
+<!-- re-report {"iteration": 2995, "iteration_id": "Iteration2995", "cycle_id": "RE-C666", "outcome": "completed", "body_sha256": "adc2b3f59f4eba023d5372e63d33d67ed198a0c2811990155f87eaaa77742042"} -->
+# RE-C666 start 2995 — L1_2_6 return third attempt: boundary exhausted
+
+Outcome: completed with the boundary now exhausted across three sessions (2990/2994/2995); no admission for the L1_2_6 return.
+
+**Progress this start:** minimap clicks inside tl2 turned out to be hero walk orders, not camera pans (camera unchanged) — they walked the hero across the interior to (1305,397); a leaf click (1002,672) brought him to the street-door threshold (1002,670), and south3 (1002,710) crossed into the reverse rect at (1002,705), grid (83,78) — an inactive hole. From there every southward step failed: (1002,726)/(1002,740) void-skipped, delivered (995,726) inert, and a leaf click (1002,700) walked him back to the landing cell (83,77). The street-door leaf from inside tl2 has no SDSC entry and no deliverable toggle pixel was found.
+
+**Boundary (final form):** the hero point can reach the doorway cells but cannot be put onto an active mask pixel south of the threshold by any delivery found in three sessions. Returns for asset45/26/33 remain bound; asset36 return stays open for a future cycle (e.g. door-state manipulation from the L1_2 side, or an outbound door state that leaves the street door open from inside).
+
+Evidence: `evidence/rl5-c666-return36third-2995-20261223.json`. Cleanup: service stopped, reset verified. Review due after this start (6/6).
+<!-- /re-report -->
