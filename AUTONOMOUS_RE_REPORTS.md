@@ -29,3 +29,17 @@ Outcome: completed. First reverse edge bound end-to-end.
 
 Evidence: `evidence/rl5-c666-return45-2991-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2992, "iteration_id": "Iteration2992", "cycle_id": "RE-C666", "started_utc": "2026-12-23T17:27:19.318748+00:00"} -->
+
+<!-- re-report {"iteration": 2992, "iteration_id": "Iteration2992", "cycle_id": "RE-C666", "outcome": "completed", "body_sha256": "22214e9e1de24cdfdadfa4a4f8f7b4f73755b674a4a7386e2115c127fefad224"} -->
+# RE-C666 start 2992 — return L1_2_1→L1_2 confirmed + admission + pin
+
+Outcome: completed. Second reverse edge bound end-to-end in a single clean driver run.
+
+**Native leg:** outbound repro to the tl19 interior (774,688, inactive landing pixel, port-blocked neighbourhood — the same pin signature as 2990). Separating reverse legs: hover cursor-only; feet-control and rep clicks delivered but inert from the pinned anchor; interior door `door_1` sprite click (705,578) walked the hero to the door stand (702,579); passage clicks (740,630)/(760,670) brought him to (763,671), 1 px north of the active bbox; step **(774,704) fired → L1_2 grid (101,68), pos (1218,616)**. Sampler continuous in-driver throughout.
+
+**Port:** tuple `('l1_2_1', 'tg_exit_L1_2.scr', 'l1_2')` admitted; round-trip probe pixel-identical (1218,616). Pin `test_walk_return_asset26_l1_2_1_to_l1_2` green, FLOORS 200→201; asset45 return pin re-verified.
+
+Evidence: `evidence/rl5-c666-return26-2992-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
