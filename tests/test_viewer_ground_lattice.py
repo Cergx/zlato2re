@@ -236,6 +236,7 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                 'endpoint': list(run_token['endpoint'])}
             session.walker.x, session.walker.y = start
             panel.update()
+            slow_t0 = time.monotonic()
             click(rpoint)
             time.sleep(0.7)
             panel.update()
@@ -244,6 +245,11 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             self.assertIsNotNone(slow_token)
             self.assertEqual(slow_token.get('interval_ms', 1200), 1200)
             settle(slow_token)
+            # Pace ablation (RE-C667 r2): the same input pair WITHOUT
+            # the fast pairing loses the speedup entirely.
+            slow_elapsed = time.monotonic() - slow_t0
+            self.assertGreater(slow_elapsed, 1.4 * run_elapsed,
+                               (slow_elapsed, run_elapsed))
             self.assertEqual(slow_token['state'], 'REACHED')
             self.assertEqual((session.walker.x, session.walker.y),
                              tuple(rexact['endpoint']))
@@ -334,6 +340,58 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                              tuple(rexact['endpoint']))
             artifact['scheduling_refusal_preserves_route'] = {
                 'interval_ms': live_walk.get('interval_ms', 1200)}
+
+            # RE-C667 r2: Stop clears double-click eligibility - an
+            # immediate same-goal click after Stop is a WALK.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            panel.update()
+            _find_button(panel, 'Stop').invoke()
+            panel.update()
+            click(rpoint)
+            after_stop = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(after_stop)
+            self.assertEqual(after_stop.get('interval_ms', 1200), 1200)
+            settle(after_stop)
+            self.assertEqual(after_stop['state'], 'REACHED')
+            artifact['stop_clears_pairing'] = {'interval_ms': 1200}
+
+            # RE-C667 r2: visible-route proof - a real screenshot of
+            # the panel mid-run differs from the arrival frame.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            click(rpoint)
+            vis_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(vis_token)
+            deadline = time.monotonic() + 10
+            while (vis_token.get('index', 0) < 1
+                   and time.monotonic() < deadline):
+                panel.update()
+                time.sleep(0.05)
+            self.assertGreaterEqual(vis_token.get('index', 0), 1)
+            from PIL import ImageGrab
+            shot_dir = os.path.join(_acquisition(), 'viewer-ground-lattice')
+            os.makedirs(shot_dir, exist_ok=True)
+            bbox = (panel.winfo_rootx(), panel.winfo_rooty(),
+                    panel.winfo_rootx() + panel.winfo_width(),
+                    panel.winfo_rooty() + panel.winfo_height())
+            mid_path = os.path.join(shot_dir, 'double-click-run-mid.png')
+            ImageGrab.grab(bbox=bbox).save(mid_path)
+            settle(vis_token)
+            self.assertEqual(vis_token['state'], 'REACHED')
+            end_path = os.path.join(shot_dir, 'double-click-run-end.png')
+            ImageGrab.grab(bbox=bbox).save(end_path)
+            with open(mid_path, 'rb') as fh:
+                mid_bytes = fh.read()
+            with open(end_path, 'rb') as fh:
+                end_bytes = fh.read()
+            self.assertGreater(len(mid_bytes), 0)
+            self.assertNotEqual(mid_bytes, end_bytes)
+            artifact['visible_run_route'] = {
+                'mid_png_bytes': len(mid_bytes),
+                'end_png_bytes': len(end_bytes)}
 
             # Door click parity with the terminal `door` command: the same
             # proximity-first interaction-cell ranking and one toggle.

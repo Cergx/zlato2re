@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3000},
+ "cycle": "RE-C667",
+ "revision": 2,
+ "iteration": 3000,
+ "date": "2026-12-24",
+ "topic": "r2 corrective gaps: Stop clears stale pairing, panel hint teaches double-click, pace ablation + visible-route proof, real goto chain test",
+ "verdict": "COMPLETED: interval review r1 revise_approach applied (r2, N=6, baseline 2999). (1) journey_cancel_motion clears last_ground_click - lattice control: click->Stop->immediate same-goal click walks at 1200 ms and REACHED. (2) Panel hint label added at journey window creation: 'Click open ground to walk; double-click it to run (PORT_ONLY pace). Right-click selects a marker.' (3) Same-input pace ablation: slow pair (same two clicks >500 ms apart) measured >1.4x run elapsed - without fast pairing the speedup vanishes while arrival matches; visible-route proof: real panel screenshots mid-run vs arrival differ (double-click-run-mid/end.png captured in harness). (4) tests/test_native_delivery_order.py now exercises the real goto->order_or_watch->click_world chain with screen-level stubs only (6 tests OK). Lattice full run OK (65 s).",
+ "legs": [
+  "replay/input_play.py: cancel clears pairing; hint label",
+  "tests/test_viewer_ground_lattice.py: stop_clears_pairing, slow_elapsed > 1.4*run_elapsed ablation assert, visible_run_route screenshots",
+  "tests/test_native_delivery_order.py: test_real_goto_chain_through_click_world",
+  "review artefacts: reviews/review-RE-C667-r1.md, transitions/RE-C667-r1-to-r2.json (+pre-revision), archive/RE-C667/"
+ ],
+ "boundary": "Pace PORT_ONLY per-order; screenshots are generated-event harness captures (gate bypass sanctioned). Giant gated scenario env failure unchanged (pre-existing).",
+ "session": {"tk": "ZLATO2RE_TK_IDLE_BYPASS=1 generated events"}
+}

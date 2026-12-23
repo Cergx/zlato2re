@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C667",
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 2997,
+  "review_baseline": 2999,
+  "N": 6,
+  "preserved_iterations": [2998, 2999],
+  "first_unused_iteration": 3000,
+  "archives": [
+    {"source": "AUTONOMOUS_RE_TASK_PLAN.md", "path": "reviews/archive/RE-C667/task-plan-r1.md", "sha256": "7033b88eb6c7ff3f3583b09379060f99375957acb5725a6afc0a6d684e9c1457"},
+    {"source": "AUTONOMOUS_RE_REPORTS.md", "path": "reviews/archive/RE-C667/iteration-reports-before-revision.md", "sha256": "b0177f368c6019636d93f61c6e31535d3bfddddfc7378b21f1033d64d361435f"},
+    {"source": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "path": "reviews/archive/RE-C667/global-plan-before-r2.md", "sha256": "ee8f89088104a742fed738a683c9b430c6c072b78a17d89f12eadff370b47906"},
+    {"source": "AUTONOMOUS_RE_USER_ACTIONS.md", "path": "reviews/archive/RE-C667/user-actions-before-r2.md", "sha256": "54aadcc0d2f4e5a153c3794c7e46168afe79207ee4d8a865fbf946a2a8494ed3"}
+  ],
+  "closure_path": "reviews/archive/RE-C667/revision-r1-to-r2.json",
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "533a544210b35a3f21d72524abd217bc710a28ed559b36e0954f5c85a65f832a",
+    "reviews/workflow-status.json": "28cd1c945824620835f35113b655103cfd9fa0302a9b07078919566e4de787bb",
+    "AGENTS.md": "382d4991cc4050934a5ba23ca01ec04d7ca4650c2a4d7335a77f2f66101a3697"
+  },
+  "recovery": "Four preimages compared byte for byte before replacing anything. Keep the pending review and both starts; preserve the CRLF report body exactly. On interruption reconcile any new owner edits and finish only the missing revision work. Never overwrite a differing archive. This is not a ready receipt. No begin, REPORTS reset, activate or reporter."
+}

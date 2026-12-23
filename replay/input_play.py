@@ -9941,6 +9941,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'steps': steps, 'player': session.walker}
 
     def journey_cancel_motion(reason=None):
+        # RE-C667 r2 (3000): a cancelled route must not leave a
+        # stale double-click pairing behind for the next order.
+        journey_panel.pop('last_ground_click', None)
         motion = journey_panel.get('motion')
         if motion is None:
             return
@@ -11673,6 +11676,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if post_8390_resume:
             tkinter.Button(actions, text='Re-admit post-8390 capital',
                            command=journey_readmit_post_8390).pack(side='left')
+        # RE-C667 r2 (3000): teach the gesture on the panel itself.
+        try:
+            _hint = tkinter.Label(
+                window,
+                text='Click open ground to walk; double-click it to run '
+                     '(PORT_ONLY pace). Right-click selects a marker.')
+            _hint.pack()
+        except Exception:
+            pass
         label.bind('<Button-1>', journey_marker_click)
         label.bind('<Button-3>', journey_marker_select)
         journey_panel.update({'window': window, 'session': session,

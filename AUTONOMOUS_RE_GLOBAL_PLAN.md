@@ -1,21 +1,23 @@
-# Autonomous RE global plan - 2026-12-24 - Iteration 2997
+# Autonomous RE global plan - 2026-12-24 - Iteration 2999
 
 ## Current strategy
 
-**RE-C667/G2 r1 — Walk or run to open ground in the calculated Journey map.**
-[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [C666 review](reviews/review-RE-C666.md) ·
-[Closure](reviews/archive/RE-C666/closure.json). Baseline and review baseline
-2997, N=6, zero starts at preparation. Review on acceptance or by 3003.
-Default verifies, aligns STATE, activates and settles C666 reporting first.
+**RE-C667/G2 r2 — Walk or run to open ground, including after Stop.**
+[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R1 review](reviews/review-RE-C667-r1.md) ·
+[Revision](reviews/archive/RE-C667/revision-r1-to-r2.json). Same outcome,
+baseline 2997, both starts 2998–2999 retained, review baseline 2999, N=6.
+Review on acceptance or after 3005. Default verifies and applies `revise`;
+no reset, activation or reporter.
 
-The original covers the same L1_3 course in about half the time on a fast
-double-click (2984). The player's Journey map still processes repeated ground
-clicks as walking orders. Give the player one faster route, with visible pace,
-the same collision checks, exact arrival and working Stop and retarget.
-Compare actual progress, not flags or a button label. Keep the port schedule
-distinct from native timing. Before any live delivery, repair the 2997
-sent-order regression in `NativeDelivery.goto` and prove both sent and
-skipped paths without input. A failure after a click is not an unsent click.
+The calculated Journey map reached (3354,688) in 6.47 s walking and 3.47 s
+running in the retained generated-event comparison. The roughly twofold
+pace follows the native 2984 observation; the timing model is PORT_ONLY.
+Stop cancels movement but leaves the previous click eligible to turn a new
+single click into a run. The map hint still omits running. Correct the
+gesture and hint together, preserve single door interactions, and show one
+visible route, a fresh walk after Stop and a same-input speed control.
+`NativeDelivery.goto` now reads the sent-order hero; exercise its full
+offline order path before any live drive.
 
 **RE-C666 closed PARTIAL**, eight starts 2990–2997. Ordinary `exit-go` changed
 the outbound walk on 36/45 and the source approach on returns from L1_2_10,

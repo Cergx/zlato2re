@@ -118,5 +118,43 @@ class TestOrderOrWatch(unittest.TestCase):
         self.assertEqual(state['issues'], 2)
 
 
+    def test_real_goto_chain_through_click_world(self):
+        # RE-C667 r2: exercise the REAL chain goto -> order_or_watch
+        # -> click_world (screen stubs only below click_world) so the
+        # delivered path polls with the observed hero and arrives.
+        import automation.native_delivery as nd
+        from unittest import mock
+
+        d = _bare()
+        d.hwnd = 1
+        hero_far = {'pos': [0, 0], 'grid': [0, 0]}
+        hero_near = {'pos': [500, 500], 'grid': [41, 55]}
+        snaps = iter([hero_far, hero_far, hero_near, hero_near, hero_near])
+
+        def snap():
+            try:
+                hero = next(snaps)
+            except StopIteration:
+                hero = hero_near
+            return {'camera': [0, 0, 0, 0]}, 'k', hero
+
+        d.snap = snap
+        d.screen_of = lambda world, s: (10, 10)
+        d.inside = lambda pt: True
+        d.dist = lambda h, w: abs(h['pos'][0] - w[0])
+        clicks = []
+        d.click_screen = lambda pt, tag: clicks.append((pt, tag))
+
+        class Img:
+            def getpixel(self, xy):
+                return (255, 255, 255)
+
+        with mock.patch.object(nd.n, '_grab', return_value=Img()):
+            ok, final = d.goto((500, 500), 't', (1000, 1000), timeout=30)
+        self.assertTrue(ok)
+        self.assertEqual(final['pos'], [500, 500])
+        self.assertEqual(len(clicks), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
