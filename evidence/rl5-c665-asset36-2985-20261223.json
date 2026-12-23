@@ -1,0 +1,38 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2985},
+ "cycle": "RE-C665",
+ "revision": 2,
+ "iteration": 2985,
+ "date": "2026-12-23",
+ "topic": "asset36 tg_exit_L1_2_6 first census edge: carrier L1_3->L1_2 CONFIRMED via anchor-offset click; door_supracseno decoded; feet-in-door-cell attained, transition NOT observed before runner expiry (boundary)",
+ "verdict": "PARTIAL TRIP: edge l1_2 --tg_exit_L1_2_6.scr--> L1_2_6 NOT tripped this start. Carrier leg CONFIRMED (L1_3 gate -> west door active mask via anchor-offset click (23,3014) -> L1_2 grid (309,51), pos (3714,463)). Door leg: feet control PASSED (stand (1458,2667), dist ~5px); door CG_supracseno decoded (SEF open=1); sprite click (1422,2513) + feet click (1454,2630) moved hero anchor to (1459,2633) grid (121,292) INSIDE active door cell; transition did not fire within ~55s observed before runner interactive-window expiry terminated the game. Port admission NOT performed (no trip proof). Named boundary for resume.",
+ "corrections_to_prior_assumptions": [
+  "EntryPoint x/y are CELL coordinates (grid), not pixels: L1_2_e_L1_3 = cell (309,51) (hero grid confirmed); L1_2_6_e_L1_2 = cell (83,77), NOT (6,8) as first assumed. watch_arrival targets corrected accordingly (earlier watches in this start used wrong (25,5) and produced false no_transition after successful carrier).",
+  "Hero anchor lands ~(+6..8, 0)px east of the click point (measured twice on L1_3 door: click (36,3010)->(44,3009); click (28,3016)->(34,3016) INACTIVE mask pixel, no activation). Aim clicks WEST of the desired anchor cell so the anchor lands on ACTIVE mask pixels. Clicking deep active pixels failed: those points sit on blocked decor (hero unmoved across (40,2980),(30,2960),(28,2935)).",
+  "Standing at a door-domain pixel proves nothing: activation samples the hero point against the mask; inactive-pixel stands (34,3016) never fire."
+ ],
+ "facts": {
+  "edge": {"source": "l1_2", "script": "tg_exit_L1_2_6.scr", "target": "L1_2_6", "entry_cell": [83, 77], "entry_name": "L1_2_6_e_L1_2"},
+  "door": {"name": "door_supracseno", "cg": "CG_supracseno (13 cells x119-122 y289-292)", "sef_opened": 1, "static": "L1_2_static_11", "sdsc_px": [1422, 2513], "open_at": [1408, 2532], "close_at": [1423, 2508], "rect_px": [1432, 2600, 45, 55], "active_bbox": [1435, 2601, 1473, 2636]},
+  "carrier": {"from": "L1_3 gate cell (279,71)", "click": [23, 3014], "anchor_before": [28, 3016], "note": "anchor-offset aim at active pixel (28,3016) from inactive (34,3016)", "arrival": {"level": "L1_2", "grid": [309, 51], "pos": [3714, 463]}},
+  "door_leg": {"feet_stand": [1458, 2667], "feet_dist_px": 5, "rep_click_effect": "hero walked to stand (1470,2650) and stopped (door-sprite proximity stand)", "sprite_then_feet": {"sprite_px": [1422, 2513], "feet_px": [1454, 2630], "anchor": [1459, 2633], "grid": [121, 292], "in_active_mask": true, "cg_cell": true}, "transition_observed": false, "session_end": "runner interactive window (1500s) expired during watch; game terminated by runner, disposable reset verified (runs/re-2985/reset-after.json)"}
+ },
+ "attempts_log": [
+  "attempt1 carrier goto(run) to (36,3010): hero (44,3009) active? no transition; my on_l12 heuristic (grid!=gate) WRONGLY proceeded on L1_3 - driver bug, caught by pid discipline",
+  "attempt2 carrier goto(run) to (28,3016): hero anchor (34,3016) INACTIVE mask pixel, no activation (offline-verified inactive)",
+  "deep clicks (40,2980),(30,2960),(28,2935): delivered, hero unmoved (blocked decor pixels)",
+  "anchor click (23,3014): TRANSITION FIRED -> L1_2 grid (309,51); watch targeted wrong cell (25,5) [EntryPoint cells correction] -> false no_transition until corrected",
+  "door feet goto (1454,2670): PASSED dist ~5px at (1458,2667)",
+  "door clicks (1450,2620),(1450,2637),(1446,2632),(1454,2640),(1442,2638): hero unmoved at feet (door sprite blocked) until rep click",
+  "rep click (1435,2601): hero walked to door stand (1470,2650); beyond-door clicks (1454,2605),(1446,2615),(1460,2595): unmoved",
+  "sprite click (1422,2513) + feet (1454,2630): hero anchor (1459,2633) inside active CG cell; NO transition in ~55s; runner expiry ended session"
+ ],
+ "limitations": [
+  "Door toggle attribution unresolved: SEF door_supracseno starts OPEN; whether rep/sprite clicks toggled it during this session is unproven (no message-bar frame captured). Walker entering CG cell after sprite click is consistent with open-door, but activation still did not fire from (1459,2633) - deeper anchor or dwell may be required",
+  "Transition from inside active door cell not observed before session end; may need longer dwell, deeper anchor (cell (120,290) center), or door-state verification frame",
+  "Carrier used wrong-cell watch for ~200s (EntryPoint cells correction) - wasted session time, recorded",
+  "EntryPoint cell semantics correction affects prior watch targets read as pixels elsewhere - verify per-edge before reuse"
+ ],
+ "resume_recipe": "Fresh session (longer runner window >=2400s): load gate slot0; carrier anchor click (23,3014) from west-door south side (hero must first stand near (34,3016) via goto (28,3016) run); watch grid (309,51); feet goto (1454,2670); sprite click (1422,2513); IMMEDIATELY feet click (1454,2630) then deeper (1448,2620); watch (83,77) >=180s with sampler owned; capture message-bar frame at sprite click for door state text",
+ "session": {"pid": 11164, "runner": "gl2985b service, interactive 1500s (expired mid-watch)", "cleanup": "service stopped, disposable reset verified, baseline_hashes_match=true"}
+}
