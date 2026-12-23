@@ -57,3 +57,17 @@ Outcome: completed. Third reverse edge bound; the direct-departure case contrast
 
 Evidence: `evidence/rl5-c666-return33-2993-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2994, "iteration_id": "Iteration2994", "cycle_id": "RE-C666", "started_utc": "2026-12-23T17:41:53.852539+00:00"} -->
+
+<!-- re-report {"iteration": 2994, "iteration_id": "Iteration2994", "cycle_id": "RE-C666", "outcome": "completed", "body_sha256": "359b5027748e418939ccf1606a2edd220f7411b39e2df8275665dca99a83287f"} -->
+# RE-C666 start 2994 — L1_2_6 return retry: boundary refined, no admission
+
+Outcome: completed with refined boundary; the reverse trip is **not** bound and no port tuple was admitted.
+
+**New facts vs 2990:** the landing anchor is not absolutely pinned. A `door_Lux` sprite click (1078,373) walked the hero across the interior to (1074,373), and a corridor passage click (1002,600) brought him into the middle room at (1004,599). But the final street doorway south from the middle room could not be delivered: leaf pixels (1002,672)/(1002,685) were void-skipped (black derived pixels), domain pixels (995,726)/(1002,726) were outside the client rect even after pan attempts (pan saturated), and delivered threshold clicks (1002,660)/(1002,700) left the hero unmoved. Census: no tl2 door CG overlaps the reverse domain; the street door has no SDSC entry in tl2 (it is L1_2's `door_supracseno` seen from inside).
+
+**Boundary statement:** departure needs a deliverable pixel for the street doorway from the middle-room camera (pan-saturated delivery or a non-void leaf pixel), neither found this start. This is a delivery/mechanics boundary, not a no-trigger claim.
+
+Evidence: `evidence/rl5-c666-return36retry-2994-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
