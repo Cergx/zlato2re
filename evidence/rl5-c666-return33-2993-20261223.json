@@ -1,0 +1,31 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2993},
+ "cycle": "RE-C666",
+ "revision": 1,
+ "iteration": 2993,
+ "date": "2026-12-23",
+ "topic": "Reverse L1_2_2 -> L1_2 on-foot return CONFIRMED natively (closed-phase feet control fired directly) + admission + round-trip pin",
+ "verdict": "COMPLETED: native return fired on the closed-phase feet-control click itself (arrival L1_2 grid (89,196) pos (1074,1768)); exact tuple admitted; port round-trip pin green (floor 202), arrival identical native/port. Third return bound; L1_2_6 boundary (2990) remains the only open return candidate.",
+ "native_leg": {
+  "outbound": "carrier->L1_2 (309,51); feet control (1096,1810) ok; sprite (1070,1650); feet1 anchor (1086,1749) inert; feet2 (1087,1740) ARRIVED (29,71) pos (354,643) in l7_2_1 (2989 needed aim2; sensitivity noted)",
+  "reverse_separating": [
+    "hover rep (287,654) 6s: cursor-only, no move",
+    "closed-phase feet control click (315,664) DELIVERED screen (315,405): ARRIVED L1_2 grid (89,196) pos (1074,1768) within ~2s - hero walked from landing (354,643) onto active mask en route; no rep/sprite click preceded it"
+  ],
+  "census": {"edge": "l1_2_2 --tg_exit_L1_2.scr--> L1_2 (asset0)", "entry_cell_L1_2": [89, 196], "rect": [217, 646, 127, 92], "rep": [287, 654], "landing": [354, 643], "landing_active": false, "landing_port_blocked": false, "walker_free_active_px": 8, "geometry": "l7_2_1 own .lvl"},
+  "contrast": "Unlike tl29/tl19 (landing pinned, door route needed), this shop-interior landing is free and a direct feet order departs - pinning is anchor/geometry-specific, not universal. Interior door door_podval (SDSC (605,243)) is unrelated (basement), untouched.",
+  "sampler": "single driver continuous (runs/re-2993/pos.jsonl)"
+ },
+ "port_admission": {
+  "tuple": "('l1_2_2', 'tg_exit_L1_2.scr', 'l1_2') in WALK_EDGE_DESTINATIONS",
+  "probe": "round trip: outbound (29,71) -> reverse trigger_0.csx (322,664) -> handoff x=89 y=196 dir=3, walker (1074,1768) identical to native",
+  "pin": "test_walk_return_asset33_l1_2_2_to_l1_2 green; FLOORS 201->202; P570 merchant pins re-verified"
+ },
+ "session_incidents": ["First runner died ForegroundRefused (toast); ShellExperienceHost restarted, relaunch won focus - no input delivered while unfocused."],
+ "limitations": [
+  "Feet-control firing en route (anchor path crossed active pixel before settling) - exact activation pixel on the path not separated, outcome bound regardless",
+  "L1_2_6 return boundary (2990) still open: tl2 interior-door route untried",
+  "Save/resume in walk context not pinned"
+ ],
+ "session": {"pid": 4396, "cleanup": "service gl2993b stopped; reset verified (runs/re-2993/reset-after.json)"}
+}

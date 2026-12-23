@@ -7127,6 +7127,36 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'x=101 y=68 direction=5', history)
         self.assertIn('x=1218 y=616 cell=101,68 blocked=False', history)
 
+    def test_walk_return_asset33_l1_2_2_to_l1_2(self):
+        # RE-C666 (2993): on-foot return L1_2_2 -> L1_2 bound
+        # natively (closed-phase feet control fired directly from
+        # the shop-interior landing; arrival grid (89,196) pos
+        # (1074,1768)). Port round-trip pin: outbound then reverse.
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l1_1', '--x', '36', '--y', '60'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        script = '\n'.join([
+            'exit-select tg_exit_L1_2.scr 408 443',
+            'exit-select tg_exit_L1_2_2.scr 1112 1723',
+            'exit-select tg_exit_L1_2.scr 322 664',
+            'status',
+            'quit', '',
+        ])
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L1_2.scr '
+            'resource=levels\\pack\\l7_2_1\\bitmaps\\triggers\\'
+            'trigger_0.csx point=[322, 664]', history)
+        self.assertIn('target=L1_2 entry=L1_2_e_L1_2_2', history)
+        self.assertIn(
+            'Exit handoff: L1_2 entry=L1_2_e_L1_2_2 '
+            'x=89 y=196 direction=3', history)
+        self.assertIn('x=1074 y=1768 cell=89,196 blocked=False', history)
+
     def test_walk_p570_l1_2_2_generated_chained(self):
         # Marvia civil2 second placement (l1_2_2 (39,51)) via the
         # fresh l1_1 anchor through l1_2 and tg_exit_L1_2_2.
