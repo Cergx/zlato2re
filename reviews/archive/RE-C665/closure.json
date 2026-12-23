@@ -1,0 +1,28 @@
+{
+  "cycle": "RE-C665",
+  "cycle_id": "RE-C665",
+  "final_revision": 2,
+  "revision": 2,
+  "iteration_range": [2984, 2989],
+  "actual_iteration_range": [2984, 2989],
+  "iterations": [2984, 2985, 2986, 2987, 2988, 2989],
+  "outcome": "completed",
+  "status": "completed",
+  "counted_starts": 6,
+  "interval_N": 6,
+  "interval_used": 6,
+  "interval_surrendered": 0,
+  "ceiling_used": 6,
+  "ceiling_surrendered": 4,
+  "review_path": "reviews/review-RE-C665.md",
+  "evidence": [
+    "evidence/rl5-c665-pk4corrective-2984-20261222.json",
+    "evidence/rl5-c665-asset36-2985-20261223.json",
+    "evidence/rl5-c665-asset36trip-2986-20261223.json",
+    "evidence/rl5-c665-asset45trip-2987-20261223.json",
+    "evidence/rl5-c665-asset26trip-2988-20261223.json",
+    "evidence/rl5-c665-asset33trip-2989-20261223.json"
+  ],
+  "next_cycle": "RE-C666",
+  "notes": "Revision 1 executed zero starts and was superseded-before-iteration in-cycle (revise_approach to r2). Revision 2 used the full interval N=6 (2984-2989): Part A PK4 corrective completed; Part B census frozen order asset36/45/26/33 all bound (three new exact-tuple admissions 2986-2988, asset33 pre-existing admission natively corroborated 2989). Four ceiling starts surrendered at this close. Door opener attribution remains PORT_ONLY (unseparated sprite+feet pairs, SEF opened=1); return edges, ordinary walk_exit_go feet-goal consumer for the new tuples, and save/resume in walk contexts carry to RE-C666."
+}

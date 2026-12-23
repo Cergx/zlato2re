@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C665-to-RE-C666",
+  "closed_cycle": "RE-C665",
+  "next_cycle": "RE-C666",
+  "recorded_utc": "2026-12-23T16:42:04Z",
+  "review_path": "reviews/review-RE-C665.md",
+  "review_sha256": "2d7d24d34ed01440640264974f59c1312e074fc297ac01027d946a67cbedb3cf",
+  "next_plan_sha256": "97f2b18512111ac5941ab5ee87d0fc58b4705d664cdc9827f5c8ec61b6dbbb32",
+  "global_plan_sha256": "8807b6d12d197991f850248e935ed627bcbd7fc322a4f776969e29207cbdbfdc",
+  "user_actions_sha256": "0b49ba6f105315f1888726002997e126756a177605a852c5caa2fa532d1c3ca4",
+  "reports_sha256": "cfb52b1b6997cba80b3855467d2476b96ac8de67a81a02ae6829ff258125b420",
+  "closure_path": "reviews/archive/RE-C665/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C665/task-plan-r2.md",
+      "sha256": "e9dc164477551f218f9f6b6e06d302ad131d69666d0f8cb438bed85b29f11fcf",
+      "kind_note": "verbatim final r2 task plan (header names RE-C665 revision 2); reviewer cmp-verified byte-identical against the pre-reset active plan"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C665/iteration-reports.md",
+      "sha256": "7dea33e9dd131841787b5bad2a1a2e6795c2c05cda7cd393e96db7c12f94420d",
+      "kind_note": "verbatim pre-reset active reports (2984-2989 r2; header names RE-C665 revision 2, review_baseline 2983, N 6); reviewer cmp-verified byte-identical before reset"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C665/closure.json",
+      "sha256": "a69ce056fe7f6ef010831c9f9ced8cb37409c1a4914754eb02d0748e52f5acc7"
+    }
+  ],
+  "reporter_required": true,
+  "verdict": "CLOSE RE-C665 COMPLETED at revision 2 (six counted starts 2984-2989; N=6 used 6, zero interval surrendered, four ceiling starts surrendered). Part A: 2982 PK4 refutation withdrawn (triple flaw verified in code+registry by r1 review); fast recorded-interval double-click confirmed run natively 205.3-210.2 px/s vs single 104.1-105.3 on the locked segment with sampler common-middle-60% speeds; double_click_screen emits actual down/up intervals, watch_arrival settles after midload, goto(run_interval_ms) prep-only; AGENTS.md/skill claims corrected. Part B: census frozen order closed - asset36 (->L1_2_6, (83,77)/(1002,697)), asset45 (->L1_2_10, (59,69)/(714,625)), asset26 (->L1_2_1, (64,76)/(774,688)) trips confirmed natively and admitted as exact tuples with arrival pins identical native/port (floors 196/197/198); asset33 (->L1_2_2, (29,71)/(354,643)) pre-existing admission natively corroborated (inactive-pixel stands inert 240s vs active aim fired; sampler gap on aim legs disclosed). Review limits in reviews/review-RE-C665.md: door opener unseparated on all four edges (PORT_ONLY), EntryPoint-are-cells correction applied from 2985, ordinary walk_exit_go feet-goal unverified for new tuples, save/resume not pinned in new walk contexts, return edges unexamined. Successor RE-C666/G2 binds the on-foot return interior -> L1_2 (frozen L1_2_6/L1_2_10/L1_2_1/L1_2_2) and checks the outbound walk consumer in its first start.",
+  "recommended_state_alignment": "- Iteration: 2989 (unchanged header; it already equals the successor review_baseline 2989 that verify-transition requires).\n- Current NEXT: RE-C665 closed COMPLETED at revision 2 (starts 2984-2989: PK4 corrective run confirmed ~2x with recorded intervals + watch_arrival settle; census asset36/45/26 admitted with identical arrivals, asset33 corroborated; 0 interval starts and 4 ceiling starts surrendered). Apply reviews/transitions/RE-C665-to-RE-C666.json (verify-transition, activate, one verified re-results-reporter for RE-C665, reported --cycle RE-C665), then begin 2990 under RE-C666/G2 (on-foot return L1_2 interior -> L1_2 census-first L1_2_6/L1_2_10/L1_2_1/L1_2_2 through NativeDelivery with separating leg order and continuous sampler; first start also reproduces the outbound walk_exit_go consumer for assets 36/45/26/33). evidence/rl5-c665-pk4corrective-2984-20261222.json, evidence/rl5-c665-asset36trip-2986-20261223.json, evidence/rl5-c665-asset45trip-2987-20261223.json, evidence/rl5-c665-asset26trip-2988-20261223.json, evidence/rl5-c665-asset33trip-2989-20261223.json.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C665-to-RE-C666.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C665-to-RE-C666.json",
+    "python tools/omp_specialist_bridge.py --agent re-results-reporter --assignment-file <reporter-assignment> (RE-C665 closed-cycle reporter, fresh parent-sampled recorded_utc)",
+    "python tools/re_workflow.py reported --cycle RE-C665",
+    "python tools/re_workflow.py status"
+  ],
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C665.md",
+    "reviews/review-RE-C665-r2.md",
+    "reviews/archive/RE-C665/closure.json",
+    "reviews/archive/RE-C665/task-plan-r2.md",
+    "reviews/archive/RE-C665/iteration-reports.md",
+    "reviews/archive/RE-C665/revision-r1-to-r2.json",
+    "reviews/archive/RE-C665/task-plan-r1.md",
+    "reviews/archive/RE-C665/iteration-reports-before-revision.md",
+    "reviews/transitions/RE-C665-to-RE-C666.json",
+    "reviews/transitions/RE-C665-r1-to-r2.json",
+    "reviews/transitions/RE-C664.json",
+    "evidence/rl5-c665-pk4corrective-2984-20261222.json",
+    "evidence/rl5-c665-asset36-2985-20261223.json",
+    "evidence/rl5-c665-asset36trip-2986-20261223.json",
+    "evidence/rl5-c665-asset45trip-2987-20261223.json",
+    "evidence/rl5-c665-asset26trip-2988-20261223.json",
+    "evidence/rl5-c665-asset33trip-2989-20261223.json",
+    "runs/re-2984/finish.md",
+    "runs/re-2984/analysis.json",
+    "runs/re-2984/delivery.jsonl",
+    "runs/re-2986/finish.md",
+    "runs/re-2987/finish.md",
+    "runs/re-2988/finish.md",
+    "runs/re-2989/finish.md",
+    "automation/native_delivery.py",
+    "replay/placed_terminal.py",
+    "tests/test_gryn_first_entry_generation.py"
+  ],
+  "required_report_content": "RE-C665, шесть стартов 2984-2989, закрытие полностью (COMPLETED) на ревизии 2; все шесть стартов этапа израсходованы, четыре стартов всего сданы на проверке. Канон: русская формулировка цикла, это был исправительный этап перед следующими переходами: сначала честно перепроверили бег двойным щелчком — прошлый вывод об его отсутствии сделан при слишком медленных щелчках (два щелчка шли медленнее, чем игра принимает за двойной, и сравнивались разные пробежки), при правильных быстрых щелчках с записанными настоящими промежутками герой в живой игре бежит вдвое быстрее (205-210 против 104-105), механизм доводки исправлен и бег разрешён только для длинных подготовительных переходов; затем все четыре запланированных выхода из второй местности по очереди пройдены пешком в живой игре и в порту места прибытия совпали точно, три выхода приняты в порт впервые, четвёртый уже был принят раньше и теперь подтверждён живой игрой. Границы честно: какая именно часть дверного механизма открывает каждую дверь, отдельно не разделено (двери начинали открытыми, поэтому модель дверей в порту помечена как только портовая); обычный пеший заход к новым выходам в порту ещё не проверен отдельно от выбора точки; сохранение после этих переходов не закреплено; обратный путь из внутренних местностей — следующий этап. Ревизия 1 этого цикла не запускалась и была заменена до первого шага без потери учёта. Следующий этап RE-C666: обратный пеший переход из внутренней местности в город.",
+  "unresolved_blocker": "None for the closure itself. Carried limits, not blockers for RE-C666: door opener attribution unseparated on assets 36/45/26/33 (PORT_ONLY door model; successor legs run closed-phase feet control before any sprite click); EntryPoint coordinates are cells - re-verify per edge before reuse; ordinary walk_exit_go feet-goal unverified for the new tuples (generic stored-goal/approach gate; successor first start reproduces through the actual consumer); save/resume not pinned in the new walk contexts (refusal observed, arrival-only pins; asset33 merchant checkpoint is the family control); 2989 aim legs rested on snap polls after a sampler gap (no new claim rests on it); PK3 combat re-click still NOT OBSERVED.",
+  "reviewer_verification": "Read AGENTS.md; workflow ranges 14-61, 182-207, 242-331, 332-443, 562-585; skills zlato2re-cycle-close-gates, zlato2re-claim-verification-discipline, zlato2re-workflow-gate-ordering; AUTONOMOUS_RE_STATE.md header through sole NEXT (Iteration 2989, review due); AUTONOMOUS_RE_LOOP.md; active r2 AUTONOMOUS_RE_TASK_PLAN.md (hash e9dc1644 matches the r1-to-r2 receipt, untouched since activation) and AUTONOMOUS_RE_REPORTS.md (2984-2989) - both archived verbatim and cmp-verified before any replacement/reset; evidence rl5-c665-pk4corrective-2984, rl5-c665-asset36-2985, rl5-c665-asset36trip-2986, rl5-c665-asset45trip-2987, rl5-c665-asset26trip-2988, rl5-c665-asset33trip-2989 read in full; consumers read directly: automation/native_delivery.py double_click_screen/goto run wiring, replay/placed_terminal.py WALK_EDGE_DESTINATIONS tuples (tg_exit_L1_2_6/10/1 at :189-195), walk_target_supported (:267-271), walk_exit_select/walk_travel tuple gate (:5159+, :6126), walk_exit_plan feet-edge flags absent for assets 36/45/26 (generic stored/approach gate - the reviewer's found consumer gap carried to RE-C666); arrival pins test_walk_asset36/45/26 + P570 asset33 in tests/test_gryn_first_entry_generation.py and floor 198 in tests/run_all.py:72. Discriminating observations cited in the review: recorded DOWN->DOWN intervals with interleaved locked-segment speeds (2984), inactive-pixel inert stands vs active-pixel firing (2985/2989), identical native/port arrivals exercising the tuple gate via walk_travel (2986-2989). No game launched, no tests run by the reviewer (parent runs checks after owners finish); hashes computed after final owner bytes, receipt written last.",
+  "cycle_type": "investigation+corrective fix",
+  "counts": {
+    "counted_starts": 6,
+    "interval_N": 6,
+    "interval_used": 6,
+    "interval_surrendered": 0,
+    "ceiling_used": 6,
+    "ceiling_surrendered": 4
+  },
+  "next_probe": "RE-C666/G2 start 2990 (bundled): (1) reproduce the ordinary walk_exit_plan/walk_exit_go consumer for outbound tg_exit_L1_2_6/10/1/2.scr through the actual code (endpoint, active-px, blocked-center/approach) and fix edge-flagged only on a shown divergence from the bound active-pixel rule; (2) census the return edges from L1_2_6, L1_2_10, L1_2_1, L1_2_2 in that frozen order, decode any door/CG layer with binding controls, then native legs through NativeDelivery only (camera-first one long order, walker-free mask-cell clicks, run double prep-only, mechanism-owned sampler continuous through every priced leg): gate -> carrier -> outbound trip into the selected interior -> hover -> ONE closed-phase feet control before any sprite/rep click -> rep -> door branch -> feet, arrival = packaged L1_2 entry cell by grid-match poll; exact return tuple admitted only on the bound firing with proven in-process handoff; save/resume attempted in a Hero-owner context (asset33 merchant checkpoint control), identical refusal recorded otherwise.",
+  "kill_criterion": "PARTIAL boundary (d) if the decoded footprint covers every mask-adjacent cell with no door gap (or no active cell is reachable) AND the delivery-verified door-area clicks from the edge stand produce no transition and no clear door-state change (immediate message+glass frames) within 15s; boundaries (b) reader/carrier/interior-arrival and (c) delivery or sampler-continuity failure on both sessions per the RE-C666 plan decision rule. Reopening for asset30 = a decoded door-object record naming a reachable entry cell/pixel not yet clicked natively, or an NPC/deeper-target discriminator with its own binding control."
+}
