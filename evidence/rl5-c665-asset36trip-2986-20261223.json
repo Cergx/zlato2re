@@ -1,0 +1,37 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2986},
+ "cycle": "RE-C665",
+ "revision": 2,
+ "iteration": 2986,
+ "date": "2026-12-23",
+ "topic": "asset36 tg_exit_L1_2_6 trip CONFIRMED natively + port admission + arrival pin",
+ "verdict": "COMPLETED: native trip l1_2 door_supracseno -> L1_2_6 confirmed (arrival grid (83,77), pos (1002,697)); exact tuple admitted to WALK_EDGE_DESTINATIONS; port arrival pin green (floor 196). Opener attribution unseparated (sprite click then feet1 failed 60s, feet2 deeper click arrived) - recorded, not smoothed.",
+ "native_leg": {
+  "sequence": [
+    "load gate slot0 (grid (279,71) asserted)",
+    "carrier goto(run150) to (28,3016): anchor (29,3020) grid (2,335)",
+    "anchor click (23,3014) -> transition; watch (309,51) arrived ~2s; pos (3714,463) on L1_2",
+    "feet control goto (1454,2670): ok, dist 16.6px at (1468,2661) grid (122,295)",
+    "sprite click SDSC (1422,2513): hero shifted to (1459,2668) grid (121,296); frame runs/re-2986/door_after_sprite.png shows door slab, no message text readable",
+    "feet1 click (1454,2630): no_transition 60s, hero unmoved at (1459,2668)",
+    "feet2 click (1448,2620): ARRIVED grid (83,77) pos (1002,697) on L1_2_6"
+  ],
+  "sampler": "owned in-driver 2400s budget at 0.1s throughout (runs/re-2986/pos.jsonl)",
+  "runner_note": "interactive-seconds cap is 1800 (2400 refused exit 2); relaunch 1800 sufficed; service gl2986b stopped, disposable reset verified"
+ },
+ "port_admission": {
+  "tuple": "('l1_2', 'tg_exit_L1_2_6.scr', 'l1_2_6') in WALK_EDGE_DESTINATIONS (replay/placed_terminal.py)",
+  "geometry": "l1_2_6 has no own .lvl; geometry_parent_level resolves SEF pack 'tl2' (verified offline); scene_render fallback + no SEF_ONLY contract for this edge",
+  "probe": "CLI --walk l1_1 (36,60): exit-select tg_exit_L1_2 408 443 -> handoff L1_2 (312,302); exit-select tg_exit_L1_2_6 1458 2623 -> resource trigger_36.csx, handoff x=83 y=77 direction=1; Walker x=1002 y=697 cell=83,77 - identical to native arrival",
+  "pin": "tests/test_gryn_first_entry_generation.py::test_walk_asset36_arrival_l1_2_6 (arrival-only; no merchant on l1_2_6)",
+  "floor": "tests/run_all.py test_gryn_first_entry_generation 195 -> 196",
+  "verification": "unittest -k asset36 OK; targeted run_all file TOTAL 196 tests OK (log runs/re-2986/runall-pin.log via runner runs/test-battery/runs/re-2986/runall-pin.log)"
+ },
+ "limitations": [
+  "Opener unseparated: sprite click preceded feet1 (failed) and feet2 (arrived); whether sprite toggled already-open door (SEF=1), feet1 pixel was decor-blocked, or door animation timing explains feet1 failure is unresolved. Message-bar frame shows no readable door text",
+  "Save/resume not pinned for this walk context: save refuses 'no earned calculated Hero owner is available to save' (observed in probe); arrival-only pin like town circuit",
+  "2985 wrong-cell watch lesson (EntryPoint=cells) applied; prior pixel-reads of EntryPoint elsewhere should be re-verified before reuse",
+  "Return edge L1_2_6 -> L1_2 not in this start (census continues; reverse exits of l1_2_6 unexamined)"
+ ],
+ "session": {"pid": 1900, "cleanup": "service stopped; game exited; disposable reset verified baseline_hashes_match=true (runs/re-2986/reset-after.json)"}
+}

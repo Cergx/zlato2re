@@ -6939,6 +6939,39 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
         self.assertIn('cell=158,40 blocked=False '
                       'nearest=L0.P741_priest1@152,34 distance=6', history)
 
+    def test_walk_asset36_arrival_l1_2_6(self):
+        # RE-C665 r2 (2986): asset36 tg_exit_L1_2_6 native trip bound
+        # (anchor-offset carrier click + door_supracseno sprite/feet
+        # legs, arrival grid (83,77) pos (1002,697)). Port arrival-only
+        # pin (no merchant on l1_2_6): l1_1 anchor -> tg_exit_L1_2 ->
+        # tg_exit_L1_2_6 (1458,2623) -> cell (83,77) + save/resume.
+        proc = subprocess.Popen(
+            [sys.executable, '-m', 'replay.placed_terminal',
+             '--walk', '--level', 'l1_1', '--x', '36', '--y', '60'],
+            cwd=str(ROOT), stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True)
+        script = '\n'.join([
+            'exit-select tg_exit_L1_2.scr 408 443',
+            'exit-select tg_exit_L1_2_6.scr 1458 2623',
+            'status',
+            'quit', '',
+        ])
+        history, _ = proc.communicate(script, timeout=300)
+        self.assertEqual(proc.returncode, 0, history[-3000:])
+        self.assertIn(
+            'Exit point selected: script=tg_exit_L1_2_6.scr '
+            'resource=levels\\pack\\l1_2\\bitmaps\\triggers\\'
+            'trigger_36.csx point=[1458, 2623]', history)
+        self.assertIn('target=L1_2_6 entry=L1_2_6_e_L1_2', history)
+        self.assertIn(
+            'Exit handoff: L1_2_6 entry=L1_2_6_e_L1_2 '
+            'x=83 y=77 direction=1', history)
+        self.assertIn('cell=83,77 blocked=False', history)
+        # Save/resume not pinned here: this walk context refuses
+        # save ('no earned calculated Hero owner is available to save',
+        # observed 2986); arrival-only pin like town circuit.
+
     def test_walk_p570_l1_2_2_generated_chained(self):
         # Marvia civil2 second placement (l1_2_2 (39,51)) via the
         # fresh l1_1 anchor through l1_2 and tg_exit_L1_2_2.

@@ -184,6 +184,9 @@ WALK_EDGE_DESTINATIONS = {
     ('l19', 'tg_exit_L19_4.scr', 'l19_4'),
     ('l19', 'tg_exit_L19_2.scr', 'l19_2'),
     ('l1_2', 'tg_exit_L1_2_2.scr', 'l1_2_2'),
+    # RE-C665 r2 (2986): asset36 native trip bound (carrier + door leg);
+    # geometry parent tl2 via SEF pack fallback (no own .lvl).
+    ('l1_2', 'tg_exit_L1_2_6.scr', 'l1_2_6'),
     # RE-C664 corrective (2981): exact feet-entry edges whose native
     # firing is bound (C655 asset23, C657 asset1, C659 asset42,
     # C660 asset39, C662 asset49); admitted only as exact tuples.
