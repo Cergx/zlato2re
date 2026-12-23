@@ -10662,6 +10662,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and _prev[1] == list(plan['cell'])
                 and _prev[2] == list(plan['endpoint'])):
             run = True
+            if plan.get('door_interact'):
+                # RE-C667 (2999): a fast second press on a door goal
+                # must not duplicate the toggle; the first motion
+                # owns the single arrival toggle.
+                return
         _ok = journey_publish_motion(
             plan, 'ground', previous_motion,
             interval_ms=(JOURNEY_RUN_INTERVAL_MS if run else 1200))

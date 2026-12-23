@@ -250,6 +250,91 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             artifact['slow_pair_walks'] = {
                 'cell': list(rtarget), 'interval_ms': 1200}
 
+            # RE-C667 (2999) discriminating controls on the run gesture.
+            # Stop mid-run: token STOPPED, no pending timer, no drift.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            click(rpoint)
+            run_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(run_token)
+            self.assertEqual(run_token.get('interval_ms', 1200), 600)
+            deadline = time.monotonic() + 10
+            while (run_token.get('index', 0) < 1
+                   and time.monotonic() < deadline):
+                panel.update()
+                time.sleep(0.05)
+            self.assertGreaterEqual(run_token.get('index', 0), 1)
+            stop_button = _find_button(panel, 'Stop')
+            self.assertIsNotNone(stop_button)
+            stop_button.invoke()
+            panel.update()
+            self.assertEqual(run_token['state'], 'STOPPED')
+            self.assertIsNone(run_token.get('after_id'))
+            stopped_xy = (session.walker.x, session.walker.y)
+            time.sleep(1.4)
+            panel.update()
+            self.assertEqual((session.walker.x, session.walker.y),
+                             stopped_xy)
+            artifact['stop_mid_run'] = {
+                'index': run_token.get('index'), 'xy': list(stopped_xy)}
+
+            # Retarget during run: old token retired (stale tick inert
+            # by cancellation), new route reaches its own endpoint.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            click(rpoint)
+            old_run = getattr(panel, 'journey_motion', None)
+            self.assertEqual(old_run.get('interval_ms', 1200), 600)
+            other = (cell0[0] + 1, cell0[1] + 1)
+            opoint = image_point(other)
+            hit, ambiguity = input_play.journey_map_marker_hit(
+                markers(), opoint[0], opoint[1])
+            self.assertIsNone(hit)
+            self.assertIsNone(ambiguity)
+            click(opoint)
+            new_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(new_token)
+            self.assertIsNot(new_token, old_run)
+            self.assertEqual(old_run['state'], 'STOPPED')
+            self.assertEqual(old_run.get('reason'), 'retargeted')
+            self.assertIsNone(old_run.get('after_id'))
+            settle(new_token)
+            self.assertEqual(new_token['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(expected_endpoint(other)))
+            artifact['retarget_during_run'] = {
+                'old_reason': old_run.get('reason')}
+
+            # Scheduling failure on a fast second click: refusal keeps
+            # the previous live route and its pending timer intact.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            live_walk = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(live_walk)
+            self.assertEqual(live_walk['state'], 'MOVING')
+            real_after = panel.after
+
+            def refusing_after(*args, **kwargs):
+                raise OSError('injected scheduling failure')
+
+            panel.after = refusing_after
+            try:
+                click(rpoint)
+            finally:
+                panel.after = real_after
+            panel.update()
+            self.assertIs(getattr(panel, 'journey_motion', None), live_walk)
+            self.assertEqual(live_walk['state'], 'MOVING')
+            settle(live_walk)
+            self.assertEqual(live_walk['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(rexact['endpoint']))
+            artifact['scheduling_refusal_preserves_route'] = {
+                'interval_ms': live_walk.get('interval_ms', 1200)}
+
             # Door click parity with the terminal `door` command: the same
             # proximity-first interaction-cell ranking and one toggle.
             layer = session.walk_scene.door_layer
@@ -303,6 +388,25 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                 'steps': len(token['steps']),
                 'endpoint': list(token['endpoint']),
                 'state': toggles[0]['state']}
+            # RE-C667 (2999): a fast second click on the door goal
+            # must not toggle twice (one toggle, door ends open).
+            ranked = session.door_interaction_cells('door_sklad')
+            session.walker.x = ranked[0][0] * 12 + 6
+            session.walker.y = ranked[0][1] * 9 + 4
+            panel.update()
+            click(door_cell[1])
+            click(door_cell[1])
+            token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(token)
+            settle(token)
+            self.assertEqual(token['state'], 'REACHED')
+            toggles = [event for event in token['events']
+                       if event.get('event') == 'door_toggle']
+            self.assertEqual(len(toggles), 1)
+            self.assertEqual(toggles[0]['state'], 1)
+            self.assertTrue(layer.is_open('door_sklad'))
+            artifact['door_double_click_single_toggle'] = {
+                'toggles': len(toggles), 'state': toggles[0]['state']}
 
             out_dir = os.path.join(_acquisition(), 'viewer-ground-lattice')
             os.makedirs(out_dir, exist_ok=True)

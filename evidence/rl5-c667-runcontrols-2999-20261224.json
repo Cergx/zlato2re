@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2999},
+ "cycle": "RE-C667",
+ "revision": 1,
+ "iteration": 2999,
+ "date": "2026-12-24",
+ "topic": "Run-gesture discriminating controls: stop mid-run, retarget stale token, scheduling refusal preserves route, door double-click single toggle",
+ "verdict": "COMPLETED: lattice harness (real Tk, generated events) now pins all plan controls for the 2998 gesture. Stop mid-run at index1: token STOPPED, after_id None, position frozen over 1.4 s. Retarget during run: old token STOPPED reason=retargeted, after_id None, new route REACHED its endpoint. Scheduling failure: panel.after raising on the fast second publish leaves the previous MOVING walk token untouched; it then REACHED the same endpoint. Door: fast second click on a door_interact goal is ignored by journey_ground_move (new guard) - exactly one toggle, door ends open. Re-measured walk 6.47 s vs run 3.47 s same endpoint (3354,688). Marker double-click keeps ordinary marker semantics (marker path never enters ground_move; no pace applied).",
+ "legs": [
+  "replay/input_play.py: door_interact fast-second-press guard in journey_ground_move",
+  "tests/test_viewer_ground_lattice.py controls: stop_mid_run, retarget_during_run, scheduling_refusal_preserves_route, door_double_click_single_toggle",
+  "artifact runs/c255-acq-*/viewer-ground-lattice/eight-directions.json updated",
+  "adjacent: test_exit_goal OK; test_tk_journey_panel 64 OK (62 gated skips)"
+ ],
+ "boundary": "Controls exercised with generated widget events under the sanctioned Tk gate bypass, not physical input. Giant gated scenario env failure (2998) unchanged/pre-existing. Pace remains per-order PORT_ONLY.",
+ "session": {"tk": "ZLATO2RE_TK_IDLE_BYPASS=1, generated events"}
+}
