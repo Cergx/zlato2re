@@ -21,3 +21,19 @@ Outcome: первый milestone плана выполнен и проверен 
 
 Evidence: `evidence/rl5-c667-doubleclickrun-2998-20261224.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2999, "iteration_id": "Iteration2999", "cycle_id": "RE-C667", "started_utc": "2026-12-23T19:43:46.213775+00:00"} -->
+
+<!-- re-report {"iteration": 2999, "iteration_id": "Iteration2999", "cycle_id": "RE-C667", "outcome": "completed", "body_sha256": "fbc9f42331ec0da6c93ecc52074431d5c46fa786e63632b170f23fa38d8f8d62"} -->
+# RE-C667, старт 2999 — контроли жеста бега
+
+Outcome: все дискриминирующие контроли плана r1 закрыты в lattice harness (реальный Tk, generated events).
+
+**Stop посреди бега:** токен STOPPED на index=1, `after_id=None`, позиция неподвижна 1.4 с после остановки. **Retarget во время бега:** старый токен STOPPED (`retargeted`, таймер отменён — stale tick инертен), новый маршрут доходит до своего endpoint. **Scheduling failure:** `panel.after` падает на быстрой второй публикации — прежний MOVING walk-токен не тронут и доходит до того же endpoint (отказ не теряет валидный маршрут и не течёт таймером). **Дверь:** добавлен гард в `journey_ground_move` — быстрое второе нажатие на `door_interact` цель игнорируется; ровно один toggle, дверь открыта. **Маркер:** путь маркеров не входит в ground_move, темп к нему не применяется.
+
+Перемерено: walk 6.47 с против run 3.47 с, тот же endpoint (3354,688).
+
+Тесты: lattice OK; test_exit_goal OK; test_tk_journey_panel 64 OK (62 gated skip).
+
+Evidence: `evidence/rl5-c667-runcontrols-2999-20261224.json`. Далее по плану — acceptance review (review early on achieved outcome) перед следующими стартами.
+<!-- /re-report -->
