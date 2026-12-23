@@ -17,3 +17,21 @@ Outcome: completed. The independent review was right on all three counts: the 29
 
 Evidence: `evidence/rl5-c665-pk4corrective-2984-20261222.json`. Cleanup: game+runner terminated, disposable reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2985, "iteration_id": "Iteration2985", "cycle_id": "RE-C665", "started_utc": "2026-12-23T15:24:57.233838+00:00"} -->
+
+<!-- re-report {"iteration": 2985, "iteration_id": "Iteration2985", "cycle_id": "RE-C665", "outcome": "completed", "body_sha256": "70a122bb7899ec03da7cc9d08b185286284fa0481eb1e0fd1ab695afd2e1ba09"} -->
+# RE-C665 r2 start 2985 — asset36: carrier confirmed, door-cell attained, transition not observed (boundary)
+
+Outcome: completed with named boundary; the L1_2→L1_2_6 trip is **not** confirmed this start, and no port admission was made.
+
+**Carrier leg confirmed.** From the L1_3 gate the hero reached the west door but stood at (34,3016) — an *inactive* mask pixel (offline-verified), so no activation. Deep clicks on active pixels ((40,2980) etc.) never moved the hero (blocked decor). The working aim was an **anchor-offset click** (23,3014): the hero anchor lands ~(+7,0) px east of the click, so aiming west of the active pixel (28,3016) landed the anchor on active mask and the transition fired → L1_2 grid (309,51), pos (3714,463).
+
+**Correction recorded:** `EntryPoint` x/y are **cell** coordinates, not pixels — L1_2_6 entry is cell (83,77), not (6,8). The first carrier watch targeted the wrong cell and reported a false no-transition; corrected in-session.
+
+**Door leg.** Feet control passed: hero reached stand (1458,2667) (dist ~5 px) before the CG_supracseno door (decoded: 13 cells, SEF opened=1, SDSC sprite px (1422,2513), open_at (1408,2532)). A rep click walked the hero to the door stand (1470,2650); subsequent beyond-door clicks did not move him. Sprite click (1422,2513) + feet click (1454,2630) then moved the anchor to **(1459,2633), grid (121,292) — inside the active door cell** — but no transition fired within ~55 s before the runner's interactive window expired and terminated the game mid-watch. Disposable reset verified afterwards.
+
+**Residuals:** door toggle attribution unresolved (no message-bar frame captured; SEF starts open); transition from inside the active cell may need longer dwell or a deeper anchor. Resume recipe (longer runner, corrected cells, sprite→feet sequence, message frame) is in the evidence file.
+
+Evidence: `evidence/rl5-c665-asset36-2985-20261223.json`.
+<!-- /re-report -->
