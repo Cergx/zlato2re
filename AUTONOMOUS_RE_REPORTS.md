@@ -77,3 +77,19 @@ Outcome: completed. Third census edge bound end-to-end.
 
 Evidence: `evidence/rl5-c665-asset26trip-2988-20261223.json`. Cleanup: service stopped, reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2989, "iteration_id": "Iteration2989", "cycle_id": "RE-C665", "started_utc": "2026-12-23T16:30:28.069396+00:00"} -->
+
+<!-- re-report {"iteration": 2989, "iteration_id": "Iteration2989", "cycle_id": "RE-C665", "outcome": "completed", "body_sha256": "acf812871e2b90a7dd919aa914b3d9ef80c6cac5ec6acc3bb0b64b1ec7f3271e"} -->
+# RE-C665 r2 start 2989 — asset33 native trip corroborated; census order closed
+
+Outcome: completed. The last frozen-order candidate is bound on both sides.
+
+**Native leg:** feet control passed (dist 2.0 px); sprite click (1070,1650) left the hero standing; feet1/feet2 moved the anchor into door cells (90,194)/(90,193) but both anchors sat on **inactive mask pixels** ((1086,1748), (1086,1743); column x1086 is active only at y1734–1741) and never fired in 240 s of watches; feet3 and aim1 also failed unmoved; **aim2 click (1096,1737) fired — arrival grid (29,71), pos (354,643) on L1_2_2**. Across 2985–2989 the rule is consistent: activation needs the hero *point* on an active mask pixel; in-cell stands on inactive pixels are inert.
+
+**Port:** tuple and P570 merchant pin pre-existed; re-verified green, and the arrival probe reproduces the native landing exactly (handoff x=29 y=71 dir=7, walker (354,643)). No code change this start. Continuity disclosure: the follow-up driver attached to the live session without restarting the sampler (first driver had stopped it); aim legs rest on delivery snap polls.
+
+**Census close:** frozen order asset36 → asset45 → asset26 → asset33 all bound (three new admissions, one corroborated). Six starts since review — cycle review is due next per workflow.
+
+Evidence: `evidence/rl5-c665-asset33trip-2989-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
