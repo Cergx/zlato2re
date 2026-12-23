@@ -95,5 +95,10 @@
       }
     }
   },
-  "review": null
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C667",
+    "reason": "RE-C667 r4 acceptance review after 3002 (ownership rule)",
+    "agent_id": null
+  }
 }
