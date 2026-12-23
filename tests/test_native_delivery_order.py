@@ -156,5 +156,102 @@ class TestOrderOrWatch(unittest.TestCase):
         self.assertEqual(len(clicks), 1)
 
 
+    def test_goto_prep_run_uses_double_click(self):
+        # Real chain with run_interval_ms: exactly one fast double
+        # click (prep-route contract), then arrive.
+        import automation.native_delivery as nd
+        from unittest import mock
+
+        d = _bare()
+        d.hwnd = 1
+        hero = {'pos': [500, 500], 'grid': [41, 55]}
+        d.snap = lambda: ({'camera': [0, 0, 0, 0]}, 'k', hero)
+        d.screen_of = lambda world, s: (10, 10)
+        d.inside = lambda pt: True
+        d.dist = lambda h, w: 0
+        doubles = []
+        d.double_click_screen = lambda pt, tag, **k: doubles.append((pt, k))
+        d.click_screen = lambda *a, **k: self.fail('single click in prep')
+
+        class Img:
+            def getpixel(self, xy):
+                return (255, 255, 255)
+
+        with mock.patch.object(nd.n, '_grab', return_value=Img()):
+            ok, _f = d.goto((500, 500), 't', (1000, 1000), timeout=30,
+                            run_interval_ms=150)
+        self.assertTrue(ok)
+        self.assertEqual(len(doubles), 1)
+        self.assertEqual(doubles[0][1].get('interval_ms'), 150)
+
+    def test_goto_pans_once_then_delivers(self):
+        # Target starts outside the client rect; one pan brings it
+        # inside and the SAME order is delivered (no second order).
+        import automation.native_delivery as nd
+        from unittest import mock
+
+        d = _bare()
+        d.hwnd = 1
+        hero = {'pos': [500, 500], 'grid': [41, 55]}
+        d.snap = lambda: ({'camera': [0, 0, 0, 0]}, 'k', hero)
+        pts = iter([(-50, -50), (10, 10), (10, 10), (10, 10)])
+        d.screen_of = lambda world, s: next(pts, (10, 10))
+        d.inside = lambda pt: pt[0] >= 0 and pt[1] >= 0
+        pans = []
+        d.pan_toward = lambda world, scene: (
+            pans.append(world), ({'camera': [0, 0, 0, 0]}, 'k', hero))[1]
+        d.dist = lambda h, w: 0
+        clicks = []
+        d.click_screen = lambda pt, tag: clicks.append(pt)
+
+        class Img:
+            def getpixel(self, xy):
+                return (255, 255, 255)
+
+        with mock.patch.object(nd.n, '_grab', return_value=Img()):
+            ok, _f = d.goto((500, 500), 't', (1000, 1000), timeout=30)
+        self.assertTrue(ok)
+        self.assertEqual(len(pans), 1)
+        self.assertEqual(len(clicks), 1)
+
+    def test_goto_skipped_reissue_stops_without_polling(self):
+        # Stationary -> stall -> reissue is UNSENT (void): goto
+        # returns False at once, no further polls or third issue.
+        import automation.native_delivery as nd
+
+        class FakeTime:
+            def __init__(self):
+                self.t = 0.0
+
+            def monotonic(self):
+                return self.t
+
+            def sleep(self, s):
+                self.t += s
+
+        d = _bare()
+        hero = {'pos': [0, 0], 'grid': [0, 0]}
+        snap_calls = {'n': 0}
+
+        def snap():
+            snap_calls['n'] += 1
+            return {}, 'k', hero
+
+        seq = iter([('delivered', None), ('unsent', 'void')])
+        d.snap = snap
+        d.order_or_watch = lambda *a, **k: next(seq)
+        d.dist = lambda h, w: 9999
+        real_time = nd.time
+        nd.time = FakeTime()
+        try:
+            ok, _f = d.goto((500, 500), 't', (1000, 1000), timeout=60,
+                            stall_s=7.0, reissue=1)
+        finally:
+            nd.time = real_time
+        self.assertFalse(ok)
+        # initial snap + unsent-path snap; poll snaps stop at reissue.
+        self.assertLessEqual(snap_calls['n'], 10)
+
+
 if __name__ == '__main__':
     unittest.main()

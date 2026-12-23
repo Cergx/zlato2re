@@ -10407,6 +10407,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def journey_publish_motion(plan, title, previous_motion=None,
                                interval_ms=1200):
+        if plan.get('kind', 'ground') != 'ground':
+            # RE-C667 r3 (3001): a non-ground motion intervenes -
+            # no stale double-click pairing may survive it.
+            journey_panel.pop('last_ground_click', None)
         session = journey_panel['session']
         window = journey_panel['window']
         before_goal = journey_panel.get('ground_goal')
@@ -10670,9 +10674,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 # must not duplicate the toggle; the first motion
                 # owns the single arrival toggle.
                 return
+        _interval = JOURNEY_RUN_INTERVAL_MS if run else 1200
+        if os.environ.get('ZLATO2RE_JOURNEY_RUN_DISABLE') == '1':
+            # Test ablation control only (no player UI): same input,
+            # pace distinction disabled.
+            _interval = 1200
         _ok = journey_publish_motion(
-            plan, 'ground', previous_motion,
-            interval_ms=(JOURNEY_RUN_INTERVAL_MS if run else 1200))
+            plan, 'ground', previous_motion, interval_ms=_interval)
         if _ok:
             journey_panel['last_ground_click'] = (
                 _now, list(plan['cell']), list(plan['endpoint']))
@@ -10694,6 +10702,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                       image_x, image_y)
 
     def journey_marker_select(event):
+        journey_panel.pop('last_ground_click', None)
         if _walker_action_refused('marker selection'):
             return
 
@@ -11676,15 +11685,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if post_8390_resume:
             tkinter.Button(actions, text='Re-admit post-8390 capital',
                            command=journey_readmit_post_8390).pack(side='left')
-        # RE-C667 r2 (3000): teach the gesture on the panel itself.
-        try:
-            _hint = tkinter.Label(
-                window,
-                text='Click open ground to walk; double-click it to run '
-                     '(PORT_ONLY pace). Right-click selects a marker.')
-            _hint.pack()
-        except Exception:
-            pass
+        # RE-C667 r3 (3001): teach the gesture on the panel itself.
+        # The window is grid-managed; the hint packs into the
+        # pack-managed actions frame (a window-level pack mixed
+        # managers and the exception was swallowed in r2).
+        tkinter.Label(
+            actions,
+            text='Click open ground to walk; double-click it to run '
+                 '(PORT_ONLY pace). Right-click selects a marker.').pack(fill='x')
         label.bind('<Button-1>', journey_marker_click)
         label.bind('<Button-3>', journey_marker_select)
         journey_panel.update({'window': window, 'session': session,

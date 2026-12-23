@@ -1,0 +1,18 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3001},
+ "cycle": "RE-C667",
+ "revision": 3,
+ "iteration": 3001,
+ "date": "2026-12-24",
+ "topic": "r3 corrective gaps: visible hint fixed (pack into pack-managed frame), pairing cleared across intervening actions, same-input pace ablation, goto prep/pan/skipped-reissue coverage",
+ "verdict": "COMPLETED: acceptance review r2 revise_approach applied (r3, N=6, baseline 3000). (1) Hint: r2 label packed into grid-managed window threw and was swallowed - screenshots showed old instruction; r3 packs hint into actions frame (pack-managed) and lattice asserts the label text is findable on the panel. (2) Pairing across intervening actions: journey_publish_motion clears last_ground_click for non-ground kinds; journey_marker_select clears at entry; lattice control click->right-click->immediate same-goal click walks 1200. (3) Same-input ablation: env ZLATO2RE_JOURNEY_RUN_DISABLE=1 (test-only, no player UI) forces 1200 on the identical fast pair - elapsed >0.8*walk, same endpoint REACHED; pace distinction is load-bearing. (4) goto coverage (tests/test_native_delivery_order.py 9 OK): prep run_interval double-click chain, pan-once-then-deliver, skipped reissue stops without polling.",
+ "legs": [
+  "replay/input_play.py: hint in actions frame; publish clears pairing (non-ground); marker_select clears; env ablation in ground_move",
+  "tests/test_viewer_ground_lattice.py: hint_visible, intervening_action_clears_pairing, pace_ablation_same_input controls - full run OK (79 s)",
+  "tests/test_native_delivery_order.py: +3 chain tests (9 OK)",
+  "adjacent: test_exit_goal OK (re-run)",
+  "review artefacts r2: reviews/review-RE-C667-r2.md, transitions/RE-C667-r2-to-r3.json, archive/RE-C667/"
+ ],
+ "boundary": "Env ablation is a test control, not a player switch; hint verified by widget-tree search + prior screenshots mechanism. Giant gated scenario env failure unchanged (pre-existing, exonerated).",
+ "session": {"tk": "ZLATO2RE_TK_IDLE_BYPASS=1 generated events"}
+}

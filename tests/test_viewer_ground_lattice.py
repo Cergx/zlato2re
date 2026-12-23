@@ -393,6 +393,73 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                 'mid_png_bytes': len(mid_bytes),
                 'end_png_bytes': len(end_bytes)}
 
+            # RE-C667 r3 (3001): the hint is actually on the panel
+            # (r2 packed it into the grid-managed window and the
+            # exception was swallowed - screenshots showed the old
+            # instruction).
+            def _find_label_text(widget, needle):
+                try:
+                    if needle in str(widget.cget('text')):
+                        return widget
+                except Exception:
+                    pass
+                for child in widget.winfo_children():
+                    found = _find_label_text(child, needle)
+                    if found is not None:
+                        return found
+                return None
+
+            hint = _find_label_text(panel, 'double-click it to run')
+            self.assertIsNotNone(hint)
+            artifact['hint_visible'] = str(hint.cget('text'))
+
+            # RE-C667 r3: an intervening marker-select action clears
+            # pairing - click, right-click select, immediate same
+            # ground click must WALK, not run.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            panel.update()
+            ox, oy = offsets()
+            label.event_generate('<Button-3>', x=ox + rpoint[0],
+                                 y=oy + rpoint[1])
+            panel.update()
+            click(rpoint)
+            intervened = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(intervened)
+            self.assertEqual(intervened.get('interval_ms', 1200), 1200)
+            settle(intervened)
+            self.assertEqual(intervened['state'], 'REACHED')
+            artifact['intervening_action_clears_pairing'] = {
+                'interval_ms': 1200}
+
+            # RE-C667 r3: same-input pace ablation - the identical
+            # fast pair with the pace distinction disabled by env
+            # control loses the speedup (arrival unchanged).
+            session.walker.x, session.walker.y = start
+            panel.update()
+            os.environ['ZLATO2RE_JOURNEY_RUN_DISABLE'] = '1'
+            try:
+                abl_t0 = time.monotonic()
+                click(rpoint)
+                click(rpoint)
+                abl_token = getattr(panel, 'journey_motion', None)
+                self.assertIsNotNone(abl_token)
+                self.assertEqual(abl_token.get('interval_ms', 1200), 1200)
+                settle(abl_token)
+                abl_elapsed = time.monotonic() - abl_t0
+            finally:
+                os.environ.pop('ZLATO2RE_JOURNEY_RUN_DISABLE', None)
+            self.assertEqual(abl_token['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(rexact['endpoint']))
+            self.assertGreater(abl_elapsed, 0.8 * walk_elapsed,
+                               (abl_elapsed, walk_elapsed))
+            artifact['pace_ablation_same_input'] = {
+                'ablated_s': round(abl_elapsed, 2),
+                'walk_s': round(walk_elapsed, 2),
+                'run_s': round(run_elapsed, 2)}
+
             # Door click parity with the terminal `door` command: the same
             # proximity-first interaction-cell ranking and one toggle.
             layer = session.walk_scene.door_layer
