@@ -1,0 +1,32 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2990},
+ "cycle": "RE-C666",
+ "revision": 1,
+ "iteration": 2990,
+ "date": "2026-12-23",
+ "topic": "Outbound walk_exit_go consumer fixed+pinned for C665 edges; reverse L1_2_6->L1_2 leg hits named boundary (landing anchor collision-pinned)",
+ "verdict": "PARTIAL: (1) consumer divergence FOUND and FIXED: ordinary exit-go for asset36/45 goaled inactive pixels (1434,2605)/(2382,2776); edge-flagged feet entry now goals active-center mask cells (1446,2605)/(2394,2776), assets 26/33 already active; pin test_walk_exit_go_feet_goals_c665_edges green, FLOORS 198->199. (2) Reverse leg L1_2_6->L1_2 NOT bound: hero lands on inactive pixel (1002,697) inside reverse domain and NO delivered click in any direction moves him (separating legs incl. hover, closed-phase feet control, rep void-skip, corridor/doorway/leaf/double-click all inert); port walker blocks entire landing neighbourhood (0 walker-free active px). Named boundary; next candidate allowed next start per plan contingency.",
+ "consumer_fix": {
+  "finding": "walk_exit_plan feet branch goals mask-cell CENTERS; nearest centers for asset36/45 are inactive pixels, so ordinary exit-go endpoint would not fire under the bound native rule (hero point on active pixel)",
+  "fix": "replay/placed_terminal.py: l12_l126/l1210 feet flags (unconditional branch entry like asset51), door_supracseno/door_reshetka in _feet_door chain, asset 36/45 in _feet_asset chain, candidates restricted to mask cells whose center is an active pixel; planning purity preserved (door_open applied at execution only)",
+  "endpoints_after": {"asset36": [1446, 2605], "asset45": [2394, 2776], "asset26": [1182, 580], "asset33": [1098, 1732]},
+  "pin": "test_walk_exit_go_feet_goals_c665_edges OK; arrival pins asset36/45/26 re-run OK"
+ },
+ "reverse_leg": {
+  "census": {"edge": "l1_2_6 --tg_exit_L1_2.scr--> L1_2 (asset18)", "entry_cell_L1_2": [123, 294], "rect_tl2": [942, 688, 160, 104], "rep": [1093, 689], "active_bbox": [943, 689, 1100, 789], "landing_px": [1002, 697], "landing_active": false},
+  "outbound_repro": "carrier->L1_2; feet control ok; sprite+feet1 anchor (1458,2632) inert this session (2986 feet2 had fired); deep1 (1446,2618) arrived (83,77) in 3s - outbound anchor sensitivity recorded",
+  "separating_legs_tried": [
+    "hover rep (1093,689) 6s: no move (cursor-only confirmed)",
+    "closed-phase feet control click (995,726) DELIVERED screen (519,557): hero unmoved 30s",
+    "rep click (1093,689): click_skipped_void (617,520) - derived pixel black in interior render",
+    "feet_a (995,726) delivered: unmoved 60s; feet_b (1096,737) void-skip; feet_c (1086,740) void-skip",
+    "corridor north (1002,640) DELIVERED (526,471): unmoved 45s",
+    "doorway (1002,695) DELIVERED (526,526): unmoved",
+    "west (950,660)/southwest (970,720): void-skip",
+    "door leaf (1002,670)/(1002,655): unmoved; fast double-click doorway: unmoved"
+  ],
+  "boundary": "Landing anchor (1002,697) is collision-pinned for the native walker: zero delivered clicks in any direction produce movement; port walker (tl2 geometry) blocks the whole neighbourhood incl. every active mask pixel (0 walker-free active px offline). Reverse departure needs either a different outbound landing anchor (door traversal landing not on inactive pixel) or an interior door-interaction point not yet identified (no SDSC object within 160px of landing in tl2). NOT a no-trigger claim: reverse domain/entry verified packaged; departure mechanics unresolved.",
+  "sampler": "first driver owned sampler through outbound; follow-up drivers attached live (sampler gap on follow-ups disclosed, delivery.jsonl polls retained)"
+ },
+ "session": {"pid": 14020, "cleanup": "service gl2990 stopped; reset verified (runs/re-2990/reset-after.json)"}
+}

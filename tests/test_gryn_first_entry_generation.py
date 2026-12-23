@@ -7030,6 +7030,42 @@ class GrynFirstEntryGenerationTest(unittest.TestCase):
             'x=64 y=76 direction=1', history)
         self.assertIn('x=774 y=688 cell=64,76 blocked=False', history)
 
+    def test_walk_exit_go_feet_goals_c665_edges(self):
+        # RE-C666 (2990): ordinary exit-go consumer for the four C665
+        # L1_2 interior edges must goal an ACTIVE mask pixel (native
+        # rule 2989: hero point on active pixel fires). Assets 36/45
+        # previously goaled inactive cell centers (1434,2605) /
+        # (2382,2776); feet flags now restrict to active-center cells.
+        from replay.travel import native_trigger_domain, _levels_pak
+        levels_pak = _levels_pak()
+        cases = [
+            ('tg_exit_L1_2_6.scr', (1446, 2605), '83,77'),
+            ('tg_exit_L1_2_10.scr', (2394, 2776), '59,69'),
+            ('tg_exit_L1_2_1.scr', (1182, 580), '64,76'),
+            ('tg_exit_L1_2_2.scr', (1098, 1732), '29,71'),
+        ]
+        for script_name, endpoint, arrival in cases:
+            active = set(native_trigger_domain(
+                levels_pak, 'L1_2', script_name)['active_points'])
+            self.assertIn(endpoint, active, script_name)
+            proc = subprocess.Popen(
+                [sys.executable, '-m', 'replay.placed_terminal',
+                 '--walk', '--level', 'l1_1', '--x', '36', '--y', '60'],
+                cwd=str(ROOT), stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True)
+            script = '\n'.join([
+                'exit-select tg_exit_L1_2.scr 408 443',
+                f'exit-go {script_name}',
+                'status',
+                'quit', '',
+            ])
+            history, _ = proc.communicate(script, timeout=300)
+            self.assertEqual(proc.returncode, 0, history[-3000:])
+            self.assertIn(
+                'endpoint=%d,%d' % endpoint, history)
+            self.assertIn(f'cell={arrival} blocked=False', history)
+
     def test_walk_p570_l1_2_2_generated_chained(self):
         # Marvia civil2 second placement (l1_2_2 (39,51)) via the
         # fresh l1_1 anchor through l1_2 and tg_exit_L1_2_2.

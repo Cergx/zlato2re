@@ -5320,6 +5320,18 @@ class PlacedTerminalSession(PlacedSession):
         l12_l125_feet_edge = (self.level.casefold() == 'l1_2'
                               and script_name == 'tg_exit_L1_2_5.scr'
                               and edge.target_level == 'L1_2_5')
+        # RE-C666 (2990): asset36/45 feet entry bound natively in
+        # C665 (2986/2987) - hero point on an active mask pixel fires.
+        # Ordinary plan endpoints (1434,2605)/(2382,2776) are INACTIVE
+        # mask pixels (offline census 2990), so goal a native-free
+        # active mask cell for these two edges only, unconditional
+        # branch entry like asset51; stored-goal fallback unchanged.
+        l12_l126_feet_edge = (self.level.casefold() == 'l1_2'
+                              and script_name == 'tg_exit_L1_2_6.scr'
+                              and edge.target_level == 'L1_2_6')
+        l12_l1210_feet_edge = (self.level.casefold() == 'l1_2'
+                               and script_name == 'tg_exit_L1_2_10.scr'
+                               and edge.target_level == 'L1_2_10')
         l42_l421_edge = (self.level.casefold() == 'l4_2'
                          and script_name == 'tg_exit_L4_2_1.scr'
                          and edge.target_level == 'L4_2_1')
@@ -5361,10 +5373,14 @@ class PlacedTerminalSession(PlacedSession):
         # edge unconditionally (feet plan preferred, approach
         # fallback unchanged if it refuses).
         if not active_edge and (self.walker.blocked(*center)
-                                or l12_l11_feet_edge):
+                                or l12_l11_feet_edge
+                                or l12_l126_feet_edge
+                                or l12_l1210_feet_edge):
             _feet_door = ('door_durazky' if l12_l128_feet_edge
                           else 'door_market' if l12_l124_feet_edge
                           else 'door_kuzna' if l12_l125_feet_edge
+                          else 'door_supracseno' if l12_l126_feet_edge
+                          else 'door_reshetka' if l12_l1210_feet_edge
                           else None)
             # RE-C664 corrective (2981): planning is pure. The
             # opened-door assumption is snapshotted before the
@@ -5386,7 +5402,8 @@ class PlacedTerminalSession(PlacedSession):
                 if (l13_l12_feet_edge or l251_l252_feet_edge
                         or l12_l13_feet_edge or l12_l128_feet_edge
                         or l12_l124_feet_edge or l12_l11_feet_edge
-                        or l12_l125_feet_edge):
+                        or l12_l125_feet_edge or l12_l126_feet_edge
+                        or l12_l1210_feet_edge):
                     from travel import native_trigger_domain
                     domain = native_trigger_domain(
                         self.levels, self.level, script_name)
@@ -5394,6 +5411,8 @@ class PlacedTerminalSession(PlacedSession):
                                    else 42 if l12_l128_feet_edge
                                    else 39 if l12_l124_feet_edge
                                    else 49 if l12_l125_feet_edge
+                                   else 36 if l12_l126_feet_edge
+                                   else 45 if l12_l1210_feet_edge
                                    else 51 if l12_l11_feet_edge
                                    else 1 if l251_l252_feet_edge else 11)
                     if domain['asset_index'] != _feet_asset:
@@ -5401,17 +5420,37 @@ class PlacedTerminalSession(PlacedSession):
                             'exit is not packaged trigger_%d' % _feet_asset)
                     mask_cells = {(x // 12, y // 9)
                                   for x, y in domain['active_points']}
-                    entry = sorted(
-                        (abs(cx * 12 + 6 - goal['position'][0])
-                         + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
-                        for cx, cy in mask_cells
-                        if not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
+                    # RE-C666 (2990): for assets 36/45 the nearest mask
+                    # CELL center is itself an inactive pixel (1434,2605)
+                    # / (2382,2776), and the planner quantizes targets to
+                    # cell centers - restrict candidates to mask cells
+                    # whose CENTER is an active pixel (native rule: hero
+                    # point on an active mask pixel, 2989). Other feet
+                    # edges keep their cell-center candidates unchanged.
+                    if l12_l126_feet_edge or l12_l1210_feet_edge:
+                        _active = set(domain['active_points'])
+                        cand_targets = None
+                        entry = sorted(
+                            (abs(cx * 12 + 6 - goal['position'][0])
+                             + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
+                            for cx, cy in mask_cells
+                            if (cx * 12 + 6, cy * 9 + 4) in _active
+                            and not self.walker.blocked(cx * 12 + 6,
+                                                         cy * 9 + 4))
+                    else:
+                        cand_targets = None
+                        entry = sorted(
+                            (abs(cx * 12 + 6 - goal['position'][0])
+                             + abs(cy * 9 + 4 - goal['position'][1]), cx, cy)
+                            for cx, cy in mask_cells
+                            if not self.walker.blocked(cx * 12 + 6, cy * 9 + 4))
                     if entry:
                         entry_cells = {(cx, cy) for _d, cx, cy in entry}
                         try:
                             plan = self._walk_plan_candidates(
-                                [(cx * 12 + 6, cy * 9 + 4)
-                                 for _d, cx, cy in entry],
+                                cand_targets if cand_targets is not None
+                                else [(cx * 12 + 6, cy * 9 + 4)
+                                      for _d, cx, cy in entry],
                                 'exit:' + script_name, cell)
                         except PlacedSessionRefused:
                             plan = None
