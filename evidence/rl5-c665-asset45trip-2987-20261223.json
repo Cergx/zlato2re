@@ -1,0 +1,35 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2987},
+ "cycle": "RE-C665",
+ "revision": 2,
+ "iteration": 2987,
+ "date": "2026-12-23",
+ "topic": "asset45 tg_exit_L1_2_10 (door_reshetka) native trip CONFIRMED first feet click + port admission + arrival pin",
+ "verdict": "COMPLETED: native trip l1_2 --tg_exit_L1_2_10.scr--> L1_2_10 confirmed (carrier anchor-click, feet control dist 5px, sprite click, feet1 (2397,2796) arrived grid (59,69) pos (714,625)); exact tuple admitted; arrival pin green (floor 197).",
+ "native_leg": {
+  "sequence": [
+    "load gate slot0 asserted (279,71)",
+    "carrier goto(run150) (28,3016) -> anchor click (23,3014) -> watch (309,51) arrived, pos (3714,463)",
+    "feet control goto (2404,2850): ok dist 5.0px at (2408,2847) grid (200,316)",
+    "sprite click SDSC (2374,2682): hero unmoved (2408,2847); frame door_after_sprite.png",
+    "feet1 click (2397,2796): ARRIVED grid (59,69) pos (714,625) on L1_2_10 (watch ~3s)"
+  ],
+  "sampler": "mechanism-owned 0.1s throughout (runs/re-2987/pos.jsonl)"
+ },
+ "offline_facts": {
+  "edge": {"source": "l1_2", "script": "tg_exit_L1_2_10.scr", "target": "L1_2_10", "entry_cell": [59, 69], "asset_index": 45},
+  "geometry_parent": "tl29 (SEF pack, no own .lvl)",
+  "door": {"name": "door_reshetka", "cg": "CG_reshetka (12 cells, all door-rect cells)", "sef_opened": 1, "static": "L1_2_static_9", "sdsc_px": [2374, 2682], "open_at": [2355, 2690], "rect_px": [2381, 2766, 46, 64], "active_bbox": [2383, 2772, 2424, 2804]}
+ },
+ "port_admission": {
+  "tuple": "('l1_2', 'tg_exit_L1_2_10.scr', 'l1_2_10') in WALK_EDGE_DESTINATIONS",
+  "probe": "CLI l1_1 anchor: exit-select 2397,2796 -> trigger_45.csx, handoff x=59 y=69, Walker x=714 y=625 cell=59,69 (identical to native)",
+  "pin": "test_walk_asset45_arrival_l1_2_10 green; FLOORS 196->197; asset36 pin re-verified green"
+ },
+ "limitations": [
+  "Opener unseparated as in 2986 (sprite click + feet1 pair); SEF door starts open so a toggle effect cannot be credited from this leg alone",
+  "Arrival-only pin (no merchant on L1_2_10); save/resume in this walk context not pinned (refusal observed 2986)",
+  "Return edge L1_2_10 -> L1_2 not examined this start"
+ ],
+ "session": {"pid": 15736, "cleanup": "service gl2987 stopped; disposable reset verified (runs/re-2987/reset-after.json)"}
+}
