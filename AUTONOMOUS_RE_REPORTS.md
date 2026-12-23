@@ -35,3 +35,17 @@ Outcome: completed with named boundary; the L1_2→L1_2_6 trip is **not** confir
 
 Evidence: `evidence/rl5-c665-asset36-2985-20261223.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2986, "iteration_id": "Iteration2986", "cycle_id": "RE-C665", "started_utc": "2026-12-23T15:59:15.639714+00:00"} -->
+
+<!-- re-report {"iteration": 2986, "iteration_id": "Iteration2986", "cycle_id": "RE-C665", "outcome": "completed", "body_sha256": "0288b275f558ae54bfa35c0b7b6f2909540f9728dc0f4a3c864f88acadbb6be0"} -->
+# RE-C665 r2 start 2986 — asset36 trip confirmed + port admission
+
+Outcome: completed. The 2985 boundary is closed: the native trip through the `door_supracseno` door into L1_2_6 fired, and the edge is admitted to the port with a green arrival pin.
+
+**Native leg** (sampler owned throughout): carrier anchored at (29,3020), anchor click (23,3014) → L1_2 (309,51); feet control passed (dist 16.6 px); sprite click (1422,2513) shifted the hero to (1459,2668); feet click (1454,2630) failed for 60 s (hero unmoved); deeper feet click **(1448,2620) arrived at grid (83,77), pos (1002,697) on L1_2_6**. Opener attribution stays unseparated (sprite vs feet pixels vs door timing) — recorded as-is; the after-sprite frame shows the door slab with no readable message text.
+
+**Port:** exact tuple `('l1_2', 'tg_exit_L1_2_6.scr', 'l1_2_6')` admitted; geometry parent resolves to `tl2` via SEF pack (no own .lvl, no SEF-only contract). CLI probe through the l1_1 anchor lands at x=83 y=77, walker (1002,697) cell (83,77) — identical to the native arrival. Arrival-only pin `test_walk_asset36_arrival_l1_2_6` added (no merchant on L1_2_6; this walk context refuses save with "no earned calculated Hero owner", so no save/resume pin — noted in the test). Floor bumped 195→196; targeted file run: **196 tests OK**.
+
+Evidence: `evidence/rl5-c665-asset36trip-2986-20261223.json`. Cleanup: service stopped, disposable reset verified.
+<!-- /re-report -->
