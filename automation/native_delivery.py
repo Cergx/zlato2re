@@ -271,10 +271,15 @@ class NativeDelivery:
             # single-click so timing attribution stays clean.
             double = True
             double_interval_ms = run_interval_ms
-        pt, snap, hero = self.click_world(
+        # RE-C666 r2 (2997): issue through order_or_watch so an
+        # unsent (outside/void) order never enters the poll loop;
+        # goto already returned immediately on a skip, now the
+        # distinction is emitted as order_unsent by the shared path.
+        status, _r = self.order_or_watch(
             world, tag, scene_size, double=double,
             double_interval_ms=double_interval_ms, double_hold_ms=double_hold_ms)
-        if pt is None:
+        if status == 'unsent':
+            _s, _k, hero = self.snap()
             return False, hero
         issues += 1
         last_pos = tuple(hero['pos']) if hero else None
@@ -299,11 +304,12 @@ class NativeDelivery:
                     self.emit(event='goto_stall_reissue', tag=tag,
                               hero_pos=hero['pos'], hero_grid=hero['grid'],
                               issues=issues)
-                    pt2, snap, hero = self.click_world(
+                    status2, _r2 = self.order_or_watch(
                         world, tag + '_reissue', scene_size, double=double,
                         double_interval_ms=double_interval_ms,
                         double_hold_ms=double_hold_ms)
-                    if pt2 is None:
+                    if status2 == 'unsent':
+                        _s, _k, hero = self.snap()
                         return False, hero
                     issues += 1
                     last_move = time.monotonic()

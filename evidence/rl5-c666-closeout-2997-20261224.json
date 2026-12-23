@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2997},
+ "cycle": "RE-C666",
+ "revision": 2,
+ "iteration": 2997,
+ "date": "2026-12-24",
+ "topic": "r2 close-out remarks: earned-owner save refusal documented with owner; order_or_watch wired into goto production path + regression",
+ "verdict": "COMPLETED: (1) Earned Hero owner route executed end-to-end offline: Kotar earn() at L1_3 (owner present in progress) -> walk_exit_go tg_exit_L1_2.scr -> L1_2 (3714,463) -> tg_exit_L1_2_1.scr -> L1_2_1 (774,688); run() 'save <path>' refused exactly and repeatably: 'save requires the l10_1 commander, the journey P552 end, or the closed Zemfira companion boundary within reach; nearest is none; state unchanged' - progress identity/level/walker/owner/committed identical before/after (runs/re-2997/earned-save.txt). This is the r2-plan documented-refusal branch WITH the earned owner, not the earlier ownerless refusal: L1_2_1 is not a save-capable context; those contexts keep their own green suites. (2) order_or_watch now has a production call site: NativeDelivery.goto initial issue and stall-reissue route through it (unsent returns immediately, order_unsent emitted); tests/test_native_delivery_order.py pins unsent-never-waits, delivered-waits-once, goto-unsent-no-poll. Cycle ready for closing review.",
+ "legs": [
+  "automation/native_delivery.py goto -> order_or_watch (initial + reissue)",
+  "tests/test_native_delivery_order.py 3 tests OK",
+  "earned save attempt script + runs/re-2997/earned-save.txt",
+  "test_exit_goal 20 OK re-run after goto refactor (automation not imported by port walker)"
+ ],
+ "boundary": "Save from L1_2_1 context has no capable profile by design; reaching l10_1/P552/Zemfira contexts is journey scope with separate suites. No new native claim.",
+ "session": {"review": "closing dispatch follows this start"}
+}

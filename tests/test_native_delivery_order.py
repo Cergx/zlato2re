@@ -1,0 +1,64 @@
+"""RE-C666 r2 (2997): order_or_watch regression - an unsent order
+(outside/void derived pixel) must never enter an arrival wait, and
+goto must consume the shared path. No game, no window: deliveries
+are stubbed at the click_world/watch_arrival boundary."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay')]
+
+from automation.native_delivery import NativeDelivery  # noqa: E402
+
+
+def _bare():
+    d = object.__new__(NativeDelivery)
+    d.events = []
+    d.emit = lambda **kw: d.events.append(kw)
+    return d
+
+
+class TestOrderOrWatch(unittest.TestCase):
+
+    def test_unsent_never_waits(self):
+        d = _bare()
+        d._last_skip_reason = 'void'
+        d.click_world = lambda *a, **k: (None, {}, None)
+
+        def forbidden(*a, **k):
+            raise AssertionError('watch called for an unsent order')
+
+        d.watch_arrival = forbidden
+        status, reason = d.order_or_watch(
+            (100, 100), 't', (1000, 1000), watch_grid=(1, 1), watch_s=40)
+        self.assertEqual((status, reason), ('unsent', 'void'))
+        self.assertTrue(any(e.get('event') == 'order_unsent'
+                            for e in d.events))
+
+    def test_delivered_waits_once(self):
+        d = _bare()
+        d.click_world = lambda *a, **k: ((10, 10), {}, None)
+        calls = []
+        d.watch_arrival = lambda grid, tag, seconds: (
+            calls.append((grid, tag, seconds)), 'arrived')[1]
+        status, result = d.order_or_watch(
+            (100, 100), 't', (1000, 1000), watch_grid=(1, 1), watch_s=40)
+        self.assertEqual((status, result), ('delivered', 'arrived'))
+        self.assertEqual(len(calls), 1)
+
+    def test_goto_unsent_returns_without_polling(self):
+        d = _bare()
+        hero = {'pos': [0, 0], 'grid': [0, 0]}
+        d.snap = lambda: ({}, 'k', hero)
+        d.order_or_watch = lambda *a, **k: ('unsent', 'outside')
+        d.dist = lambda h, w: 9999
+        ok, final = d.goto((500, 500), 't', (1000, 1000), timeout=30)
+        self.assertFalse(ok)
+        self.assertIs(final, hero)
+        self.assertFalse(any(e.get('event') == 'goto_poll'
+                             for e in d.events))
+
+
+if __name__ == '__main__':
+    unittest.main()
