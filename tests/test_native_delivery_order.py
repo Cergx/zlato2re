@@ -72,5 +72,51 @@ class TestOrderOrWatch(unittest.TestCase):
                              for e in d.events))
 
 
+    def test_goto_stall_reissues_once_then_arrives(self):
+        # Stationary polls -> exactly one bounded reissue -> progress
+        # to arrival (fake clock; no real waiting, no double-send
+        # beyond the single reissue contract).
+        import automation.native_delivery as nd
+
+        class FakeTime:
+            def __init__(self):
+                self.t = 0.0
+
+            def monotonic(self):
+                return self.t
+
+            def sleep(self, s):
+                self.t += s
+
+        d = _bare()
+        fake = FakeTime()
+        positions = ([[0, 0]] * 9 + [[250, 250]] * 2 + [[500, 500]])
+        state = {'i': 0, 'issues': 0}
+
+        def snap():
+            i = min(state['i'], len(positions) - 1)
+            state['i'] += 1
+            pos = positions[i]
+            return {}, 'k', {'pos': pos, 'grid': [pos[0] // 12, pos[1] // 9]}
+
+        def issue(*a, **k):
+            state['issues'] += 1
+            return ('delivered', None)
+
+        d.snap = snap
+        d.order_or_watch = issue
+        d.dist = lambda h, w: abs(h['pos'][0] - w[0]) + abs(h['pos'][1] - w[1])
+        real_time = nd.time
+        nd.time = fake
+        try:
+            ok, final = d.goto((500, 500), 't', (1000, 1000), timeout=30,
+                               stall_s=7.0, reissue=1)
+        finally:
+            nd.time = real_time
+        self.assertTrue(ok)
+        self.assertEqual(final['pos'], [500, 500])
+        self.assertEqual(state['issues'], 2)
+
+
 if __name__ == '__main__':
     unittest.main()

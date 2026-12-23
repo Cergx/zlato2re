@@ -182,6 +182,74 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                 'steps': [list(step) for step in token['steps']],
                 'endpoint': list(token['endpoint'])}
 
+            # RE-C667 (2998): a fast second click on the same open
+            # ground spot runs the SAME route at half interval to the
+            # SAME endpoint, measurably faster than the single-click
+            # walk; a slow second click (>500 ms) stays a walk. All
+            # clicks are generated widget events on the real label.
+            run_target = None
+            for offset in ((6, 2), (5, 0), (0, 5), (4, 4), (2, 6),
+                           (-5, 5), (5, -5), (3, 3)):
+                cand = (cell0[0] + offset[0], cell0[1] + offset[1])
+                try:
+                    probe = session._walk_plan_goal_exact(
+                        cand, 'probe', None, start[0], start[1])
+                except PlacedSessionRefused:
+                    continue
+                if probe['steps'] >= 4:
+                    run_target = (cand, probe)
+                    break
+            self.assertIsNotNone(run_target, 'no >=4-step run target')
+            rtarget, rexact = run_target
+            rpoint = image_point(rtarget)
+            session.walker.x, session.walker.y = start
+            panel.update()
+            t0 = time.monotonic()
+            click(rpoint)
+            walk_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(walk_token)
+            self.assertEqual(walk_token.get('interval_ms', 1200), 1200)
+            settle(walk_token)
+            walk_elapsed = time.monotonic() - t0
+            self.assertEqual(walk_token['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(rexact['endpoint']))
+            session.walker.x, session.walker.y = start
+            panel.update()
+            t0 = time.monotonic()
+            click(rpoint)
+            click(rpoint)
+            run_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(run_token)
+            self.assertEqual(run_token.get('interval_ms', 1200), 600)
+            settle(run_token)
+            run_elapsed = time.monotonic() - t0
+            self.assertEqual(run_token['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(rexact['endpoint']))
+            self.assertLess(run_elapsed, 0.8 * walk_elapsed,
+                            (walk_elapsed, run_elapsed))
+            artifact['double_click_run'] = {
+                'cell': list(rtarget), 'steps': len(run_token['steps']),
+                'walk_s': round(walk_elapsed, 2),
+                'run_s': round(run_elapsed, 2),
+                'endpoint': list(run_token['endpoint'])}
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            time.sleep(0.7)
+            panel.update()
+            click(rpoint)
+            slow_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(slow_token)
+            self.assertEqual(slow_token.get('interval_ms', 1200), 1200)
+            settle(slow_token)
+            self.assertEqual(slow_token['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(rexact['endpoint']))
+            artifact['slow_pair_walks'] = {
+                'cell': list(rtarget), 'interval_ms': 1200}
+
             # Door click parity with the terminal `door` command: the same
             # proximity-first interaction-cell ranking and one toggle.
             layer = session.walk_scene.door_layer

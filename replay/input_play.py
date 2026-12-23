@@ -9990,10 +9990,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if motion is None or session is None:
             return
         journey_panel['status'].configure(
-            text='%s (PORT_ONLY) state=%s step=%d/%d xy=%d,%d goal=%d,%d'
+            text='%s (PORT_ONLY) state=%s step=%d/%d xy=%d,%d goal=%d,%d pace=%s'
             % (prefix, motion['state'], motion.get('index', 0),
                len(motion['steps']), session.walker.x, session.walker.y,
-               motion['endpoint'][0], motion['endpoint'][1]))
+               motion['endpoint'][0], motion['endpoint'][1],
+               'run' if motion.get('interval_ms', 1200) < 1200 else 'walk'))
 
     def journey_finish_exit(motion):
         session = journey_panel['session']
@@ -10275,9 +10276,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'Journey ground reached' if motion['state'] == 'REACHED'
                 else 'Journey ground stopped')
             return
-        journey_motion_status('Journey ground moving')
+        journey_motion_status(
+            'Journey ground running'
+            if motion.get('interval_ms', 1200) < 1200
+            else 'Journey ground moving')
         try:
-            motion['after_id'] = window.after(1200, journey_motion_tick, motion)
+            motion['after_id'] = window.after(
+                motion.get('interval_ms', 1200), journey_motion_tick, motion)
         except Exception as exc:
             # The presented chunk stays at its position; a missing next
             # callback must never leave a MOVING token behind.
@@ -10395,7 +10400,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                journey_panel.get('audio_note') or ''))
         return True
 
-    def journey_publish_motion(plan, title, previous_motion=None):
+    JOURNEY_RUN_INTERVAL_MS = 600
+
+    def journey_publish_motion(plan, title, previous_motion=None,
+                               interval_ms=1200):
         session = journey_panel['session']
         window = journey_panel['window']
         before_goal = journey_panel.get('ground_goal')
@@ -10416,6 +10424,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'position': list(plan.get('position') or []),
                   'display_name': plan.get('display_name'),
                   'door_interact': plan.get('door_interact'),
+                  'interval_ms': (interval_ms
+                                  if plan.get('kind', 'ground') == 'ground'
+                                  else 1200),
                   'exit': plan.get('exit'),
                   'events': [{'event': 'plan', 'index': 0,
                               'kind': plan.get('kind', 'ground'),
@@ -10427,7 +10438,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'level': plan['level'], 'cell': list(plan['cell']),
                 'endpoint': list(plan['endpoint'])}
             try:
-                ground_timer = window.after(1200, journey_motion_tick, motion)
+                ground_timer = window.after(motion['interval_ms'],
+                                            journey_motion_tick, motion)
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)
@@ -10473,7 +10485,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         early_timer = None
         if motion['kind'] == 'ground' and plan['steps']:
             try:
-                early_timer = window.after(1200, journey_motion_tick, motion)
+                early_timer = window.after(motion['interval_ms'],
+                                           journey_motion_tick, motion)
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)
@@ -10537,7 +10550,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             early_timer = None
         else:
             try:
-                motion['after_id'] = window.after(1200, journey_motion_tick, motion)
+                motion['after_id'] = window.after(
+                    motion.get('interval_ms', 1200), journey_motion_tick, motion)
             except Exception as exc:
                 motion['state'] = 'STOPPED'
                 motion['reason'] = str(exc)
@@ -10618,7 +10632,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return False
         return True
 
-    def journey_ground_move(image_x, image_y):
+    def journey_ground_move(image_x, image_y, run=False):
         if _walker_action_refused('ground move'):
             return
 
@@ -10635,7 +10649,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 % ('retarget ' if moving else '', exc))
             return
         previous_motion = (active if moving else None)
-        journey_publish_motion(plan, 'ground', previous_motion)
+        # RE-C667 (2998): a second press on the SAME open-ground goal
+        # within 500 ms is the player's double-click: the republished
+        # route (previous token retired, its timer cancelled) runs at
+        # half interval. Manual monotonic detection, not Tk's
+        # <Double-Button-1> (synthetic events carry time 0 and would
+        # pair spuriously). Pace is local to this order (PORT_ONLY
+        # ~2:1 from native 2984); the next ordinary order walks again.
+        _now = time.monotonic()
+        _prev = journey_panel.get('last_ground_click')
+        if (_prev is not None and _now - _prev[0] <= 0.5
+                and _prev[1] == list(plan['cell'])
+                and _prev[2] == list(plan['endpoint'])):
+            run = True
+        _ok = journey_publish_motion(
+            plan, 'ground', previous_motion,
+            interval_ms=(JOURNEY_RUN_INTERVAL_MS if run else 1200))
+        if _ok:
+            journey_panel['last_ground_click'] = (
+                _now, list(plan['cell']), list(plan['endpoint']))
 
     def journey_stop_motion():
         motion = journey_panel.get('motion')

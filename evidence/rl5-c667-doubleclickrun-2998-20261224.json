@@ -1,0 +1,18 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2998},
+ "cycle": "RE-C667",
+ "revision": 1,
+ "iteration": 2998,
+ "date": "2026-12-24",
+ "topic": "Double-click run on open Journey ground (PORT_ONLY ~2:1 pace, manual 500ms same-goal detection); goto delivered/stall regression coverage completed",
+ "verdict": "COMPLETED (first milestone): closing-review goto regression (2997 fix) now has durable coverage beside tests/test_native_delivery_order.py - delivered-arrive, unsent-no-poll, stationary->one reissue->arrive (5 tests OK). Journey gesture: second press on same open-ground goal within 500 ms (monotonic clock, not Tk <Double-Button-1> - synthetic events carry time 0 and paired spuriously in the harness) republishes the route at 600 ms interval (previous token retired/timer cancelled, one route); slow pair or different goal stays 1200 ms walk; actor/exit/door motions unchanged; status line shows pace=run/walk. Real-Tk lattice harness (generated widget events, ZLATO2RE_TK_UI=1 + idle bypass): same cell (279,76) 5 steps - walk 6.46 s vs double-click run 3.48 s (ratio 0.54), same endpoint (3354,688), slow-pair control interval 1200. Native 2984 retained ~2:1 supports the pace choice; no persistence claim.",
+ "legs": [
+  "replay/input_play.py: JOURNEY_RUN_INTERVAL_MS=600; journey_publish_motion interval_ms (ground only); tick continuation + all ground timers use motion interval; journey_motion_status pace=; journey_ground_move manual fast-same-goal detection records last_ground_click only after successful publish (refusals keep prior motion)",
+  "automation/native_delivery.py goto fix from 2997 stands; tests/test_native_delivery_order.py 5 tests OK (added delivered-arrive + stall-reissue fake-clock)",
+  "tests/test_viewer_ground_lattice.py double-click stage: walk/run/slow-pair on real label (artifact runs/c255-acq-*/viewer-ground-lattice/eight-directions.json)",
+  "adjacent: test_exit_goal 20 OK; journey_actor_marker 7 OK; test_tk_journey_panel 64 OK (62 gated skips)",
+  "exoneration: giant test_zzzzzzzzzzz_exit_markers fails in this env at set_journey_path (StopIteration) identically on HEAD input_play (parent-swap) - pre-existing, not 2998; my stage there was removed, lattice harness carries the proof"
+ ],
+ "boundary": "Pace is a PORT_ONLY scheduling model (~2:1 retained native ratio), per-order only, no persistence/animation claim. Tk <Double-Button-1> not used (time-0 synthetic pairing); manual 500 ms window is a tolerance, not a native threshold claim. Giant gated scenario could not be exercised in this env (pre-existing failure exonerated by parent swap).",
+ "session": {"tk": "generated widget events (event_generate), no physical input; gate bypass ZLATO2RE_TK_IDLE_BYPASS=1 + ZLATO2RE_TK_UI=1 as sanctioned opt-in"}
+}
