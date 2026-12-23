@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C667","revision":3,"review_baseline":3000,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C667","revision":4,"review_baseline":3001,"N":6} -->
 
 # Active autonomous RE iteration reports
 
@@ -64,4 +64,18 @@ Outcome: все замечания приёмки r2 устранены и пр�
 Тесты: lattice OK (79 с), native_delivery_order 9 OK, test_exit_goal OK.
 
 Evidence: `evidence/rl5-c667-r3gaps-3001-20261224.json`. Далее — повторное ревью приёмки.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 3002, "iteration_id": "Iteration3002", "cycle_id": "RE-C667", "started_utc": "2026-12-23T20:10:33.071207+00:00"} -->
+
+<!-- re-report {"iteration": 3002, "iteration_id": "Iteration3002", "cycle_id": "RE-C667", "outcome": "completed", "body_sha256": "6690fb3f81adb53e8eb851efaef5596b7f5cb80a95a461a8ec22c37d022111d1"} -->
+# RE-C667 r4, старт 3002 — единое ownership-правило жеста
+
+Outcome: пробелы приёмки r3 закрыты одним структурным правилом вместо списков сбросов.
+
+**Ownership:** pairing-tree действителен только когда предыдущее наземное нажатие — живой MOVING ground-токен панели, та же клетка/endpoint и та же door-идентичность. Любая другая публикация, retirement, key-action или selection токен заменяет/сбрасывает — pairing рвётся структурно. Дверь: на MOVING-подходе быстрый второй клик игнорируется (токен владеет единственным toggle); zero-step REACHED pairing не вооружает — немедленный второй намеренный клик по той же двери togglит снова, а не выбрасывается. Подсказка показывается только когда у сессии есть ходок (nonwalking панель бег не рекламирует). Env-ablation из production убран: тот же вход аблируется observer-часами recognizer'а (дельта 5 с между быстрыми нажатиями → шаг). M-key интервенция ломает pairing. Delivery-тесты усилены геометрией pan и точными счётчиками reissue.
+
+Тесты: lattice OK (86 с), native_delivery_order 9 OK, test_exit_goal OK.
+
+Evidence: `evidence/rl5-c667-r4ownership-3002-20261224.json`. Далее — ревью приёмки r4.
 <!-- /re-report -->
