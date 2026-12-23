@@ -85,3 +85,21 @@ Outcome: completed with the boundary now exhausted across three sessions (2990/2
 
 Evidence: `evidence/rl5-c666-return36third-2995-20261223.json`. Cleanup: service stopped, reset verified. Review due after this start (6/6).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2996, "iteration_id": "Iteration2996", "cycle_id": "RE-C666", "started_utc": "2026-12-23T18:50:32.317292+00:00"} -->
+
+<!-- re-report {"iteration": 2996, "iteration_id": "Iteration2996", "cycle_id": "RE-C666", "outcome": "completed", "body_sha256": "8f91bbc4822deb18ceff72c6715965ebdebe1caa5ac633194fdad4b1566369c5"} -->
+# RE-C666 r2, старт 2996 — корректирующая ревизия: строгий обычный exit-go возврат
+
+Outcome: исправление принято по коду и тестам; требуется интервальное ревью r2 (acceptance) перед новыми стартами.
+
+**Что исправлено (подтверждённые пробелы ревью):** (1) Кортежи возвратов 2991–2993 теперь несущие: `walk_exit_plan` выбирает строгое правило по точному совпадению (source, script, target) — кандидаты только центры ячеек, сами являющиеся активными пикселями маски и свободные для ходока; план без `approach_cells`, поэтому существующий гейт `walk_exit_go` (равенство endpoint + native hit) при промахе отказывает без handoff и без fallback. Удаление кортежа возвращает край к генерической stored-goal ходьбе. (2) Новые тесты гоняют обычный `exit-go` туда-обратно, а не только exit-select: `TestStrictReturnExitGo` — strict hit + нативные arrival cell/pos для 10/1/2, minus-tuple контроль теряет уход по каждому краю, интерьер 6 остаётся генерическим PORT_ONLY (endpoint (954,688), как прежде). (3) Вызывающая сторона доставки: `NativeDelivery.order_or_watch` различает неотправленное (outside/void, без ожидания) от доставленного без перехода; защиты ввода не ослаблены.
+
+**Дискриминация check.py:** current active_hits 2/1/3 против minus_three 0/0/0 со старыми endpoint; интерьер 6 идентичен в обоих режимах.
+
+**Save:** на earned walk маршруте `save` отказывает точно («no earned calculated Hero owner…») — документированная ветка плана; checkpoint-сьюты зелёны отдельно.
+
+**Остаток (честно):** feet-vs-order для 10/2 нативно не разделены (нет непрерывного финального сэмплера в 2991/2993); строгое правило — scoped PORT_ONLY модель захваченных возвратов, интерьер 1 якорён контрастом 2992. Тесты: test_exit_goal 20 OK, gryn 202 OK, kotar checkpoint 50 OK.
+
+Evidence: `evidence/rl5-c666-strictreturn-2996-20261224.json`.
+<!-- /re-report -->
