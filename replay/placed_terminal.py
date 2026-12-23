@@ -197,6 +197,10 @@ WALK_EDGE_DESTINATIONS = {
     # (interior door_to_street passage + active-pixel step);
     # source geometry tl29 via SEF pack fallback.
     ('l1_2_10', 'tg_exit_L1_2.scr', 'l1_2'),
+    # RE-C666 (2992): reverse on-foot return bound natively
+    # (interior door_1 passage + active step (774,704));
+    # source geometry tl19 via SEF pack fallback.
+    ('l1_2_1', 'tg_exit_L1_2.scr', 'l1_2'),
     # RE-C664 corrective (2981): exact feet-entry edges whose native
     # firing is bound (C655 asset23, C657 asset1, C659 asset42,
     # C660 asset39, C662 asset49); admitted only as exact tuples.

@@ -1,0 +1,33 @@
+{
+ "state_integrity": {"recorded_at_iteration": 2992},
+ "cycle": "RE-C666",
+ "revision": 1,
+ "iteration": 2992,
+ "date": "2026-12-23",
+ "topic": "Reverse L1_2_1 -> L1_2 on-foot return CONFIRMED natively + admission + round-trip pin",
+ "verdict": "COMPLETED: native return through interior door_1 passage + active step (774,704) fired (arrival L1_2 grid (101,68) pos (1218,616)); exact tuple admitted; port round-trip pin green (floor 201), arrival identical native/port. Second return bound; per plan no third edge this start.",
+ "native_leg": {
+  "outbound": "carrier->L1_2 (309,51); feet control (1199,660) ok; sprite (1172,495); feet1/2 inert, feet3 (1188,586) arrived (64,76) pos (774,688) in tl19",
+  "reverse_separating": [
+    "hover rep (845,672) 6s: cursor-only",
+    "closed-phase feet control (767,704): unmoved (landing pinned)",
+    "rep click (845,672): unmoved",
+    "interior door_1 sprite click SDSC (705,578): hero walked to door stand (702,579) grid (58,64)",
+    "passage clicks: (740,630) -> (739,637); (760,670) -> (763,671) inside reverse rect 1px north of active bbox",
+    "step1 click (774,704): ARRIVED L1_2 grid (101,68) pos (1218,616)"
+  ],
+  "census": {"edge": "l1_2_1 --tg_exit_L1_2.scr--> L1_2 (asset4)", "entry_cell_L1_2": [101, 68], "rect_tl19": [714, 671, 158, 104], "rep": [845, 672], "landing": [774, 688], "landing_active": false, "walker_free_active_px": 0, "interior_door": {"name": "door_1", "cg": "CG_door", "sdsc_px": [705, 578], "open_at": [734, 582]}},
+  "sampler": "mechanism-owned continuous through all legs in-driver (runs/re-2992/pos.jsonl)"
+ },
+ "port_admission": {
+  "tuple": "('l1_2_1', 'tg_exit_L1_2.scr', 'l1_2') in WALK_EDGE_DESTINATIONS",
+  "probe": "round trip: outbound (64,76) -> reverse trigger_4.csx (774,704) -> handoff x=101 y=68 dir=5, walker (1218,616) identical to native",
+  "pin": "test_walk_return_asset26_l1_2_1_to_l1_2 green; FLOORS 200->201; asset45 return pin re-verified"
+ },
+ "limitations": [
+  "Interior door opener unseparated (sprite approach + passage clicks)",
+  "L1_2_6 reverse boundary (2990) still open - tl2 interior-door route untried; L1_2_2 return unexamined",
+  "Save/resume in walk context not pinned"
+ ],
+ "session": {"pid": 6356, "cleanup": "service gl2992 stopped; reset verified (runs/re-2992/reset-after.json)"}
+}
