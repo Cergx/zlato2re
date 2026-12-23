@@ -8646,7 +8646,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             combo.current(match)
 
     def journey_select_exit(_event=None):
-        journey_panel.pop('last_ground_click', None)
+        journey_gesture_break()
         combo = journey_panel.get('exit_selector')
         if combo is None:
             return
@@ -9286,6 +9286,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         update_journey_recipients(force=True)
 
     def close_journey_trade_preview(dismissed=False):
+        journey_gesture_break()
         window = journey_panel.get('trade_window')
         preview = journey_panel.get('trade_preview_ref')
         if dismissed and preview is not None:
@@ -9502,6 +9503,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
 
     def journey_step(dx, dy):
+        journey_gesture_break()
         if _walker_action_refused('step'):
             return
 
@@ -9541,6 +9543,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Journey step (%d,%d): %s' % (dx, dy, status))
 
     def journey_local_map():
+        journey_gesture_break()
         if _walker_action_refused('local map'):
             return
 
@@ -9664,7 +9667,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 and _walker_action_refused('actor selection')):
             return
 
-        journey_panel.pop('last_ground_click', None)
+        journey_gesture_break()
         combo = journey_panel.get('actor_selector')
         if combo is None:
             return
@@ -9942,10 +9945,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'runs': [list(run) for run in plan['runs']],
                 'steps': steps, 'player': session.walker}
 
+    def journey_gesture_break():
+        # RE-C667 r5 (3003): one consecutive-input boundary. Every
+        # journey action other than the ground press that arms
+        # pairing breaks it, by generation, not destination match.
+        journey_panel['gesture_gen'] = journey_panel.get('gesture_gen', 0) + 1
+        journey_panel.pop('last_ground_click', None)
+        journey_panel.pop('last_door_press', None)
+
     def journey_cancel_motion(reason=None):
         # RE-C667 r2 (3000): a cancelled route must not leave a
         # stale double-click pairing behind for the next order.
-        journey_panel.pop('last_ground_click', None)
+        journey_gesture_break()
         motion = journey_panel.get('motion')
         if motion is None:
             return
@@ -9966,7 +9977,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        journey_panel['session'].walker.y]})
 
     def journey_retire_token(token, reason):
-        journey_panel.pop('last_ground_click', None)
+        journey_gesture_break()
         if token is None:
             return
         after_id = token.get('after_id')
@@ -10413,7 +10424,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if plan.get('kind', 'ground') != 'ground':
             # RE-C667 r3 (3001): a non-ground motion intervenes -
             # no stale double-click pairing may survive it.
-            journey_panel.pop('last_ground_click', None)
+            journey_gesture_break()
         session = journey_panel['session']
         window = journey_panel['window']
         before_goal = journey_panel.get('ground_goal')
@@ -10654,6 +10665,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             plan = journey_ground_plan(image_x, image_y)
         except Exception as exc:
+            # A refused press is still a player action: it breaks
+            # any pairing (the live route itself survives).
+            journey_gesture_break()
             journey_panel['status'].configure(
                 text='Journey ground (PORT_ONLY) %srefused: %s'
                 % ('retarget ' if moving else '', exc))
@@ -10675,12 +10689,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # selection replaces/clears the token and so breaks pairing
         # structurally - no per-callback clear list to drift.
         _now = time.monotonic()
+        _gen = journey_panel.get('gesture_gen', 0)
+        # RE-C667 r5 (3003): one door toggle per uninterrupted fast
+        # repeat, by door identity at any approach cell.
+        _door_prev = journey_panel.get('last_door_press')
+        if (plan.get('door_interact') and _door_prev is not None
+                and _now - _door_prev[0] <= 0.5
+                and _door_prev[1] == plan.get('door_interact')
+                and _door_prev[2] == _gen):
+            return
         _prev = journey_panel.get('last_ground_click')
         _token = journey_panel.get('motion')
         if (_prev is not None and _now - _prev[0] <= 0.5
                 and _prev[1] == list(plan['cell'])
                 and _prev[2] == list(plan['endpoint'])
                 and _prev[3] == plan.get('door_interact')
+                and _prev[5] == _gen
                 and _prev[4] is _token
                 and _token is not None
                 and _token.get('state') == 'MOVING'
@@ -10694,14 +10718,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         _ok = journey_publish_motion(
             plan, 'ground', previous_motion, interval_ms=_interval)
         _new_token = journey_panel.get('motion')
+        if plan.get('door_interact') and _ok:
+            journey_panel['last_door_press'] = (
+                _now, plan.get('door_interact'), _gen)
         if (_ok and _new_token is not None
                 and _new_token.get('state') == 'MOVING'):
             journey_panel['last_ground_click'] = (
                 _now, list(plan['cell']), list(plan['endpoint']),
-                plan.get('door_interact'), _new_token)
+                plan.get('door_interact'), _new_token, _gen)
         else:
             # A reached/zero-step or refused publication arms no
-            # pairing for the next press.
+            # run pairing for the next press (door repeat above is
+            # governed by door identity + generation instead).
             journey_panel.pop('last_ground_click', None)
 
     def journey_stop_motion():
@@ -10721,7 +10749,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                       image_x, image_y)
 
     def journey_marker_select(event):
-        journey_panel.pop('last_ground_click', None)
+        journey_gesture_break()
         if _walker_action_refused('marker selection'):
             return
 
@@ -10864,16 +10892,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         image_y = int(event.y) - offset_y
         if (image_x < 0 or image_y < 0
                 or image_x >= image.width() or image_y >= image.height()):
+            journey_gesture_break()
             journey_panel['status'].configure(
                 text='Journey ground (PORT_ONLY) refused: click is outside the image')
             return
         marker, ambiguity = journey_marker_at(image_x, image_y)
         if ambiguity == 'icon':
+            journey_gesture_break()
             journey_panel['status'].configure(
                 text='Journey marker refused: ambiguous actor markers at %d,%d'
                 % (image_x, image_y))
             return
         if ambiguity == 'label':
+            journey_gesture_break()
             journey_panel['status'].configure(
                 text='Journey marker refused: ambiguous marker labels at %d,%d'
                 % (image_x, image_y))
@@ -10981,6 +11012,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         startup; it does not manufacture provenance or relax the guard. The
         shared Toplevel and Entry/Load controls remain in place.
         """
+        journey_gesture_break()
         panel = journey_panel
         if not post_8390_resume or panel.get('window') is None:
             panel['status'].configure(
@@ -11663,10 +11695,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                        command=journey_stop_motion).pack(side='left')
         tkinter.Button(motion_controls, text='Approach selected exit',
                        command=journey_exit_approach).pack(side='left')
-        tkinter.Label(motion_controls,
-                      text='Map: left-click walks; right-click selects an '
-                           'exit or a speaker (no travel; Go uses the '
-                           'speaker)').pack(side='left')
+        if getattr(session, 'walker', None) is not None:
+            tkinter.Label(motion_controls,
+                          text='Map: left-click walks; right-click selects an '
+                               'exit or a speaker (no travel; Go uses the '
+                               'speaker)').pack(side='left')
         tkinter.Button(exit_controls, text='Step up',
                        command=lambda: journey_step(0, -1)).pack(side='left')
         tkinter.Button(exit_controls, text='Step left',
@@ -11839,7 +11872,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if key in held_journey_keys:
                 return 'break'
             held_journey_keys.add(key)
-            journey_panel.pop('last_ground_click', None)
+            journey_gesture_break()
             journey_key_actions[key]()
             return 'break'
 

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C667",
+  "from_revision": 4,
+  "to_revision": 5,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 2997,
+  "review_baseline": 3002,
+  "N": 5,
+  "preserved_iterations": [2998, 2999, 3000, 3001, 3002],
+  "first_unused_iteration": 3003,
+  "archives": [
+    {"source": "AUTONOMOUS_RE_TASK_PLAN.md", "path": "reviews/archive/RE-C667/task-plan-r4.md", "sha256": "e28d700e770a86a04228d4673d9aa6d2ccfb0e81642661137a0559a8d8c7bcc4"},
+    {"source": "AUTONOMOUS_RE_REPORTS.md", "path": "reviews/archive/RE-C667/iteration-reports-before-r5.md", "sha256": "b5df11c5884de3b409b5f131a23ec6e846f3e2744012c6637460d2c51ae90981"},
+    {"source": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "path": "reviews/archive/RE-C667/global-plan-before-r5.md", "sha256": "7a81e26d08db307016bb4a2a329c94f652b8a7ea3c988cb35aa6a504f319e2ea"},
+    {"source": "AUTONOMOUS_RE_USER_ACTIONS.md", "path": "reviews/archive/RE-C667/user-actions-before-r5.md", "sha256": "ad6127b38992dcb1937b8efad3f26acdd41f48834f273bbe358179051f32c78f"}
+  ],
+  "closure_path": "reviews/archive/RE-C667/revision-r4-to-r5.json",
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "5bbec81958c59d8f0fa4d744aedee6d599e59d5b0d5bece9da15201f381abf63",
+    "reviews/workflow-status.json": "2a149da5f2744ee6389e9dcd8c4c02cc90a0979e8911ce97c4df198083117d8a",
+    "AGENTS.md": "382d4991cc4050934a5ba23ca01ec04d7ca4650c2a4d7335a77f2f66101a3697"
+  },
+  "recovery": "All four copies compared byte-for-byte; all five report body digests matched. Keep the pending review and original accounting. Resume only missing r5 work, never overwrite a different archive. Replace only the reports metadata line, preserving the CRLF body. No reset, activation, reporter or begin. Not a ready receipt."
+}

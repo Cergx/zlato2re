@@ -193,25 +193,28 @@ class TestOrderOrWatch(unittest.TestCase):
         d = _bare()
         d.hwnd = 1
         cam = {'xy': [0, 0]}
-        hero = {'pos': [900, 500], 'grid': [75, 55]}
+        hero = {'pos': [0, 0], 'grid': [0, 0]}
 
         def snap():
-            return {'camera': [cam['xy'][0], cam['xy'][1], 0, 0]}, 'k', hero
+            return ({'camera': [cam['xy'][0], cam['xy'][1]],
+                     'viewport': [0, 0]}, 'k', hero)
 
         d.snap = snap
-        # Real projection shape: world - camera, client 800x600.
-        d.screen_of = lambda world, s: (world[0] - s['camera'][0],
-                                        world[1] - s['camera'][1])
-        d.inside = lambda pt: 12 <= pt[0] < 800 and 12 <= pt[1] < 600
+        # Real production projection/bounds/dist (no substitutes):
+        # world (1200,500) at camera (0,0) projects to (1200,500),
+        # outside the real 12..1012 x 12..708 client limits.
+        d.screen_of = nd.NativeDelivery.screen_of
+        d.inside = nd.NativeDelivery.inside
+        d.dist = nd.NativeDelivery.dist
 
         def pan_toward(world, scene):
-            cam['xy'] = [200, 0]
+            cam['xy'] = [400, 0]
+            hero['pos'] = [1200, 500]
             return snap()
 
         pans = []
         d.pan_toward = lambda world, scene: (pans.append(world),
                                              pan_toward(world, scene))[1]
-        d.dist = lambda h, w: abs(h['pos'][0] - w[0]) + abs(h['pos'][1] - w[1])
         clicks = []
         d.click_screen = lambda pt, tag: clicks.append(pt)
 
@@ -220,10 +223,10 @@ class TestOrderOrWatch(unittest.TestCase):
                 return (255, 255, 255)
 
         with mock.patch.object(nd.n, '_grab', return_value=Img()):
-            ok, _f = d.goto((900, 500), 't', (2000, 1000), timeout=30)
+            ok, _f = d.goto((1200, 500), 't', (2000, 1000), timeout=30)
         self.assertTrue(ok)
         self.assertEqual(len(pans), 1)
-        self.assertEqual(clicks, [(700, 500)])
+        self.assertEqual(clicks, [(800, 500)])
 
     def test_goto_skipped_reissue_stops_without_polling(self):
         # Stationary -> stall -> reissue is UNSENT (void): goto

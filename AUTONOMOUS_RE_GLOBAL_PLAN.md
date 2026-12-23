@@ -1,23 +1,23 @@
-# Autonomous RE global plan - 2026-12-24 - Iteration 3001
+# Autonomous RE global plan - 2026-12-24 - Iteration 3002
 
 ## Current strategy
 
-**RE-C667/G2 r4 — Walk, run or interact without reusing an earlier click.**
-[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R3 review](reviews/review-RE-C667-r3.md) ·
-[Revision](reviews/archive/RE-C667/revision-r3-to-r4.json). Same outcome,
-baseline 2997, four completed starts 2998–3001 retained. Review baseline
-3001, N=6. Review on acceptance or after 3007, the ten-start ceiling.
-Default verifies and applies `revise`; no reset, activation or reporter.
+**RE-C667/G2 r5 — Walk after another action; run only on a double-click.**
+[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R4 review](reviews/review-RE-C667-r4.md) ·
+[Revision](reviews/archive/RE-C667/revision-r4-to-r5.json). Same outcome,
+baseline 2997, completed starts 2998–3002 retained. Review baseline 3002,
+N=5. Review on acceptance or after 3007, the ten-start ceiling. Default
+verifies and applies `revise`; no reset, activation or reporter.
 
-The ordinary map now teaches running. Captured walk/run/disabled times
-were 6.46/3.46/6.53 s to (3354,688). The hero moved on screen. Stop and
-right-click clear pairing. But an intervening Local map action can leave
-a click eligible, and a door can be mistaken for its approach ground.
-Bind the gesture to consecutive input on one live order, not a destination.
-Teach it only where movement is available. Verify the resulting controls,
-single route and recovery together. Finish offline post-pan and skip
-coverage before live delivery. Native 2984 supports an approximate ratio,
-not the PORT_ONLY timing policy or persistence.
+The walking panel shows the hero running and arriving sooner (6.46 s
+walk, 3.47 s run to 3354,688). Matching the live order and door name
+protects Stop and distinguishes a door from its approach. But using the
+Local map button can leave a press eligible where M would not, and an
+adjacent fast door repeat can undo the first toggle. Handle consecutive
+input without cancelling a valid walk on refusal. Verify the player
+controls, recovery and pace together. Finish real projection and skip
+coverage offline before live delivery. Native 2984 supports a rough
+ratio, not the PORT_ONLY timing or interaction policy.
 
 **RE-C666 closed PARTIAL**, eight starts 2990–2997. Ordinary `exit-go` changed
 the outbound walk on 36/45 and the source approach on returns from L1_2_10,

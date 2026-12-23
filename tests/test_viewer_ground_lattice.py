@@ -452,49 +452,104 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             panel.update()
             artifact['m_key_clears_pairing'] = {'interval_ms': 1200}
 
-            # RE-C667 r4: same-input pace ablation via observer -
-            # identical fast presses, but the recognizer clock is
-            # advanced 5 s between them, so no pairing forms and the
-            # registered interval stays at walk pace (no production
-            # override switch).
+            # RE-C667 r5 (3003): Local map BUTTON between presses
+            # breaks pairing exactly like the M key (input boundary,
+            # not per-callback luck).
             session.walker.x, session.walker.y = start
             panel.update()
+            click(rpoint)
+            panel.update()
+            map_button = _find_button(panel, 'Local map')
+            self.assertIsNotNone(map_button)
+            map_button.invoke()
+            panel.update()
+            click(rpoint)
+            mapbtn_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(mapbtn_token)
+            self.assertEqual(mapbtn_token.get('interval_ms', 1200), 1200)
+            settle(mapbtn_token)
+            self.assertEqual(mapbtn_token['state'], 'REACHED')
+            artifact['local_map_button_clears_pairing'] = {
+                'interval_ms': 1200}
 
-            class _FakeClock:
-                def __init__(self):
-                    self.calls = 0
+            # RE-C667 r5: same-input pace ablation at the scheduler
+            # observer - identical fast presses; the observer records
+            # registrations and, in the ablated arm only, rewrites
+            # the 600 ms registration to 1200. Pace substitution at
+            # fixed input must lose the speedup; restoring normal
+            # scheduling recovers it (recovery arm).
+            session.walker.x, session.walker.y = start
+            panel.update()
+            _real_after = panel.after
+            _delays = []
 
-                def monotonic(self):
-                    self.calls += 1
-                    return 1000.0 if self.calls == 1 else 1005.0
+            def _observing_after(delay, *a, **k):
+                _delays.append(delay)
+                return _real_after(delay, *a, **k)
 
-                def sleep(self, s):
-                    return time.sleep(s)
-
-            _real_time_mod = input_play.time
-            _fake = _FakeClock()
-            input_play.time = _fake
-            abl_t0 = time.monotonic()
+            panel.after = _observing_after
             try:
                 click(rpoint)
                 click(rpoint)
             finally:
-                input_play.time = _real_time_mod
-            abl_token = getattr(panel, 'journey_motion', None)
-            self.assertIsNotNone(abl_token)
-            self.assertEqual(abl_token.get('interval_ms', 1200), 1200)
-            settle(abl_token)
+                panel.after = _real_after
+            self.assertIn(600, _delays)
+            run_obs_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(run_obs_token)
+            settle(run_obs_token)
+            self.assertEqual(run_obs_token['state'], 'REACHED')
+
+            session.walker.x, session.walker.y = start
+            panel.update()
+            _delays.clear()
+
+            def _ablating_after(delay, *a, **k):
+                _delays.append(delay)
+                if delay == 600:
+                    delay = 1200
+                return _real_after(delay, *a, **k)
+
+            panel.after = _ablating_after
+            abl_t0 = time.monotonic()
+            try:
+                click(rpoint)
+                click(rpoint)
+                abl_token = getattr(panel, 'journey_motion', None)
+                self.assertIsNotNone(abl_token)
+                settle(abl_token)
+            finally:
+                panel.after = _real_after
             abl_elapsed = time.monotonic() - abl_t0
+            self.assertIn(600, _delays)
             self.assertEqual(abl_token['state'], 'REACHED')
             self.assertEqual((session.walker.x, session.walker.y),
                              tuple(rexact['endpoint']))
             self.assertGreater(abl_elapsed, 0.8 * walk_elapsed,
                                (abl_elapsed, walk_elapsed))
+
+            session.walker.x, session.walker.y = start
+            panel.update()
+            _delays.clear()
+            panel.after = _observing_after
+            rec_t0 = time.monotonic()
+            try:
+                click(rpoint)
+                click(rpoint)
+                rec_token = getattr(panel, 'journey_motion', None)
+                self.assertIsNotNone(rec_token)
+                settle(rec_token)
+            finally:
+                panel.after = _real_after
+            rec_elapsed = time.monotonic() - rec_t0
+            self.assertIn(600, _delays)
+            self.assertEqual(rec_token['state'], 'REACHED')
+            self.assertLess(rec_elapsed, 0.8 * walk_elapsed,
+                            (rec_elapsed, walk_elapsed))
             artifact['pace_ablation_same_input'] = {
                 'ablated_s': round(abl_elapsed, 2),
+                'recovered_s': round(rec_elapsed, 2),
                 'walk_s': round(walk_elapsed, 2),
-                'run_s': round(run_elapsed, 2),
-                'fake_press_delta_s': 5.0}
+                'run_s': round(run_elapsed, 2)}
 
             # Door click parity with the terminal `door` command: the same
             # proximity-first interaction-cell ranking and one toggle.
@@ -529,12 +584,29 @@ class ViewerGroundLatticeTest(unittest.TestCase):
                 'cell': list(door_cell[0]), 'state': toggles[0]['state']}
             # Away from the ring, the route executes first and toggles once
             # on arrival (never before the walker reaches the anchor).
-            ranked = session.door_interaction_cells('door_sklad')
-            session.walker.x = (ranked[0][0] + 2) * 12 + 6
-            session.walker.y = (ranked[0][1] + 2) * 9 + 4
-            panel.update()
-            click(door_cell[1])
-            token = getattr(panel, 'journey_motion', None)
+            # Stand cells that are themselves interaction anchors plan
+            # zero steps depending on ranking at click time; try
+            # stands with a real click each (door reset to open before
+            # every attempt) until a walking door route is produced.
+            token = None
+            for _dx, _dy in ((2, 2), (3, 0), (0, 3), (-2, 2), (2, -2),
+                             (-3, 0), (0, -3), (4, 4), (-4, 0), (5, 5)):
+                # Let any previous door-press guard window expire.
+                time.sleep(0.6)
+                panel.update()
+                layer.set_state('door_sklad', 1)
+                session.walker.x = (door_cell[0][0] + _dx) * 12 + 6
+                session.walker.y = (door_cell[0][1] + _dy) * 9 + 4
+                panel.update()
+                click(door_cell[1])
+                _try = getattr(panel, 'journey_motion', None)
+                if (_try is not None
+                        and _try.get('door_interact') == 'door_sklad'
+                        and len(_try['steps']) > 0):
+                    token = _try
+                    break
+                if _try is not None:
+                    settle(_try)
             self.assertIsNotNone(token)
             self.assertEqual(token.get('door_interact'), 'door_sklad')
             self.assertGreater(len(token['steps']), 0)
@@ -586,12 +658,21 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             self.assertIsNotNone(first_door)
             self.assertEqual(first_door['state'], 'REACHED')
             self.assertEqual(layer.is_open('door_sklad'), not _door_before)
+            # RE-C667 r5: an uninterrupted fast repeat on the same
+            # door (any approach cell) toggles ONCE - the immediate
+            # second press is ignored by door identity+generation.
             click(door_cell[1])
             second_door = getattr(panel, 'journey_motion', None)
-            self.assertIsNotNone(second_door)
-            settle(second_door)
-            self.assertEqual(second_door['state'], 'REACHED')
-            toggles2 = [event for event in second_door['events']
+            self.assertIs(second_door, first_door)
+            self.assertEqual(layer.is_open('door_sklad'), not _door_before)
+            time.sleep(0.6)
+            panel.update()
+            click(door_cell[1])
+            third_door = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(third_door)
+            settle(third_door)
+            self.assertEqual(third_door['state'], 'REACHED')
+            toggles2 = [event for event in third_door['events']
                         if event.get('event') == 'door_toggle']
             self.assertEqual(len(toggles2), 1)
             self.assertEqual(layer.is_open('door_sklad'), _door_before)

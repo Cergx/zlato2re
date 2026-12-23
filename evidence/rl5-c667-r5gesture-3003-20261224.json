@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3003},
+ "cycle": "RE-C667",
+ "revision": 5,
+ "iteration": 3003,
+ "date": "2026-12-24",
+ "topic": "r5 consecutive-input boundary: gesture generation breaks pairing at every intervening action; door repeat by identity; observer pace ablation with recovery; real-projection pan test",
+ "verdict": "COMPLETED: acceptance review r4 revise_approach applied (r5, N=5, baseline 3002). journey_gesture_break() generation counter breaks pairing at local-map button, step buttons, trade-preview close, readmit, key dispatch, selectors, marker-select, cancel/retire, non-ground publication, marker-click margin/ambiguous refusals and ground-plan refusals; pairing record carries generation and requires live MOVING token + same goal + same door identity. Local map BUTTON control now walks (1200) like M. Door: last_door_press by identity+generation - MOVING double-click single toggle; zero-step toggle then immediate repeat ignored (one toggle per uninterrupted fast repeat), after window a new click toggles again; lattice door stands chosen by real clicks with guard-window expiry between attempts. Ablation: panel.after observer records 600 registrations; ablated arm rewrites 600->1200 at fixed fast input (elapsed >0.8x walk, same endpoint); recovery arm restores 600 and speedup. Pan test uses real screen_of/inside/dist (1200,500 outside 12..1012 at camera 0 -> click (800,500) after pan). Lattice OK 101 s, delivery 9 OK.",
+ "legs": [
+  "replay/input_play.py: gesture generation + break sites; door-press guard; pairing gen field",
+  "tests/test_viewer_ground_lattice.py: local_map_button_clears_pairing, observer ablation+recovery, door repeat sequence, robust door stands",
+  "tests/test_native_delivery_order.py: real-projection pan test",
+  "review artefacts r4: reviews/review-RE-C667-r4.md, transitions/RE-C667-r4-to-r5.json, archive/RE-C667/"
+ ],
+ "boundary": "500 ms window and door-repeat window are PORT_ONLY tolerances; ownership structural via generation+token identity. Giant gated scenario env failure unchanged (pre-existing).",
+ "session": {"tk": "ZLATO2RE_TK_IDLE_BYPASS=1 generated events", "bridge": "r4 acceptance dispatch succeeded after quota window (015d6020)"}
+}
