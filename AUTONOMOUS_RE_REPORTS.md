@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C667","revision":2,"review_baseline":2999,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C667","revision":3,"review_baseline":3000,"N":6} -->
 
 # Active autonomous RE iteration reports
 
@@ -50,4 +50,18 @@ Outcome: все четыре замечания интервального ре�
 Тесты: lattice OK (65 с, real Tk), native_delivery_order 6 OK.
 
 Evidence: `evidence/rl5-c667-r2gaps-3000-20261224.json`. Далее — ревью приёмки r2 по достижении результата.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 3001, "iteration_id": "Iteration3001", "cycle_id": "RE-C667", "started_utc": "2026-12-23T20:00:32.461876+00:00"} -->
+
+<!-- re-report {"iteration": 3001, "iteration_id": "Iteration3001", "cycle_id": "RE-C667", "outcome": "completed", "body_sha256": "d24172bf8fec70f49678d506982c24aeb89f9828f8fb30c4fea241435f547055"} -->
+# RE-C667 r3, старт 3001 — пробелы ревью r2 закрыты
+
+Outcome: все замечания приёмки r2 устранены и проверены.
+
+**Подсказка видима:** в r2 метка упаковывалась в grid-управляемое окно, Tk бросал исключение, оно глоталось try/except — скриншоты показывали старую инструкцию. Теперь подсказка пакуется в pack-managed actions frame; lattice утверждает нахождение текста на панели. **Pairing через чужие действия:** не-ground публикация и marker-select сбрасывают `last_ground_click` — контроль клик→right-click→немедленный клик той же цели идёт шагом. **Ablation темпа на том же входе:** env-контроль `ZLATO2RE_JOURNEY_RUN_DISABLE=1` (только тест, без игрокского UI) на идентичной быстрой паре даёт время шага (>0.8×walk) при том же endpoint — различение темпа несущее. **Цепочка goto:** добавлены тесты prep-run double-click, pan-once-then-deliver и skipped-reissue-стоп (всего 9 OK).
+
+Тесты: lattice OK (79 с), native_delivery_order 9 OK, test_exit_goal OK.
+
+Evidence: `evidence/rl5-c667-r3gaps-3001-20261224.json`. Далее — повторное ревью приёмки.
 <!-- /re-report -->
