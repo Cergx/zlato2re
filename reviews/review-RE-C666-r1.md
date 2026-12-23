@@ -1,0 +1,54 @@
+# RE-C666 r1 · interval review after 2995 · 2026-12-23
+
+**revise_approach, not acceptance.** The player can already return to town with `exit-go`. What is missing is a walk to the demonstrated departure, not a town destination. The three native returns matter; the three new table entries did not change this walk. Keep G2 partial, baseline 2989, all six starts 2990–2995 (six finished reports, including the boundary work), review baseline 2995. R2 gets min(6, 10−6) = **4** starts, first 2996, last possible 2999. No reset, activation or reporter.
+
+## 1. Do the new tuples change play? Confirmed no effect on these trips
+
+I ran `python -B runs/re-c666-independent/check.py` at the repository root. My output is appended below, separate from the parent's `runs/re-2996/check-parent-output.txt`. The patch targets the module actually used by `PlacedTerminalSession.walk_exit_go` (its globals are that module's dictionary). The three exact entries exist, but `replay/placed_terminal.py:102,281–283` already accepts target `l1_2` before testing edge membership. Both the pre-walk check and `walk_travel` use that predicate. Removing all three in memory leaves **every** run boundary, hit count, destination and arrival identical. `_6` is the useful unchanged-input control: no reverse tuple, yet it also travels. The four different source landings and four different town arrivals rule out one stale destination masquerading as all four. Matching arrival alone cannot detect an omitted source rule. This is not a reason to delete the global allowance.
+
+**Actual change in 2990:** compare the `Exit goal reached` lines of `runs/re-2990/probe_tg_exit_L1_2_{6,10,1,2}.scr.txt` with the outbound endpoints in my live round trips. For 36/45, `(1434,2605) → (1446,2605)` and `(2382,2776) → (2394,2776)` change **miss → hit** against the respective town masks. For 26/33 `(1182,580)` and `(1098,1732)` stand. `walk_exit_plan` now filters actual cell centres for 36/45. That outbound correction and its ordinary-command control are real. It does not run in reverse.
+
+## 2. Is an ordinary return actually walked to a trigger? Coverage and endpoint defect confirmed; native predicate qualified
+
+`tests/test_gryn_first_entry_generation.py:7069–7159` sends `exit-select` both ways. `walk_exit_select` tests the supplied point (reverse clicks 720,650 / 774,704 / 322,664), then stages travel, without walking to it. These tests are useful selection/arrival controls, not evidence for a feet approach. The shop test even selects a different pixel from the native order. In `walk_exit_go` the ordinary branches compare **cell** to the stored goal or `approach_cells`, then call `walk_travel`; the separate `active_mask` endpoint recheck is not selected here. `_door_trigger_poll` does not open a door.
+
+Independent finer check: `python -B -` with `runpy.run_path('runs/re-c666-independent/check.py')`, calling `round_trip` for each tail, wrapping the real session `walk_exit_go` on the return to record the source walker's initial XY and **each** `Player.step` result before replacement, testing XY membership in `set(native_trigger_domain(s.levels,s.level,script)['active_points'])`. This catches crossings missed by run boundaries. All four live source walkers were native-grid, unblocked at landing, `scene.door_layer is None`. `scene_render.load_scene` can bind parent geometry yet try the requested name for `DoorLayer` and fall back to none; `_blocked_native` then uses scene collision. No port door state change was observed. Do not copy a parent's door assumptions into these scenes on this evidence.
+
+| Interior / reverse asset | Full source XY path, in order (zero hits each) | Accepted by | Unblocked active pixels / all active pixels; unblocked active centres |
+|---|---|---|---|
+| 10 / 5 | 714,625 → 702,625 → 690,634 | stored | 4137 / 4586; 38 |
+| 1 / 4 | 774,688 → 762,688 → 750,688 → 738,688 → 726,679 | stored | 7498 / 9135; 70 |
+| 2 / 0 | 354,643 → 342,643 → 330,643 → 318,643 → 306,643 | approach | 5575 / 5834; 53 |
+| 6 / 18 | 1002,697 → 990,697 → 978,697 → 966,697 → 954,688 | stored | 7534 / 9045; 70 |
+
+Counts are over distinct active XY passing `not s.walker.blocked(x,y)` immediately after ordinary outbound travel; centres additionally require `x % 12 == 6 and y % 9 == 4`. Not reachability, native collision or evidence that these doors opened. In particular the 2990/2992 zero-free claims and 2993 count of eight do **not** describe this consumer. Require the actual loaded walker, not a separately constructed geometry probe.
+
+**What the original established.** `replay/travel.py:native_trigger_domain` explicitly describes a mouse-derived Client point, not a server foot predicate. I joined retained `pos.jsonl` by source key and non-null `hero_pos` in XY order to the corresponding active sets, and checked the inputs and subsequent distinct town key/grid against `delivery.jsonl` and the run drivers. See `evidence/rl5-c666-return{45-2991,26-2992,33-2993,36-2990,36retry-2994,36third-2995}-20261223.json`. Do not promote the 2989 outbound contrast to a universal reverse rule.
+
+* **2992, interior 1** is the strongest correction target. Contrary to the shorthand “inert”, the initial `(767,704)` order ended at `(762,705)` without transition, not at landing `(774,688)`; neither the click nor attained pixel is active. The representative did not fire there. After the door sprite and passage, `(763,671)` held without a transition. The `(774,704)` order then yielded **10 / 2064** key-2 source samples active, all `(774,705)` at rows 3265–3274, followed by key 76 `(1218,616)` at 3279, grid `(101,68)`. Both order and attained point hit, so this supports walking to an active point on this edge, not a proof of which subsystem fires it or that a specific door click is mandatory.
+* **2991, interior 10:** `delivery.jsonl:412–415` shows key 3 `(703,634)` after step2, then `drive2991f.py` step3 `(720,650)` and key 76 `(2442,2821)` / `(203,313)`. The preceding `(715,648)` was itself an active order but did not move him from `(703,634)`. The retained `pos.jsonl` ends at t=64.026, zero key-3 hero samples; the final follow-up has no continuous sampler. Arrival observed, exact activating foot and opener not bound.
+* **2993, interior 2:** hover unchanged `(354,643)`; direct `(315,664)` active order, no prior sprite/representative, then town `(1074,1768)` / `(89,196)` (`delivery.jsonl:94–98`). **0 / 177** key-6 hero samples active; last `(318,660)` at 1263 misses, one pixel from `(317,660)` and `(318,661)`; first town row 1267. A missed intermediate crossing is possible, not observed. Do not assert the hero demonstrably crossed the active mask. This and 2991 require discriminating evidence before claiming equal feet semantics.
+* **2990/2994/2995, interior 6:** movement via Lux and the later threshold `(1002,705)` disprove an absolute landing pin. No demonstrated return, but also no demonstrated prohibition. The 2995 sampler covers only the first driver, not the later threshold trials. Keep generic behavior PORT_ONLY; no new native admission, no repeat of the same approach.
+
+## 3. Undelivered orders counted as waits? Confirmed; black is not a collision verdict
+
+`automation/native_delivery.py:203–228` returns `(None, snap, hero)` for outside or captured RGB `(0,0,0)` before target delivery. `runs/re-2995/drive2995c.py:29–30` discards that result and always calls `watch_arrival(...,40)`. `delivery.jsonl:251,272,273,294,295,316`: act1 and act3 were **skipped** at client `(526,557)` and `(526,571)`, yet recorded `no_transition` after 41.02 and 40.98 s (82.00 s combined elapsed by the log). Act2 **was sent**, no transition; `(995,726)` is a mask miss and blocked in the actual port walker. The two skipped world targets `(1002,726)` and `(1002,740)` are hits and free in that walker. Neither result proves native passability. The same leaf `(1002,672)` was skipped in 2994 but delivered in 2995 and reached `(1002,670)`; view/state matters. Keep the screen guard. A pan itself may move the hero (`2995:110–114`, unchanged camera); isolate it from the skipped target. Classify delivery before waiting, keep a fresh state observation, never replay uncertain input. This measured waste needs a caller correction on the next relevant drive, not an optimization cycle.
+
+## Decision and handoff
+
+R1 prescribed **one** binding, not one per start. After the 2991 arrival and sampler gap the useful alternative was to finish that proof or the actual consumer. Further samples are evidence, not three separate integrations. Repeating the interior-6 delivery family cannot fill the missing consumer proof. Save/resume in the requested earned-owner walk context is also not established. No consecutive-partial rationale for switching paths (C665 completed); this reproducible G2 mismatch has an immediate observing consumer. Prefer it to another census or unrelated work. No user prerequisite.
+
+[R2](../AUTONOMOUS_RE_TASK_PLAN.md) keeps the same outcome, starting with 2992's witnessed contrast, executable tuple controls and ordinary round trips. Separate target support from a **source-specific** departure rule, require the actual attained pixel for supported feet cases, test no-path/miss and preserve existing generic routes. Resolve the 2991/2993 ambiguities with matched inputs in the disposable runtime, not by assuming mouse points are feet. No historical evidence changes. [Preimages and revision disposition](archive/RE-C666/revision-r1-to-r2.json) · [ready receipt](transitions/RE-C666-r1-to-r2.json).
+
+## Appendix — reviewer run, stdout
+
+```jsonl
+{"mode": "current", "source": "l1_2_10", "run_boundaries": [[714, 625], [702, 625], [690, 634]], "active_hits": 0, "destination": "l1_2", "arrival": [2442, 2821]}
+{"mode": "current", "source": "l1_2_1", "run_boundaries": [[774, 688], [738, 688], [726, 679]], "active_hits": 0, "destination": "l1_2", "arrival": [1218, 616]}
+{"mode": "current", "source": "l1_2_2", "run_boundaries": [[354, 643], [306, 643]], "active_hits": 0, "destination": "l1_2", "arrival": [1074, 1768]}
+{"mode": "current", "source": "l1_2_6", "run_boundaries": [[1002, 697], [966, 697], [954, 688]], "active_hits": 0, "destination": "l1_2", "arrival": [1482, 2650]}
+{"mode": "minus_three", "source": "l1_2_10", "run_boundaries": [[714, 625], [702, 625], [690, 634]], "active_hits": 0, "destination": "l1_2", "arrival": [2442, 2821]}
+{"mode": "minus_three", "source": "l1_2_1", "run_boundaries": [[774, 688], [738, 688], [726, 679]], "active_hits": 0, "destination": "l1_2", "arrival": [1218, 616]}
+{"mode": "minus_three", "source": "l1_2_2", "run_boundaries": [[354, 643], [306, 643]], "active_hits": 0, "destination": "l1_2", "arrival": [1074, 1768]}
+{"mode": "minus_three", "source": "l1_2_6", "run_boundaries": [[1002, 697], [966, 697], [954, 688]], "active_hits": 0, "destination": "l1_2", "arrival": [1482, 2650]}
+```

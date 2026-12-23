@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C666",
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 2989,
+  "review_baseline": 2995,
+  "N": 4,
+  "preserved_iterations": [2990, 2991, 2992, 2993, 2994, 2995],
+  "first_unused_iteration": 2996,
+  "archives": [
+    {"source": "AUTONOMOUS_RE_TASK_PLAN.md", "path": "reviews/archive/RE-C666/task-plan-r1.md", "sha256": "97f2b18512111ac5941ab5ee87d0fc58b4705d664cdc9827f5c8ec61b6dbbb32"},
+    {"source": "AUTONOMOUS_RE_REPORTS.md", "path": "reviews/archive/RE-C666/iteration-reports-before-revision.md", "sha256": "ac55c865fd776ccc2270a114a032ab4182e8fae5ff8bdb7b9fd95547d8ab2549"},
+    {"source": "AUTONOMOUS_RE_GLOBAL_PLAN.md", "path": "reviews/archive/RE-C666/global-plan-before-r2.md", "sha256": "8807b6d12d197991f850248e935ed627bcbd7fc322a4f776969e29207cbdbfdc"},
+    {"source": "AUTONOMOUS_RE_USER_ACTIONS.md", "path": "reviews/archive/RE-C666/user-actions-before-r2.md", "sha256": "0b49ba6f105315f1888726002997e126756a177605a852c5caa2fa532d1c3ca4"}
+  ],
+  "closure_path": "reviews/archive/RE-C666/revision-r1-to-r2.json",
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "a1a7e91798cccfbe7c9443f950afc17fd16f24ea5da5699bc85cc70345b4c28a",
+    "reviews/workflow-status.json": "96711a9ff9ebfcf8f7ab1cf91dd31efc3400f921a7b8bbc559f49d73f7d5a408",
+    "AGENTS.md": "382d4991cc4050934a5ba23ca01ec04d7ca4650c2a4d7335a77f2f66101a3697"
+  },
+  "recovery": "Preimages copied verbatim and compared before replacement. Preserve the existing pending review and all six starts. Reconcile intervening edits with their owners before recovery; never overwrite a different archive. Complete only this revision, preserving REPORTS below its header byte for byte. This record cannot authorize RE. Use verify-revision and revise on the final ready receipt only. No activate, reset or reporter."
+}
