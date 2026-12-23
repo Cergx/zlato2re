@@ -49,3 +49,17 @@ Outcome: completed. The 2985 boundary is closed: the native trip through the `do
 
 Evidence: `evidence/rl5-c665-asset36trip-2986-20261223.json`. Cleanup: service stopped, disposable reset verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 2987, "iteration_id": "Iteration2987", "cycle_id": "RE-C665", "started_utc": "2026-12-23T16:20:47.629234+00:00"} -->
+
+<!-- re-report {"iteration": 2987, "iteration_id": "Iteration2987", "cycle_id": "RE-C665", "outcome": "completed", "body_sha256": "0a1808e4f914a14d52fff931dc28a1a59b4461daf913fd801f61ff349b3c8618"} -->
+# RE-C665 r2 start 2987 — asset45 trip confirmed + admission + pin
+
+Outcome: completed. Second census edge bound end-to-end in one start.
+
+**Native leg:** carrier via the proven anchor click to L1_2 (309,51); feet control passed at dist 5.0 px below the reshetka door rect; sprite click (2374,2682) left the hero standing at (2408,2847); the first feet click (2397,2796) **arrived at grid (59,69), pos (714,625) on L1_2_10** within seconds. Door decoded offline: CG_reshetka (12 cells, all door-rect cells), SEF opened=1, geometry parent `tl29` via SEF pack. Opener attribution caveat same as 2986 (sprite+feet pair; SEF starts open).
+
+**Port:** tuple `('l1_2', 'tg_exit_L1_2_10.scr', 'l1_2_10')` admitted. CLI probe: exit-select (2397,2796) → trigger_45.csx, handoff x=59 y=69, walker (714,625) cell (59,69) — identical to native. Arrival pin `test_walk_asset45_arrival_l1_2_10` green (floor 196→197); asset36 pin re-verified green.
+
+Evidence: `evidence/rl5-c665-asset45trip-2987-20261223.json`. Cleanup: service stopped, reset verified.
+<!-- /re-report -->
