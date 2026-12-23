@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C667","revision":4,"review_baseline":3001,"N":6} -->
+<!-- re-reports {"cycle_id":"RE-C667","revision":5,"review_baseline":3002,"N":5} -->
 
 # Active autonomous RE iteration reports
 
@@ -78,4 +78,20 @@ Outcome: пробелы приёмки r3 закрыты одним структ
 Тесты: lattice OK (86 с), native_delivery_order 9 OK, test_exit_goal OK.
 
 Evidence: `evidence/rl5-c667-r4ownership-3002-20261224.json`. Далее — ревью приёмки r4.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 3003, "iteration_id": "Iteration3003", "cycle_id": "RE-C667", "started_utc": "2026-12-23T23:20:00.468282+00:00"} -->
+
+<!-- re-report {"iteration": 3003, "iteration_id": "Iteration3003", "cycle_id": "RE-C667", "outcome": "completed", "body_sha256": "0f9df8171ac42b3e44ceb06d14f905b2d2bc5d65d21bced5459b852a533597c2"} -->
+# RE-C667 r5, старт 3003 — граница последовательного ввода
+
+Outcome: пробелы приёмки r4 закрыты единым поколением жеста.
+
+**Generation:** `journey_gesture_break()` инкрементит поколение на любом действии Journey, кроме наземного нажатия, вооружающего pairing: Local map кнопка и M, Step-кнопки, close trade preview, re-admit, key dispatch, селекторы, marker-select, cancel/retire, не-ground публикация, отказы margin/ambiguous и ground-plan. Pairing-запись несёт поколение и требует живой MOVING ground-токен, ту же цель и ту же door-идентичность. Контроль Local map кнопкой: клик→кнопка→клик идёт шагом, как с M.
+
+**Дверь:** `last_door_press` по идентичности двери и поколению — один toggle на непрерывный быстрый повтор (включая zero-step REACHED и соседние approach-клетки); после окна новый клик togglit снова. **Ablation:** observer на `panel.after` фиксирует регистрации 600 мс; ablated-рука на том же быстром входе переписывает 600→1200 (теряет ускорение), recovery-рука возвращает 600 и скорость. **Pan-тест** на реальной проекции/границах (`screen_of`/`inside`/`dist` production): точка (1200,500) вне реальных 12..1012 при камере 0, после pan клик в (800,500).
+
+Тесты: lattice OK (101 с), delivery 9 OK.
+
+Evidence: `evidence/rl5-c667-r5gesture-3003-20261224.json`. Далее — ревью приёмки r5.
 <!-- /re-report -->
