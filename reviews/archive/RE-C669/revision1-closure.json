@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C669",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3008,
+  "review_baseline": 3010,
+  "preserved_iterations": [
+    3009,
+    3010
+  ],
+  "kind": "plan_revision_closure",
+  "status": "superseded",
+  "transition_id": "RE-C669-r1-to-r2",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "superseded_review_baseline": 3008,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3009,
+    3010
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3011,
+  "review_due_after_iteration": 3016,
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    3009,
+    3010
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3009,
+      3010
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 within eight remaining starts. One connected correction and CLI acceptance; review immediately on success.",
+  "review_path": "reviews/review-RE-C669-r1.md",
+  "review_sha256": "83afe6f4dd6870237db87ceec6b3c21a0ca6643f85581be6f3f388bb2ec3aba4",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "outcome": "Earned landing (774,688), not the pre-handoff (1182,580). Fresh moved resume (786,688), byte-identical immediate re-save, return from the moved original and ordinary Restart work. Neither altered-origin refusal tests origin. Bind the real fresh start and both route identities, protect the last good save and prove a changed held position through the public commands.",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C669/task-plan-r1.md",
+      "sha256": "3551024927bea57beb1b2623a1fbe37295a631e84ef47f6ba00251361afa599e"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C669/iteration-reports-before-r2.md",
+      "sha256": "5a4734e66f841c1ea60df0c3d14ab864df3fc9099db440a6549eb865d56e2fd3"
+    },
+    "global_plan_before": {
+      "path": "reviews/archive/RE-C669/global-plan-before-r2.md",
+      "sha256": "93bed403757e4b108ba5912fc149e1e80628a7bdda870a3ea1f8e00b3b45b920"
+    },
+    "user_actions_before": {
+      "path": "reviews/archive/RE-C669/user-actions-before-r2.md",
+      "sha256": "fccd058c6817642399948c3573b7a2db7babd12a70f17e98aed91270db61b7e6"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C669-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_id": "RE-C669",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3008,
+  "review_baseline": 3010,
+  "preserved_iterations": [
+    3009,
+    3010
+  ],
+  "next_cycle": "RE-C669",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "superseded_review_baseline": 3008,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3009,
+    3010
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3011,
+  "review_due_after_iteration": 3016,
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    3009,
+    3010
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3009,
+      3010
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 within eight remaining starts. One connected correction and CLI acceptance; review immediately on success.",
+  "review_path": "reviews/review-RE-C669-r1.md",
+  "review_sha256": "83afe6f4dd6870237db87ceec6b3c21a0ca6643f85581be6f3f388bb2ec3aba4",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 2,
+    "review_budget": 6,
+    "review_baseline": 3010,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3009,
+      3010
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C669/revision1-closure.json",
+  "disposition_sha256": "de7fe1d587e8bac788875d50fb616a53271ceb439fe44f40f8f6b112e044c039",
+  "recovery_path": "reviews/transitions/RE-C669-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "ee6087529fbad4e5bd484513901bff78b146d283e7ad0183094c3685a5048b13",
+  "next_plan_sha256": "3a1055d63dabfb6fec3259b84cdd023899d7dc31d30a1e404b4afbdb56089302",
+  "global_plan_sha256": "5894a922f721f7235d91e2f09044c44c23ec443ad2799ed45fa5a5a9332ee93a",
+  "user_actions_sha256": "dd3a9f4105c957b1dffe4b7eb4cbc2caa6d4a9005fafdfa6b3edde31080d2c1c",
+  "reports_sha256": "ca63d2791feaabcc864162da4b208389e1a6b38998396c41e01654fbf0e54261",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C669/task-plan-r1.md",
+      "sha256": "3551024927bea57beb1b2623a1fbe37295a631e84ef47f6ba00251361afa599e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C669/iteration-reports-before-r2.md",
+      "sha256": "5a4734e66f841c1ea60df0c3d14ab864df3fc9099db440a6549eb865d56e2fd3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C669/revision1-closure.json",
+      "sha256": "de7fe1d587e8bac788875d50fb616a53271ceb439fe44f40f8f6b112e044c039"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C669-r1.md",
+    "reviews/archive/RE-C669/task-plan-r1.md",
+    "reviews/archive/RE-C669/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C669/global-plan-before-r2.md",
+    "reviews/archive/RE-C669/user-actions-before-r2.md",
+    "reviews/archive/RE-C669/revision1-closure.json",
+    "reviews/transitions/RE-C669-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C669/revision-r1-to-r2.json",
+    "reviews/transitions/RE-C669-r1-to-r2.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "Earned landing (774,688), not the pre-handoff (1182,580). Fresh moved resume (786,688), byte-identical immediate re-save, return from the moved original and ordinary Restart work. Neither altered-origin refusal tests origin. Bind the real fresh start and both route identities, protect the last good save and prove a changed held position through the public commands.",
+  "scope": [
+    "RL_5 seed 12345, calculated PORT_ONLY schema 36, not native save compatibility or general world persistence. Preserve schema 16 defaults.",
+    "Distinguish the existing document-authoritative origin from an independently checked L1_3 start. Reproduce with free XY unchanged and correct confirmed route, writer and adoption mismatches in the same playable action.",
+    "No reset, reporter, cycle activation, start or push."
+  ],
+  "reviewer_verification": "Static code and retained CLI evidence: compared landing with moved bytes and inspections, fresh readers, return input, two identical altered-origin copies and their different early refusals. Held retry used unchanged input. The retained town test log is red despite a reported green rerun. Coordinated start-only acceptance remains an inference. Checked four preimages, unchanged active report tail and both body digests, STATE high-water, linked files and owner hashes. No tests, gameplay, product or workflow commands run. revision1-closure.json supersedes r1 only; revision-r1-to-r2.json mirrors this receipt.",
+  "recommended_state_alignment": "Iteration: 3010\n- Current NEXT: RE-C669/G5 r2 revise_approach (reviews/review-RE-C669-r1.md). Baseline 3008; 3009–3010 completed and preserved; review baseline 3010, N=6. Interior landing (774,688), not town (1182,580). Moved (786,688) fresh resume, identical re-save and return from the moved original work. Prior origin refusals hit a wall or a destination mismatch. Test both starts +12 X with valid XY unchanged, bind the original fresh start and route, demonstrate held A↔B replacement and finish from the copy through the priest and Restart. Review on acceptance or by 3016. Reserve 3011, unbegun; no push. Begin only on authorized continuation after verified revision and owner/STOP/status gates.",
+  "review_pending_at_inspection": false,
+  "default_prerequisite": "Verify bridge role, identity, result, completion and usage. Reconcile the omitted r1 request-review as late with the actual dispatch identity before applying. Do not redispatch. Default owns workflow status and factual STATE/NEXT; after verify-revision align STATE before revise.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C669-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C669-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No archive or accounting blocker. Default must reconcile the review marker and apply this verified revision. Reserve 3011 unbegun."
+}
