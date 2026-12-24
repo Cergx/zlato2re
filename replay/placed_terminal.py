@@ -2666,10 +2666,12 @@ class PlacedTerminalSession(PlacedSession):
                 or list(walker['target']) != list(stored['target'])):
             raise PlacedSessionRefused(
                 'checkpoint walker target does not match this invocation')
-        if _entry is None:
-            # Direct-start document: adopt the stored lattice origin.
-            self.walk_start = tuple(walker['start'])
-        if tuple(walker['start']) != tuple(self.walk_start):
+        # RE-C668 r3 (3008): transactional reader - the restart origin
+        # is adopted only in the install block after every late
+        # validation, so a refused held load leaves it untouched.
+        new_start = (tuple(walker['start']) if _entry is None
+                     else tuple(self.walk_start))
+        if tuple(walker['start']) != new_start:
             raise PlacedSessionRefused(
                 'checkpoint walker origin does not match this invocation')
         x, y = placed_checkpoint.canonical_walker_xy(walker)
@@ -2683,7 +2685,14 @@ class PlacedTerminalSession(PlacedSession):
         self.hero_owner = owner
         self.committed = committed
         self.quest_requests = list(requests)
-        self._install_calculated_close(prepared_calculated)
+        self.walk_start = new_start
+        self.entry_point = dict(_entry) if _entry is not None else None
+        if prepared_calculated is None:
+            self.calculated_quests = None
+            self.calculated_diary = None
+            self.calculated_diary_rows = ()
+        else:
+            self._install_calculated_close(prepared_calculated)
         self.trade_market = market
         self.trade_market_initial = None
         self.trade_receipt = receipt
@@ -2805,9 +2814,9 @@ class PlacedTerminalSession(PlacedSession):
                 != list(market.merchant_position)):
             raise PlacedSessionRefused(
                 'checkpoint speaker walker does not match this invocation')
-        if _entry is None:
-            self.walk_start = tuple(walker['start'])
-        if tuple(walker['start']) != tuple(self.walk_start):
+        new_start = (tuple(walker['start']) if _entry is None
+                     else tuple(self.walk_start))
+        if tuple(walker['start']) != new_start:
             raise PlacedSessionRefused(
                 'checkpoint speaker walker origin does not match this '
                 'invocation')
@@ -2823,7 +2832,14 @@ class PlacedTerminalSession(PlacedSession):
         self.hero_owner = owner
         self.committed = committed
         self.quest_requests = list(requests)
-        self._install_calculated_close(prepared_calculated)
+        self.walk_start = new_start
+        self.entry_point = dict(_entry) if _entry is not None else None
+        if prepared_calculated is None:
+            self.calculated_quests = None
+            self.calculated_diary = None
+            self.calculated_diary_rows = ()
+        else:
+            self._install_calculated_close(prepared_calculated)
         self.trade_market = market
         self.trade_market_initial = None
         self.trade_receipt = receipt

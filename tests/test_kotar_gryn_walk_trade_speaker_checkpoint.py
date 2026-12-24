@@ -270,6 +270,73 @@ class KotarGrynWalkTradeSpeakerCheckpointTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
+    def test_transactional_held_load_and_projection_replace(self):
+        tmpdir = tempfile.mkdtemp(prefix='walk-trade-speaker-txn-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        post_rel = (base / 'priest-postclose.sav.json').as_posix()
+        try:
+            writer = _run_child(
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', SNAPSHOT],
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-select tg_exit_L1_2.scr 28 2935',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'trade-quote 325', 'choose 2', 'choose 1',
+                 'trade-quote 325', 'trade-buy 325',
+                 'go L0.P741_priest1',
+                 'open', 'choose 1',
+                 'save ' + post_rel,
+                 'quit'])
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            doc = json.loads((ROOT / post_rel).read_text(encoding='utf-8'))
+            self.assertEqual(doc['schema'], 35)
+            good_xy = [doc['walker']['x'], doc['walker']['y']]
+
+            # Direct-start tamper: entry dropped, origin moved to the
+            # current XY, destination on a blocked cell (277,59).
+            blocked = copy.deepcopy(doc)
+            blocked['entry'] = None
+            blocked['walker']['start'] = list(good_xy)
+            blocked['walker']['x'] = 3330
+            blocked['walker']['y'] = 535
+            blocked_rel = (base / 'blocked-direct.sav.json').as_posix()
+            (ROOT / blocked_rel).write_text(
+                json.dumps(blocked, sort_keys=True, ensure_ascii=False),
+                encoding='utf-8')
+            # Empty-requests tamper: accepted bytes, empty progress.
+            empty = copy.deepcopy(doc)
+            empty['requests'] = []
+            empty_rel = (base / 'empty-requests.sav.json').as_posix()
+            (ROOT / empty_rel).write_text(
+                json.dumps(empty, sort_keys=True, ensure_ascii=False),
+                encoding='utf-8')
+
+            reader = _run_child(
+                ['--walk', '--resume-checkpoint', post_rel],
+                ['load ' + blocked_rel,
+                 'load ' + post_rel,
+                 'map',
+                 'diary',
+                 'load ' + empty_rel,
+                 'diary',
+                 'quit'])
+            rout = reader.stdout
+            self.assertEqual(reader.returncode, 0, reader.stderr[-2000:])
+            # The blocked refusal is late (after decode): the restart
+            # origin must be untouched, so the good file still loads.
+            self.assertEqual(rout.count(b'blocked or outside'), 1)
+            self.assertEqual(rout.count(b'walker origin does not match'), 0)
+            self.assertEqual(rout.count(b'Resumed committed'), 2)
+            self.assertIn(b'root key=482', rout)
+            # Empty-requests load replaces progress wholesale: the
+            # previously installed diary is gone, not hybrid stale.
+            self.assertIn(
+                b'state: empty (no calculated diary installed by a close)',
+                rout)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
 
 if __name__ == '__main__':
     unittest.main()

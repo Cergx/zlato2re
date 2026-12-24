@@ -1,0 +1,16 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3008},
+ "cycle": "RE-C668",
+ "revision": 3,
+ "iteration": 3008,
+ "date": "2026-12-24",
+ "topic": "transactional walk-trade readers: restart origin/entry adopted only after all late validation; wholesale diary projection replace on trade load",
+ "verdict": "COMPLETED: both walk-trade readers (schema 34/35) no longer assign walk_start before the blocked-position and diary-preparation checks; new_start is computed locally, origin mismatch still refuses pre-install, and walk_start+entry_point are installed together after validation (direct-start held load clears stale entry_point). Reviewer scenario reproduced on the real CLI: tampered direct doc (entry null, start=current XY, blocked destination 3330,535) refuses blocked; the following held load of the good postclose file resumes (no origin mismatch), map/XY intact. Stale projection: trade load with empty requests now clears calculated_quests/diary/rows wholesale - diary after load prints 'state: empty' instead of the previously installed root 482. Tests: speaker file 4 OK (58.1s), linked walk-trade OK, gryn_trade_exchange OK, placed_terminal OK (219 tests).",
+ "legs": [
+  "replay/placed_terminal.py: walk_load_walk_trade_position + walk_load_walk_trade_speaker_position transactional install",
+  "tests/test_kotar_gryn_walk_trade_speaker_checkpoint.py: test_transactional_held_load_and_projection_replace",
+  "runs/re-3008/probe_txn.py + artefacts (reviewer scenario, pre-structured post-fix)"
+ ],
+ "boundary": "Transactional scope is the two walk-trade readers; other walk readers keep their existing install order (unchanged in this start). Empty-requests document is accepted bytes (requests are not receipt-bound) but now replaces progress wholesale, matching fresh-resume semantics.",
+ "session": {"cli": "real placed_terminal subprocesses; probe 4.6s"}
+}
