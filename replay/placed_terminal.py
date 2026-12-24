@@ -2870,11 +2870,10 @@ class PlacedTerminalSession(PlacedSession):
             stored = placed_checkpoint.read_paid_l10_identity(payload)
         elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
             stored = placed_checkpoint.read_returned_journey_identity(payload)
-        elif profile == placed_checkpoint.JOURNEY_INTERIOR_PROFILE:
+        elif profile in (placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                         placed_checkpoint.JOURNEY_RETURN_PROFILE):
             stored = placed_checkpoint.read_journey_walk_identity(
-                payload, schema=placed_checkpoint.JOURNEY_INTERIOR_SCHEMA,
-                profile=placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
-                destination=placed_checkpoint.JOURNEY_INTERIOR_DESTINATION)
+                payload, **placed_checkpoint.journey_trio(profile))
         else:
             stored = placed_checkpoint.read_journey_walk_identity(payload)
         identity = stored['identity']
@@ -3297,6 +3296,18 @@ class PlacedTerminalSession(PlacedSession):
                 items_pak=items, sdb_pak=sdb,
                 requests=self.quest_requests, diary=diary,
                 script_owners=self.script_owners)
+        if identity['entry_point'].get('name') == 'L1_2_e_L1_2_1':
+            return placed_checkpoint.save_journey_walk_checkpoint(
+                target, identity, self.committed, self.hero_owner, walker,
+                self.journey_walk_origin(),
+                self.journey_walk_resource_blobs(identity),
+                self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb,
+                requests=self.quest_requests, diary=diary,
+                destination=placed_checkpoint.JOURNEY_RETURN_DESTINATION,
+                schema=placed_checkpoint.JOURNEY_RETURN_SCHEMA,
+                profile=placed_checkpoint.JOURNEY_RETURN_PROFILE)
         if identity['entry_point'].get('name') == 'L1_2_1_e_L1_2':
             return placed_checkpoint.save_journey_walk_checkpoint(
                 target, identity, self.committed, self.hero_owner, walker,
@@ -4759,14 +4770,10 @@ class PlacedTerminalSession(PlacedSession):
                 == placed_checkpoint.RETURNED_JOURNEY_PROFILE):
             return self.walk_load_returned_journey_position(
                 path, payload=payload)
-        if (placed_checkpoint.document_profile(payload)
-                == placed_checkpoint.JOURNEY_INTERIOR_PROFILE):
-            stored = placed_checkpoint.read_journey_walk_identity(
-                payload, schema=placed_checkpoint.JOURNEY_INTERIOR_SCHEMA,
-                profile=placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
-                destination=placed_checkpoint.JOURNEY_INTERIOR_DESTINATION)
-        else:
-            stored = placed_checkpoint.read_journey_walk_identity(payload)
+        stored = placed_checkpoint.read_journey_walk_identity(
+            payload,
+            **placed_checkpoint.journey_trio(
+                placed_checkpoint.document_profile(payload)))
         stored_identity = stored['identity']
         expected = self._journey_walk_identity(stored_identity)
         identity = dict(expected)
@@ -4804,13 +4811,8 @@ class PlacedTerminalSession(PlacedSession):
         except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
             raise PlacedSessionRefused(
                 'journey walk sources refused: %s' % exc) from exc
-        _trio = {}
-        if (placed_checkpoint.document_profile(payload)
-                == placed_checkpoint.JOURNEY_INTERIOR_PROFILE):
-            _trio = {
-                'destination': placed_checkpoint.JOURNEY_INTERIOR_DESTINATION,
-                'schema': placed_checkpoint.JOURNEY_INTERIOR_SCHEMA,
-                'profile': placed_checkpoint.JOURNEY_INTERIOR_PROFILE}
+        _trio = placed_checkpoint.journey_trio(
+            placed_checkpoint.document_profile(payload))
         try:
             committed, owner, requests, diary, walker, stored_origin = (
                 placed_checkpoint.decode_journey_walk_checkpoint(
@@ -4891,10 +4893,20 @@ class PlacedTerminalSession(PlacedSession):
                 and self._checkpoint_profile(require_owner=True) == 'farewell'):
             return None
         if (self.level.casefold() == 'l1_2'
-                and tuple(self.target) == (309, 51)
                 and self.entry_point is not None
                 and self._checkpoint_profile(require_owner=True) == 'journey'):
-            return None
+            # RE-C670 (3012): both evidenced town entries admit the
+            # journey save - at the entry target itself, or at a
+            # speaker whose conversation was closed there (never a
+            # merely dismissed or never-opened speaker).
+            _entry = dict(self.entry_point)
+            if _entry in (placed_checkpoint.JOURNEY_TOWN_ENTRY,
+                          placed_checkpoint.JOURNEY_RETURN_ENTRY):
+                _close = getattr(self, '_speaker_close', None)
+                if (tuple(self.target) == (_entry['x'], _entry['y'])
+                        or (_close is not None
+                            and tuple(_close[0]) == tuple(self.target))):
+                    return None
         if (self.level.casefold() == 'l1_2_1'
                 and tuple(self.target) == (64, 76)
                 and self.entry_point is not None
@@ -6858,6 +6870,7 @@ class PlacedTerminalSession(PlacedSession):
                                 placed_checkpoint.FAREWELL_WALK_PROFILE,
                                 placed_checkpoint.JOURNEY_WALK_PROFILE,
                                 placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                                placed_checkpoint.JOURNEY_RETURN_PROFILE,
                                 placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
                                 placed_checkpoint.POST_AUDIENCE_PROFILE,
                                 placed_checkpoint.L33_P333_PROFILE,
@@ -6884,7 +6897,8 @@ class PlacedTerminalSession(PlacedSession):
                                 'the farewell walker profile requires --walk')
                         committed = self.walk_load_position(path)
                     elif profile in (placed_checkpoint.JOURNEY_WALK_PROFILE,
-                                     placed_checkpoint.JOURNEY_INTERIOR_PROFILE):
+                                     placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                                     placed_checkpoint.JOURNEY_RETURN_PROFILE):
                         if not getattr(self, 'walk_mode', False):
                             raise PlacedSessionRefused(
                                 'the journey walker profile requires --walk')
@@ -7828,11 +7842,11 @@ def main(argv=None):
                 stored = placed_checkpoint.read_farewell_walk_identity(payload)
             elif profile == placed_checkpoint.JOURNEY_WALK_PROFILE:
                 stored = placed_checkpoint.read_journey_walk_identity(payload)['identity']
-            elif profile == placed_checkpoint.JOURNEY_INTERIOR_PROFILE:
+            elif profile in (placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                             placed_checkpoint.JOURNEY_RETURN_PROFILE):
                 stored = placed_checkpoint.read_journey_walk_identity(
-                    payload, schema=placed_checkpoint.JOURNEY_INTERIOR_SCHEMA,
-                    profile=placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
-                    destination=placed_checkpoint.JOURNEY_INTERIOR_DESTINATION)['identity']
+                    payload,
+                    **placed_checkpoint.journey_trio(profile))['identity']
             elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
                 stored = placed_checkpoint.read_guardian_walk_identity(payload)['identity']
             elif profile == placed_checkpoint.RETURNED_JOURNEY_PROFILE:
@@ -7921,6 +7935,7 @@ def main(argv=None):
                                   placed_checkpoint.FAREWELL_WALK_PROFILE,
                                   placed_checkpoint.JOURNEY_WALK_PROFILE,
                                   placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                                  placed_checkpoint.JOURNEY_RETURN_PROFILE,
                                   placed_checkpoint.GUARDIAN_WALK_PROFILE,
                                   placed_checkpoint.RETURNED_JOURNEY_PROFILE,
                                   placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
@@ -7972,6 +7987,7 @@ def main(argv=None):
                     if profile in (
                             placed_checkpoint.JOURNEY_WALK_PROFILE,
                             placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                            placed_checkpoint.JOURNEY_RETURN_PROFILE,
                             placed_checkpoint.GUARDIAN_WALK_PROFILE,
                             placed_checkpoint.RETURNED_JOURNEY_PROFILE):
                         session.walk_adopt_journey_entry(args.resume_checkpoint)
@@ -7983,7 +7999,8 @@ def main(argv=None):
                     elif profile == placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE:
                         session.walk_load_walk_trade_speaker_position(args.resume_checkpoint)
                     elif profile in (placed_checkpoint.JOURNEY_WALK_PROFILE,
-                                     placed_checkpoint.JOURNEY_INTERIOR_PROFILE):
+                                     placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                                     placed_checkpoint.JOURNEY_RETURN_PROFILE):
                         session.walk_load_journey_position(args.resume_checkpoint)
                     elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:
                         session.walk_load_guardian_position(args.resume_checkpoint)
@@ -8010,6 +8027,7 @@ def main(argv=None):
             journey = (args.walk and placed_checkpoint.document_profile(payload)
                        in (placed_checkpoint.JOURNEY_WALK_PROFILE,
                            placed_checkpoint.JOURNEY_INTERIOR_PROFILE,
+                           placed_checkpoint.JOURNEY_RETURN_PROFILE,
                            placed_checkpoint.PALACE_CAVE_WALK_PROFILE,
                            placed_checkpoint.POST_7651_PROFILE,
                            placed_checkpoint.COMMANDER_CLOSE_PROFILE))

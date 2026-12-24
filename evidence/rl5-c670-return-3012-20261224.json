@@ -1,0 +1,16 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3012},
+ "cycle": "RE-C670",
+ "revision": 1,
+ "iteration": 3012,
+ "date": "2026-12-24",
+ "topic": "schema 37 journey-return checkpoint: town arrival save after interior exit, answered priest save without trading, direct-town comparison, dismiss refusal",
+ "verdict": "COMPLETED: chain reproduced and fixed on the real CLI. After exit-go return (mask hit, town landing feet 1218,616, entry L1_2_e_L1_2_1 target [101,68]) both the arrival save and the answered-priest save refused at the save-context guard (target conflated with town entry (309,51)). Journey codec gained bounded schema 37 (JOURNEY_RETURN_DESTINATION l1_2/[101,68]) via the shared journey_trio selector; save-context admits both evidenced town entries exactly, at the entry target or at a speaker closed there (_speaker_close), never dismissed/never-opened. Verified: arrival save (feet 1218,616) and answered save (3402,589, schema 37) succeed; open-page save refuses with sentinel intact and 568 answered after; fresh resume of arrival reaches the priest, resume of answered restores closed state with money 1000/bracelet/road->road_1/diary 482 and no replayed page; resave -> resume -> exit-go back into the interior (774,688); held loads A(1218,616)->B(3402,589)->A follow real map centers; direct uninterrupted town route saves schema 16 and its dismiss-then-save refuses (no file) before the answered save; tamper copies of the answered doc refuse (cross-trio to town, coordinated false start, blocked on-lattice XY 3306,499). Tests: return file 2 OK (85.6s), journey_walk OK, interior OK.",
+ "legs": [
+  "replay/placed_checkpoint.py: JOURNEY_RETURN_* constants + JOURNEY_TOWN_ENTRY + journey_trio selector",
+  "replay/placed_terminal.py: save-context two-entry admission with _speaker_close, schema-37 save branch, trio selection via journey_trio at load/decode/adopt/startup, RETURN in all dispatch tuples",
+  "tests/test_journey_return_walk.py: chain, resumes, held A-B-A, tamper battery, direct route + dismiss refusal"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (RL_5, seed 12345); schema 16/36 documents unchanged and readable. Dismiss at the priest refuses save (nearest-guard message) - dismissal never masquerades as the answered close.",
+ "session": {"cli": "real placed_terminal subprocesses; probes under runs/re-3012/"}
+}

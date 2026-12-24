@@ -2905,7 +2905,32 @@ JOURNEY_INTERIOR_ENTRY = {
     'name': 'L1_2_1_e_L1_2', 'x': 64, 'y': 76, 'direction': 1,
     'source_level': 'l1_2', 'script_name': 'tg_exit_L1_2_1.scr',
     'target_level': 'L1_2_1'}
+# RE-C670 (3012): the same closed journey contract back in town via
+# the L1_2_1 return entry (101,68), as its own bounded profile.
+JOURNEY_RETURN_SCHEMA = 37
+JOURNEY_RETURN_PROFILE = 'calculated-placed-journey-return-walk-closed-progress-v1'
+JOURNEY_RETURN_DESTINATION = {'level': 'l1_2', 'target': [101, 68]}
+JOURNEY_RETURN_ENTRY = {
+    'name': 'L1_2_e_L1_2_1', 'x': 101, 'y': 68, 'direction': 5,
+    'source_level': 'l1_2_1', 'script_name': 'tg_exit_L1_2.scr',
+    'target_level': 'L1_2'}
+JOURNEY_TOWN_ENTRY = {
+    'name': 'L1_2_e_L1_3', 'x': 309, 'y': 51, 'direction': 3,
+    'source_level': 'l1_3', 'script_name': 'tg_exit_L1_2.scr',
+    'target_level': 'L1_2'}
 JOURNEY_WALK_CONTINUATION = {'level': 'l1_2', 'target': [289, 59]}
+
+
+def journey_trio(profile):
+    """Decode/encode trio for a journey-walk document profile."""
+    if profile == JOURNEY_INTERIOR_PROFILE:
+        return {'destination': JOURNEY_INTERIOR_DESTINATION,
+                'schema': JOURNEY_INTERIOR_SCHEMA, 'profile': profile}
+    if profile == JOURNEY_RETURN_PROFILE:
+        return {'destination': JOURNEY_RETURN_DESTINATION,
+                'schema': JOURNEY_RETURN_SCHEMA, 'profile': profile}
+    return {'destination': JOURNEY_WALK_DESTINATION,
+            'schema': JOURNEY_WALK_SCHEMA, 'profile': JOURNEY_WALK_PROFILE}
 RETURNED_COMMANDER_PROFILE = (
     'calculated-placed-returned-commander-walk-closed-progress-v1')
 RETURNED_COMMANDER_POINT = {'level': 'l10_1', 'target': [210, 125],
