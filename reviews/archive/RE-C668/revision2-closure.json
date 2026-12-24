@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C668",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3004,
+  "review_baseline": 3007,
+  "preserved_iterations": [
+    3005,
+    3006,
+    3007
+  ],
+  "kind": "plan_revision_closure",
+  "status": "superseded",
+  "transition_id": "RE-C668-r2-to-r3",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "superseded_review_baseline": 3006,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3007
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3008,
+  "review_due_after_iteration": 3013,
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    3005,
+    3007
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3005,
+      3006,
+      3007
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6, not a quota. One correction to held Load with its end-to-end purchase, priest save, retry, re-save and sale. Review on acceptance; seven starts remain under the hard ceiling.",
+  "review_path": "reviews/review-RE-C668-r2.md",
+  "review_sha256": "f406745e6fac80302404ddca2dce32ca626f90d8a2938de34de81111536e5eec",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "outcome": "Dismissal no longer licenses a save, the validated priest file re-saves identically, and open-page Load refuses. Both walking trade readers still adopt a direct origin before late validation; refusal can break retry and Restart. A missing calculated replacement can leave stale progress. Keep C668 open for transactional Load and its real CLI continuation.",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C668/task-plan-r2.md",
+      "sha256": "4675e935fa93511323b9a309f7e09ce6878f69534ecf78722e184ee645704009"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C668/iteration-reports-before-r3.md",
+      "sha256": "9068b6309130ef9de9f5222f491721d4d2a387bae17271a9c6456375fa31ff46"
+    },
+    "global_plan_before": {
+      "path": "reviews/archive/RE-C668/global-plan-before-r3.md",
+      "sha256": "d884d939cc78bab7b0802962b57514f56565fbec44a025c6b456700be4b8bc69"
+    },
+    "user_actions_before": {
+      "path": "reviews/archive/RE-C668/user-actions-before-r3.md",
+      "sha256": "93d9af48817e3648182652d4e0bac17e19cb72b5de1df30877ce98afb6dd1658"
+    }
+  }
+}

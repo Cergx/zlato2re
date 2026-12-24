@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C668-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_id": "RE-C668",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3004,
+  "review_baseline": 3007,
+  "preserved_iterations": [
+    3005,
+    3006,
+    3007
+  ],
+  "next_cycle": "RE-C668",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "superseded_review_baseline": 3006,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3007
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3008,
+  "review_due_after_iteration": 3013,
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    3005,
+    3007
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3005,
+      3006,
+      3007
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6, not a quota. One correction to held Load with its end-to-end purchase, priest save, retry, re-save and sale. Review on acceptance; seven starts remain under the hard ceiling.",
+  "review_path": "reviews/review-RE-C668-r2.md",
+  "review_sha256": "f406745e6fac80302404ddca2dce32ca626f90d8a2938de34de81111536e5eec",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 3,
+    "review_budget": 6,
+    "review_baseline": 3007,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3005,
+      3006,
+      3007
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C668/revision2-closure.json",
+  "disposition_sha256": "949d1ddae38d0b359842244f8b25c5c833acebf3fd4aca30f25b0e34390d82ec",
+  "recovery_path": "reviews/transitions/RE-C668-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "0961a087cb5e8fe8b9dab195d5132f9942dc758d7071cb0ae88015f2ebfa9703",
+  "next_plan_sha256": "9e6dd6ee2bc63e359853611f8264bdb89e53e5ecefa2f90496440eb49db1d7cb",
+  "global_plan_sha256": "1ac8ee2cb62b3ceef43e390c3bc5f0973acc58c8914596d81db5318516ae3ce9",
+  "user_actions_sha256": "96e6bd445b92183f7755079c5d2e357d2816d8f3025fc13c55b13a2a90a95f8e",
+  "reports_sha256": "aec696c41c583cedab69a9bca48f1ac782dc577321e0bd7e1c9d58c85ab3e691",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C668/task-plan-r2.md",
+      "sha256": "4675e935fa93511323b9a309f7e09ce6878f69534ecf78722e184ee645704009"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C668/iteration-reports-before-r3.md",
+      "sha256": "9068b6309130ef9de9f5222f491721d4d2a387bae17271a9c6456375fa31ff46"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C668/revision2-closure.json",
+      "sha256": "949d1ddae38d0b359842244f8b25c5c833acebf3fd4aca30f25b0e34390d82ec"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C668-r2.md",
+    "reviews/archive/RE-C668/task-plan-r2.md",
+    "reviews/archive/RE-C668/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C668/global-plan-before-r3.md",
+    "reviews/archive/RE-C668/user-actions-before-r3.md",
+    "reviews/archive/RE-C668/revision2-closure.json",
+    "reviews/transitions/RE-C668-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C668/revision-r2-to-r3.json",
+    "reviews/transitions/RE-C668-r2-to-r3.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "Dismissal no longer licenses a save, the validated priest file re-saves identically, and open-page Load refuses. Both walking trade readers still adopt a direct origin before late validation; refusal can break retry and Restart. A missing calculated replacement can leave stale progress. Keep C668 open for transactional Load and its real CLI continuation.",
+  "scope": [
+    "Preserve captured Gryn purchase, same-level speaker close, immediate priest re-save and sale. Calculated PORT_ONLY walking checkpoints, not native or general world persistence.",
+    "Correct late Load refusal and replacement in both walking trade readers. Compare retry, Restart and actual changed quest, wallet, position and ownership state with fresh CLI consumers.",
+    "Preserve starts and report bodies. No activation, reporter, new start or push at handoff."
+  ],
+  "reviewer_verification": "Static code and retained consumer evidence, not execution: verified identical priest saves, dismissal versus real reply, live page and installed diary on refusal, single owner mutation and eight older negatives. Both walking readers assign start before blocked checks; retry failure is a prediction to reproduce. Four verbatim preimages, three body digests, raw REPORTS tail and linked files checked. No tests, native, product or workflow commands run. revision2-closure.json is revision-only. revision-r2-to-r3.json mirrors this receipt.",
+  "recommended_state_alignment": "Iteration: 3007\n- Current NEXT: RE-C668/G5 r3 revise_approach (reviews/review-RE-C668-r2.md). Baseline 3004; 3005–3007 completed and preserved; review baseline 3007, N=6. Priest re-save and live-page refusal work. Both walking trade readers adopt a direct origin before late validation; reproduce blocked Load → retry good file → Restart, stage the full replacement and verify held versus fresh quest/ledger state through re-save and sale. After verified revision, owner/STOP/status checks and durable begin 3008 on authorized continuation only. Review on acceptance or by 3013. No new start or push at handoff.",
+  "review_pending_at_inspection": false,
+  "default_prerequisite": "Verify bridge role, identity, success, actual usage and result. Record the omitted r2 request-review as late with the verified dispatch identity before applying. Do not redispatch. Apply only as a revision; default owns factual STATE/NEXT and workflow status.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C668-r2-to-r3.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C668-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No archive or accounting blocker. Default owns the pending-review reconciliation and verified application. Leave 3008 unbegun at handoff."
+}
