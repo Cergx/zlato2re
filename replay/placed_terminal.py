@@ -4616,6 +4616,12 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(expected)
         identity['entry_point'] = dict(expected['entry_point'])
         origin = self.journey_walk_origin()
+        # RE-C669 r2 (3011): bind the restart origin start to the
+        # independently declared fresh start, never the document's own.
+        _declared = self._declared_origin_start(origin['level'])
+        if _declared is not None:
+            origin = dict(origin)
+            origin['start'] = list(_declared)
         same_entry = (self.entry_point is not None
                       and self.entry_point == identity['entry_point'])
         speaker_target = (same_entry
@@ -4711,6 +4717,36 @@ class PlacedTerminalSession(PlacedSession):
         self._journey_origin_start = tuple(stored_origin['start'])
         return committed
 
+    def _declared_origin_start(self, level):
+        """Independent fresh-start centre for a journey origin level.
+
+        Mirrors the entry-free branch of walk_enable (packaged producer
+        claim or walk anchor) without reading any checkpoint document,
+        so a coordinated false origin start cannot adopt itself.
+        """
+        from scene_render import PERSON_UNIT, Player
+        from interaction import REACH
+        level = str(level).casefold()
+        if level in self.WALK_ANCHORS:
+            anchor = self.WALK_ANCHORS[level]
+            steps = (REACH + 24) // Player.STEP
+            return (anchor[0] * PERSON_UNIT[0] - steps * Player.STEP,
+                    anchor[1] * PERSON_UNIT[1])
+        from walk_admission import producer_rows
+        claims = {}
+        for row in producer_rows(self.levels, self.scripts):
+            if row['level'].casefold() != level:
+                continue
+            best = row['best']
+            if best is not None:
+                claims[(best['source_level'], best['entry'],
+                        best['x'], best['y'])] = best
+        if len(claims) != 1:
+            return None
+        best = next(iter(claims.values()))
+        return (best['x'] * PERSON_UNIT[0] + PERSON_UNIT[0] // 2,
+                best['y'] * PERSON_UNIT[1] + PERSON_UNIT[1] // 2)
+
     @_with_checkpoint_source
     def walk_load_journey_position(self, path, payload=None):
         """Decode schema16 and install exact destination only after preparation."""
@@ -4736,6 +4772,12 @@ class PlacedTerminalSession(PlacedSession):
         identity = dict(expected)
         identity['entry_point'] = dict(expected['entry_point'])
         origin = self.journey_walk_origin()
+        # RE-C669 r2 (3011): bind the restart origin start to the
+        # independently declared fresh start, never the document's own.
+        _declared = self._declared_origin_start(origin['level'])
+        if _declared is not None:
+            origin = dict(origin)
+            origin['start'] = list(_declared)
         same_entry = (self.entry_point is not None
                       and self.entry_point == identity['entry_point'])
         speaker_target = (same_entry

@@ -3260,6 +3260,15 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
     if document['identity'] != _journey_identity_block(expected_identity):
         raise PlacedCheckpointError(
             'checkpoint journey identity does not match the reconstructed route')
+    # RE-C669 r2 (3011): the identity destination is bound to the
+    # profile trio - a town document relabeled interior (or reverse)
+    # cannot install under the other reader.
+    _doc_identity = document['identity']
+    if (str(_doc_identity['level']).casefold() != destination['level']
+            or list(_doc_identity['target']) != list(destination['target'])):
+        raise PlacedCheckpointError(
+            'checkpoint journey identity destination does not match '
+            'the checkpoint profile')
     if document['origin'] != _journey_walk_origin_block(expected_origin):
         raise PlacedCheckpointError(
             'checkpoint restart origin does not match this invocation')

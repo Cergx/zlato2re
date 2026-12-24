@@ -224,6 +224,110 @@ class JourneyInteriorWalkTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
+    def test_origin_binding_trio_binding_held_positions(self):
+        tmpdir = tempfile.mkdtemp(prefix='journey-interior-r2-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        land_rel = (base / 'interior-land.sav.json').as_posix()
+        moved_rel = (base / 'interior-moved.sav.json').as_posix()
+        town_rel = (base / 'town.sav.json').as_posix()
+        try:
+            writer = _run_child(
+                WALK_ARGS,
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-go tg_exit_L1_2.scr',
+                 'save ' + town_rel,
+                 'exit-go tg_exit_L1_2_1.scr',
+                 'save ' + land_rel,
+                 'walk 1 0 5',
+                 'save ' + moved_rel,
+                 'quit'])
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            doc = json.loads((ROOT / moved_rel).read_text(encoding='utf-8'))
+            self.assertEqual(doc['schema'], 36)
+            mx = doc['walker']['x']
+            my = doc['walker']['y']
+            land = json.loads((ROOT / land_rel).read_text(encoding='utf-8'))
+            lx = land['walker']['x']
+            ly = land['walker']['y']
+            self.assertNotEqual((mx, my), (lx, ly))
+
+            def write_copy(name, mutate, source):
+                forged = copy.deepcopy(source)
+                mutate(forged)
+                rel = (base / ('%s.sav.json' % name)).as_posix()
+                (ROOT / rel).write_text(
+                    json.dumps(forged, sort_keys=True, ensure_ascii=False),
+                    encoding='utf-8')
+                return rel
+
+            def refused(name, path, argv=None):
+                proc = _run_child(
+                    argv or ['--walk', '--resume-checkpoint', path],
+                    ['map', 'quit'])
+                self.assertEqual(proc.returncode, 2,
+                                 (name, proc.stdout[-300:],
+                                  proc.stderr[-300:]))
+                self.assertNotIn(b'Walker:', proc.stdout)
+                return proc
+
+            # Coordinated false start: only the two starts shift (+12x),
+            # XY unchanged on the shifted lattice. The declared fresh
+            # start binds independently of the document.
+            def false_start(d):
+                d['origin']['start'] = [3366, 643]
+                d['walker']['start'] = [3366, 643]
+            proc = refused('false-start',
+                           write_copy('false-start', false_start, doc))
+            self.assertIn(b'restart origin', proc.stderr)
+            # The genuine document still resumes and restart is intact.
+            good = _run_child(
+                ['--walk', '--resume-checkpoint', moved_rel],
+                ['restart', 'inspect', 'quit'])
+            self.assertEqual(good.returncode, 0, good.stderr[-1000:])
+            self.assertIn(b'Walker: x=3354 y=643', good.stdout)
+
+            # Cross-trio relabels refuse both ways; genuine town resumes.
+            def to_town(d):
+                d['schema'] = 16
+                d['profile'] = (
+                    'calculated-placed-journey-walk-closed-progress-v1')
+                d['walker']['level'] = 'l1_2'
+                d['walker']['target'] = [309, 51]
+
+            def to_interior(d):
+                d['schema'] = 36
+                d['profile'] = (
+                    'calculated-placed-journey-interior-walk-closed-progress-v1')
+                d['walker']['level'] = 'l1_2_1'
+                d['walker']['target'] = [64, 76]
+            proc = refused('cross-town', write_copy('cross-town', to_town, doc))
+            self.assertIn(b'identity destination', proc.stderr)
+            town_doc = json.loads((ROOT / town_rel).read_text(encoding='utf-8'))
+            self.assertEqual(town_doc['schema'], 16)
+            proc = refused('cross-interior',
+                           write_copy('cross-interior', to_interior, town_doc))
+            self.assertIn(b'identity destination', proc.stderr)
+            town_ok = _run_child(
+                ['--walk', '--resume-checkpoint', town_rel],
+                ['map', 'quit'])
+            self.assertEqual(town_ok.returncode, 0, town_ok.stderr[-1000:])
+            self.assertIn(b'x=3714 y=463', town_ok.stdout)
+
+            # Held loads across two DIFFERENT valid interior positions.
+            held = _run_child(
+                ['--walk', '--resume-checkpoint', moved_rel],
+                ['map', 'load ' + land_rel, 'map',
+                 'load ' + moved_rel, 'map', 'quit'])
+            hout = held.stdout
+            self.assertEqual(held.returncode, 0, held.stderr[-2000:])
+            self.assertEqual(hout.count(b'Resumed committed'), 2)
+            self.assertIn(b'center=%d,%d' % (lx, ly), hout)
+            self.assertEqual(
+                hout.count(b'center=%d,%d' % (mx, my)), 2)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
 
 if __name__ == '__main__':
     unittest.main()

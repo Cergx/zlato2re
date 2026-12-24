@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3011},
+ "cycle": "RE-C669",
+ "revision": 2,
+ "iteration": 3011,
+ "date": "2026-12-24",
+ "topic": "origin start bound to independent declared fresh start; identity destination bound to profile trio; held loads across two different interior positions",
+ "verdict": "COMPLETED: (1) Origin binding: both journey loaders now override expected origin start with _declared_origin_start (packaged producer claim or walk anchor, mirroring walk_enable's entry-free branch) before decode, so the document cannot adopt its own start. Coordinated false-start probe (only origin.start+walker.start shifted +12x, XY unchanged on the shifted lattice) now refuses rc2 'checkpoint restart origin does not match this invocation' at checkpoint-only resume; genuine document resumes and restart still returns (3354,643). (2) Trio binding: decode_journey_walk_checkpoint requires document identity level/target == trio destination - interior doc relabeled town and town doc relabeled interior both refuse rc2 'identity destination does not match the checkpoint profile'; genuine town schema-16 doc still resumes (3714,463). (3) Held loads across two different valid interior positions in one process: moved (786,688) -> landing (774,688) -> moved, map centers follow each load. (4) Corrected test_journey_walk green retained distinctly at runs/re-3011/journeywalk-green.log (2 OK) alongside the preserved red log. Tests: interior file 3 OK (118.7s).",
+ "legs": [
+  "replay/placed_terminal.py: _declared_origin_start + override in walk_load_journey_position and walk_load_returned_journey_position",
+  "replay/placed_checkpoint.py: identity-destination binding in decode_journey_walk_checkpoint",
+  "tests/test_journey_interior_walk.py: test_origin_binding_trio_binding_held_positions",
+  "runs/re-3011/probe_r2.py + journeywalk-green.log retained"
+ ],
+ "boundary": "Declared-start binding covers journey/returned-journey loaders (origin pinned to the authored l1_3 point); other walk readers keep existing origin handling. PORT_ONLY as before.",
+ "session": {"cli": "real placed_terminal subprocesses; probe 43.5s"}
+}
