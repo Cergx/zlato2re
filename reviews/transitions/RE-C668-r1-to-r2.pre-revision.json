@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C668",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3004,
+  "review_baseline": 3006,
+  "preserved_iterations": [
+    3005,
+    3006
+  ],
+  "kind": "pre_revision_recovery",
+  "from_revision": 1,
+  "to_revision": 2,
+  "N": 6,
+  "first_unused_iteration": 3007,
+  "review_path": "reviews/review-RE-C668-r1.md",
+  "review_sha256": "33ccc813e77f84c0c99d343789d48aa8e88905ed96ca0eaf1ed453b431e84594",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C668/task-plan-r1.md",
+      "sha256": "fd258054b2a2ff439ef8a2215b7ebf61133a96241bdc072cc44e166ba0f3c389"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C668/iteration-reports-before-r2.md",
+      "sha256": "21ff895291c8f32bcc6a41f7af5dbb2dc56d2abbae4fbba4d1eb6fb3aa78a325"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C668/global-plan-before-r2.md",
+      "sha256": "088006404ac7282f216c81cac430c4d9c93f0c73d0275566ea5436cff0b7206a"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C668/user-actions-before-r2.md",
+      "sha256": "4508f01931aeba16d04b553539b0754c075faeaab48c42985833eb559dbcec27"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C668/revision1-closure.json",
+  "closure_sha256": "75c4d6325f923d11c14c57028816af4d4389e2c312090af0f44b8065440aa867",
+  "report_body_sha256": {
+    "3005": "2ad3a7a98ba562801b69a9abe98b1a649c08ecd655b57c0eb4242d7e77990823",
+    "3006": "1b88eb9b56919773859a6838bd78115c7065b94c66ed8322f4a09f5557b4c68c"
+  },
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "d624b32d00baf7afc4ad7724da8329740fc8456ca22166d9d18033c06c2b586f",
+    "reviews/workflow-status.json": "b371c5cefcbf9ace137c7d4fc4626e9b219717091f30b077a93fd67b72e42e1f",
+    "AGENTS.md": "382d4991cc4050934a5ba23ca01ec04d7ca4650c2a4d7335a77f2f66101a3697",
+    "runs/re-3007/review-assignment.md": "3c43d82844cfd873bfa6741187d099925c6e24e1bc53c376ab231457b0ea829b",
+    "evidence/rl5-c668-speakertrade-3005-20261224.json": "b60e7052e01e59bb06e1dd2a4ad08435ea9884bbe81b7e38782597475728dec5",
+    "evidence/rl5-c668-speakerneg-3006-20261224.json": "5236258ed76a467ba3f3dc08df7ce017b85577f69fb774a2050bb67d2b290c77",
+    "replay/placed_session.py": "42dee3734c49eec638c916086faf21fdb87f2e2bad8dc070af37a92f8e38bf51",
+    "replay/placed_terminal.py": "d5beff55033d1619e4d62db6ed0b11eb1330dbea173e157e55f7bafbe76ead11",
+    "replay/placed_checkpoint.py": "3d8caea0f74aff383e3484e1d66d579aebc23837a48c0ad598c32dd2cab1caaa",
+    "tests/test_kotar_gryn_walk_trade_speaker_checkpoint.py": "b5984a9b12ff4ccbc7f67dd7a6e7fa33358fe8364f0ca2b167fe72ac1276c5be",
+    "tests/test_kotar_gryn_walk_trade_checkpoint.py": "b69c7b7de9a532eaa55e6ed91de0ba3c6cfb11b8d00cbc52faa236a5085a4b4a",
+    "tests/test_gryn_trade_exchange.py": "19b7aa3bbcfe3a4f903a911a2e6beb79d9feaa4661f7a413f843384062c38bec",
+    "tests/fixtures/gryn_purchase_snapshot.json": "f922ae136601c37833e9bce4963f0a8e37e11477123ac259f44015aafb0135a0",
+    "runs/re-3005/priest-before.sav.json": "e2c9e78d04ef82f6fe1b4f034430e29ec927b588c2913e6f5a74c5483c24bb84",
+    "runs/re-3005/priest-postclose.sav.json": "84e0707835da9fac141ce121aa465b2f4d490fd44f030d0d7e5611b1e622803d",
+    "runs/re-3005/priest-postsale.sav.json": "d7f546f9ad63fb1acdde824c051b26032c3edd2e5282e1660123357e18274396",
+    "runs/re-3005/reader-postclose.stdout.txt": "57ae5ee2e139d5aee01f4d26ac6fffcb97f507e22014497ffa5a28a7264102e0",
+    "runs/re-3005/writer-postclose.stdout.txt": "29684451b4266e288f51024c8f4ccccb074d037e0b19642c945887ad666a992a",
+    "runs/re-3005/reader-postsale.stdout.txt": "f710c490ee6bad763da94a0e7d71bbdf55d3b1a3ebbe1d36be1ee0ab46de61d9",
+    "runs/re-3005/substitute-before.stderr.txt": "2f13211ea6104aa2f46e99902da937b7571ea79784a0db7c332ef0fd48159f8d",
+    "runs/re-3005/newtest.log": "3edef0d39c7425979da25b7ffd7ae574ec921b575cee606eaa6da053ab09b934",
+    "runs/re-3006/writer-openpage.stdout.txt": "8902b4a0176f98e725be56544ba947df9405818066dcaee8daa8b186f8534b63",
+    "runs/re-3006/priest-postclose.sav.json": "84e0707835da9fac141ce121aa465b2f4d490fd44f030d0d7e5611b1e622803d",
+    "runs/re-3006/sentinel.sav.json": "8c3ee6e2400073047f844af58d47ae53965fa788ea6720dc4cde5e772e6d1d8e",
+    "runs/re-3006/tamper-entry-name.sav.json": "35347250dedf4638761793ccd714a9110b24479617e65bb6a37fa663ee4b178b",
+    "runs/re-3006/tamper-entry-name.stderr.txt": "54cd10596b743ca730e215e5fcd27fe292d0f267824e36eb7849c2c6d8bee3a4",
+    "runs/re-3006/tamper-entry-name.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-identity-target.sav.json": "05ee68aee0d33525f98b73308d6947fea70c9d042cf5c9617a0a43b01a8d986a",
+    "runs/re-3006/tamper-identity-target.stderr.txt": "bd33362cbe167fe912dacf7db0a338161fbdb1050000f31e7bd4bc25aeee0496",
+    "runs/re-3006/tamper-identity-target.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-merchant-id.sav.json": "49c2d83c92c281fd30c842f31b76b311af20bc358877e92eb9841e557c52e4c2",
+    "runs/re-3006/tamper-merchant-id.stderr.txt": "3ee6a9a72fbf8a4021fcae4daf09d0aa512d1f7116bac2f71b90d1c4bbfa08c8",
+    "runs/re-3006/tamper-merchant-id.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-merchant-pos.sav.json": "26d297289b8da751a63874b41c495e0e2d523c459f4f910bd56e67967d048be2",
+    "runs/re-3006/tamper-merchant-pos.stderr.txt": "3ee6a9a72fbf8a4021fcae4daf09d0aa512d1f7116bac2f71b90d1c4bbfa08c8",
+    "runs/re-3006/tamper-merchant-pos.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-revision0.sav.json": "d18ac5f3528136fcef83f802d345df5bae35a67d9ee272730cf5a9d407d2bb15",
+    "runs/re-3006/tamper-revision0.stderr.txt": "390bd547cd014cec49c9138c9807d858ed945dae9bfd6e02c77b1ae90c670922",
+    "runs/re-3006/tamper-revision0.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-schema34.sav.json": "14349b552d2f0c35a7058793ba7f617e2912f42c1052cdd6d171fe40d0a74163",
+    "runs/re-3006/tamper-schema34.stderr.txt": "97ea858f95028f6d2525f332e5b5e8d2c2319fcee89b975ed57fd8bc93f44b6b",
+    "runs/re-3006/tamper-schema34.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-walker-target.sav.json": "4addd8a53cf88bfe19a1124ec03344c8db936fe79354240d7ae374e209d60f07",
+    "runs/re-3006/tamper-walker-target.stderr.txt": "3ee6a9a72fbf8a4021fcae4daf09d0aa512d1f7116bac2f71b90d1c4bbfa08c8",
+    "runs/re-3006/tamper-walker-target.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/re-3006/tamper-walker-x.sav.json": "ba77256311121692c23281fa91c9a1b1a107bdbabd5c2090f94f31945039a5de",
+    "runs/re-3006/tamper-walker-x.stderr.txt": "94facee7c36b43e669f2da2b7bb9e0db82b681491bfd108e59caf3d2001ad993",
+    "runs/re-3006/tamper-walker-x.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "review_pending_at_inspection": false,
+  "reporting_at_inspection": null,
+  "recovery": "Four preimages verified byte-for-byte before replacement. Reuse identical immutable files only. Keep cycle baseline 3004, both starts and report bodies; replace only the REPORTS header. No STATE or status edit by reviewer. Default associates the verified dispatch with the missing r1 gate before revise. No reporter or activation. Resume missing work only; only the ready receipt in reviews/transitions is for application."
+}

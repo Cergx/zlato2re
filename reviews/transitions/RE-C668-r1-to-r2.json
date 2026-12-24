@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C668-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_id": "RE-C668",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3004,
+  "review_baseline": 3006,
+  "preserved_iterations": [
+    3005,
+    3006
+  ],
+  "next_cycle": "RE-C668",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "superseded_review_baseline": 3004,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3005,
+    3006
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3007,
+  "review_due_after_iteration": 3012,
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    3005,
+    3006
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3005,
+      3006
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary six-start cap, not a quota. One corrective outcome: preserve a genuine closed speaker boundary and progress across Save, held Load and fresh resume. Review as soon as achieved.",
+  "review_path": "reviews/review-RE-C668-r1.md",
+  "review_sha256": "33ccc813e77f84c0c99d343789d48aa8e88905ed96ca0eaf1ed453b431e84594",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 2,
+    "review_budget": 6,
+    "review_baseline": 3006,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3005,
+      3006
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C668/revision1-closure.json",
+  "disposition_sha256": "75c4d6325f923d11c14c57028816af4d4389e2c312090af0f44b8065440aa867",
+  "recovery_path": "reviews/transitions/RE-C668-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "2187723d635f73830739a1824380632f4c8d0fe67942425ee0c1127a25738463",
+  "next_plan_sha256": "4675e935fa93511323b9a309f7e09ce6878f69534ecf78722e184ee645704009",
+  "global_plan_sha256": "d884d939cc78bab7b0802962b57514f56565fbec44a025c6b456700be4b8bc69",
+  "user_actions_sha256": "93d9af48817e3648182652d4e0bac17e19cb72b5de1df30877ce98afb6dd1658",
+  "reports_sha256": "9849ce327df647485242e41a5f46b260d643b27ef503fe5ce532817e6b200b73",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C668/task-plan-r1.md",
+      "sha256": "fd258054b2a2ff439ef8a2215b7ebf61133a96241bdc072cc44e166ba0f3c389"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C668/iteration-reports-before-r2.md",
+      "sha256": "21ff895291c8f32bcc6a41f7af5dbb2dc56d2abbae4fbba4d1eb6fb3aa78a325"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C668/revision1-closure.json",
+      "sha256": "75c4d6325f923d11c14c57028816af4d4389e2c312090af0f44b8065440aa867"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C668-r1.md",
+    "reviews/archive/RE-C668/task-plan-r1.md",
+    "reviews/archive/RE-C668/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C668/global-plan-before-r2.md",
+    "reviews/archive/RE-C668/user-actions-before-r2.md",
+    "reviews/archive/RE-C668/revision1-closure.json",
+    "reviews/transitions/RE-C668-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C668/revision-r1-to-r2.json",
+    "reviews/transitions/RE-C668-r1-to-r2.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "The captured Gryn buy, priest close, fresh resume and sale work. The writer accepts an unrelated prior reply as a close witness but loses both witnesses on resume. Walking trade Load bypasses the open-page refusal. Verify and repair the same end-to-end closed boundary, including installed progress and owner agreement, in r2.",
+  "scope": [
+    "Preserve the supported buy, closed priest save and sale; distinguish a valid restored boundary from dismissal with an unrelated reply.",
+    "Refuse held load on a live page without partial state; restore changed state on Load; verify installed quest and Hero owner in the real CLI through re-save and fresh sale.",
+    "No cycle reset, reporter, activation, new start or push. Stop at this revision handoff."
+  ],
+  "reviewer_verification": "Compared writer, fresh inspect, request order, ledger blocks, sale, sentinel and eight semantic tamper deltas with the actual checkpoint producer and consumers. Static review and retained artifacts only; no test, product, native or workflow command execution. Four archived preimages, both report digests and raw report tail verified. revision1-closure.json is the disposition; revision-r1-to-r2.json mirrors this receipt.",
+  "recommended_state_alignment": "Iteration: 3006\n- Current NEXT: RE-C668/G5 r2 revise_approach (reviews/review-RE-C668-r1.md). Baseline 3004; 3005–3006 completed and preserved; review baseline 3006, N=6. Fresh priest resume and sale work, but the close witness is stale after dismissal and absent on resume; trade Load lacks the open-page guard. On later authorized continuation after verified revise, owner/STOP/status checks and durable begin 3007, distinguish dismissal from 568, fix immediate re-save and transactional held Load, conserve the earned quest and owner through fresh sale. Review on acceptance or by 3012. Stop after the revision handoff; no push.",
+  "review_pending_at_inspection": false,
+  "default_prerequisite": "Default must verify the bridge role, identity, success, actual usage and result. Reconcile the omitted r1 request-review as late with the verified dispatch identity before revise; do not redispatch. Apply only as a revision, not a closed-cycle transition.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C668-r1-to-r2.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C668-r1-to-r2.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No archive or accounting blocker. Default owns the missing pending-review gate and verified application. Keep 3007 unbegun."
+}

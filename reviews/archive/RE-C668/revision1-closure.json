@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C668",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3004,
+  "review_baseline": 3006,
+  "preserved_iterations": [
+    3005,
+    3006
+  ],
+  "kind": "plan_revision_closure",
+  "status": "superseded",
+  "transition_id": "RE-C668-r1-to-r2",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "superseded_review_baseline": 3004,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3005,
+    3006
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3007,
+  "review_due_after_iteration": 3012,
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    3005,
+    3006
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3005,
+      3006
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary six-start cap, not a quota. One corrective outcome: preserve a genuine closed speaker boundary and progress across Save, held Load and fresh resume. Review as soon as achieved.",
+  "review_path": "reviews/review-RE-C668-r1.md",
+  "review_sha256": "33ccc813e77f84c0c99d343789d48aa8e88905ed96ca0eaf1ed453b431e84594",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "outcome": "The captured Gryn buy, priest close, fresh resume and sale work. The writer accepts an unrelated prior reply as a close witness but loses both witnesses on resume. Walking trade Load bypasses the open-page refusal. Verify and repair the same end-to-end closed boundary, including installed progress and owner agreement, in r2.",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C668/task-plan-r1.md",
+      "sha256": "fd258054b2a2ff439ef8a2215b7ebf61133a96241bdc072cc44e166ba0f3c389"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C668/iteration-reports-before-r2.md",
+      "sha256": "21ff895291c8f32bcc6a41f7af5dbb2dc56d2abbae4fbba4d1eb6fb3aa78a325"
+    },
+    "global_plan_before": {
+      "path": "reviews/archive/RE-C668/global-plan-before-r2.md",
+      "sha256": "088006404ac7282f216c81cac430c4d9c93f0c73d0275566ea5436cff0b7206a"
+    },
+    "user_actions_before": {
+      "path": "reviews/archive/RE-C668/user-actions-before-r2.md",
+      "sha256": "4508f01931aeba16d04b553539b0754c075faeaab48c42985833eb559dbcec27"
+    }
+  }
+}
