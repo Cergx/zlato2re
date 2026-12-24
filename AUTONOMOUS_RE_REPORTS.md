@@ -35,3 +35,25 @@ Outcome: батарея отказов подтверждена на реаль�
 
 Остаётся по плану C668: финальное ревью приёмки (N=6, дедлайн 3010) — на следующем continuation.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3007, "iteration_id": "Iteration3007", "cycle_id": "RE-C668", "started_utc": "2026-12-24T17:18:35.616388+00:00"} -->
+
+<!-- re-report {"iteration": 3007, "iteration_id": "Iteration3007", "cycle_id": "RE-C668", "outcome": "completed", "body_sha256": "100530b9eede29e80a3d35d85d1cc9f8f9b666c58dbd5d3b7bd14608b7e52706"} -->
+# RE-C668 r2, старт 3007 — владение закрытием разговора
+
+Outcome: все находки ревью r1 воспроизведены до фикса и проверены после на реальном CLI.
+
+**False close:** введён `_speaker_close` (target + reply) в placed_session — ставится только при фактическом закрытии у текущего спикера (open-close и choose-close), сбрасывается при публикации страницы и dismiss. Writer schema 35 требует close именно у текущего спикера: dismiss страницы 5224 без выбора 568 больше не проходит по устаревшему reply Грина (файла нет).
+
+**Lost close:** schema-35 load восстанавливает `closed_view`/`_speaker_close` для восстановленного спикера — немедленный save на священнике после resume успешен.
+
+**Held Load:** оба walk-trade reader'а отказывают при открытой странице до любой установки; после dismiss тот же load проходит.
+
+**Integrity:** декодер trade purchase при complete buyer inventory требует точного равенства мультисета (reference, amount) buyer known_records и decoded Hero owner — owner money +1 при неизменном receipt отклоняется rc2.
+
+**Проекция:** оба trade reader'а переустанавливают calculated diary из requests (после resume `diary` показывает L1_Svetlograd_s1_MainQuest). Help-текст дополнен маршрутом speaker save.
+
+Тесты: speaker-файл 3 OK; linked walk-trade OK; gryn_trade_exchange OK; placed_checkpoint 24 OK; placed_terminal 219 OK.
+
+Evidence: `evidence/rl5-c668-closeown-3007-20261224.json`. Далее — финальное ревью приёмки r2.
+<!-- /re-report -->
