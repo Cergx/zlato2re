@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C669",
+  "final_revision": 2,
+  "type": "investigation+corrective gameplay integration",
+  "global_milestone": "G5",
+  "baseline_iteration": 3008,
+  "review_baseline": 3010,
+  "iteration_range": [3009, 3011],
+  "iterations": [3009, 3010, 3011],
+  "counted_starts": 3,
+  "interval_N": 6,
+  "interval_used": 1,
+  "interval_surrendered": 5,
+  "ceiling_used": 3,
+  "ceiling_surrendered": 7,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {"completed": [3009, 3010, 3011]},
+  "status": "partial",
+  "outcome": "Accept the r2 corrections. With Kotar’s reward the player can save inside L1_2_1, switch between the landing and a moved position, resume, re-save, return to the priest and Restart at the real L1_3 start. The coordinated false start and both cross-profile files refuse. Close partial against the broader acceptance plan.",
+  "correction_accepted": true,
+  "limits": [
+    "Calculated PORT_ONLY walking, RL_5 seed 12345. Schema 36 covers this earned interior route, not a native save or arbitrary world persistence. The declared origin override applies to the two journey loaders when resolved. The separate returned-journey reader was inspected, not independently exercised. Other walk readers retain their own origin rules.",
+    "The fresh re-save had identical bytes and resumed with equal inspection. The priest run used the moved original, not that copy. No uninterrupted differential, complete post-answer scalar comparison, general owner round trip or changed-door rollback was established.",
+    "Code and passing assertions support startup exit 2; no separate retained per-process status log. The retained interior and town logs are targeted results, not a wider regression or timing claim."
+  ],
+  "review_path": "reviews/review-RE-C669.md",
+  "review_sha256": "e9066334322b8f7892663d600ecc4203d33b36fed7a0b4060a42de57ccedd458",
+  "revision_disposition": "reviews/archive/RE-C669/revision1-closure.json",
+  "task_plan_sha256": "3a1055d63dabfb6fec3259b84cdd023899d7dc31d30a1e404b4afbdb56089302",
+  "reports_sha256": "f1c98f6f61aee8e56413c0d739e8f7c6d5002edc2ed123c7b605c148b5130add",
+  "evidence": [
+    "evidence/rl5-c669-interior-3009-20261224.json",
+    "evidence/rl5-c669-return-3010-20261224.json",
+    "evidence/rl5-c669-originbind-3011-20261224.json"
+  ],
+  "next_cycle": "RE-C670",
+  "reporter_required": true,
+  "project_complete": false
+}

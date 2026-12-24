@@ -1,3 +1,50 @@
+# 2026-12-24 - RE-C669/G5 closed PARTIAL at revision 2 (3009–3011)
+
+Save inside L1_2_1 with Kotar’s reward, return to the priest and Restart
+at the original L1_3 point. Baseline 3008. R1 used 3009–3010. The revision
+kept both starts and reports. R2 used 3011, one of six after 3010. Three
+completed starts, no failures or interruptions; five unused interval slots
+and seven unused under the ceiling. Accept the corrections on this route.
+
+3009 added calculated PORT_ONLY schema 36 to the walking terminal. The
+pre-handoff (1182,580) belongs to town. Interior landing A was (774,688);
+one east step produced B (786,688). The documents differ only in walker.x.
+The reader uses tl19.lvl and the final exit script. B and its fresh re-save C
+resumed with equal inspection, Kotar_povtor and L1_Svetlograd_s1_MainQuest
+both 1, 1000 money, bracelet 1019 once, road then road_1 and diary 482 → 483.
+B, C and the corrected held re-save have the same digest.
+
+3010 returned from B via asset 4, feet (774,706), to L1_2_e_L1_2_1
+(101,68, direction 5). From (1218,616) the player reached (3402,589),
+opened 5224 and answered 568 once. Inventory, requests and diary remained.
+The page-open Save refusal preserved the sentinel and the reply. The first
+purported blocked position was A; the corrected (954,607) refused, then
+the good file loaded. Unearned Save refused. Earlier alleged origin checks
+hit a wall or an explicit destination mismatch, not the Restart rule.
+
+3011 derived the expected fresh start independently before decoding both
+journey readers and checked identity against the journey profile destination.
+Shifting both starts by 12 without moving the player now refuses on origin.
+Relabelling town as interior and vice versa refuses on destination. Genuine
+town still resumed at (3714,463). In one process the map followed B → A → B.
+Restart returned to (3354,643) without reward or quest. Retained interior
+tests: 3 OK. Town: 2 OK in a distinct log; keep the earlier queue timeout.
+
+This is not native save compatibility. The returned-journey reader change
+has source support, not a separate observed journey. The priest run used B,
+not C. No uninterrupted differential, complete post-answer scalar inspection,
+general writer/reader symmetry or changed-door rollback was shown. Reopen on
+a legitimate reload failure, lost effects or conflicting installed state.
+The [captured purchase](../reviews/review-RE-C668.md) is not required for
+ordinary town travel. Prepare RE-C670/G5 r1, baseline 3011, N=6, zero starts:
+save on return and after answering the priest without trade, distinguish
+direct and interior arrivals and continue after reload. Reserve 3012.
+
+[Review](../reviews/review-RE-C669.md) · [R1 review](../reviews/review-RE-C669-r1.md) ·
+[Final plan](../reviews/archive/RE-C669/task-plan-r2.md) ·
+[Reports](../reviews/archive/RE-C669/iteration-reports.md) ·
+[Closure](../reviews/archive/RE-C669/closure.json)
+
 # 2026-12-24 - RE-C668/G5 closed PARTIAL at revision 3 (3005–3008)
 
 Save after the priest conversation without losing Gryn’s purchase. Baseline
