@@ -193,6 +193,10 @@ class KotarGrynWalkTradeSpeakerCheckpointTest(unittest.TestCase):
                     'target', [238, 266]),
                 'schema34': lambda d: d.__setitem__('schema', 34),
                 'revision0': lambda d: d['market'].__setitem__('revision', 0),
+                'owner-money': lambda d: [
+                    item.__setitem__('amount', item['amount'] + 1)
+                    for item in d['owner']['items']
+                    if item['item_reference'] == 812],
             }
             for name, mutate in tampers.items():
                 with self.subTest(tamper=name):
@@ -208,6 +212,61 @@ class KotarGrynWalkTradeSpeakerCheckpointTest(unittest.TestCase):
                                       refused.stderr[-400:]))
                     self.assertNotIn(b'Walker:', refused.stdout)
                     self.assertIn(b'refused resume', refused.stderr)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+    def test_close_ownership_resave_and_held_load_guard(self):
+        tmpdir = tempfile.mkdtemp(prefix='walk-trade-speaker-close-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        false_rel = (base / 'false-close.sav.json').as_posix()
+        post_rel = (base / 'priest-postclose.sav.json').as_posix()
+        again_rel = (base / 'priest-resaved.sav.json').as_posix()
+        try:
+            # Dismissing the priest page without choosing 568 must not
+            # save on Gryn's stale reply; choosing 568 then saves.
+            writer = _run_child(
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', SNAPSHOT],
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-select tg_exit_L1_2.scr 28 2935',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'trade-quote 325', 'choose 2', 'choose 1',
+                 'trade-quote 325', 'trade-buy 325',
+                 'go L0.P741_priest1',
+                 'open', 'dismiss',
+                 'save ' + false_rel,
+                 'open', 'choose 1',
+                 'save ' + post_rel,
+                 'quit'])
+            wout = writer.stdout
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            self.assertFalse((ROOT / false_rel).exists())
+            self.assertIn(b'conversation closed at the current speaker',
+                          wout)
+            self.assertTrue((ROOT / post_rel).exists())
+
+            # Fresh resume restores the closed-speaker marker: an
+            # immediate save succeeds; held load refuses under an open
+            # page and succeeds after dismiss; calculated diary rows
+            # are installed by the load.
+            reader = _run_child(
+                ['--walk', '--resume-checkpoint', post_rel],
+                ['save ' + again_rel,
+                 'open',
+                 'load ' + post_rel,
+                 'dismiss',
+                 'load ' + post_rel,
+                 'diary',
+                 'quit'])
+            rout = reader.stdout
+            self.assertEqual(reader.returncode, 0, reader.stderr[-2000:])
+            self.assertTrue((ROOT / again_rel).exists())
+            self.assertIn(
+                b'cannot load while a page is open; dismiss it first',
+                rout)
+            self.assertEqual(rout.count(b'Resumed committed'), 1)
+            self.assertIn(b'L1_Svetlograd_s1_MainQuest', rout)
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 

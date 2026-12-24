@@ -193,6 +193,11 @@ class PlacedSession:
         self.committed = {}            # carried overrides, accepted transitions only
         self.quest_requests = []       # deferred quest/stage requests, committed once
         self.closed_view = None
+        # RE-C668 r2 (3007): (target, reply-or-None) of the conversation
+        # most recently CLOSED at its speaker. Set only on a close at the
+        # then-current target, cleared when a page opens or is dismissed;
+        # a stale last_reply from another speaker never qualifies.
+        self._speaker_close = None
         # The person-bound, read-only inventory-RESOURCE preview of the last
         # closed trade request. Derived from packaged sources only; cleared
         # wherever the closed view is cleared so it cannot migrate to another
@@ -3094,6 +3099,7 @@ class PlacedSession:
             closed = {'kind': 'closed_without_page'}
             self._retire()
             self.closed_view = closed
+            self._speaker_close = (tuple(self.target), None)
             self.trade_preview = None
             self._install_calculated_close(calculated)
             return closed
@@ -3115,6 +3121,7 @@ class PlacedSession:
             self.policy_state = policy_state
             self.policy_result = policy_result
             self.closed_view = candidate
+            self._speaker_close = (tuple(self.target), None)
             self.trade_preview = preview
             self._after_trade_preview_published()
             self._install_calculated_close(calculated)
@@ -3134,6 +3141,7 @@ class PlacedSession:
             self.policy_result = policy_result
             self.view = view
             self.closed_view = None
+            self._speaker_close = None
             self.trade_preview = preview
             self._after_trade_preview_published()
             return self.view
@@ -3141,6 +3149,7 @@ class PlacedSession:
                    if candidate.get('trade_panel_requested') else None)
         self.view = self._publish(candidate)
         self.closed_view = None
+        self._speaker_close = None
         self.trade_preview = preview
         self._after_trade_preview_published()
         return self.view
@@ -3208,6 +3217,7 @@ class PlacedSession:
             self._retire()
             self.view = None
             self.closed_view = closed
+            self._speaker_close = (tuple(self.target), key)
             self.trade_preview = None
             self.last_reply = key
             self._install_calculated_close(calculated)
@@ -3226,10 +3236,12 @@ class PlacedSession:
             self._retire()
             self.view = None
             self.closed_view = candidate
+            self._speaker_close = (tuple(self.target), key)
             self.trade_preview = preview
             self._after_trade_preview_published()
         else:
             self.view = self._publish(candidate)
+            self._speaker_close = None
             self.trade_preview = preview
             self._after_trade_preview_published()
         self.committed = committed
@@ -3309,6 +3321,7 @@ class PlacedSession:
         # A dismissal is not a close: the previous close kind must not linger in
         # `inspect` as if the current state were still closed by a reply.
         self.closed_view = None
+        self._speaker_close = None
         self.trade_preview = None
         return 'dismissed'
 

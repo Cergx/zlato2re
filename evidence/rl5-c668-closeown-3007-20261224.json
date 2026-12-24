@@ -1,0 +1,18 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3007},
+ "cycle": "RE-C668",
+ "revision": 2,
+ "iteration": 3007,
+ "date": "2026-12-24",
+ "topic": "r2 close ownership: speaker-close tracker (false/lost close), held-load open-page guard, calculated projection reinstall, owner-vs-buyer integrity in trade decode",
+ "verdict": "COMPLETED: all four r1-review defects reproduced pre-fix and verified fixed on the real CLI. (1) False close: _speaker_close tracker in placed_session set only on an actual close at the then-current target and cleared on page publish/dismiss; dismissing priest page 5224 without choosing 568 now refuses save (no file), stale Gryn reply cannot qualify. (2) Lost close: schema-35 load restores closed_view/_speaker_close for the restored speaker; immediate resave at the priest succeeds. (3) Held load: both walk-trade readers refuse while a page is open (transactional, before install); after dismiss the same load resumes. (4) Integrity: _decode_trade_purchase_document now requires, for a complete buyer inventory, exact (reference, amount) multiset equality between buyer known_records and the decoded Hero owner - owner money +1 tamper with unchanged receipt refuses rc2 'trade buyer inventory does not match the Hero owner'. Both trade readers also reinstall the calculated diary projection from requests (diary shows L1_Svetlograd_s1_MainQuest after resume). Help text documents the speaker save route. Tests: speaker file 3 OK (47.3s), linked walk-trade OK, gryn_trade_exchange OK, placed_checkpoint 24 OK, placed_terminal 219 OK.",
+ "legs": [
+  "replay/placed_session.py: _speaker_close tracker in open/choose/dismiss close and publish branches",
+  "replay/placed_terminal.py: writer requires close at current speaker; both walk-trade readers open-page guard + projection reinstall + close marker restore/clear; help text",
+  "replay/placed_checkpoint.py: buyer-vs-owner integrity check in _decode_trade_purchase_document",
+  "tests/test_kotar_gryn_walk_trade_speaker_checkpoint.py: close-ownership test + owner-money tamper case",
+  "runs/re-3007/probe_defects.py: pre/post defect probes"
+ ],
+ "boundary": "Restored close marker trusts the schema-35 document (only the validated speaker writer creates it; resource/receipt chains protect bytes). Non-walk trade profiles and schema-34 save semantics unchanged. PORT_ONLY calculated persistence as before.",
+ "session": {"cli": "real placed_terminal subprocesses; pre-fix probe 15.2s, post-fix probe 14.7s"}
+}

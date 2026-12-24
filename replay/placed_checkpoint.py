@@ -964,6 +964,18 @@ def _decode_trade_purchase_document(payload, expected_identity, resource_blobs,
     except TradeSnapshotError as exc:
         raise PlacedCheckpointError('trade market refused: %s' % exc) from exc
     _check_trade_market_references(market, sdb_pak)
+    # RE-C668 r2 (3007): a complete buyer inventory must reproduce the
+    # decoded Hero owner exactly (reference+amount per row); a tampered
+    # owner amount with an unchanged receipt no longer decodes.
+    if market.buyer.complete_inventory:
+        expected_rows = sorted(
+            (row.reference, row.amount) for row in market.buyer.known_records)
+        owner_rows = sorted(
+            (item.item_reference, item.amount)
+            for item in owner.current_owner.items)
+        if expected_rows != owner_rows:
+            raise PlacedCheckpointError(
+                'trade buyer inventory does not match the Hero owner')
     requests = _trade_requests_block(document['requests'])
     return (document,
             {name: float(value) for name, value in committed.items()},

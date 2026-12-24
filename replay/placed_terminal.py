@@ -2004,6 +2004,9 @@ class PlacedTerminalSession(PlacedSession):
               'approximate. In walk mode it binds only at that same '
               'closed boundary (never pre-input); saving there writes the '
               'walk trade checkpoint carrying walker position and scene. '
+              'After a purchase, a conversation closed at another packaged '
+              'speaker in the merchant level saves the walk trade speaker '
+              'checkpoint at that speaker instead. '
               'With --trade-snapshot the same ledger binds automatically at '
               'that boundary for the pinned L1_2 merchant identity.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
@@ -2633,6 +2636,9 @@ class PlacedTerminalSession(PlacedSession):
         """Decode schema 34 and install walker XY plus the purchased ledger."""
         if not getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused('the walk trade profile requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
         if payload is None:
             payload = placed_checkpoint.read_payload(path)
         try:
@@ -2672,9 +2678,12 @@ class PlacedTerminalSession(PlacedSession):
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint walker position is blocked or outside the frame')
+        prepared_calculated = self._prepare_calculated_close(
+            None, list(requests), previous=[])
         self.hero_owner = owner
         self.committed = committed
         self.quest_requests = list(requests)
+        self._install_calculated_close(prepared_calculated)
         self.trade_market = market
         self.trade_market_initial = None
         self.trade_receipt = receipt
@@ -2683,6 +2692,7 @@ class PlacedTerminalSession(PlacedSession):
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
+        self._speaker_close = None
         self.last_reply = None
         self.published = None
         self.last_clear_header = None
@@ -2704,10 +2714,11 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'walk trade speaker save requires a purchased registry '
                 'ledger at a closed speaker in the merchant level')
-        if self.closed_view is None and self.last_reply is None:
+        _close = getattr(self, '_speaker_close', None)
+        if _close is None or tuple(_close[0]) != tuple(self.target):
             raise PlacedSessionRefused(
-                'walk trade speaker save requires a closed speaker '
-                'conversation at the current target')
+                'walk trade speaker save requires a conversation closed '
+                'at the current speaker')
         from dialogue_entry import placed_person_entry
         try:
             placed_person_entry(self.levels, self.scripts, self.level,
@@ -2760,6 +2771,9 @@ class PlacedTerminalSession(PlacedSession):
         if not getattr(self, 'walk_mode', False):
             raise PlacedSessionRefused(
                 'the walk trade speaker profile requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
         if payload is None:
             payload = placed_checkpoint.read_payload(path)
         try:
@@ -2804,9 +2818,12 @@ class PlacedTerminalSession(PlacedSession):
             raise PlacedSessionRefused(
                 'checkpoint speaker walker position is blocked or outside '
                 'the frame')
+        prepared_calculated = self._prepare_calculated_close(
+            None, list(requests), previous=[])
         self.hero_owner = owner
         self.committed = committed
         self.quest_requests = list(requests)
+        self._install_calculated_close(prepared_calculated)
         self.trade_market = market
         self.trade_market_initial = None
         self.trade_receipt = receipt
@@ -2814,7 +2831,8 @@ class PlacedTerminalSession(PlacedSession):
         self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
-        self.closed_view = None
+        self.closed_view = {'kind': 'closed_without_page'}
+        self._speaker_close = (tuple(self.target), None)
         self.last_reply = None
         self.published = None
         self.last_clear_header = None
