@@ -1159,6 +1159,141 @@ def save_walk_trade_checkpoint(path, identity, committed, owner, market,
     return _atomic_write(path, payload)
 
 
+WALK_TRADE_SPEAKER_SCHEMA = 35
+WALK_TRADE_SPEAKER_PROFILE = 'calculated-placed-walk-trade-speaker-closed-progress-v1'
+
+
+def _walk_trade_speaker_walker_block(walker):
+    """Schema 35 walker: closed speaker target plus the market owner."""
+    from replay.trade_snapshot import MERCHANT_REGISTRY
+    if not isinstance(walker, dict):
+        raise PlacedCheckpointError('walk trade speaker walker must be an object')
+    _probe = {k: v for k, v in walker.items()
+              if k not in ('merchant_person_id', 'merchant_position')}
+    lattice = _walker_lattice(_probe)
+    merchant_id = walker.get('merchant_person_id')
+    merchant_position = walker.get('merchant_position')
+    entry = None
+    if isinstance(merchant_id, str) and merchant_id:
+        for candidate in MERCHANT_REGISTRY.values():
+            if (candidate['person_id'] == merchant_id
+                    and isinstance(merchant_position, (list, tuple))
+                    and tuple(candidate['position'])
+                    == tuple(merchant_position)):
+                entry = candidate
+                break
+    target = walker.get('target')
+    if (entry is None or not isinstance(walker.get('level'), str)
+            or entry['level'].casefold() != walker['level'].casefold()
+            or not isinstance(target, (list, tuple)) or len(target) != 2
+            or tuple(target) == tuple(entry['position'])
+            or not isinstance(walker.get('start'), (list, tuple))
+            or len(walker['start']) != 2
+            or not all(isinstance(v, int) and not isinstance(v, bool)
+                       and v >= 0 for v in walker['start'])):
+        raise PlacedCheckpointError(
+            'walk trade speaker walker identity is unsupported')
+    target = [_u32(target[0], 'walk trade speaker target x'),
+              _u32(target[1], 'walk trade speaker target y')]
+    merchant_position = [
+        _u32(merchant_position[0], 'walk trade speaker merchant x'),
+        _u32(merchant_position[1], 'walk trade speaker merchant y')]
+    x = _u32(walker['x'], 'walk trade speaker walker x')
+    y = _u32(walker['y'], 'walk trade speaker walker y')
+    if _u32(walker['step'], 'walk trade speaker walker step') != 12:
+        raise PlacedCheckpointError('walk trade speaker walker step must be 12')
+    start = [int(walker['start'][0]), int(walker['start'][1])]
+    if not _walker_on_lattice(x, y, start, lattice):
+        raise PlacedCheckpointError(
+            'walk trade speaker walker is off the 12px lattice')
+    return {'level': walker['level'], 'target': target,
+            'merchant_person_id': merchant_id,
+            'merchant_position': merchant_position,
+            'start': start, 'x': x, 'y': y, 'step': 12,
+            **_walker_lattice_tail(lattice, walker)}
+
+
+def _walk_trade_speaker_base_payload(document):
+    base = dict(document)
+    base.pop('walker', None)
+    base.pop('entry', None)
+    base['schema'] = TRADE_PURCHASE_SCHEMA
+    base['profile'] = TRADE_PURCHASE_PROFILE
+    return json.dumps(base, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_walk_trade_speaker_identity(payload):
+    """Read the bounded schema-35 identity without installing state."""
+    document = _json_loads(payload)
+    if (document.get('schema') != WALK_TRADE_SPEAKER_SCHEMA
+            or document.get('profile') != WALK_TRADE_SPEAKER_PROFILE):
+        raise PlacedCheckpointError(
+            'checkpoint is not a walk trade speaker document')
+    _walk_trade_speaker_walker_block(document.get('walker'))
+    _walk_trade_entry_block(document.get('entry'))
+    return read_trade_purchase_identity(
+        _walk_trade_speaker_base_payload(document))
+
+
+def read_walk_trade_speaker_entry(payload):
+    """Read the validated packaged entry block of a schema-35 document."""
+    document = _json_loads(payload)
+    if (document.get('schema') != WALK_TRADE_SPEAKER_SCHEMA
+            or document.get('profile') != WALK_TRADE_SPEAKER_PROFILE):
+        raise PlacedCheckpointError(
+            'checkpoint is not a walk trade speaker document')
+    return _walk_trade_entry_block(document.get('entry'))
+
+
+def encode_walk_trade_speaker_checkpoint(identity, committed, owner, market,
+                                         receipt, requests, walker, entry,
+                                         resource_blobs, session_values,
+                                         evaluation_digest, items_pak, sdb_pak):
+    """Schema-33 base plus speaker walker anchor and entry (schema 35)."""
+    base = _json_loads(encode_trade_purchase_checkpoint(
+        identity, committed, owner, market, receipt, requests, resource_blobs,
+        session_values, evaluation_digest, items_pak, sdb_pak))
+    base['schema'] = WALK_TRADE_SPEAKER_SCHEMA
+    base['profile'] = WALK_TRADE_SPEAKER_PROFILE
+    base['walker'] = _walk_trade_speaker_walker_block(walker)
+    base['entry'] = _walk_trade_entry_block(entry)
+    return json.dumps(base, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def decode_walk_trade_speaker_checkpoint(payload, expected_identity,
+                                         resource_blobs, expected_session,
+                                         evaluation_digest, items_pak, sdb_pak):
+    """Strict schema-35 decode; returns trade state plus the walker anchor."""
+    document = _json_loads(payload)
+    if (document.get('schema') != WALK_TRADE_SPEAKER_SCHEMA
+            or document.get('profile') != WALK_TRADE_SPEAKER_PROFILE):
+        raise PlacedCheckpointError(
+            'checkpoint is not a walk trade speaker document')
+    walker = _walk_trade_speaker_walker_block(document.get('walker'))
+    entry = _walk_trade_entry_block(document.get('entry'))
+    committed, owner, market, receipt, requests = (
+        decode_trade_purchase_checkpoint(
+            _walk_trade_speaker_base_payload(document), expected_identity,
+            resource_blobs, expected_session, evaluation_digest,
+            items_pak, sdb_pak))
+    return committed, owner, market, receipt, requests, walker, entry
+
+
+def save_walk_trade_speaker_checkpoint(path, identity, committed, owner, market,
+                                       receipt, requests, walker, entry,
+                                       resource_blobs, session_values,
+                                       evaluation_digest, items_pak, sdb_pak):
+    """Write the walk trade-speaker profile atomically."""
+    path = resolve_path(path)
+    payload = encode_walk_trade_speaker_checkpoint(
+        identity, committed, owner, market, receipt, requests, walker, entry,
+        resource_blobs, session_values, evaluation_digest,
+        items_pak, sdb_pak)
+    return _atomic_write(path, payload)
+
+
 _ENTRY_KEYS = ('name', 'x', 'y', 'direction', 'source_level', 'script_name',
                'target_level')
 

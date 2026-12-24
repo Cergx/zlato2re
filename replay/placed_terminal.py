@@ -2556,8 +2556,13 @@ class PlacedTerminalSession(PlacedSession):
         """Adopt the packaged L1_2 entry before walk geometry (schema 34)."""
         payload = placed_checkpoint.read_payload(path)
         try:
-            stored = placed_checkpoint.read_walk_trade_identity(payload)
-            entry = placed_checkpoint.read_walk_trade_entry(payload)
+            if (placed_checkpoint.document_profile(payload)
+                    == placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE):
+                stored = placed_checkpoint.read_walk_trade_speaker_identity(payload)
+                entry = placed_checkpoint.read_walk_trade_speaker_entry(payload)
+            else:
+                stored = placed_checkpoint.read_walk_trade_identity(payload)
+                entry = placed_checkpoint.read_walk_trade_entry(payload)
         except placed_checkpoint.PlacedCheckpointError as exc:
             raise PlacedSessionRefused(
                 'walk trade checkpoint refused: %s' % exc) from exc
@@ -2667,6 +2672,138 @@ class PlacedTerminalSession(PlacedSession):
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
                 'checkpoint walker position is blocked or outside the frame')
+        self.hero_owner = owner
+        self.committed = committed
+        self.quest_requests = list(requests)
+        self.trade_market = market
+        self.trade_market_initial = None
+        self.trade_receipt = receipt
+        self.walker = prepared
+        self._apply_walker_doors(walker)
+        self.checkpoint_path = path
+        self.resumed = True
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None
+        self.last_clear_header = None
+        self.trade_preview = None
+        from interaction import DialoguePresentation
+        from placed_session import DialogueDelivery
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(self.delivery.generation, False)
+        return committed
+
+    def walk_save_walk_trade_speaker_position(self, target):
+        """Save walker XY at a closed speaker with the purchased ledger (schema 35)."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('walk trade speaker save requires --walk')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss it first')
+        if self._checkpoint_profile(require_owner=True) != 'walk_trade_speaker_purchase':
+            raise PlacedSessionRefused(
+                'walk trade speaker save requires a purchased registry '
+                'ledger at a closed speaker in the merchant level')
+        if self.closed_view is None and self.last_reply is None:
+            raise PlacedSessionRefused(
+                'walk trade speaker save requires a closed speaker '
+                'conversation at the current target')
+        from dialogue_entry import placed_person_entry
+        try:
+            placed_person_entry(self.levels, self.scripts, self.level,
+                                position=tuple(self.target))
+        except Exception as exc:
+            raise PlacedSessionRefused(
+                'walk trade speaker target is not a packaged speaker: %s'
+                % exc) from exc
+        if self.script_owners:
+            raise PlacedSessionRefused(
+                'the walk trade speaker checkpoint does not represent '
+                'script-person item moves')
+        x, y = self.walker.x, self.walker.y
+        if (not isinstance(x, int) or isinstance(x, bool)
+                or not isinstance(y, int) or isinstance(y, bool)):
+            raise PlacedSessionRefused(
+                'the live walker position is not an integer pair')
+        if x < 0 or y < 0 or x >= self.walk_scene.width or y >= self.walk_scene.height:
+            raise PlacedSessionRefused(
+                'the live walker position is outside the frame')
+        if self.walker.blocked(x, y):
+            raise PlacedSessionRefused('the live walker position is blocked')
+        if self.entry_point is None:
+            start = tuple(self.walk_start)
+        else:
+            from scene_render import PERSON_UNIT
+            start = (self.entry_point['x'] * PERSON_UNIT[0]
+                     + PERSON_UNIT[0] // 2,
+                     self.entry_point['y'] * PERSON_UNIT[1]
+                     + PERSON_UNIT[1] // 2)
+        if not placed_checkpoint.walker_on_lattice(x, y, start, 'cell'):
+            raise PlacedSessionRefused(
+                'the live walker position is off the 12px lattice')
+        items, sdb = self._owner_paks()
+        walker = {'level': self.level, 'target': list(self.target),
+                  'merchant_person_id': self.trade_market.merchant_person_id,
+                  'merchant_position': list(self.trade_market.merchant_position),
+                  'start': list(start), 'x': x, 'y': y, 'step': 12,
+                  'lattice': 'cell', **self._walker_doors_field()}
+        return placed_checkpoint.save_walk_trade_speaker_checkpoint(
+            target, self.identity(), self.committed, self.hero_owner,
+            self.trade_market, self.trade_receipt, self.quest_requests,
+            walker, self.entry_point, self.owner_resource_blobs(),
+            self.session_values(),
+            evaluation_digest=self.owner_evaluation_digest(),
+            items_pak=items, sdb_pak=sdb)
+
+    def walk_load_walk_trade_speaker_position(self, path, payload=None):
+        """Decode schema 35 and install walker XY plus the purchased ledger."""
+        if not getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused(
+                'the walk trade speaker profile requires --walk')
+        if payload is None:
+            payload = placed_checkpoint.read_payload(path)
+        try:
+            stored = placed_checkpoint.read_walk_trade_speaker_identity(payload)
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'walk trade speaker checkpoint refused: %s' % exc) from exc
+        if (stored['area_key'] != self.area_key or stored['seed'] != self.seed
+                or stored['level'].casefold() != self.level.casefold()
+                or list(stored['target']) != list(self.target)):
+            raise PlacedSessionRefused(
+                'walk trade speaker checkpoint does not match this '
+                'walking invocation')
+        items, sdb = self._owner_paks()
+        try:
+            committed, owner, market, receipt, requests, walker, _entry = (
+                placed_checkpoint.decode_walk_trade_speaker_checkpoint(
+                    payload, stored, self.owner_resource_blobs(),
+                    self.session_values(),
+                    evaluation_digest=self.owner_evaluation_digest(),
+                    items_pak=items, sdb_pak=sdb))
+        except placed_checkpoint.PlacedCheckpointError as exc:
+            raise PlacedSessionRefused(
+                'walk trade speaker checkpoint refused: %s' % exc) from exc
+        if (walker['level'].casefold() != stored['level'].casefold()
+                or list(walker['target']) != list(stored['target'])
+                or walker['merchant_person_id'] != market.merchant_person_id
+                or list(walker['merchant_position'])
+                != list(market.merchant_position)):
+            raise PlacedSessionRefused(
+                'checkpoint speaker walker does not match this invocation')
+        if _entry is None:
+            self.walk_start = tuple(walker['start'])
+        if tuple(walker['start']) != tuple(self.walk_start):
+            raise PlacedSessionRefused(
+                'checkpoint speaker walker origin does not match this '
+                'invocation')
+        x, y = placed_checkpoint.canonical_walker_xy(walker)
+        from scene_render import Player as _Player
+        prepared = _Player(self.walk_scene, x, y, native=True)
+        if prepared.blocked(x, y):
+            raise PlacedSessionRefused(
+                'checkpoint speaker walker position is blocked or outside '
+                'the frame')
         self.hero_owner = owner
         self.committed = committed
         self.quest_requests = list(requests)
@@ -6530,6 +6667,12 @@ class PlacedTerminalSession(PlacedSession):
                             saved = {'path': str(target), 'bytes': size,
                                      'committed': dict(self.committed),
                                      'profile': placed_checkpoint.WALK_TRADE_PURCHASE_PROFILE}
+                        elif profile == 'walk_trade_speaker_purchase':
+                            size = self.walk_save_walk_trade_speaker_position(target)
+                            self.checkpoint_path = str(target)
+                            saved = {'path': str(target), 'bytes': size,
+                                     'committed': dict(self.committed),
+                                     'profile': placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE}
                         else:
                             self.walk_require_save_context()
                             if profile == 'owner':
@@ -6580,7 +6723,10 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: use load <checkpoint-path>; state unchanged.',
                           file=stdout)
                     continue
-                if self.trade_market is not None:
+                if self.trade_market_initial is not None:
+                    # RE-C668 (3005): only a captured (session-only)
+                    # ledger blocks held load; a checkpoint-installed
+                    # market (trade_market_initial is None) may load.
                     print('Refused: captured trade ledger is session-only and '
                           'cannot be checkpoint-loaded; state unchanged.',
                           file=stdout)
@@ -6597,6 +6743,7 @@ class PlacedTerminalSession(PlacedSession):
                                 placed_checkpoint.POST_AUDIENCE_PROFILE,
                                 placed_checkpoint.L33_P333_PROFILE,
                                 placed_checkpoint.WALK_TRADE_PURCHASE_PROFILE,
+                                placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE,
                                 placed_checkpoint.P344_CLOSED_PROFILE)
                                 and self.walk_companion_context() is None):
                             self.walk_require_commander('load')
@@ -6652,6 +6799,11 @@ class PlacedTerminalSession(PlacedSession):
                             raise PlacedSessionRefused(
                                 'the walk trade profile requires --walk')
                         committed = self.walk_load_walk_trade_position(path)
+                    elif profile == placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE:
+                        if not getattr(self, 'walk_mode', False):
+                            raise PlacedSessionRefused(
+                                'the walk trade speaker profile requires --walk')
+                        committed = self.walk_load_walk_trade_speaker_position(path)
                     elif profile == placed_checkpoint.POST_8390_PROFILE:
                         if not getattr(self, 'walk_mode', False):
                             raise PlacedSessionRefused(
@@ -7585,6 +7737,8 @@ def main(argv=None):
                 stored = placed_checkpoint.read_trade_purchase_identity(payload)
             elif profile == placed_checkpoint.WALK_TRADE_PURCHASE_PROFILE:
                 stored = placed_checkpoint.read_walk_trade_identity(payload)
+            elif profile == placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE:
+                stored = placed_checkpoint.read_walk_trade_speaker_identity(payload)
             else:
                 stored = None
             if stored is not None:
@@ -7650,6 +7804,7 @@ def main(argv=None):
                                   placed_checkpoint.P344_CLOSED_PROFILE,
                                   placed_checkpoint.POST_7651_PROFILE,
                                   placed_checkpoint.WALK_TRADE_PURCHASE_PROFILE,
+                                  placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE,
                                   placed_checkpoint.COMMANDER_CLOSE_PROFILE))
             if walker_profile:
                 if not args.walk:
@@ -7683,6 +7838,10 @@ def main(argv=None):
                     session.walk_adopt_walk_trade_entry(args.resume_checkpoint)
                     session.walk_enable()
                     session.walk_load_walk_trade_position(args.resume_checkpoint)
+                elif profile == placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE:
+                    session.walk_adopt_walk_trade_entry(args.resume_checkpoint)
+                    session.walk_enable()
+                    session.walk_load_walk_trade_speaker_position(args.resume_checkpoint)
                 else:
                     if profile in (
                             placed_checkpoint.JOURNEY_WALK_PROFILE,
@@ -7694,6 +7853,8 @@ def main(argv=None):
                         session.walk_load_companion_position(args.resume_checkpoint, startup=True)
                     elif profile == placed_checkpoint.WALK_TRADE_PURCHASE_PROFILE:
                         session.walk_load_walk_trade_position(args.resume_checkpoint)
+                    elif profile == placed_checkpoint.WALK_TRADE_SPEAKER_PROFILE:
+                        session.walk_load_walk_trade_speaker_position(args.resume_checkpoint)
                     elif profile == placed_checkpoint.JOURNEY_WALK_PROFILE:
                         session.walk_load_journey_position(args.resume_checkpoint)
                     elif profile == placed_checkpoint.GUARDIAN_WALK_PROFILE:

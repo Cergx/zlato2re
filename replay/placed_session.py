@@ -1263,6 +1263,23 @@ class PlacedSession:
                 and self.area_key == 'L3_1'
                 and market.merchant_person_id
                 == 'L4_1.P300_Marvian_Trader')
+            if (getattr(self, 'walk_mode', False)
+                    and merchant_level is not None
+                    and self.level.casefold() == merchant_level
+                    and self.area_key == 'RL_5'
+                    and tuple(self.target)
+                    != tuple(market.merchant_position)):
+                # RE-C668 (3005): a walking session that bought from a
+                # registry merchant in this level, then closed a
+                # conversation with another packaged speaker here,
+                # checkpoints the speaker context separately from the
+                # market owner (schema 35). The writer validates the
+                # speaker against packaged placements.
+                if require_owner and (self.hero_owner is None
+                                      or not self.hero_owner.current_owner.items):
+                    raise PlacedSessionRefused(
+                        'no earned calculated Hero owner is available to save')
+                return 'walk_trade_speaker_purchase'
             if (self.level.casefold() != merchant_level
                     or tuple(self.target) != tuple(market.merchant_position)
                     or (self.area_key != 'RL_5' and not p300_context)):

@@ -1,0 +1,139 @@
+"""RE-C668: save after closing the priest conversation keeps Gryn's axe."""
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
+
+SNAPSHOT = 'tests/fixtures/gryn_purchase_snapshot.json'
+
+
+def _run_child(argv, script_lines, timeout=600):
+    script = ('\n'.join(script_lines) + '\n').encode('utf-8')
+    return subprocess.run(
+        [sys.executable, '-B', '-m', 'replay.placed_terminal'] + argv,
+        input=script, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        cwd=str(ROOT), timeout=timeout)
+
+
+class KotarGrynWalkTradeSpeakerCheckpointTest(unittest.TestCase):
+    def test_postclose_save_resumes_and_preserves_purchase(self):
+        tmpdir = tempfile.mkdtemp(prefix='walk-trade-speaker-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        before_rel = (base / 'priest-before.sav.json').as_posix()
+        post_rel = (base / 'priest-postclose.sav.json').as_posix()
+        sale_rel = (base / 'priest-postsale.sav.json').as_posix()
+        try:
+            # Writer: earn Kotar route, buy axe 325 at Gryn, walk to the
+            # priest, save BEFORE (schema 34), open page 5224, close with
+            # reply 568, then save AT the priest (schema 35).
+            writer = _run_child(
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', SNAPSHOT],
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-select tg_exit_L1_2.scr 28 2935',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'trade-quote 325', 'choose 2', 'choose 1',
+                 'trade-quote 325',
+                 'trade-buy 325',
+                 'go L0.P741_priest1',
+                 'save ' + before_rel,
+                 'open', 'choose 1',
+                 'save ' + post_rel,
+                 'quit'])
+            wout = writer.stdout
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            self.assertIn(b'Wallets: Hero 1000->720; Gryn 822->1102.', wout)
+            endpoint = re.search(
+                rb'Arrived: speaker=L0\.P741_priest1 source=\d+,\d+ '
+                rb'endpoint=(\d+),(\d+) steps=\d+', wout)
+            self.assertIsNotNone(endpoint, wout[-2000:])
+            ex, ey = endpoint.group(1), endpoint.group(2)
+            self.assertIn(b'Page 5224 (L0.P741_priest1)', wout)
+            self.assertIn(b'Choice 1 -> reply 568.', wout)
+            self.assertTrue((ROOT / post_rel).exists())
+            post_sha = hashlib.sha256(
+                (ROOT / post_rel).read_bytes()).hexdigest()
+
+            # Reader: fresh process, ONLY the post-close save. Held loads:
+            # own document resumes, the before document (merchant target)
+            # refuses with state preserved, retry resumes again.
+            reader = _run_child(
+                ['--walk', '--resume-checkpoint', post_rel],
+                ['map', 'inspect', 'inventory', 'quest-requests',
+                 'trade-state',
+                 'load ' + post_rel,
+                 'trade-state',
+                 'load ' + before_rel,
+                 'trade-state',
+                 'load ' + post_rel,
+                 'trade-state',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'choose 2', 'choose 1',
+                 'trade-state', 'trade-quote 325', 'trade-buy 325',
+                 'trade-state',
+                 'trade-sell 325',
+                 'save ' + sale_rel,
+                 'load ' + sale_rel,
+                 'trade-state',
+                 'quit'])
+            rout = reader.stdout
+            self.assertEqual(reader.returncode, 0, reader.stderr[-2000:])
+            self.assertNotIn(b'Traceback', reader.stderr)
+            self.assertIn(b'Walker: x=' + ex + b' y=' + ey, rout)
+            self.assertIn(b'nearest=L0.P741_priest1@289,59', rout)
+            self.assertIn(b'L1_Svetlograd_s1_MainQuest', rout)
+            self.assertIn(b'RS_StageEnable', rout)
+            self.assertEqual(
+                rout.count(b'kind=18 reference=812 amount=720'), 2)
+            self.assertEqual(
+                rout.count(b'kind=25 reference=1019 amount=1'), 2)
+            self.assertEqual(rout.count(b'Resumed committed'), 3)
+            self.assertEqual(
+                rout.count(b'checkpoint does not match this walking '
+                           b'invocation'), 1)
+            self.assertIn(b'Hero owner=171 wallet=720', rout)
+            self.assertIn(b'Gryn owner=138 wallet=1102', rout)
+            self.assertIn(b'Arrived: speaker=L1_2.P388_Kojemyaka', rout)
+            # Repeat purchase refused without mutation, then one sale.
+            self.assertIn(
+                b'trade purchase failed: captured instance is no longer '
+                b'seller-owned; state unchanged.', rout)
+            self.assertIn(b'instance=325 ref=491 x1 for 44', rout)
+            self.assertIn(b'Hero 720->764; Gryn 1102->1058', rout)
+            self.assertIn(b'revision=2', rout)
+            self.assertEqual(hashlib.sha256(
+                (ROOT / post_rel).read_bytes()).hexdigest(), post_sha)
+
+            # Fresh process resumes the post-sale ledger at Gryn.
+            seller = _run_child(
+                ['--walk', '--resume-checkpoint', sale_rel],
+                ['trade-state', 'map', 'quit'])
+            self.assertEqual(seller.returncode, 0, seller.stderr[-2000:])
+            self.assertIn(b'revision=2', seller.stdout)
+            self.assertIn(b'Hero owner=171 wallet=764', seller.stdout)
+            self.assertIn(b'Gryn owner=138 wallet=1058', seller.stdout)
+            self.assertIn(b'nearest=L1_2.P388_Kojemyaka@238,266',
+                          seller.stdout)
+
+            # Substitution control: the before document cannot resume as
+            # the priest-targeted invocation even with matching wallets.
+            subst = _run_child(
+                ['--walk', '--level', 'l1_2', '--x', '289', '--y', '59',
+                 '--resume-checkpoint', before_rel],
+                ['quit'])
+            self.assertEqual(subst.returncode, 2)
+            self.assertIn(b'destination does not match', subst.stderr)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    unittest.main()

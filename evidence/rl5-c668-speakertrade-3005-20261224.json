@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3005},
+ "cycle": "RE-C668",
+ "revision": 1,
+ "iteration": 3005,
+ "date": "2026-12-24",
+ "topic": "schema 35 walk-trade-speaker checkpoint: save after closing priest conversation 568 retains Gryn purchase; held-load guard distinguishes captured vs checkpoint-installed ledger",
+ "verdict": "COMPLETED: reproduced r5-plan refusal verbatim at the priest after reply 568 (trade-purchase checkpoint supports only registry merchants at market position). New strict profile schema 35 (calculated-placed-walk-trade-speaker-closed-progress-v1): identity is the closed speaker, walker block stores merchant_person_id/position separately, packaged entry reused, schema-33 base unchanged (schema 34 documents stay readable). Writer validates packaged speaker placement and a closed conversation; reader startup inference, adopt-entry, held load and fresh resume all wired. Held-load guard now refuses only captured session-only ledgers (trade_market_initial), so checkpoint-installed markets can held-load: own doc resumes, merchant-target before-doc refuses at priest with state preserved, retry succeeds. Fresh-process acceptance: XY 3402,589, nearest priest 289,59, money 720, bracelet 1019, axe 325@491, Gryn 1102, revision 1; walk back, repeat buy refused unmutated, sell once 44 -> 764/1058 revision 2, reopened in another fresh process. Before-doc substitution at priest context refused (rc2 destination mismatch). New regression test OK 16.6s; linked walk-trade OK; gryn_trade_exchange OK; run_all placed_checkpoint 24 OK, placed_terminal 219 OK.",
+ "legs": [
+  "replay/placed_checkpoint.py: schema 35 constants, _walk_trade_speaker_walker_block, identity/entry readers, encode/decode/save",
+  "replay/placed_session.py: _checkpoint_profile walk_trade_speaker_purchase branch (walk mode, same merchant level, RL_5, non-merchant target)",
+  "replay/placed_terminal.py: walk_save/load_walk_trade_speaker_position, adopt-entry profile branch, save/load dispatch, startup inference and resume branches, held-load guard on trade_market_initial",
+  "tests/test_kotar_gryn_walk_trade_speaker_checkpoint.py: end-to-end writer/reader/sale/substitution regression"
+ ],
+ "boundary": "PORT_ONLY calculated checkpoint with captured ledger; not native save compatibility or general world persistence. Speaker context is the closed packaged target in the merchant level; arbitrary coordinates still refuse via placement validation. Non-walk trade profiles unchanged.",
+ "session": {"cli": "real placed_terminal subprocesses (writer/reader/seller/substitute), artefacts under runs/re-3005/"}
+}
