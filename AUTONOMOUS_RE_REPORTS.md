@@ -35,3 +35,23 @@ Outcome: ноги 4–5 плана выполнены на реальном CLI;
 
 Evidence: `evidence/rl5-c669-return-3010-20261224.json`, пробы в `runs/re-3010/`. Остаётся финальное ревью приёмки C669.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3011, "iteration_id": "Iteration3011", "cycle_id": "RE-C669", "started_utc": "2026-12-24T18:06:27.885556+00:00"} -->
+
+<!-- re-report {"iteration": 3011, "iteration_id": "Iteration3011", "cycle_id": "RE-C669", "outcome": "completed", "body_sha256": "23865720f4a65993e6defdea98f6e151facea5e34d80ba8a4dd3fb8ab7d1c922"} -->
+# RE-C669 r2, старт 3011 — привязки origin и trio
+
+Outcome: все три дефекта ревью r1 устранены и запинены на реальном CLI.
+
+**Origin binding:** оба journey loader'а теперь подменяют expected origin start независимо объявленным fresh start (`_declared_origin_start`: packaged producer claim или walk anchor, зеркало entry-free ветки walk_enable) до decode — документ не может сам принять свой start. Coordinated false-start проба (только origin.start и walker.start +12x, XY неизменен на сдвинутой решётке) отказывает rc2 «checkpoint restart origin does not match this invocation»; подлинный документ проходит, restart по-прежнему (3354,643).
+
+**Trio binding:** decode journey требует identity level/target == destination выбранного trio. Перемаркированный interior→town и town→interior документы отказывают rc2 «identity destination does not match the checkpoint profile»; подлинный town schema-16 по-прежнему resumes (3714,463).
+
+**Held две позиции:** в одном процессе held loads moved (786,688) → landing (774,688) → moved — центры карты следуют за каждым load, no-op load исключён.
+
+**Evidence hygiene:** исправленный прогон test_journey_walk сохранён отдельным логом `runs/re-3011/journeywalk-green.log` (2 OK), исходный red log не перезаписан.
+
+Тесты: interior-файл 3 OK (118,7 с), journey_walk 2 OK.
+
+Evidence: `evidence/rl5-c669-originbind-3011-20261224.json`. Далее — финальное ревью приёмки r2.
+<!-- /re-report -->
