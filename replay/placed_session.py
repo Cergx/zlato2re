@@ -1580,8 +1580,15 @@ class PlacedSession:
         level = identity['level'].casefold()
         level_key = 'levels\\lvl\\%s.lvl' % level
         if level_key not in self.levels.by_name:
-            raise PlacedSessionRefused(
-                'the destination scene %s is not packaged' % level_key)
+            # RE-C669 (3009): sub-area interiors bind the parent level
+            # geometry (same binding scene_render.load_scene uses).
+            from travel import geometry_parent_level
+            parent_key = ('levels\\lvl\\%s.lvl'
+                          % geometry_parent_level(level, self.levels))
+            if parent_key not in self.levels.by_name:
+                raise PlacedSessionRefused(
+                    'the destination scene %s is not packaged' % level_key)
+            level_key = parent_key
         blobs[level_key] = self.levels.read(level_key)
         for prefix in ('levels\\single\\', 'levels\\multiplayer\\'):
             member = prefix + level + '\\' + level + '.sef'

@@ -2895,6 +2895,16 @@ def save_p551_request_checkpoint(path, identity, committed, requests,
 JOURNEY_WALK_SCHEMA = 16
 JOURNEY_WALK_PROFILE = 'calculated-placed-journey-walk-closed-progress-v1'
 JOURNEY_WALK_DESTINATION = {'level': 'l1_2', 'target': [309, 51]}
+# RE-C669 (3009): the same closed journey contract inside the L1_2_1
+# town interior (no speaker near the landing), as its own bounded
+# profile; schema-16 town documents are untouched.
+JOURNEY_INTERIOR_SCHEMA = 36
+JOURNEY_INTERIOR_PROFILE = 'calculated-placed-journey-interior-walk-closed-progress-v1'
+JOURNEY_INTERIOR_DESTINATION = {'level': 'l1_2_1', 'target': [64, 76]}
+JOURNEY_INTERIOR_ENTRY = {
+    'name': 'L1_2_1_e_L1_2', 'x': 64, 'y': 76, 'direction': 1,
+    'source_level': 'l1_2', 'script_name': 'tg_exit_L1_2_1.scr',
+    'target_level': 'L1_2_1'}
 JOURNEY_WALK_CONTINUATION = {'level': 'l1_2', 'target': [289, 59]}
 RETURNED_COMMANDER_PROFILE = (
     'calculated-placed-returned-commander-walk-closed-progress-v1')
@@ -3190,10 +3200,13 @@ def save_returned_journey_walk_checkpoint(
 def encode_journey_walk_checkpoint(identity, committed, owner, walker, origin,
                                    resource_blobs, session_values,
                                    evaluation_digest, items_pak, sdb_pak,
-                                   requests, diary, script_owners=None):
+                                   requests, diary, script_owners=None,
+                                   destination=JOURNEY_WALK_DESTINATION,
+                                   schema=JOURNEY_WALK_SCHEMA,
+                                   profile=JOURNEY_WALK_PROFILE):
     document = {
-        'schema': JOURNEY_WALK_SCHEMA,
-        'profile': JOURNEY_WALK_PROFILE,
+        'schema': schema,
+        'profile': profile,
         'boundary': 'closed',
         'identity': _journey_identity_block(identity),
         'origin': _journey_walk_origin_block(origin),
@@ -3205,38 +3218,43 @@ def encode_journey_walk_checkpoint(identity, committed, owner, walker, origin,
         'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
         'requests': _farewell_requests_block(requests),
         'diary': _farewell_diary_block(diary),
-        'walker': _journey_walker_block(walker),
+        'walker': _journey_walker_block(walker, destination),
     }
     return json.dumps(document, sort_keys=True,
                       ensure_ascii=False).encode('utf-8')
 
 
-def read_journey_walk_identity(payload):
+def read_journey_walk_identity(payload, schema=JOURNEY_WALK_SCHEMA,
+                               profile=JOURNEY_WALK_PROFILE,
+                               destination=JOURNEY_WALK_DESTINATION):
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
                      'committed', 'session', 'evaluation_sha256',
                      'resource_sha256', 'owner', 'script_owners', 'requests',
                      'diary', 'walker'), 'checkpoint')
-    if (document['schema'] != JOURNEY_WALK_SCHEMA
-            or document['profile'] != JOURNEY_WALK_PROFILE
+    if (document['schema'] != schema
+            or document['profile'] != profile
             or document['boundary'] != 'closed'):
         raise PlacedCheckpointError('checkpoint is not a journey walker document')
     return {'identity': _journey_identity_block(document['identity']),
             'origin': _journey_walk_origin_block(document['origin']),
-            'walker': _journey_walker_block(document['walker'])}
+            'walker': _journey_walker_block(document['walker'], destination)}
 
 
 def decode_journey_walk_checkpoint(payload, expected_identity,
                                    expected_origin, resource_blobs,
                                    expected_session, evaluation_digest,
-                                   items_pak, sdb_pak):
+                                   items_pak, sdb_pak,
+                                   destination=JOURNEY_WALK_DESTINATION,
+                                   schema=JOURNEY_WALK_SCHEMA,
+                                   profile=JOURNEY_WALK_PROFILE):
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
                      'committed', 'session', 'evaluation_sha256',
                      'resource_sha256', 'owner', 'script_owners', 'requests',
                      'diary', 'walker'), 'checkpoint')
-    if (document['schema'] != JOURNEY_WALK_SCHEMA
-            or document['profile'] != JOURNEY_WALK_PROFILE
+    if (document['schema'] != schema
+            or document['profile'] != profile
             or document['boundary'] != 'closed'):
         raise PlacedCheckpointError('checkpoint is not a journey walker document')
     if document['identity'] != _journey_identity_block(expected_identity):
@@ -3280,7 +3298,7 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
             'the journey checkpoint cannot carry script-person item moves')
     requests = _farewell_requests_block(document['requests'])
     diary = _decode_farewell_diary_block(document['diary'])
-    walker = _journey_walker_block(document['walker'])
+    walker = _journey_walker_block(document['walker'], destination)
     origin = _journey_walk_origin_block(document['origin'])
     return committed, owner, requests, diary, walker, origin
 
@@ -3413,12 +3431,16 @@ def save_returned_commander_checkpoint(path, identity, committed, owner,
 def save_journey_walk_checkpoint(path, identity, committed, owner, walker,
                                  origin, resource_blobs, session_values,
                                  evaluation_digest, items_pak, sdb_pak,
-                                 requests, diary, script_owners=None):
+                                 requests, diary, script_owners=None,
+                                 destination=JOURNEY_WALK_DESTINATION,
+                                 schema=JOURNEY_WALK_SCHEMA,
+                                 profile=JOURNEY_WALK_PROFILE):
     path = resolve_path(path)
     payload = encode_journey_walk_checkpoint(
         identity, committed, owner, walker, origin, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak, requests,
-        diary, script_owners=script_owners)
+        diary, script_owners=script_owners, destination=destination,
+        schema=schema, profile=profile)
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-journey-walk-checkpoint-',

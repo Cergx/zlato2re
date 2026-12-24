@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3009},
+ "cycle": "RE-C669",
+ "revision": 1,
+ "iteration": 3009,
+ "date": "2026-12-24",
+ "topic": "schema 36 journey-interior checkpoint: earned save inside L1_2_1, fresh resume at moved XY, resave and resume; journey codec parameterized by destination trio",
+ "verdict": "COMPLETED (legs 1-3 of plan): reproduced the 2997 refusal in L1_2_1 (nearest none at walker 1182,580). Journey codec parameterized (destination/schema/profile kwargs with schema-16 defaults unchanged); new bounded schema 36 JOURNEY_INTERIOR_DESTINATION l1_2_1/[64,76] with exact packaged entry L1_2_1_e_L1_2. Gates fixed together: _journey_snapshot_identity generalized by entry target_level, walk_require_save_context admits the exact interior entry, journey resource blobs bind parent geometry for sub-areas without own .lvl (mirrors scene_render), save/load/startup/adopt wiring selects the trio by document profile. Writer saves at landing (1182,580) and after walk step to moved XY (786,688); fresh resume restores level/XY/entry/origin, money 1000, bracelet 1019, Kotar+main quest committed 1, requests road/road_1, diary root 482; immediate resave + fresh resume of the copy verified. Tests: new interior test OK (14.4s), test_journey_walk 2 OK (schema-16 regression; one edit-tool suffix loss in startup inference found and fixed). Legs 4-5 (exit return to town/priest, restart-to-origin, tamper battery) remain for 3010.",
+ "legs": [
+  "replay/placed_checkpoint.py: JOURNEY_INTERIOR_* constants; encode/read/decode/save journey parameterized by destination trio",
+  "replay/placed_terminal.py: snapshot identity generalization, interior save-context branch, interior save branch, load trio selection, held/startup/adopt wiring, help text",
+  "replay/placed_session.py: journey blobs parent-geometry fallback",
+  "tests/test_journey_interior_walk.py: end-to-end interior save/resume/resave"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (schema 36), RL_5 seed 12345; schema-16 town documents unchanged and readable. Exit-return and tamper controls pending 3010 - not claimed here.",
+ "session": {"cli": "real placed_terminal subprocesses; probes under runs/re-3009/"}
+}
