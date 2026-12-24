@@ -19,3 +19,19 @@ Outcome: отказ воспроизведён дословно и устран�
 
 Evidence: `evidence/rl5-c668-speakertrade-3005-20261224.json`. Далее по плану C668 — остальные acceptance-границы при необходимости и ревью после накопления стартов.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3006, "iteration_id": "Iteration3006", "cycle_id": "RE-C668", "started_utc": "2026-12-24T17:04:21.716943+00:00"} -->
+
+<!-- re-report {"iteration": 3006, "iteration_id": "Iteration3006", "cycle_id": "RE-C668", "outcome": "completed", "body_sha256": "1b88eb9b56919773859a6838bd78115c7065b94c66ed8322f4a09f5557b4c68c"} -->
+# RE-C668 r1, старт 3006 — негативные границы schema 35
+
+Outcome: батарея отказов подтверждена на реальном CLI и запинена тестом; дефектов продукта не найдено, код не менялся.
+
+**Writer:** save при открытой странице 5224 отказывает («cannot save while a page is open»), предсуществующий sentinel-файл остаётся байт-в-байт; после закрытия reply 568 save в отсутствующий путь успешен (schema 35).
+
+**Tamper (каждый — свежий процесс, rc=2, без публикации Walker):** walker x вне решётки; merchant_position не реестровая; merchant_person_id неизвестен; entry.name не уникальная packaged entry; identity.target заменён на торговца; walker.target заменён на торговца; schema понижена до 34; market revision обнулён (некупленный ледгер).
+
+Тест `test_open_page_refusal_and_tamper_battery` OK (2 теста, 33,8 с). Evidence: `evidence/rl5-c668-speakerneg-3006-20261224.json`, пробы в `runs/re-3006/`.
+
+Остаётся по плану C668: финальное ревью приёмки (N=6, дедлайн 3010) — на следующем continuation.
+<!-- /re-report -->
