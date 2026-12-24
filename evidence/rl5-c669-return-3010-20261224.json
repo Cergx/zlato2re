@@ -1,0 +1,15 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3010},
+ "cycle": "RE-C669",
+ "revision": 1,
+ "iteration": 3010,
+ "date": "2026-12-24",
+ "topic": "legs 4-5: exit return interior->town->priest with reward continuity, restart to l1_3 origin, tamper battery and held-refusal chain",
+ "verdict": "COMPLETED: from the resumed interior copy, exit-go tg_exit_L1_2.scr reaches the town landing via active-mask hit (source 1218,616), go priest + page 5224 + reply 568 closes with money 1000/bracelet/diary root 482 intact; restart restores fresh l1_3 (284,68) walker (3354,643). Tamper battery on schema-36 copies refuses rc2 with no Walker publication: entry name, identity target, committed Kotar_povtor 0, owner money +1, blocked-but-on-lattice XY (954,607 cell 79,67, verified blocked offline in the packaged scene). Coordinated false origin (origin.start + walker.start + XY shifted together) refuses under an explicit l1_3 invocation context (destination mismatch at adoption); with checkpoint-only launch the document origin is authoritative by design, same as schema-16 town documents - recorded honestly, not claimed closed. Held chain: blocked doc refused, good load resumes, resave succeeds; open-page save at the priest refuses with sentinel bytes intact and reply 568 still answered afterwards. Unearned route (no farewell dialogue) refuses interior save for lack of earned owner, no file written. Tests: interior file 2 OK (47.9s). No product code changed in this start.",
+ "legs": [
+  "tests/test_journey_interior_walk.py: test_return_to_priest_restart_and_tamper_battery",
+  "runs/re-3010/probe_return.py, probe_leg5.py, probe_leg5b.py + artefacts"
+ ],
+ "boundary": "Coordinated-origin forgery without explicit invocation context remains self-consistent by checkpoint-only design (origin adopted from the document, as schema 16); explicit-context resume refuses it. PORT_ONLY calculated persistence as before.",
+ "session": {"cli": "real placed_terminal subprocesses; probes 4.1s/23.0s/7.0s"}
+}

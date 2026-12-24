@@ -1,4 +1,6 @@
 """RE-C669: earned save inside L1_2_1, fresh resume, resave and resume."""
+import copy
+import json
 import re
 import shutil
 import subprocess
@@ -80,6 +82,145 @@ class JourneyInteriorWalkTest(unittest.TestCase):
                              resaver.stderr[-1000:])
             self.assertTrue((ROOT / again_rel).exists())
             check_resume(again_rel, 'resaved')
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+    def test_return_to_priest_restart_and_tamper_battery(self):
+        tmpdir = tempfile.mkdtemp(prefix='journey-interior-neg-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        moved_rel = (base / 'interior-moved.sav.json').as_posix()
+        sentinel_rel = (base / 'sentinel.sav.json').as_posix()
+        resave_rel = (base / 'held-resaved.sav.json').as_posix()
+        sentinel = b'SENTINEL-3010'
+        try:
+            writer = _run_child(
+                WALK_ARGS,
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-go tg_exit_L1_2.scr',
+                 'exit-go tg_exit_L1_2_1.scr',
+                 'walk 1 0 5',
+                 'save ' + moved_rel,
+                 'quit'])
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            self.assertTrue((ROOT / moved_rel).exists())
+            doc = json.loads((ROOT / moved_rel).read_text(encoding='utf-8'))
+            self.assertEqual(doc['schema'], 36)
+
+            # Leg 4: resumed interior -> exit to town (active-mask hit,
+            # town landing source 1218,616) -> priest 5224/568 ->
+            # restart returns to the fresh l1_3 origin.
+            ret = _run_child(
+                ['--walk', '--resume-checkpoint', moved_rel],
+                ['exit-go tg_exit_L1_2.scr',
+                 'go L0.P741_priest1',
+                 'open', 'choose 1',
+                 'inventory', 'diary',
+                 'restart', 'inspect',
+                 'quit'])
+            rout = ret.stdout
+            self.assertEqual(ret.returncode, 0, ret.stderr[-2000:])
+            self.assertIn(b'mask=hit', rout)
+            self.assertIn(b'source=1218,616', rout)
+            self.assertIn(b'Page 5224 (L0.P741_priest1)', rout)
+            self.assertIn(b'Choice 1 -> reply 568.', rout)
+            self.assertIn(b'kind=18 reference=812 amount=1000', rout)
+            self.assertIn(b'root key=482', rout)
+            self.assertIn(b'Walker: x=3354 y=643 cell=279,71', rout)
+            self.assertIn(b'nearest=L1_3.P1_Kotar@284,68', rout)
+
+            # Leg 5 tamper battery on copies of the interior document.
+            def refused_resume(name, mutate, argv=None):
+                tampered = copy.deepcopy(doc)
+                mutate(tampered)
+                rel = (base / ('tamper-%s.sav.json' % name)).as_posix()
+                (ROOT / rel).write_text(
+                    json.dumps(tampered, sort_keys=True, ensure_ascii=False),
+                    encoding='utf-8')
+                proc = _run_child(
+                    argv or ['--walk', '--resume-checkpoint', rel],
+                    ['map', 'quit'])
+                self.assertEqual(proc.returncode, 2,
+                                 (name, proc.stdout[-300:],
+                                  proc.stderr[-300:]))
+                self.assertNotIn(b'Walker:', proc.stdout)
+
+            refused_resume(
+                'entry', lambda d: d['identity']['entry_point'].__setitem__(
+                    'name', 'Bogus'))
+            refused_resume(
+                'target', lambda d: d['identity'].__setitem__(
+                    'target', [65, 76]))
+            refused_resume(
+                'committed', lambda d: d['committed'].__setitem__(
+                    'Kotar_povtor', 0.0))
+            refused_resume(
+                'owner-money', lambda d: [
+                    i.__setitem__('amount', i['amount'] + 1)
+                    for i in d['owner']['items']
+                    if i['item_reference'] == 812])
+            # Blocked but on-lattice destination cell (79,67).
+            refused_resume(
+                'blocked', lambda d: (
+                    d['walker'].__setitem__('x', 954),
+                    d['walker'].__setitem__('y', 607)))
+
+            def false_origin(d):
+                d['origin']['start'] = [3366, 643]
+                d['walker']['start'] = [3366, 643]
+                d['walker']['x'] += 12
+            false_rel = (base / 'tamper-false-origin.sav.json').as_posix()
+            forged = copy.deepcopy(doc)
+            false_origin(forged)
+            (ROOT / false_rel).write_text(
+                json.dumps(forged, sort_keys=True, ensure_ascii=False),
+                encoding='utf-8')
+            proc = _run_child(
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--resume-checkpoint', false_rel],
+                ['map', 'quit'])
+            self.assertEqual(proc.returncode, 2, proc.stderr[-400:])
+            self.assertNotIn(b'Walker:', proc.stdout)
+
+            # Held late refusal (blocked doc) -> good load -> resave;
+            # open-page save refuses without overwriting the sentinel;
+            # the offered 568 is still answered afterwards.
+            blocked_rel = (base / 'tamper-blocked.sav.json').as_posix()
+            (ROOT / sentinel_rel).write_bytes(sentinel)
+            held = _run_child(
+                ['--walk', '--resume-checkpoint', moved_rel],
+                ['load ' + blocked_rel,
+                 'load ' + moved_rel,
+                 'save ' + resave_rel,
+                 'exit-go tg_exit_L1_2.scr',
+                 'go L0.P741_priest1',
+                 'open',
+                 'save ' + sentinel_rel,
+                 'choose 1',
+                 'quit'])
+            hout = held.stdout
+            self.assertEqual(held.returncode, 0, held.stderr[-2000:])
+            self.assertEqual(hout.count(b'blocked or outside'), 1)
+            self.assertEqual(hout.count(b'Resumed committed'), 1)
+            self.assertTrue((ROOT / resave_rel).exists())
+            self.assertEqual(
+                hout.count(b'cannot save while a page is open'), 1)
+            self.assertEqual((ROOT / sentinel_rel).read_bytes(), sentinel)
+            self.assertIn(b'Choice 1 -> reply 568.', hout)
+
+            # Unearned route: no farewell dialogue -> interior save
+            # refuses for lack of the earned owner, no file written.
+            unearned_rel = (base / 'unearned.sav.json').as_posix()
+            unearned = _run_child(
+                WALK_ARGS,
+                ['exit-go tg_exit_L1_2.scr',
+                 'exit-go tg_exit_L1_2_1.scr',
+                 'save ' + unearned_rel,
+                 'quit'])
+            self.assertEqual(unearned.returncode, 0,
+                             unearned.stderr[-2000:])
+            self.assertIn(b'no earned calculated Hero owner', unearned.stdout)
+            self.assertFalse((ROOT / unearned_rel).exists())
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
