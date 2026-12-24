@@ -1,5 +1,7 @@
 """RE-C668: save after closing the priest conversation keeps Gryn's axe."""
+import copy
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -131,6 +133,81 @@ class KotarGrynWalkTradeSpeakerCheckpointTest(unittest.TestCase):
                 ['quit'])
             self.assertEqual(subst.returncode, 2)
             self.assertIn(b'destination does not match', subst.stderr)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+    def test_open_page_refusal_and_tamper_battery(self):
+        tmpdir = tempfile.mkdtemp(prefix='walk-trade-speaker-neg-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        post_rel = (base / 'priest-postclose.sav.json').as_posix()
+        sentinel_rel = (base / 'sentinel.sav.json').as_posix()
+        sentinel = b'SENTINEL-DO-NOT-OVERWRITE'
+        try:
+            (ROOT / sentinel_rel).write_bytes(sentinel)
+            # Open-page save refuses and never overwrites the sentinel;
+            # after closing with reply 568 the save succeeds.
+            writer = _run_child(
+                ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68',
+                 '--trade-snapshot', SNAPSHOT],
+                ['open', 'choose 1', 'choose 1', 'choose 1',
+                 'exit-select tg_exit_L1_2.scr 28 2935',
+                 'go L1_2.P388_Kojemyaka',
+                 'open', 'trade-quote 325', 'choose 2', 'choose 1',
+                 'trade-quote 325', 'trade-buy 325',
+                 'go L0.P741_priest1',
+                 'open',
+                 'save ' + sentinel_rel,
+                 'choose 1',
+                 'save ' + post_rel,
+                 'quit'])
+            wout = writer.stdout
+            self.assertEqual(writer.returncode, 0, writer.stderr[-2000:])
+            self.assertEqual(
+                wout.count(b'cannot save while a page is open'), 1)
+            self.assertEqual((ROOT / sentinel_rel).read_bytes(), sentinel)
+            self.assertTrue((ROOT / post_rel).exists())
+            doc = json.loads((ROOT / post_rel).read_text(encoding='utf-8'))
+            self.assertEqual(doc['schema'], 35)
+
+            def resumed(path):
+                return _run_child(
+                    ['--walk', '--resume-checkpoint', path], ['map', 'quit'])
+
+            ok = resumed(post_rel)
+            self.assertEqual(ok.returncode, 0, ok.stderr[-500:])
+            self.assertIn(b'Walker: x=', ok.stdout)
+
+            tampers = {
+                'walker-x': lambda d: d['walker'].__setitem__(
+                    'x', d['walker']['x'] + 1),
+                'merchant-pos': lambda d: d['walker'].__setitem__(
+                    'merchant_position', [238, 267]),
+                'merchant-id': lambda d: d['walker'].__setitem__(
+                    'merchant_person_id', 'L1_2.P999_Nobody'),
+                'entry-name': lambda d: d['entry'].__setitem__(
+                    'name', 'Bogus_entry'),
+                'identity-target': lambda d: d['identity'].__setitem__(
+                    'target', [238, 266]),
+                'walker-target': lambda d: d['walker'].__setitem__(
+                    'target', [238, 266]),
+                'schema34': lambda d: d.__setitem__('schema', 34),
+                'revision0': lambda d: d['market'].__setitem__('revision', 0),
+            }
+            for name, mutate in tampers.items():
+                with self.subTest(tamper=name):
+                    tampered = copy.deepcopy(doc)
+                    mutate(tampered)
+                    rel = (base / ('tamper-%s.sav.json' % name)).as_posix()
+                    (ROOT / rel).write_text(
+                        json.dumps(tampered, sort_keys=True,
+                                   ensure_ascii=False), encoding='utf-8')
+                    refused = resumed(rel)
+                    self.assertEqual(refused.returncode, 2,
+                                     (name, refused.stdout[-400:],
+                                      refused.stderr[-400:]))
+                    self.assertNotIn(b'Walker:', refused.stdout)
+                    self.assertIn(b'refused resume', refused.stderr)
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 

@@ -1,0 +1,15 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3006},
+ "cycle": "RE-C668",
+ "revision": 1,
+ "iteration": 3006,
+ "date": "2026-12-24",
+ "topic": "schema-35 negative battery: open-page save refusal without overwrite; eight tamper classes refuse resume with no partial state",
+ "verdict": "COMPLETED: writer leg - save with page 5224 open refuses (cannot save while a page is open) and the pre-existing sentinel file stays byte-identical; after reply 568 closes, save to absent path succeeds (schema 35). Fresh resume of the untampered document succeeds. Eight tamper classes each refuse rc2 with no Walker publication: walker x off-lattice, merchant_position mismatch, merchant_person_id unknown, entry name not a unique packaged entry, identity target replaced by merchant, walker target replaced by merchant, schema downgraded to 34, market revision zeroed (unpurchased ledger). No product defect found; behaviour pinned by new test method (2 tests OK 33.8s). Probe artefacts under runs/re-3006/.",
+ "legs": [
+  "tests/test_kotar_gryn_walk_trade_speaker_checkpoint.py: test_open_page_refusal_and_tamper_battery",
+  "runs/re-3006/probe_tamper.py + tamper-*.stdout/stderr.txt (probe evidence)"
+ ],
+ "boundary": "Negative controls mutate one field at a time on the real writer document; resource-fingerprint and receipt chains reject identity/market edits downstream of the walker-block checks. No product code changed in this start.",
+ "session": {"cli": "real placed_terminal subprocesses; elapsed probe 18.2s for 1 writer + 8 resumes"}
+}
