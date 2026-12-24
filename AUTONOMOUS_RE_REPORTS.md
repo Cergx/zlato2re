@@ -19,3 +19,19 @@ Outcome: ноги 1–3 плана. Отказ 2997 воспроизведён �
 
 Evidence: `evidence/rl5-c669-interior-3009-20261224.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3010, "iteration_id": "Iteration3010", "cycle_id": "RE-C669", "started_utc": "2026-12-24T17:56:32.258808+00:00"} -->
+
+<!-- re-report {"iteration": 3010, "iteration_id": "Iteration3010", "cycle_id": "RE-C669", "outcome": "completed", "body_sha256": "b6e01055c5c7f13da9722b040e75aead546977dfa735282e87ad99ea78c890b7"} -->
+# RE-C669 r1, старт 3010 — exit return, restart, tamper-батарея
+
+Outcome: ноги 4–5 плана выполнены на реальном CLI; продукт в этом старте не менялся.
+
+**Leg 4:** с resumed interior-копии `exit-go tg_exit_L1_2.scr` достигает town landing через active-mask hit (source 1218,616); `go` к священнику, страница 5224, reply 568 закрывает разговор — деньги 1000, браслет и diary root 482 сохранены; `restart` возвращает свежий l1_3 (284,68), walker (3354,643), как unearned invocation.
+
+**Leg 5:** tamper-копии schema-36 документа отказывают rc2 без публикации Walker: entry name, identity target, committed Kotar_povtor=0, owner money +1, blocked-but-on-lattice XY (954,607 — клетка 79,67 офлайн подтверждена blocked в упакованной сцене). Coordinated false origin (origin.start + walker.start + XY) отказывает при явном l1_3 invocation context; при checkpoint-only запуске origin авторитетен из документа по дизайну (как schema 16) — честно зафиксировано, не закрыто. Held цепочка: blocked-документ отказан → хороший load проходит → re-save успешен; open-page save у священника отказан с целым sentinel, после чего 568 реально отвечен. Unearned маршрут (без farewell-диалога) отказывает save за отсутствием earned owner, файла нет.
+
+Тесты: interior-файл 2 OK (47,9 с).
+
+Evidence: `evidence/rl5-c669-return-3010-20261224.json`, пробы в `runs/re-3010/`. Остаётся финальное ревью приёмки C669.
+<!-- /re-report -->
