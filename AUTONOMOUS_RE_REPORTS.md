@@ -57,3 +57,19 @@ Outcome: все находки ревью r1 воспроизведены до �
 
 Evidence: `evidence/rl5-c668-closeown-3007-20261224.json`. Далее — финальное ревью приёмки r2.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3008, "iteration_id": "Iteration3008", "cycle_id": "RE-C668", "started_utc": "2026-12-24T17:33:39.366621+00:00"} -->
+
+<!-- re-report {"iteration": 3008, "iteration_id": "Iteration3008", "cycle_id": "RE-C668", "outcome": "completed", "body_sha256": "9be4bd47b169e38de26df77f2eaf354918570c81509a759de0bacd49c01d9d4d"} -->
+# RE-C668 r3, старт 3008 — транзакционные walk-trade readers
+
+Outcome: оба дефекта ревью r2 устранены и запинены тестом на реальном CLI.
+
+**Late-refusal origin:** reader'ы schema 34/35 больше не присваивают `walk_start` до поздней валидации. Новый origin считается локально (`new_start`), mismatch по-прежнему отказывает до установки, а `walk_start` и `entry_point` устанавливаются вместе в install-блоке после blocked-проверки и diary prepare. Сценарий ревьюера воспроизведён: tamper-документ (entry null, start = текущий XY, заблокированная клетка 3330,535) отказывает по blocked; следующий held load хорошего postclose-файла проходит без origin mismatch.
+
+**Stale projection:** held load с пустыми requests теперь замещает проекцию целиком (quests/diary/rows очищаются), а не оставляет предыдущие 482/483 — `diary` после такой загрузки печатает «state: empty», как свежий resume тех же байт. Успешный direct import также очищает устаревший `entry_point`.
+
+Тесты: speaker-файл 4 OK (58,1 с); linked walk-trade OK; gryn_trade_exchange OK; placed_terminal OK (219).
+
+Evidence: `evidence/rl5-c668-txnread-3008-20261224.json`. Далее — финальное ревью приёмки r3.
+<!-- /re-report -->
