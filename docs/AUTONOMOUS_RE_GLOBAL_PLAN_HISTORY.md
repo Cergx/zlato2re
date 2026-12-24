@@ -1,3 +1,37 @@
+# 2026-12-24 - RE-C667/G2 closed PARTIAL at revision 6 (2998–3004)
+
+Walk or run on open ground in calculated Journey. Baseline 2997. R1 used
+2998–2999, r2–r5 used 3000–3003 respectively, r6 used 3004 (N=1 after
+3003). Seven completed reports across six revisions; three ceiling slots
+surrendered. The correction and checks preceded the disclosed late begin
+of 3004, counted once. No reset between revisions.
+
+2998 added the per-order pace and status. 2999 exercised Stop, retarget,
+scheduling refusal and door repeat. 3000–3001 added the panel hint and
+corrected its placement. 3002 tied a pair to the live ground token;
+3003 added generation and door identity and replaced the clock control
+with scheduler substitution. The delivered NativeDelivery.goto path now
+samples the hero before using position. Offline pan and prep substitutes
+do not establish full live delivery; retain r5 controls before live use.
+
+The independent probe separated B→B from A→B→B: retiring A invalidated
+the first B. In 3004 internal retirement preserves the new generation.
+The generated A→B→B→B panel sequence scheduled 1200/1200/600/600 ms,
+stopped each superseded token once and reached (3354,688). Walk/run
+6.46/3.47 s; substitution/recovery 6.51/3.47 s. Ground consumes the
+door guard. Returning to door_sklad after ground replaced that order
+and opened once. The interrupted sequence lacked a measured interval
+and trailing repeat. No queue census, universal input/session reset or
+both-size acceptance. Native 2984 supports a ratio, not the PORT_ONLY
+500 ms rule or schedule. Accept the correction, not the entire matrix.
+
+[Review](../reviews/review-RE-C667-r6.md) ·
+[Closure](../reviews/archive/RE-C667/closure.json) ·
+[Reports](../reviews/archive/RE-C667/iteration-reports.md).
+G2 and project remain incomplete. Prepare RE-C668/G5 r1, baseline 3004,
+N=6: save after the priest conversation with Gryn's purchase, then resume
+and continue trading. No start, no push; stop after closure and reporting.
+
 # 2026-12-24 - RE-C666/G2 closed PARTIAL at revision 2 (2990–2997)
 
 Return from an L1_2 interior on foot. Baseline 2989. R1 used six starts

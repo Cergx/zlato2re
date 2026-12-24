@@ -285,6 +285,87 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             artifact['stop_mid_run'] = {
                 'index': run_token.get('index'), 'xy': list(stopped_xy)}
 
+            # RE-C667 r6 (3004): retarget keeps gesture ownership.
+            # A->B->B: the first B retargets (walks at 1200, old
+            # token retired exactly once, timer cancelled), the
+            # second B pairs and runs (600); a third B re-runs.
+            session.walker.x, session.walker.y = start
+            panel.update()
+            a_cell = (cell0[0] + 1, cell0[1] + 1)
+            a_point = image_point(a_cell)
+            hit, ambiguity = input_play.journey_map_marker_hit(
+                markers(), a_point[0], a_point[1])
+            self.assertIsNone(hit)
+            self.assertIsNone(ambiguity)
+            hit, ambiguity = input_play.journey_map_marker_hit(
+                markers(), rpoint[0], rpoint[1])
+            self.assertIsNone(hit)
+            self.assertIsNone(ambiguity)
+            click(a_point)
+            a_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(a_token)
+            self.assertEqual(a_token.get('state'), 'MOVING')
+            self.assertEqual(a_token.get('interval_ms', 1200), 1200)
+            click(rpoint)
+            b_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(b_token)
+            self.assertIsNot(b_token, a_token)
+            self.assertEqual(b_token.get('interval_ms', 1200), 1200)
+            self.assertEqual(a_token['state'], 'STOPPED')
+            self.assertIsNone(a_token.get('after_id'))
+            self.assertEqual(
+                len([e for e in a_token['events']
+                     if e.get('event') == 'stop']), 1)
+            click(rpoint)
+            bb_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(bb_token)
+            self.assertIsNot(bb_token, b_token)
+            self.assertEqual(bb_token.get('interval_ms', 1200), 600)
+            self.assertEqual(b_token['state'], 'STOPPED')
+            self.assertIsNone(b_token.get('after_id'))
+            self.assertEqual(
+                len([e for e in b_token['events']
+                     if e.get('event') == 'stop']), 1)
+            click(rpoint)
+            bbb_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(bbb_token)
+            self.assertEqual(bbb_token.get('interval_ms', 1200), 600)
+            self.assertEqual(bb_token['state'], 'STOPPED')
+            self.assertIsNone(bb_token.get('after_id'))
+            self.assertEqual(
+                len([e for e in bb_token['events']
+                     if e.get('event') == 'stop']), 1)
+            settle(bbb_token)
+            self.assertEqual(bbb_token['state'], 'REACHED')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             tuple(rexact['endpoint']))
+            artifact['retarget_pair'] = {
+                'cell': list(rtarget),
+                'intervals': [a_token.get('interval_ms', 1200),
+                              b_token.get('interval_ms', 1200),
+                              bb_token.get('interval_ms', 1200),
+                              bbb_token.get('interval_ms', 1200)]}
+            # Interrupt then re-order: after Stop, a press on the
+            # same goal walks again (no stale pairing survives).
+            session.walker.x, session.walker.y = start
+            panel.update()
+            click(rpoint)
+            click(rpoint)
+            run_token = getattr(panel, 'journey_motion', None)
+            self.assertEqual(run_token.get('interval_ms', 1200), 600)
+            stop_button = _find_button(panel, 'Stop')
+            self.assertIsNotNone(stop_button)
+            stop_button.invoke()
+            panel.update()
+            self.assertEqual(run_token['state'], 'STOPPED')
+            click(rpoint)
+            again_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(again_token)
+            self.assertEqual(again_token.get('interval_ms', 1200), 1200)
+            settle(again_token)
+            self.assertEqual(again_token['state'], 'REACHED')
+            artifact['interrupt_reorder_walks'] = {'interval_ms': 1200}
+
             # Retarget during run: old token retired (stale tick inert
             # by cancellation), new route reaches its own endpoint.
             session.walker.x, session.walker.y = start
@@ -678,6 +759,122 @@ class ViewerGroundLatticeTest(unittest.TestCase):
             self.assertEqual(layer.is_open('door_sklad'), _door_before)
             artifact['door_after_reached_not_paired'] = {
                 'second_toggles': len(toggles2)}
+            # RE-C667 r6 (3004): move -> door -> door. A ground
+            # route is retargeted onto the door (walks, no toggle
+            # yet); a fast repeat press is ignored by door identity
+            # while the live door token owns the single toggle.
+            layer.set_state('door_sklad', 0)
+            self.assertFalse(layer.is_open('door_sklad'))
+            session.walker.x = 240 * 12 + 6
+            session.walker.y = 110 * 9 + 4
+            panel.update()
+
+            def _free_point(cell):
+                _pt = image_point(cell)
+                _hit, _amb = input_play.journey_map_marker_hit(
+                    markers(), _pt[0], _pt[1])
+                if _hit is None and _amb is None:
+                    return _pt
+                return None
+
+            _ground_point = _free_point((245, 112))
+            self.assertIsNotNone(_ground_point)
+            click(_ground_point)
+            ground_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(ground_token)
+            self.assertEqual(ground_token.get('state'), 'MOVING')
+            self.assertIsNone(ground_token.get('door_interact'))
+            # Markers recomputed for the new walker position: pick a
+            # fresh marker-free door CG point for this leg.
+            _door_point = None
+            for _cand in cg:
+                _door_point = _free_point(_cand)
+                if _door_point is not None:
+                    break
+            self.assertIsNotNone(_door_point)
+            # Let any previous door-press guard window expire (the
+            # ground route is still MOVING: its first tick is due
+            # at 1200 ms).
+            time.sleep(0.6)
+            panel.update()
+            click(_door_point)
+            door_token = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(door_token)
+            self.assertEqual(door_token.get('door_interact'), 'door_sklad')
+            self.assertGreater(len(door_token['steps']), 0)
+            self.assertEqual(door_token.get('interval_ms', 1200), 1200)
+            self.assertEqual(ground_token['state'], 'STOPPED')
+            self.assertIsNone(ground_token.get('after_id'))
+            self.assertEqual(
+                len([e for e in ground_token['events']
+                     if e.get('event') == 'stop']), 1)
+            self.assertFalse(layer.is_open('door_sklad'))
+            click(_door_point)
+            repeat_token = getattr(panel, 'journey_motion', None)
+            self.assertIs(repeat_token, door_token)
+            settle(door_token)
+            self.assertEqual(door_token['state'], 'REACHED')
+            toggles3 = [event for event in door_token['events']
+                        if event.get('event') == 'door_toggle']
+            self.assertEqual(len(toggles3), 1)
+            self.assertEqual(toggles3[0]['state'], 1)
+            self.assertTrue(layer.is_open('door_sklad'))
+            artifact['move_door_door'] = {
+                'toggles': len(toggles3), 'state': toggles3[0]['state']}
+            # RE-C667 r6 (3004): door -> ground -> same door within
+            # the 500 ms guard window. The intervening ground order
+            # consumes the door-press guard: the second door press
+            # is a new intentional order and must be accepted.
+            layer.set_state('door_sklad', 0)
+            self.assertFalse(layer.is_open('door_sklad'))
+            session.walker.x = 240 * 12 + 6
+            session.walker.y = 110 * 9 + 4
+            panel.update()
+            _door_point = None
+            for _cand in cg:
+                _door_point = _free_point(_cand)
+                if _door_point is not None:
+                    break
+            self.assertIsNotNone(_door_point)
+            click(_door_point)
+            door1 = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(door1)
+            self.assertEqual(door1.get('door_interact'), 'door_sklad')
+            self.assertGreater(len(door1['steps']), 0)
+            self.assertEqual(door1.get('state'), 'MOVING')
+            _ground_point = _free_point((245, 112))
+            self.assertIsNotNone(_ground_point)
+            click(_ground_point)
+            ground2 = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(ground2)
+            self.assertIsNot(ground2, door1)
+            self.assertIsNone(ground2.get('door_interact'))
+            self.assertEqual(door1['state'], 'STOPPED')
+            self.assertIsNone(door1.get('after_id'))
+            self.assertEqual(
+                len([e for e in door1['events']
+                     if e.get('event') == 'stop']), 1)
+            _door_point2 = None
+            for _cand in cg:
+                _door_point2 = _free_point(_cand)
+                if _door_point2 is not None:
+                    break
+            self.assertIsNotNone(_door_point2)
+            click(_door_point2)
+            door2 = getattr(panel, 'journey_motion', None)
+            self.assertIsNotNone(door2)
+            self.assertIsNot(door2, ground2)
+            self.assertEqual(door2.get('door_interact'), 'door_sklad')
+            self.assertGreater(len(door2['steps']), 0)
+            settle(door2)
+            self.assertEqual(door2['state'], 'REACHED')
+            toggles4 = [event for event in door2['events']
+                        if event.get('event') == 'door_toggle']
+            self.assertEqual(len(toggles4), 1)
+            self.assertEqual(toggles4[0]['state'], 1)
+            self.assertTrue(layer.is_open('door_sklad'))
+            artifact['door_ground_door'] = {
+                'toggles': len(toggles4), 'state': toggles4[0]['state']}
 
             out_dir = os.path.join(_acquisition(), 'viewer-ground-lattice')
             os.makedirs(out_dir, exist_ok=True)

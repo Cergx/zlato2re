@@ -1,0 +1,16 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3004},
+ "cycle": "RE-C667",
+ "revision": 6,
+ "iteration": 3004,
+ "date": "2026-12-24",
+ "topic": "r6 gesture ownership fix: internal retire at publish no longer breaks the new press generation; independent retarget probe before/after",
+ "verdict": "COMPLETED (pending r6 acceptance review): independent probe runs/re-c667-independent/retarget.py reproduced A->B->B 1200/1200/1200 before fix and 1200/1200/600 after. journey_retire_token gains break_gesture=True default; the five retargeted sites in journey_publish_motion pass False so internal completion of the previous route cannot invalidate the just-accepted press. External retirements (restart, loaded) still break; cancel/non-ground/refusal breaks unchanged; pairing still requires live MOVING token + goal + door identity + generation. Door consequence fixed: last_door_press now stores live generation on retargeted door presses. Acceptance reviewer (r5) found the reverse order still suppressed: door->ground->same door within 500 ms - an intervening accepted ground press now consumes last_door_press (else branch in journey_ground_move), so the second door press is accepted as a new intentional order. Real-Tk discriminating checks: retarget_pair intervals [1200,1200,600,600] with each superseded token STOPPED once (stop-event count asserted for A, B, BB, door and ground tokens) and after_id None; interrupt_reorder_walks (Stop then press walks 1200); move_door_door (ground->door walks at 1200, fast repeat ignored same-token, exactly one toggle); door_ground_door (door approach -> ground order -> same door within the guard window accepted, one toggle, door opens). Independent retarget probe after both fixes: B->B 1200/600, A->B->B 1200/1200/600, generation stable. Lattice OK 143.5s.",
+ "legs": [
+  "replay/input_play.py: journey_retire_token break_gesture ownership; publish retarget sites internal",
+  "tests/test_viewer_ground_lattice.py: retarget_pair, interrupt_reorder_walks, move_door_door, door_ground_door",
+  "runs/re-c667-independent/retarget.py: independent probe (foreign, read-only) before/after outputs recorded in reviewer assignment"
+ ],
+ "boundary": "Late-recorded start: substantive fix and tests ran before the r6 durable begin (revision authored after the audit defect arrived mid-turn); start 3004 recorded now, counted normally, disclosed in report body. No earlier rows rewritten.",
+ "session": {"tk": "ZLATO2RE_TK_IDLE_BYPASS=1 generated events", "bridge": "r5 acceptance + r6 revision dispatched to re-strategist with probe evidence"}
+}

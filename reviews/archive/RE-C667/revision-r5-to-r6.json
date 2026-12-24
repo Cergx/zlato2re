@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C667-r5-to-r6",
+  "closed_cycle": null,
+  "cycle_id": "RE-C667",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 2997,
+  "review_baseline": 3003,
+  "preserved_iterations": [
+    2998,
+    2999,
+    3000,
+    3001,
+    3002,
+    3003
+  ],
+  "next_cycle": "RE-C667",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "superseded_revision": 5,
+  "successor_revision": 6,
+  "superseded_review_baseline": 3002,
+  "superseded_review_budget": 5,
+  "superseded_interval_iterations": [
+    3003
+  ],
+  "global_milestone": "G2",
+  "review_budget": 1,
+  "next_iteration": 3004,
+  "review_due_after_iteration": 3004,
+  "counted_iterations": 6,
+  "cycle_started_iterations": 6,
+  "iteration_range": [
+    2998,
+    3003
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      2998,
+      2999,
+      3000,
+      3001,
+      3002,
+      3003
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "One corrective start for the pre-begin fix and the inverse door-order risk exposed by the failed runs. Acceptance and honest closure after 3004; no automatic continuation to the ceiling.",
+  "review_path": "reviews/review-RE-C667-r5.md",
+  "review_sha256": "cdbe9d01fea457755e96491a8e82debfbaa493e38f2e5b4c886b5162d3685ffd",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "late_accounting": {
+    "iteration": 3004,
+    "durable_start_present": false,
+    "already_performed": "Parent reported retarget probe, implementation, tests, failed attempts and corrective Tk run before begin. Not r5 acceptance or a new counted marker here.",
+    "required": "Default records one late begin after verified revise, with actual recording time and explicit pre-begin disclosure in evidence and report. Never backdate, duplicate or omit."
+  },
+  "authorized": {
+    "revision": 6,
+    "review_budget": 1,
+    "review_baseline": 3003,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      2998,
+      2999,
+      3000,
+      3001,
+      3002,
+      3003
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C667/revision5-closure.json",
+  "disposition_sha256": "3dacac82d7bea835f2959d9973ae7c0f9e178b72f70a650c7c09ff5272c46301",
+  "recovery_path": "reviews/transitions/RE-C667-r5-to-r6.pre-revision.json",
+  "recovery_sha256": "fea3c95fbd7859af77e71ae0a9a1487b249968d9cf3c54545980aab8a6e4b336",
+  "next_plan_sha256": "af978adbe8d404afb89b9d658a7e95790c68d12a5ea31d267c0659660fb3e634",
+  "global_plan_sha256": "2186c80f8cfc41416c7b5697f2d5d2e2bd3e370e231a2cb4f5d1cc9bb4cb6bcb",
+  "user_actions_sha256": "3b13ff9f6857655ff73a36b79aa4e68409e3a49b206c6fee3e278e152a60bc69",
+  "reports_sha256": "362dcce75324e284dd993e99443e51f566620d0ed586e3491f883f0418f186e2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C667/task-plan-r5.md",
+      "sha256": "e9ae57ed091776a808017ec9d8aea7ca6b3742f8f05953cd65028139e186f494"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C667/iteration-reports-before-r6.md",
+      "sha256": "74c30a2c0d94a6c044a14fdedb25e61ee0805771364875f03a21cb59af5064be"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C667/revision5-closure.json",
+      "sha256": "3dacac82d7bea835f2959d9973ae7c0f9e178b72f70a650c7c09ff5272c46301"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C667-r5.md",
+    "reviews/archive/RE-C667/task-plan-r5.md",
+    "reviews/archive/RE-C667/iteration-reports-before-r6.md",
+    "reviews/archive/RE-C667/global-plan-before-r6.md",
+    "reviews/archive/RE-C667/user-actions-before-r6.md",
+    "reviews/archive/RE-C667/revision5-closure.json",
+    "reviews/transitions/RE-C667-r5-to-r6.pre-revision.json",
+    "reviews/archive/RE-C667/revision-r5-to-r6.json",
+    "reviews/transitions/RE-C667-r5-to-r6.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "Reject r5: retiring A invalidated the new B press. The corrected A-B-B-B schedules 1200/1200/600/600 and finishes at the walk endpoint. Ground-door-door retains one approach and one toggle. A door press can still survive intervening ground input; the passing control expires the previous guard. Resolve in 3004, not a new cycle.",
+  "scope": [
+    "Record 3004 once, late, with disclosure of the already-performed correction and failed and successful checks. Complete the interrupted-door discriminator, correction where needed and real consumer acceptance in that same start.",
+    "After 3004 request r6 acceptance and honest cycle closure in one dispatch. Prepare the successor but do not begin it.",
+    "Only the eventual genuine closure uses activation and a closed-cycle reporter. No push; stop after closure."
+  ],
+  "reviewer_verification": "Inspected probe and parent transcript, production dispatch, publication and retirement, panel checks, failed door traces and pre/post captures including decoded frames. No game, probe or product test execution. Four verbatim preimages verified, six report digests and raw report tail preserved. The hashed disposition is revision5-closure.json; revision-r5-to-r6.json is a byte copy of this transition.",
+  "recommended_state_alignment": "Iteration: 3003\n- Current NEXT: RE-C667 r6/G2 revise_approach (reviews/review-RE-C667-r5.md). Baseline 2997; six completed starts 2998–3003 preserved; review baseline 3003, N=1. After verified revise and execute status, record 3004 once, late: retarget fix and checks predated begin. A→B→B→B now 1200/1200/600/600 ms PORT_ONLY. Resolve door→ground→same door within 500 ms against the expired-guard control, finish acceptance and disclose failures and timing. Then request r6 acceptance and honest closure with a prepared, unbegun successor. No push; stop after closure.",
+  "review_pending_at_inspection": false,
+  "default_prerequisite": "Before revise, reconcile the omitted r5 request-review as late with the verified bridge run ID for this dispatch under default ownership. Do not redispatch r5. Do not treat execute alone as approval.",
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C667-r5-to-r6.json",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C667-r5-to-r6.json",
+    "python tools/re_workflow.py status"
+  ],
+  "unresolved_blocker": "No file or accounting mismatch for revision. Default must reconcile missing pending-review metadata and the pre-begin correction. No 3004 marker, cycle closure or reporter created by this revision."
+}

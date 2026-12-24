@@ -9976,8 +9976,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'xy': [journey_panel['session'].walker.x,
                        journey_panel['session'].walker.y]})
 
-    def journey_retire_token(token, reason):
-        journey_gesture_break()
+    def journey_retire_token(token, reason, break_gesture=True):
+        # RE-C667 r6 (3004): internal retirement of the previous
+        # route during successful publication of the new press is
+        # part of that press's own gesture - it must not break the
+        # generation the new press owns. External retirements
+        # (restart, load) are intervening actions and break it.
+        if break_gesture:
+            journey_gesture_break()
         if token is None:
             return
         after_id = token.get('after_id')
@@ -10490,7 +10496,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             journey_set_motion(motion)
             motion['after_id'] = ground_timer
             if previous_motion is not None and previous_motion is not motion:
-                journey_retire_token(previous_motion, 'retargeted')
+                journey_retire_token(previous_motion, 'retargeted',
+                                     break_gesture=False)
             motion['state'] = 'MOVING'
             journey_motion_status('Journey %s moving' % title)
             return True
@@ -10549,17 +10556,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return False
         if motion['kind'] == 'actor' and not plan['steps']:
             if previous_motion is not None and previous_motion is not motion:
-                journey_retire_token(previous_motion, 'retargeted')
+                journey_retire_token(previous_motion, 'retargeted',
+                                     break_gesture=False)
             journey_finish_actor(motion)
             return True
         if motion['kind'] == 'exit' and not plan['steps']:
             if previous_motion is not None and previous_motion is not motion:
-                journey_retire_token(previous_motion, 'retargeted')
+                journey_retire_token(previous_motion, 'retargeted',
+                                     break_gesture=False)
             journey_finish_exit(motion)
             return True
         if not plan['steps']:
             if previous_motion is not None and previous_motion is not motion:
-                journey_retire_token(previous_motion, 'retargeted')
+                journey_retire_token(previous_motion, 'retargeted',
+                                     break_gesture=False)
             # Already on the interaction cell: the tick that would toggle
             # the door never runs, so do it here (terminal `door` parity).
             journey_toggle_door(motion)
@@ -10596,7 +10606,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     % (title, exc))
                 return False
         if previous_motion is not None and previous_motion is not motion:
-            journey_retire_token(previous_motion, 'retargeted')
+            journey_retire_token(previous_motion, 'retargeted',
+                                     break_gesture=False)
         motion['state'] = 'MOVING'
         journey_motion_status('Journey %s moving' % title)
         return True
@@ -10721,6 +10732,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if plan.get('door_interact') and _ok:
             journey_panel['last_door_press'] = (
                 _now, plan.get('door_interact'), _gen)
+        else:
+            # RE-C667 r6 (3004): any other accepted/refused ground
+            # press consumes a pending door-press guard. A door
+            # approach, then a ground order elsewhere, then the
+            # same door again is a new intentional order - the
+            # stale guard must not discard it within the window.
+            journey_panel.pop('last_door_press', None)
         if (_ok and _new_token is not None
                 and _new_token.get('state') == 'MOVING'):
             journey_panel['last_ground_click'] = (

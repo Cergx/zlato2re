@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C667",
+  "final_revision": 6,
+  "type": "investigation+corrective gameplay integration",
+  "global_milestone": "G2",
+  "baseline_iteration": 2997,
+  "review_baseline": 3003,
+  "iteration_range": [
+    2998,
+    3004
+  ],
+  "iterations": [
+    2998,
+    2999,
+    3000,
+    3001,
+    3002,
+    3003,
+    3004
+  ],
+  "counted_starts": 7,
+  "interval_N": 1,
+  "interval_used": 1,
+  "interval_surrendered": 0,
+  "ceiling_used": 7,
+  "ceiling_surrendered": 3,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      2998,
+      2999,
+      3000,
+      3001,
+      3002,
+      3003,
+      3004
+    ]
+  },
+  "late_start": {
+    "iteration": 3004,
+    "recorded_utc": "2026-12-24T00:35:39.801858+00:00",
+    "disclosure": "Correction and checks preceded durable begin; counted once, not backdated."
+  },
+  "status": "partial",
+  "outcome": "Accept the r6 correction. Retargeting A→B→B→B gives 1200/1200/600/600 ms and reaches (3354,688). Ground consumes the prior door guard; returning to door_sklad replaces ground and opens once. Generated Tk events; PORT_ONLY scheduling and gesture policy. Incomplete broader acceptance.",
+  "correction_accepted": true,
+  "limits": [
+    "No measured D1→D2 interval or fourth press in D→G→D. Expiry alone could pass the panel case; guard removal follows from the actual control flow. Only the separate G→D→D checks the 1200 ms approach and ground stop count.",
+    "Token stop counts and cleared handles, not a Tk queue census. No universal intervening-input, focus, session replacement, both-size or native timing proof.",
+    "Before any future live drive retain r5 offline delivery controls. No launcher or game needed for the successor checkpoint refusal."
+  ],
+  "review_path": "reviews/review-RE-C667.md",
+  "review_sha256": "bb9d38aad0fbff08ffe67ce5ec93c9183de9271b10bdfbd31bcdf85cbf13d8cd",
+  "final_review_path": "reviews/review-RE-C667-r6.md",
+  "final_review_sha256": "d0a9fc29faef981d6d81ff21324c58282822b88eac5f275203b6d81a1ab8a164",
+  "revision_disposition": "reviews/archive/RE-C667/revision5-closure.json",
+  "task_plan_sha256": "af978adbe8d404afb89b9d658a7e95790c68d12a5ea31d267c0659660fb3e634",
+  "reports_sha256": "53917b5102d1112a21f5b8c5dc596c8cbdfa13e01c24238df3df1ed51fdfc66c",
+  "evidence": [
+    "evidence/rl5-c667-doubleclickrun-2998-20261224.json",
+    "evidence/rl5-c667-runcontrols-2999-20261224.json",
+    "evidence/rl5-c667-r2gaps-3000-20261224.json",
+    "evidence/rl5-c667-r3gaps-3001-20261224.json",
+    "evidence/rl5-c667-r4ownership-3002-20261224.json",
+    "evidence/rl5-c667-r5gesture-3003-20261224.json",
+    "evidence/rl5-c667-r6gesture-3004-20261224.json"
+  ],
+  "panel_capture": "runs/c255-acq-20261224T003422Z-9532-317900/viewer-ground-lattice/eight-directions.json",
+  "panel_capture_sha256": "a92903672773e484b23bb5a64cfc6ed8694eaa44a1ecf87eb0570793db8113ad",
+  "next_cycle": "RE-C668",
+  "reporter_required": true,
+  "project_complete": false
+}

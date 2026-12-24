@@ -1,23 +1,24 @@
-# Autonomous RE global plan - 2026-12-24 - Iteration 3002
+# Autonomous RE global plan - 2026-12-24 - Iteration 3004
 
 ## Current strategy
 
-**RE-C667/G2 r5 — Walk after another action; run only on a double-click.**
-[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [R4 review](reviews/review-RE-C667-r4.md) ·
-[Revision](reviews/archive/RE-C667/revision-r4-to-r5.json). Same outcome,
-baseline 2997, completed starts 2998–3002 retained. Review baseline 3002,
-N=5. Review on acceptance or after 3007, the ten-start ceiling. Default
-verifies and applies `revise`; no reset, activation or reporter.
+**RE-C668/G5 r1 — Save after talking to the priest with Gryn's purchase.**
+[Plan](AUTONOMOUS_RE_TASK_PLAN.md) · [Board](docs/RE_TASKS.md). Prepared,
+not begun. Baseline and review baseline 3004, N=6. Reserve 3005. No push;
+stop after RE-C667 activation, reporting and acknowledgement. On a later
+authorized continuation, distinguish the selected speaker from the market
+owner in a walking checkpoint. Require a fresh process to resume the
+actual post-conversation save and continue trading without duplicating
+the axe or losing the quest. Captured trade input and PORT_ONLY persistence.
 
-The walking panel shows the hero running and arriving sooner (6.46 s
-walk, 3.47 s run to 3354,688). Matching the live order and door name
-protects Stop and distinguishes a door from its approach. But using the
-Local map button can leave a press eligible where M would not, and an
-adjacent fast door repeat can undo the first toggle. Handle consecutive
-input without cancelling a valid walk on refusal. Verify the player
-controls, recovery and pace together. Finish real projection and skip
-coverage offline before live delivery. Native 2984 supports a rough
-ratio, not the PORT_ONLY timing or interaction policy.
+**RE-C667/G2 closed PARTIAL**, seven starts 2998–3004 including late 3004.
+[Final review](reviews/review-RE-C667-r6.md) ·
+[Disposition](reviews/archive/RE-C667/closure.json). The calculated Journey
+panel now runs on a double-click after changing course. On the five-step
+route to (3354,688), walk/run took 6.46/3.47 s. Ground clears the previous
+door press; returning to the door starts a new approach and opens it once.
+The interrupted sequence was not clocked. No universal input, session or
+native timing claim. Retain the r5 offline delivery controls before live use.
 
 **RE-C666 closed PARTIAL**, eight starts 2990–2997. Ordinary `exit-go` changed
 the outbound walk on 36/45 and the source approach on returns from L1_2_10,

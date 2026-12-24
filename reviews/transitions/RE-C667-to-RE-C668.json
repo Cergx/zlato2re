@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C667-to-RE-C668",
+  "closed_cycle": "RE-C667",
+  "next_cycle": "RE-C668",
+  "review_path": "reviews/review-RE-C667.md",
+  "review_sha256": "bb9d38aad0fbff08ffe67ce5ec93c9183de9271b10bdfbd31bcdf85cbf13d8cd",
+  "final_review_path": "reviews/review-RE-C667-r6.md",
+  "final_review_sha256": "d0a9fc29faef981d6d81ff21324c58282822b88eac5f275203b6d81a1ab8a164",
+  "next_plan_sha256": "fd258054b2a2ff439ef8a2215b7ebf61133a96241bdc072cc44e166ba0f3c389",
+  "global_plan_sha256": "088006404ac7282f216c81cac430c4d9c93f0c73d0275566ea5436cff0b7206a",
+  "user_actions_sha256": "4508f01931aeba16d04b553539b0754c075faeaab48c42985833eb559dbcec27",
+  "reports_sha256": "f9e63e6ba09cfaee7de26c651263ab7878bd27770b7ac64bf7d4cb11f18995d7",
+  "closure_path": "reviews/archive/RE-C667/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C667/task-plan-r6.md",
+      "sha256": "af978adbe8d404afb89b9d658a7e95790c68d12a5ea31d267c0659660fb3e634"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C667/iteration-reports.md",
+      "sha256": "53917b5102d1112a21f5b8c5dc596c8cbdfa13e01c24238df3df1ed51fdfc66c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C667/closure.json",
+      "sha256": "d9e0aa184bc4a273cebb06d253f1c4b335920e74b86abfc67e2a24da9d802767"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "f61a7b50e0604e997a9bf76a76fadae0eefebe64f8cf7912174997ef002109fc",
+  "history_previous_sha256": "9cf7a7ed8acff765819d85a9b44b2c2c4e222745ae69682f71037e907c4f9d5b",
+  "owner_paths": [
+    "reviews/review-RE-C667-r6.md",
+    "reviews/review-RE-C667.md",
+    "reviews/archive/RE-C667/task-plan-r6.md",
+    "reviews/archive/RE-C667/iteration-reports.md",
+    "reviews/archive/RE-C667/closure.json",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/transitions/RE-C667-to-RE-C668.json"
+  ],
+  "closure_status": "partial",
+  "final_revision": 6,
+  "verdict": "Accept the r6 correction. Retargeting A→B→B→B gives 1200/1200/600/600 ms and reaches (3354,688). Ground consumes the prior door guard; returning to door_sklad replaces ground and opens once. Generated Tk events; PORT_ONLY scheduling and gesture policy. Incomplete broader acceptance.",
+  "correction_accepted": true,
+  "limits": [
+    "No measured D1→D2 interval or fourth press in D→G→D. Expiry alone could pass the panel case; guard removal follows from the actual control flow. Only the separate G→D→D checks the 1200 ms approach and ground stop count.",
+    "Token stop counts and cleared handles, not a Tk queue census. No universal intervening-input, focus, session replacement, both-size or native timing proof.",
+    "Before any future live drive retain r5 offline delivery controls. No launcher or game needed for the successor checkpoint refusal."
+  ],
+  "counts": {
+    "counted_starts": 7,
+    "interval_N": 1,
+    "interval_used": 1,
+    "interval_surrendered": 0,
+    "ceiling_used": 7,
+    "ceiling_surrendered": 3
+  },
+  "preserved_iterations": [
+    2998,
+    2999,
+    3000,
+    3001,
+    3002,
+    3003,
+    3004
+  ],
+  "iteration_range": [
+    2998,
+    3004
+  ],
+  "late_start": {
+    "iteration": 3004,
+    "recorded_utc": "2026-12-24T00:35:39.801858+00:00",
+    "disclosure": "Correction and checks preceded durable begin; counted once, not backdated."
+  },
+  "reporter_required": true,
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C667.md",
+    "reviews/review-RE-C667-r6.md",
+    "reviews/archive/RE-C667/closure.json",
+    "reviews/archive/RE-C667/task-plan-r6.md",
+    "reviews/archive/RE-C667/iteration-reports.md",
+    "reviews/review-RE-C667-r5.md",
+    "reviews/transitions/RE-C667-r5-to-r6.json",
+    "evidence/rl5-c667-doubleclickrun-2998-20261224.json",
+    "evidence/rl5-c667-runcontrols-2999-20261224.json",
+    "evidence/rl5-c667-r2gaps-3000-20261224.json",
+    "evidence/rl5-c667-r3gaps-3001-20261224.json",
+    "evidence/rl5-c667-r4ownership-3002-20261224.json",
+    "evidence/rl5-c667-r5gesture-3003-20261224.json",
+    "evidence/rl5-c667-r6gesture-3004-20261224.json",
+    "runs/re-3004/reviewer-assignment.md",
+    "runs/re-c667-independent/retarget.py",
+    "runs/c255-acq-20261224T003422Z-9532-317900/viewer-ground-lattice/eight-directions.json",
+    "runs/c255-acq-20261224T003422Z-9532-317900/viewer-ground-lattice/double-click-run-mid.png",
+    "runs/c255-acq-20261224T003422Z-9532-317900/viewer-ground-lattice/double-click-run-end.png",
+    "replay/input_play.py",
+    "tests/test_viewer_ground_lattice.py",
+    "automation/native_delivery.py",
+    "tests/test_native_delivery_order.py",
+    "evidence/rl5-c665-pk4corrective-2984-20261222.json"
+  ],
+  "required_report_content": "RE-C667, 2998–3004, частично. Исправление принято: в рассчитанном путешествии двойной щелчок по новой цели на ходу включает бег. Пять шагов до одной точки: 6,46 с шагом и 3,47 с бегом. После команды идти по земле можно снова указать на дверь: герой подходит и открывает её один раз. События Tk сгенерированы; интервал между двумя командами к двери не измерен. Правило 500 мс и темп — модель порта, не точное воспроизведение оригинала. Ссылка на итоговое ревью. Не приписывать этому циклу работу над сохранениями.",
+  "reviewer_verification": "Compared probe fields and paired transcript to production, actual Tk assertions to prior and final captures and decoded frames. No new tests, gameplay, activation or begin. Verified final plan and reports verbatim, all seven report body hashes, preservation of 2998–3003, closure and review hashes, full history suffix and successor header before reset.",
+  "next_plan": {
+    "cycle_id": "RE-C668",
+    "revision": 1,
+    "status": "active",
+    "type": "investigation+corrective gameplay integration",
+    "global_milestone": "G5",
+    "baseline_iteration": 3004,
+    "review_baseline": 3004,
+    "N": 6,
+    "latest_review": "reviews/review-RE-C667.md"
+  },
+  "next_iteration": 3005,
+  "review_due_after_iteration": 3010,
+  "successor_started": false,
+  "successor_starts": 0,
+  "project_complete": false,
+  "recommended_state_alignment": "Iteration: 3004\n- Current NEXT: RE-C667 r6 closed PARTIAL (2998–3004, late 3004 counted). Accepted PORT_ONLY run after retarget and door guard consumption; interrupted door presses not timed. RE-C668/G5 r1 prepared, zero starts, baseline/review baseline 3004, N=6: save after priest reply 568 with Gryn purchase and resume in a fresh walking process. Reserve 3005; do not begin it. Stop after C667 activation, reporting and acknowledgement. No push. reviews/review-RE-C667-r6.md",
+  "review_pending_at_inspection": false,
+  "default_prerequisite": "status returned review_due, not review_pending. Default must reconcile the omitted request-review against active_cycle RE-C667 with the verified bridge ID of this dispatch before activation. Do not redispatch or begin. No status edits by reviewer.",
+  "default_commands": [
+    "python tools/re_workflow.py request-review --reason \"RE-C667 r6 final review after 3004; late dispatch accounting, no duplicate review\"",
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C667-to-RE-C668.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C667-to-RE-C668.json",
+    "python tools/re_workflow.py reported --cycle RE-C667",
+    "python tools/re_workflow.py status"
+  ],
+  "handoff": "Default verifies bridge, reconciles pending review if still missing, verifies transition, aligns STATE and activates. Between activate and reported, provide fresh parent-sampled recorded_utc and closed-cycle inputs to one verified re-results-reporter for RE-C667; verify result before acknowledgement. No successor begin, push or automatic resumption. Stop after closure.",
+  "unresolved_blocker": "Activation requires the parent-owned pending RE-C667 review marker. No user prerequisite."
+}

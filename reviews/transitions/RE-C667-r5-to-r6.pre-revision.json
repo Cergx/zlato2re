@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C667",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 2997,
+  "review_baseline": 3003,
+  "preserved_iterations": [
+    2998,
+    2999,
+    3000,
+    3001,
+    3002,
+    3003
+  ],
+  "kind": "pre_revision_recovery",
+  "from_revision": 5,
+  "to_revision": 6,
+  "N": 1,
+  "first_unused_iteration": 3004,
+  "late_accounting": {
+    "iteration": 3004,
+    "durable_start_present": false,
+    "already_performed": "Parent reported retarget probe, implementation, tests, failed attempts and corrective Tk run before begin. Not r5 acceptance or a new counted marker here.",
+    "required": "Default records one late begin after verified revise, with actual recording time and explicit pre-begin disclosure in evidence and report. Never backdate, duplicate or omit."
+  },
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C667/task-plan-r5.md",
+      "sha256": "e9ae57ed091776a808017ec9d8aea7ca6b3742f8f05953cd65028139e186f494"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C667/iteration-reports-before-r6.md",
+      "sha256": "74c30a2c0d94a6c044a14fdedb25e61ee0805771364875f03a21cb59af5064be"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C667/global-plan-before-r6.md",
+      "sha256": "44647f6b7c3ab2d25245368aab6282562f12678de2ad0f0d8c4f072f0d56613b"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C667/user-actions-before-r6.md",
+      "sha256": "865585eb3021f32287a4c12ea786d20ad9037cd64f07e837a7345db2f11b4ed0"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C667/revision5-closure.json",
+  "closure_sha256": "3dacac82d7bea835f2959d9973ae7c0f9e178b72f70a650c7c09ff5272c46301",
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "afb8844733b0c71ad62a7a5015dbc7d4c6f738a1965663fc543c218ce03f4ea1",
+    "reviews/workflow-status.json": "d16d1919f6c953ac84eda3686de977146a4cfcbf28e1e28905d7e490b272d428",
+    "AGENTS.md": "382d4991cc4050934a5ba23ca01ec04d7ca4650c2a4d7335a77f2f66101a3697",
+    "runs/re-3004/reviewer-assignment.md": "1856fa6e714d96a681efc920ee5b3e52f24e3801a318548aa60c46a25b3ae38f",
+    "runs/re-c667-independent/retarget.py": "fafe7da863df3f2f727148a1615fec745e2394665aa58eae42a99fa886ffc8d0",
+    "replay/input_play.py": "0e3df48a516d01b97cd09607ca7323cb0c12a35ed7bfaf75763d3bf6e14e518b",
+    "tests/test_viewer_ground_lattice.py": "0525cc23db1fae5f40a38ec6ec7a13aff3e1410012dba2f4204e269319e1223f",
+    "evidence/rl5-c667-r5gesture-3003-20261224.json": "d5c23a27073e9a045f50c43d584d72990dc9cb7111a4ce65bf780b66e716753f"
+  },
+  "lattice_inputs": {
+    "runs/c255-acq-20261223T233744Z-13180-905200/viewer-ground-lattice/eight-directions.json": "7a4f6ed4708ac7a6eeff82a82dc01c4a1b54e8c830ea63c6343736c229664468",
+    "runs/c255-acq-20261223T233744Z-13180-905200/viewer-ground-lattice/double-click-run-mid.png": "433795d6e744f2e6847035e9213efa782fda1ad7685f5935024159dc653e3fb8",
+    "runs/c255-acq-20261223T233744Z-13180-905200/viewer-ground-lattice/double-click-run-end.png": "dcb542208e33fe1bf8296faa8da89818f3298a1ce501dc8d86d1a262a61d21d5",
+    "runs/c255-acq-20261224T002532Z-7520-608300/viewer-ground-lattice/eight-directions.json": "6a0ab53170e2886a60520596579e4f2a70d3768347ffc513df0999d05c2ca6bc",
+    "runs/c255-acq-20261224T002532Z-7520-608300/viewer-ground-lattice/double-click-run-mid.png": "e40649322489ebd8561f0f9c603d8ad93a1d0ff3adefb6fedf3d2d877ead336b",
+    "runs/c255-acq-20261224T002532Z-7520-608300/viewer-ground-lattice/double-click-run-end.png": "97222f770168f98ce8af705ed5be1c910a81578d715620e75f40ea3c04d8ade3"
+  },
+  "workflow_at_review": {
+    "cycle_id": "RE-C667",
+    "revision": 5,
+    "N": 5,
+    "review_baseline": 3002,
+    "cycle_hard_max": 10,
+    "counted_iterations": 6,
+    "iteration_ids": [
+      2998,
+      2999,
+      3000,
+      3001,
+      3002,
+      3003
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 4,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 3004
+  },
+  "review_pending_at_inspection": false,
+  "recovery": "Four preimages verified byte-for-byte; all six report body digests matched. Preserve every start/report, change only REPORTS metadata. No status, STATE, begin, activation or reporting by reviewer. No pending review was recorded at inspection: default must record the late r5 review gate and verified bridge identity for this dispatch before revise; do not duplicate dispatch. Resume only missing transition files. Never overwrite an unlike archive. revision5-closure.json is the hashed disposition; revision-r5-to-r6.json mirrors the transition. Only the canonical ready receipt in reviews/transitions is for application."
+}
