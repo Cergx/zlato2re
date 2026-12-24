@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C668",
+  "final_revision": 3,
+  "type": "investigation+corrective gameplay integration",
+  "global_milestone": "G5",
+  "baseline_iteration": 3004,
+  "review_baseline": 3007,
+  "iteration_range": [
+    3005,
+    3008
+  ],
+  "iterations": [
+    3005,
+    3006,
+    3007,
+    3008
+  ],
+  "counted_starts": 4,
+  "interval_N": 6,
+  "interval_used": 1,
+  "interval_surrendered": 5,
+  "ceiling_used": 4,
+  "ceiling_surrendered": 6,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3005,
+      3006,
+      3007,
+      3008
+    ]
+  },
+  "status": "partial",
+  "outcome": "Accept the r3 fixes. After the priest reply, Save, fresh resume and immediate re-save preserve the Gryn purchase. The blocked direct copy refuses, then the original loads. Empty requests remove diary 482/483. Sale from the original returns 44 once. Close partial against the broader matrix.",
+  "correction_accepted": true,
+  "limits": [
+    "Calculated PORT_ONLY walking on the merchant level. Captured Gryn ledger with partial seller stock. Not a native save, arbitrary dialogue history or world persistence. Schema 35 trusts the validated close marker. Requests are not receipt-bound.",
+    "Late start/entry adoption and diary replacement are scoped to the two walking trade readers. The blocked CLI probe exercises schema 35. Schema 34, successful direct entry clearing and fresh-empty equivalence rely on shared or parallel control flow, not separate retained executions.",
+    "Sale used the original. Changed-XY, reverse ledger replacement, Restart controls and universal hidden-state rollback were not independently demonstrated. Exit 2 for mutations is reported and asserted, not a retained per-process status log."
+  ],
+  "review_path": "reviews/review-RE-C668.md",
+  "review_sha256": "6e39b7eaac7fbfca81e6d142998da17ebbe4eae29f3a4ef01c68fa99d063750c",
+  "revision_disposition": "reviews/archive/RE-C668/revision2-closure.json",
+  "task_plan_sha256": "9e6dd6ee2bc63e359853611f8264bdb89e53e5ecefa2f90496440eb49db1d7cb",
+  "reports_sha256": "2d9618212248088d5c4357bd41b0922dd269a4da567fa086b125ba021e5e3d0b",
+  "evidence": [
+    "evidence/rl5-c668-speakertrade-3005-20261224.json",
+    "evidence/rl5-c668-speakerneg-3006-20261224.json",
+    "evidence/rl5-c668-closeown-3007-20261224.json",
+    "evidence/rl5-c668-txnread-3008-20261224.json"
+  ],
+  "next_cycle": "RE-C669",
+  "reporter_required": true,
+  "project_complete": false
+}

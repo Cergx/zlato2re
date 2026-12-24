@@ -1,3 +1,43 @@
+# 2026-12-24 - RE-C668/G5 closed PARTIAL at revision 3 (3005–3008)
+
+Save after the priest conversation without losing Gryn’s purchase. Baseline
+3004. R1 used 3005–3006, r2 used 3007 and r3 used 3008 (one of six after
+3007). Four completed starts, no failures or interruptions. Five unused
+interval slots and six unused under the ceiling. No resets between revisions.
+
+3005 separated the walking speaker from the merchant in schema 35. With
+captured Gryn stock, buy 325@491 for 280, finish 5224 with reply 568,
+save at (3402,589) and resume at the priest, not at Gryn. Hero 171 kept
+720, bracelet 1019 and the axe. Gryn 138 held 1102 and 324. One sale for
+44 gave 764/1058 and both axes with Gryn on fresh schema 34 resume.
+3006 kept the open-page sentinel and rejected eight altered documents.
+
+The r1 review found dismissal admitted, immediate re-save lost and owner
+money separable from the buyer. 3007 tied the close to the current speaker,
+refused Load on an open page and compared complete buyer and owner rows.
+A restored close permits a byte-identical immediate re-save. The ninth
+refusal changed only owner money. The r2 review found a late refusal could
+change the start and an old diary could survive Load. 3008 defers start
+and entry installation in both walking trade readers and replaces calculated
+progress. After a blocked direct import the original priest file loads.
+With unchanged commitments but no requests, the diary changes from 482/483
+to empty.
+
+Accept the fixes within calculated walking on the merchant level. The seller
+inventory is partial, restored close is trusted and requests are not receipt-
+bound. The sale used the original. The blocked probe exercised schema 35;
+Restart, changed-position replacement and general rollback are not established.
+No native save claim or optimization result. Reopen on a concrete failed
+reload or a rejected transition changing eligibility.
+
+[Review](../reviews/review-RE-C668.md) ·
+[Closure](../reviews/archive/RE-C668/closure.json) ·
+[Reports](../reviews/archive/RE-C668/iteration-reports.md).
+G5 and project remain incomplete. Prepare RE-C669/G5 r1, baseline 3008,
+N=6: save inside L1_2_1 with Kotar’s reward, resume and return to the priest.
+The earned-owner refusal in 2997 makes this preferable to another merchant
+sample. No start, no push; stop after closure and reporting.
+
 # 2026-12-24 - RE-C667/G2 closed PARTIAL at revision 6 (2998–3004)
 
 Walk or run on open ground in calculated Journey. Baseline 2997. R1 used

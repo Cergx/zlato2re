@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C668-to-RE-C669",
+  "closed_cycle": "RE-C668",
+  "next_cycle": "RE-C669",
+  "review_path": "reviews/review-RE-C668.md",
+  "review_sha256": "6e39b7eaac7fbfca81e6d142998da17ebbe4eae29f3a4ef01c68fa99d063750c",
+  "next_plan_sha256": "3551024927bea57beb1b2623a1fbe37295a631e84ef47f6ba00251361afa599e",
+  "global_plan_sha256": "93bed403757e4b108ba5912fc149e1e80628a7bdda870a3ea1f8e00b3b45b920",
+  "user_actions_sha256": "fccd058c6817642399948c3573b7a2db7babd12a70f17e98aed91270db61b7e6",
+  "reports_sha256": "41b8125863f2213ad88b5394aca87b80198ddb21f8e8dcace519a5440fac6799",
+  "closure_path": "reviews/archive/RE-C668/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C668/task-plan-r3.md",
+      "sha256": "9e6dd6ee2bc63e359853611f8264bdb89e53e5ecefa2f90496440eb49db1d7cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C668/iteration-reports.md",
+      "sha256": "2d9618212248088d5c4357bd41b0922dd269a4da567fa086b125ba021e5e3d0b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C668/closure.json",
+      "sha256": "e4646b931ddd87c8d06af9f9eb2bc0011e47ef767bedfb93ff69710c4ba0736e"
+    }
+  ],
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "d597dbfaff9e8ed344d7cd91bcb4ea6f5bc03ab96ed94f3752ad2df58905345d",
+  "history_previous_sha256": "f61a7b50e0604e997a9bf76a76fadae0eefebe64f8cf7912174997ef002109fc",
+  "owner_paths": [
+    "reviews/review-RE-C668.md",
+    "reviews/archive/RE-C668/task-plan-r3.md",
+    "reviews/archive/RE-C668/iteration-reports.md",
+    "reviews/archive/RE-C668/closure.json",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/transitions/RE-C668-to-RE-C669.json"
+  ],
+  "closure_status": "partial",
+  "final_revision": 3,
+  "verdict": "Accept the r3 fixes. After the priest reply, Save, fresh resume and immediate re-save preserve the Gryn purchase. The blocked direct copy refuses, then the original loads. Empty requests remove diary 482/483. Sale from the original returns 44 once. Close partial against the broader matrix.",
+  "correction_accepted": true,
+  "limits": [
+    "Calculated PORT_ONLY walking on the merchant level. Captured Gryn ledger with partial seller stock. Not a native save, arbitrary dialogue history or world persistence. Schema 35 trusts the validated close marker. Requests are not receipt-bound.",
+    "Late start/entry adoption and diary replacement are scoped to the two walking trade readers. The blocked CLI probe exercises schema 35. Schema 34, successful direct entry clearing and fresh-empty equivalence rely on shared or parallel control flow, not separate retained executions.",
+    "Sale used the original. Changed-XY, reverse ledger replacement, Restart controls and universal hidden-state rollback were not independently demonstrated. Exit 2 for mutations is reported and asserted, not a retained per-process status log."
+  ],
+  "counts": {
+    "counted_starts": 4,
+    "interval_N": 6,
+    "interval_used": 1,
+    "interval_surrendered": 5,
+    "ceiling_used": 4,
+    "ceiling_surrendered": 6
+  },
+  "preserved_iterations": [
+    3005,
+    3006,
+    3007,
+    3008
+  ],
+  "iteration_range": [
+    3005,
+    3008
+  ],
+  "reporter_required": true,
+  "closed_cycle_reporter_input_paths": [
+    "reviews/review-RE-C668.md",
+    "reviews/archive/RE-C668/closure.json",
+    "reviews/archive/RE-C668/task-plan-r3.md",
+    "reviews/archive/RE-C668/iteration-reports.md",
+    "reviews/review-RE-C668-r1.md",
+    "reviews/review-RE-C668-r2.md",
+    "reviews/transitions/RE-C668-r2-to-r3.json",
+    "evidence/rl5-c668-speakertrade-3005-20261224.json",
+    "evidence/rl5-c668-speakerneg-3006-20261224.json",
+    "evidence/rl5-c668-closeown-3007-20261224.json",
+    "evidence/rl5-c668-txnread-3008-20261224.json",
+    "runs/re-3009/final-review-assignment.md",
+    "runs/re-3005/writer-postclose.stdout.txt",
+    "runs/re-3005/priest-postclose.sav.json",
+    "runs/re-3005/reader-postclose.stdout.txt",
+    "runs/re-3005/reader-postsale.stdout.txt",
+    "runs/re-3006/probe_tamper.py",
+    "runs/re-3007/probe_defects.py",
+    "runs/re-3007/held-load-open.stdout.txt",
+    "runs/re-3008/probe_txn.py",
+    "runs/re-3008/txn-blocked-then-good.stdout.txt",
+    "runs/re-3008/empty-requests.stdout.txt",
+    "runs/test-battery/runs/re-3008/test-pt.log",
+    "replay/placed_terminal.py",
+    "replay/placed_session.py",
+    "replay/placed_checkpoint.py",
+    "tests/test_kotar_gryn_walk_trade_speaker_checkpoint.py"
+  ],
+  "required_report_content": "RE-C668, 3005–3008, частично. После покупки топора у Грына и ответа жрецу можно сохранить игру, загрузиться у жреца и сразу сохраниться вновь. Из исходного сохранения топор продан за 44: у героя 764, у Грына 1058. После отказа из-за недоступной клетки прежний файл снова загружается. Загрузка без запросов заданий убирает старые записи дневника. Это сохранение порта при пешем перемещении на том же уровне, с данными Грына из наблюдения, а не сохранение оригинала. Не заявлять полное восстановление мира или проверку перезапуска. Ссылка на итоговое ревью.",
+  "reviewer_verification": "Compared single-field variants, blocked-copy geometry, ordered command output and retained checkpoints against the production readers, writer, presentation and assertions. No new test, launch, workflow mutation or start. Verified verbatim r3 and reports, four completed body hashes, preservation across earlier revisions, closure, review and history suffix before reset; verified the empty C669 header afterwards.",
+  "next_plan": {
+    "cycle_id": "RE-C669",
+    "revision": 1,
+    "status": "active",
+    "type": "investigation+gameplay integration",
+    "global_milestone": "G5",
+    "baseline_iteration": 3008,
+    "review_baseline": 3008,
+    "N": 6,
+    "latest_review": "reviews/review-RE-C668.md"
+  },
+  "next_iteration": 3009,
+  "review_due_after_iteration": 3014,
+  "successor_started": false,
+  "successor_starts": 0,
+  "project_complete": false,
+  "recommended_state_alignment": "Iteration: 3008\n- Current NEXT: RE-C668/G5 r3 closed PARTIAL (3005–3008). Accepted walking priest re-save with captured Gryn purchase, retry after blocked import and wholesale diary replacement; PORT_ONLY, not general rollback. RE-C669/G5 r1 prepared, zero starts, baseline/review baseline 3008, N=6: save inside L1_2_1 with Kotar’s reward, resume at the saved position and walk back to the priest. Reserve 3009; do not begin. Stop after C668 activation, reporting and acknowledgement. No push. reviews/review-RE-C668.md",
+  "review_pending_at_inspection": false,
+  "default_prerequisite": "At inspection active_cycle was RE-C668 with no pending review or reporting. Default must associate this verified bridge dispatch with the omitted request-review gate for RE-C668 if still missing, before activation. Do not redispatch or begin. Reviewer did not edit workflow status.",
+  "default_commands": [
+    "python tools/re_workflow.py request-review --reason \"RE-C668 r3 final review after 3008; reconcile existing verified dispatch, no duplicate review\"",
+    "python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C668-to-RE-C669.json",
+    "python tools/re_workflow.py activate --receipt reviews/transitions/RE-C668-to-RE-C669.json",
+    "python tools/re_workflow.py reported --cycle RE-C668",
+    "python tools/re_workflow.py status"
+  ],
+  "handoff": "Default verifies bridge, reconciles pending review if still missing, verifies transition, aligns the sole STATE/NEXT and activates. After activation supply one verified re-results-reporter with a fresh parent-sampled recorded_utc and closed-cycle inputs for RE-C668. Verify result before reported. Stop after acknowledgement. No successor start or push.",
+  "unresolved_blocker": "Activation requires the parent-owned RE-C668 pending review marker. No user prerequisite."
+}

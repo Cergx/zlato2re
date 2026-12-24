@@ -1,11 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C668",
+  "active_cycle": "RE-C669",
   "last_transition": {
-    "id": "RE-C668-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C668-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C668-to-RE-C669",
+    "receipt": "reviews/transitions/RE-C668-to-RE-C669.json"
   },
   "unconfirmed_review_dispatches": [
     {
