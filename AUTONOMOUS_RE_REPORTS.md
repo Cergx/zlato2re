@@ -71,3 +71,21 @@ Walking help исправлен: различает stored position/answered sel
 
 Evidence: `evidence/rl5-c670-r4-3015-20261225.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3016, "iteration_id": "Iteration3016", "cycle_id": "RE-C670", "started_utc": "2026-12-25T08:34:42.491002+00:00"} -->
+
+<!-- re-report {"iteration": 3016, "iteration_id": "Iteration3016", "cycle_id": "RE-C670", "outcome": "completed", "body_sha256": "7554777066089b0cb9a9864f544399ce1ed3a73486684d14d57f86f0e33afe62"} -->
+# RE-C670 r5, старт 3016 — staged publication в реальной панели
+
+Outcome: поздний отказ panel Load больше не оставляет чужой Journal и уничтоженные controls.
+
+**Фикс:** `prepare_journey_panel` захватывает видимое состояние (Journal/Party тексты+signatures, списки inventory/recipients+selection, detail, total label, backing rows) до мутации; старый choices frame уничтожается и `panel['choices']` переключается только после успеха всех refreshes; при отказе восстанавливаются старые проекции и уничтожается только candidate frame.
+
+**Доказательство на настоящей панели** (withdrawn окна, opt-ins `ZLATO2RE_TK_UI=1` + `ZLATO2RE_TK_IDLE_BYPASS=1`): fault на inventory list update после Journal publication при Load genuine C296 → отказ с диагностикой, Journal без квеста, inventory/choices/source/session целы; retry публикует квест, Save пишет schema 19.
+
+**Door leg 3:** смешанные unknown+valid в обоих сырых порядках (разные дайджесты) отказывают по имени; valid-first held отказ не течёт в live layer (re-save несёт только valid delta); open→omitted→open re-saves доказывают исчезновение/возврат delta.
+
+Тесты: panel-метод OK (12,6 с с opt-ins; без них честный skip); return-файл 4 OK (171 с); journey/interior/codec OK.
+
+Evidence: `evidence/rl5-c670-r5-3016-20261225.json`.
+<!-- /re-report -->

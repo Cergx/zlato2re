@@ -12978,6 +12978,169 @@ class TestTkJourneyPanel(unittest.TestCase):
 
 
 
+    def test_zzzzzzzzzz_c670_panel_late_load_refusal(self):
+        """RE-C670 r5: a failure after Journal publication inside the
+        real panel Load leaves the old Journal/Inventory/controls and
+        evaluator source intact; retry then publishes and saves."""
+        from unittest import mock
+        import tkinter
+        from pak_reader import Pak
+        from scene_render import load_scene
+        from automation.host_paths import resolve_host_path
+        import input_play
+        import placed_terminal
+
+        _probe_gate(self, 'before C670 panel late-refusal setup')
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        levels = Pak(os.path.join(base, 'levels.pak'))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        persons = Pak(os.path.join(base, 'persons.pak'))
+        sdb = Pak(os.path.join(base, 'sdb.pak'))
+        scene = load_scene(levels, 'l1_3', levels, scripts, persons)
+        pages = input_play._observed_kotar_pages(levels, sdb, 'l1_3')
+        out_dir = os.path.join(_acquisition(), 'save-shots')
+        os.makedirs(out_dir, exist_ok=True)
+        c296 = os.path.join(
+            ROOT, 'runs/c255-acq-20261118T163802Z-22420-771800/',
+            'save-shots/c296-returned.journey')
+        self.assertTrue(os.path.isfile(c296), c296)
+        saved_path = os.path.join(out_dir, 'c670-r5-saved19.json')
+        original_mainloop = tkinter.Tk.mainloop
+        created = []
+        real_session = placed_terminal.PlacedTerminalSession
+
+        def capture_session(*args, **kwargs):
+            session = real_session(*args, **kwargs)
+            created.append(session)
+            return session
+
+        def find_text(widget, text):
+            for child in widget.winfo_children():
+                try:
+                    if text.lower() in child.cget('text').lower():
+                        return child
+                except Exception:
+                    pass
+                found = find_text(child, text)
+                if found is not None:
+                    return found
+            return None
+
+        def entries(widget):
+            found = []
+            for child in widget.winfo_children():
+                if child.winfo_class() == 'Entry':
+                    found.append(child)
+                found.extend(entries(child))
+            return found
+
+        def fake_mainloop(root, *args, **kwargs):
+            root.update()
+            _probe_gate(self, 'before opening calculated journey')
+            find_text(root, 'Open calculated journey').invoke()
+            root.update()
+            tops = [w for w in root.winfo_children()
+                    if isinstance(w, tkinter.Toplevel)]
+            self.assertEqual(len(tops), 1)
+            panel = tops[0]
+            _probe_gate(self, 'before C670 panel focus')
+            panel.lift()
+            panel.focus_force()
+            panel.withdraw()
+            root.update()
+            panel.update()
+            session = created[0]
+            self.assertEqual(session.level, 'l1_3')
+            find_text(panel, 'Inventory').invoke()
+            panel.update()
+            _inventory_window(panel).withdraw()
+            find_text(panel, 'Journal').invoke()
+            panel.update()
+            _journal_window(panel).withdraw()
+            journal_before = _journal_view_text(panel)
+            self.assertNotIn('Дорога в Марвию', journal_before)
+            inventory_before = _inventory_listing(panel)
+            frames = [c for c in panel.winfo_children()
+                      if c.winfo_class() == 'Frame']
+            choice_frame = frames[-1]
+            self.assertTrue(choice_frame.winfo_exists())
+            source_before = session.source_snapshot['identity']
+            save_dir_before = session._save_dir
+            path_entry = entries(panel)[0]
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, c296)
+            panel.update()
+            listing, _detail, _total = _inventory_parts(panel)
+            real_insert = listing.insert
+            fired = []
+
+            def boom(*args, **kwargs):
+                if not fired:
+                    fired.append(True)
+                    raise OSError('injected inventory list failure')
+                return real_insert(*args, **kwargs)
+
+            listing.insert = boom
+            try:
+                find_text(panel, 'Load journey').invoke()
+                panel.update()
+            finally:
+                del listing.insert
+            self.assertEqual(fired, [True])
+            status = _journey_status(panel)
+            self.assertIn('Journey load refused', status)
+            self.assertIn('injected inventory list failure', status)
+            # The refused Load changed only the diagnostic: old
+            # Journal/Inventory/controls/source/session remain live.
+            self.assertEqual(_journal_view_text(panel), journal_before)
+            self.assertNotIn('Дорога в Марвию', _journal_view_text(panel))
+            self.assertEqual(_inventory_listing(panel), inventory_before)
+            self.assertTrue(choice_frame.winfo_exists())
+            self.assertIs(
+                [c for c in panel.winfo_children()
+                 if c.winfo_class() == 'Frame'][-1], choice_frame)
+            self.assertEqual(session.level, 'l1_3')
+            self.assertEqual((session.walker.x, session.walker.y),
+                             (3354, 643))
+            self.assertEqual(session.source_snapshot['identity'],
+                             source_before)
+            self.assertEqual(session._save_dir, save_dir_before)
+            # Retry publishes the candidate, then the real writer saves.
+            find_text(panel, 'Load journey').invoke()
+            panel.update()
+            self.assertIn('Journey loaded from', _journey_status(panel))
+            self.assertIn('Дорога в Марвию', _journal_view_text(panel))
+            self.assertEqual(session.level, 'l1_2')
+            self.assertNotEqual(session.source_snapshot['identity'],
+                                source_before)
+            path_entry.delete(0, 'end')
+            path_entry.insert(0, saved_path)
+            find_text(panel, 'Save journey').invoke()
+            panel.update()
+            self.assertIn('Journey saved', _journey_status(panel))
+            with open(saved_path, encoding='utf-8') as stream:
+                saved = json.load(stream)
+            self.assertEqual(saved['schema'], 19)
+            panel.destroy()
+            root.destroy()
+
+        tkinter.Tk.mainloop = fake_mainloop
+        real_tk = tkinter.Tk
+        record = {'root_requests': 0, 'roots': [], 'focus': 0, 'state': 0}
+        gated_tk = _make_gated_tk(
+            self, lambda label: _probe_gate(self, label), record, real_tk)
+        try:
+            with mock.patch.object(tkinter, 'Tk', side_effect=gated_tk):
+                with mock.patch.object(placed_terminal,
+                                       'PlacedTerminalSession',
+                                       side_effect=capture_session):
+                    input_play.play(scene, scale=7, levels_pak=levels,
+                                    scripts_pak=scripts, persons_pak=persons,
+                                    sdb_pak=sdb, dialogue_pages=pages)
+        finally:
+            tkinter.Tk.mainloop = original_mainloop
+        self.assertEqual(len(record['roots']), 1)
+
     def test_zzzzzzzzzzzzz_returned_journey_graphical_startup(self):
         from unittest import mock
         import tkinter

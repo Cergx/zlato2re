@@ -1,0 +1,16 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3016},
+ "cycle": "RE-C670",
+ "revision": 5,
+ "iteration": 3016,
+ "date": "2026-12-25",
+ "topic": "r5 correction: real panel Load publication is staged (visible Journal/Inventory/Party/Recipient state captured and restored, old choices frame retired only after all refreshes succeed); raw door-order discriminators",
+ "verdict": "COMPLETED per r4 review revise_approach (bridge 20261225T082609Z-619cd4bf). prepare_journey_panel now captures Journal/Party body texts+signatures, inventory/recipient list contents+selections, detail text, total label and backing rows/signatures before mutation; the old choices frame is destroyed and panel['choices'] re-pointed only after inventory/party/trade/recipients refreshes all succeed; on refusal restore_panel_state rewrites the old visible projections and destroys only the candidate frame. Verified on the REAL panel (withdrawn windows, sanctioned ZLATO2RE_TK_UI=1 + ZLATO2RE_TK_IDLE_BYPASS=1 opt-ins, no focus steal observed): fresh L1_3 panel with Journal/Inventory open, one-shot fault at the inventory list update after Journal publication during Load of genuine C296 -> status refuses with the injected diagnostic, Journal still shows no quest, Inventory listing/total unchanged, old choices frame alive and still last, session level/walker/source identity/_save_dir unchanged; unpatched retry publishes (Journal shows the quest, source switched), real Save writes schema19. Door leg3 completed: mixed unknown+valid serialized in both raw orders (distinct digests, order asserted in file text) both refuse by name fresh rc2; held valid-first refusal leaks nothing (re-save carries only the valid delta); open->omitted->open held sequence re-saves prove the delta disappears and returns. Tests: new gated panel method OK (12.6s with opt-ins; gate-skipped without), return file 4 OK (171s), journey/interior/codec OK.",
+ "legs": [
+  "replay/input_play.py: prepare_journey_panel visible-state capture/restore + deferred choices retirement",
+  "tests/test_tk_journey_panel.py: test_zzzzzzzzzz_c670_panel_late_load_refusal (real panel, fault after Journal, retry+save19)",
+  "tests/test_journey_return_walk.py: raw-order door discriminators, valid-first leak check, open/omitted/open sequence, writer-produced omitted doc"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (RL_5, seed 12345); no wire-format change; trade-preview window reconstruction on refusal remains via existing sync semantics (not exercised by the failing path).",
+ "session": {"cli": "real CLI subprocesses + real withdrawn Tk panel via gated harness; probes/logs under runs/re-3016/"}
+}

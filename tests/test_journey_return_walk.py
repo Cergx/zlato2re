@@ -412,6 +412,8 @@ class JourneyReturnWalkTest(unittest.TestCase):
             s37.walk_load_journey_position('runs/re-3013/after37.sav.json')
             self.assertEqual(
                 s37.walk_scene.door_layer.doors['door_durazky']['state'], 0)
+            default_rel = (base / 'door-default37.sav.json').as_posix()
+            s37.walk_save_journey_position(default_rel)
             s37.walk_scene.door_layer.set_state('door_durazky', 1)
             s37.walker.x, s37.walker.y = 3486, 1318
             self.assertFalse(s37.walker.blocked(3486, 1318))
@@ -476,8 +478,11 @@ class JourneyReturnWalkTest(unittest.TestCase):
                     encoding='utf-8'))
                 forged['walker']['doors'] = doors
                 rel = (base / ('door-%s.sav.json' % name)).as_posix()
+                # Raw order preserved (no sort_keys): the two mixed
+                # orders are distinct files with distinct digests.
                 (ROOT / rel).write_text(
-                    json.dumps(forged, sort_keys=True), encoding='utf-8')
+                    json.dumps(forged, ensure_ascii=False),
+                    encoding='utf-8')
                 proc = _run_child(
                     ['--walk', '--resume-checkpoint', rel],
                     ['inspect', 'quit'])
@@ -485,6 +490,7 @@ class JourneyReturnWalkTest(unittest.TestCase):
                 self.assertNotIn(b'Walker:', proc.stdout)
                 return proc, rel
 
+            _digests = {}
             for _name, _doors in (
                     ('mixed-bogus-first', {'bogus_z9': 1,
                                            'door_durazky': 1}),
@@ -493,23 +499,64 @@ class JourneyReturnWalkTest(unittest.TestCase):
                     ('unknown-only', {'bogus_z9': 1})):
                 proc, _rel = door_refused(_name, _doors)
                 self.assertIn(b'unknown door', proc.stderr)
+                import hashlib as _hashlib
+                _raw = (ROOT / _rel).read_text(encoding='utf-8')
+                _digests[_name] = _hashlib.sha256(
+                    _raw.encode('utf-8')).hexdigest()
+                if _name == 'mixed-bogus-first':
+                    self.assertLess(_raw.index('"bogus_z9"'),
+                                    _raw.index('"door_durazky"'))
+                if _name == 'mixed-valid-first':
+                    self.assertLess(_raw.index('"door_durazky"'),
+                                    _raw.index('"bogus_z9"'))
+            self.assertNotEqual(_digests['mixed-bogus-first'],
+                                _digests['mixed-valid-first'])
             proc, _rel = door_refused('doors-null', None)
             self.assertIn(b'walker doors snapshot is unsupported',
                           proc.stderr)
             proc, _rel = door_refused('doors-bool', {'door_durazky': True})
             self.assertIn(b'walker doors snapshot is unsupported',
                           proc.stderr)
-            # Held mixed refusal preserves the whole live state.
+            # Held valid-first mixed refusal preserves the whole live
+            # state and leaks nothing into the live door layer: the
+            # re-save still carries only the valid open delta.
             _mixed_rel = (base / 'door-mixed-valid-first.sav.json').as_posix()
+            _leak_rel = (base / 'door-leak-check.sav.json').as_posix()
             held_mixed = _run_child(
                 ['--walk', '--resume-checkpoint', open_rel],
-                ['inspect', 'load ' + _mixed_rel, 'inspect', 'quit'])
+                ['inspect', 'load ' + _mixed_rel, 'inspect',
+                 'save ' + _leak_rel, 'quit'])
             self.assertEqual(held_mixed.returncode, 0,
                              held_mixed.stderr[-2000:])
             self.assertIn(b'unknown door', held_mixed.stdout)
             self.assertEqual(_inspect_states(held_mixed.stdout), [
                 ((289, 59), None, 568, 3486, 1318),
                 ((289, 59), None, 568, 3486, 1318)])
+            _leak = json.loads((ROOT / _leak_rel).read_text(encoding='utf-8'))
+            self.assertEqual(_leak['walker'].get('doors'),
+                             {'door_durazky': 1})
+            # Open -> omitted -> open replacement in one held session,
+            # with writer re-saves proving the delta returns/gone.
+            _seq_open = (base / 'seq-open.sav.json').as_posix()
+            _seq_default = (base / 'seq-default.sav.json').as_posix()
+            seq = _run_child(
+                ['--walk', '--resume-checkpoint', open_rel],
+                ['inspect', 'save ' + _seq_open,
+                 'load ' + default_rel, 'inspect',
+                 'save ' + _seq_default,
+                 'load ' + open_rel, 'inspect', 'quit'])
+            self.assertEqual(seq.returncode, 0, seq.stderr[-2000:])
+            self.assertEqual(_inspect_states(seq.stdout), [
+                ((289, 59), None, 568, 3486, 1318),
+                ((289, 59), None, 568, 3402, 589),
+                ((289, 59), None, 568, 3486, 1318)])
+            self.assertEqual(
+                json.loads((ROOT / _seq_open).read_text(
+                    encoding='utf-8'))['walker'].get('doors'),
+                {'door_durazky': 1})
+            self.assertNotIn(
+                'doors', json.loads((ROOT / _seq_default).read_text(
+                    encoding='utf-8'))['walker'])
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 

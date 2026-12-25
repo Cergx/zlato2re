@@ -8361,7 +8361,73 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # Post-install callbacks can refuse after the frame is rendered.
         # Capture every published field before mutation so a refusal leaves
         # the pre-existing panel, selectors and model state intact.
+        # RE-C670 r5: also capture the visible widget contents the
+        # refreshes rewrite (Journal/Party bodies, inventory and
+        # recipient lists, detail text, total label) and keep the old
+        # choices frame alive until every fallible refresh succeeds,
+        # so a late refusal cannot strand the new Journal over the
+        # old session or leave controls pointing at a destroyed frame.
+        def _capture_text(widget):
+            if widget is None:
+                return None
+            try:
+                return widget.get('1.0', 'end-1c')
+            except Exception:
+                return None
+
+        def _capture_list(widget):
+            if widget is None:
+                return None
+            try:
+                return (tuple(widget.get(0, 'end')),
+                        tuple(widget.curselection()))
+            except Exception:
+                return None
+
+        def _restore_text(widget, text):
+            if widget is None or text is None:
+                return
+            try:
+                state = widget.cget('state')
+            except Exception:
+                state = 'normal'
+            widget.configure(state='normal')
+            widget.delete('1.0', 'end')
+            widget.insert('1.0', text)
+            widget.configure(state=state)
+
+        def _restore_list(widget, captured):
+            if widget is None or captured is None:
+                return
+            items, selection = captured
+            widget.delete(0, 'end')
+            for item in items:
+                widget.insert('end', item)
+            if selection:
+                widget.selection_set(tuple(selection))
+
+        _total_widget = panel.get('inventory_total')
         snapshot = {
+            'choices': panel.get('choices'),
+            'journal_text': _capture_text(panel.get('journal_body')),
+            'journal_signature': panel.get('journal_signature'),
+            'party_text': _capture_text(panel.get('party_body')),
+            'party_signature': panel.get('party_signature'),
+            'inventory_items': _capture_list(panel.get('inventory_list')),
+            'inventory_selection': panel.get('inventory_selection'),
+            'inventory_detail_text': _capture_text(
+                panel.get('inventory_detail')),
+            'inventory_total_text': (
+                _total_widget.cget('text')
+                if _total_widget is not None else None),
+            'inventory_rows': panel.get('inventory_rows'),
+            'inventory_signature': panel.get('inventory_signature'),
+            'inventory_error': panel.get('inventory_error'),
+            'recipient_items': _capture_list(panel.get('recipient_list')),
+            'recipient_selection': panel.get('recipient_selection'),
+            'recipient_rows': panel.get('recipient_rows'),
+            'recipient_signature': panel.get('recipient_signature'),
+            'recipient_error': panel.get('recipient_error'),
             'marker_level': panel.get('marker_level'),
             'markers': panel.get('markers'),
             'window_markers': getattr(panel['window'], 'journey_markers', None),
@@ -8406,6 +8472,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             panel['label'].configure(image=snapshot['label_image'])
             panel['label'].image = snapshot['label_image']
             panel['status'].configure(text=snapshot['status_text'])
+            # RE-C670 r5: restore the visible projections and their
+            # backing rows/signatures; the old choices frame was not
+            # destroyed (deferred below), so it is simply re-pointed.
+            _restore_text(panel.get('journal_body'),
+                          snapshot['journal_text'])
+            panel['journal_signature'] = snapshot['journal_signature']
+            _restore_text(panel.get('party_body'), snapshot['party_text'])
+            panel['party_signature'] = snapshot['party_signature']
+            _restore_list(panel.get('inventory_list'),
+                          snapshot['inventory_items'])
+            panel['inventory_selection'] = snapshot['inventory_selection']
+            _restore_text(panel.get('inventory_detail'),
+                          snapshot['inventory_detail_text'])
+            if _total_widget is not None and (
+                    snapshot['inventory_total_text'] is not None):
+                _total_widget.configure(
+                    text=snapshot['inventory_total_text'])
+            panel['inventory_rows'] = snapshot['inventory_rows']
+            panel['inventory_signature'] = snapshot['inventory_signature']
+            panel['inventory_error'] = snapshot['inventory_error']
+            _restore_list(panel.get('recipient_list'),
+                          snapshot['recipient_items'])
+            panel['recipient_selection'] = snapshot['recipient_selection']
+            panel['recipient_rows'] = snapshot['recipient_rows']
+            panel['recipient_signature'] = snapshot['recipient_signature']
+            panel['recipient_error'] = snapshot['recipient_error']
+            panel['choices'] = snapshot['choices']
 
         try:
             panel['marker_level'] = session.level
@@ -8423,8 +8516,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             update_journey_journal()
             old_choices = panel['choices']
             new_choices.pack(fill='x')
-            old_choices.destroy()
-            # Dispatch only after the page and its reply controls are published.
+            # Dispatch only after the page and its reply controls are packed.
             note = ''
             if view is None:
                 panel['audio_view'] = None
@@ -8435,15 +8527,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 if note:
                     panel['status'].configure(text=status + note)
             panel['audio_note'] = note
-            panel['choices'] = new_choices
             update_journey_inventory()
             update_journey_party()
             sync_journey_trade_preview()
             update_journey_recipients()
+            # RE-C670 r5: every fallible refresh succeeded; only now
+            # retire the old controls and publish the new frame.
+            panel['choices'] = new_choices
+            old_choices.destroy()
         except Exception:
-            restore_panel_state()
-            if new_choices.winfo_exists():
-                new_choices.destroy()
+            try:
+                restore_panel_state()
+            finally:
+                if new_choices.winfo_exists():
+                    new_choices.destroy()
             raise
 
     def render_journey_panel():
