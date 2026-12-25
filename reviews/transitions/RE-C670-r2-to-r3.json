@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3013,
+  "preserved_iterations": [
+    3012,
+    3013
+  ],
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "closed_cycle": null,
+  "next_cycle": "RE-C670",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "transition_id": "RE-C670-r2-to-r3",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "superseded_review_baseline": 3012,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3013
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3014,
+  "review_due_after_iteration": 3019,
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    3012,
+    3013
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012,
+      3013
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 of eight remaining starts. One Save/Load correction across existing callers with changed-state controls. Review immediately on acceptance.",
+  "review_path": "reviews/review-RE-C670-r2.md",
+  "review_sha256": "9e981c3696f8608cc8986ecc6bdf9bd6c92bba59409bfa4da107a899bf10c7f7",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 3,
+    "review_budget": 6,
+    "review_baseline": 3013,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3012,
+      3013
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C670/revision2-closure.json",
+  "disposition_sha256": "fa7bc100d10932b43a694ed518e891c62fea9eafc79bc43997e40ee2afc5811a",
+  "recovery_path": "reviews/transitions/RE-C670-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "fa2672dced832232d7de7afc67b4a9e71e2ea8271217b211df1b1396a5cfea9d",
+  "next_plan_sha256": "3131dd2b7a4c9e1262281851a5c2c7ce21ea997c471541eef9ca9fad9249377a",
+  "global_plan_sha256": "d873193cabb51ef01342310adf22e7828fbde9e564dc3b188f0ceebff2466702",
+  "user_actions_sha256": "099274c1c1fc44b65ee091f4ec9d5a5f234e15a56d1eb9248ce44148ea7522ea",
+  "reports_sha256": "444fd1ea01618fcd14e93f3a7028e3d703ba4aab85e7e863f3aaf390d3599818",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C670/task-plan-r2.md",
+      "sha256": "cd7ae8d86c429f35754c78d2f01bf0f59f9781df6dbd704e4df20f8d4d56cd6c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r3.md",
+      "sha256": "32c7f0f341dc7cb30bba10bd837a73b338de2532b8aa19325e37565247f27ad4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C670/revision2-closure.json",
+      "sha256": "fa7bc100d10932b43a694ed518e891c62fea9eafc79bc43997e40ee2afc5811a"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C670-r2.md",
+    "reviews/archive/RE-C670/task-plan-r2.md",
+    "reviews/archive/RE-C670/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C670/global-plan-before-r3.md",
+    "reviews/archive/RE-C670/user-actions-before-r3.md",
+    "reviews/archive/RE-C670/revision2-closure.json",
+    "reviews/transitions/RE-C670-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C670/revision-r2-to-r3.json",
+    "reviews/transitions/RE-C670-r2-to-r3.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "The answered priest and the distinct entry survive on both 16 and 37. Do not close: the shared writer requires the two-key farewell commitments even for 19, whose encoder requires the extra guardian flag. Held Load checks collision against prior doors and overlays differences after publishing state. Repair the same journey transaction and prove guardian re-save and changed-door replacement without losing selection.",
+  "scope": [
+    "Calculated PORT_ONLY walking in RL_5 seed 12345. Continue the same non-trade journey. Keep entry, closed selection, feet, origin, doors, owner and ordered progress distinct. No new schema or native claim.",
+    "Choose strict route-specific commitments before Save. Exercise the real panel writer and fresh reader on the genuine 19 return; require overwrite refusal and retry. A gate skip is not a GUI pass.",
+    "Apply saved doors once to an independent destination from defaults before position validation. Prove changed/default replacement, open-only feet versus blocked refusal, retry, re-save, fresh continuation and Restart. Preserve both priest approaches and adjacent profile boundaries."
+  ],
+  "status_at_inspection": {
+    "cycle_id": "RE-C670",
+    "revision": 2,
+    "N": 6,
+    "review_baseline": 3012,
+    "cycle_hard_max": 10,
+    "counted_iterations": 2,
+    "iteration_ids": [
+      3012,
+      3013
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 8,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 3014
+  },
+  "default_prerequisite": "At inspection the prior workflow status had no pending review or reporting. Default verifies bridge identity, role, usage, completion and result. If still absent, reconcile request-review as late for this exact dispatch, without redispatch. Verify the revision, align the sole STATE/NEXT, then revise. Do not activate, reset REPORTS, create reporting or begin in the review.",
+  "recommended_state_alignment": "Iteration: 3013\n- Current NEXT: RE-C670/G5 r3 revise_approach (reviews/review-RE-C670-r2.md). Baseline 3011, completed 3012–3013 preserved (2/10), review baseline 3013, N=6. PORT_ONLY answered priest restored on 16/37. Repair the shared writer’s incompatible schema 19 commitment checks and validate Load against a private destination with saved doors before replacing the scene. Prove genuine guardian Save/reload/retry and changed-door replacement/refusal without regressing selection or continuation. Review on acceptance or by 3019. Reserve 3014 unbegun until verified revision, authorization, ownership, STOP and status gates."
+}

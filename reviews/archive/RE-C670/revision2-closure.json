@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3013,
+  "preserved_iterations": [
+    3012,
+    3013
+  ],
+  "kind": "plan_revision_closure",
+  "status": "superseded",
+  "transition_id": "RE-C670-r2-to-r3",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "superseded_review_baseline": 3012,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3013
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3014,
+  "review_due_after_iteration": 3019,
+  "counted_iterations": 2,
+  "cycle_started_iterations": 2,
+  "iteration_range": [
+    3012,
+    3013
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012,
+      3013
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 of eight remaining starts. One Save/Load correction across existing callers with changed-state controls. Review immediately on acceptance.",
+  "review_path": "reviews/review-RE-C670-r2.md",
+  "review_sha256": "9e981c3696f8608cc8986ecc6bdf9bd6c92bba59409bfa4da107a899bf10c7f7",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "outcome": "The answered priest and the distinct entry survive on both 16 and 37. Do not close: the shared writer requires the two-key farewell commitments even for 19, whose encoder requires the extra guardian flag. Held Load checks collision against prior doors and overlays differences after publishing state. Repair the same journey transaction and prove guardian re-save and changed-door replacement without losing selection.",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C670/task-plan-r2.md",
+      "sha256": "cd7ae8d86c429f35754c78d2f01bf0f59f9781df6dbd704e4df20f8d4d56cd6c"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r3.md",
+      "sha256": "32c7f0f341dc7cb30bba10bd837a73b338de2532b8aa19325e37565247f27ad4"
+    },
+    "global_plan_before": {
+      "path": "reviews/archive/RE-C670/global-plan-before-r3.md",
+      "sha256": "cecf085b90b87dfb90ff6d9fa03cc0da331e15722d4cb8903d8cb863c74bf816"
+    },
+    "user_actions_before": {
+      "path": "reviews/archive/RE-C670/user-actions-before-r3.md",
+      "sha256": "8d84215d846d3498d5f689359514a5b48df8a0767f4987ce2f667b1f413cdb2b"
+    }
+  }
+}
