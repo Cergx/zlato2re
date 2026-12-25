@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3012,
+  "preserved_iterations": [
+    3012
+  ],
+  "kind": "plan_revision_closure",
+  "status": "superseded",
+  "transition_id": "RE-C670-r1-to-r2",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "superseded_review_baseline": 3011,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3012
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3013,
+  "review_due_after_iteration": 3018,
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "iteration_range": [
+    3012,
+    3012
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 of nine remaining starts. One connected correction through both walking routes; review immediately on acceptance.",
+  "review_path": "reviews/review-RE-C670-r1.md",
+  "review_sha256": "4328edd8a61761fab47e425190274b6992225f9398a69a9f76a76fa49582dbec",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "outcome": "Town arrival, movement and Kotar progress survive; the selected priest does not. At identical feet on both routes the before-open and answered files are byte-identical. Repair closed selection in the common journey writer and readers, including held replacement and legacy entry-only loads. No grant for 568.",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C670/task-plan-r1.md",
+      "sha256": "909fec2b5d676f39aeb63617f877b9276abbf4e80f769eb075af9a2a47930a47"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r2.md",
+      "sha256": "a1c8349e9c44b69b1f2fc498b5a242f94d2077d3d944f4bd8000d24f54049bc0"
+    },
+    "global_plan_before": {
+      "path": "reviews/archive/RE-C670/global-plan-before-r2.md",
+      "sha256": "60528046886e053531f374ddd640ef0babf4054bbf14a96bf6ac60d73fee7e01"
+    },
+    "user_actions_before": {
+      "path": "reviews/archive/RE-C670/user-actions-before-r2.md",
+      "sha256": "72fcc7ae3195f6344cd2d8872dbb9edab8865103be3c400f14b8c75523d796e6"
+    }
+  }
+}

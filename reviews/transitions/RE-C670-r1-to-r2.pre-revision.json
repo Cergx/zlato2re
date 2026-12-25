@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3012,
+  "preserved_iterations": [
+    3012
+  ],
+  "kind": "pre_revision_recovery",
+  "from_revision": 1,
+  "to_revision": 2,
+  "N": 6,
+  "first_unused_iteration": 3013,
+  "review_path": "reviews/review-RE-C670-r1.md",
+  "review_sha256": "4328edd8a61761fab47e425190274b6992225f9398a69a9f76a76fa49582dbec",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C670/task-plan-r1.md",
+      "sha256": "909fec2b5d676f39aeb63617f877b9276abbf4e80f769eb075af9a2a47930a47"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r2.md",
+      "sha256": "a1c8349e9c44b69b1f2fc498b5a242f94d2077d3d944f4bd8000d24f54049bc0"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C670/global-plan-before-r2.md",
+      "sha256": "60528046886e053531f374ddd640ef0babf4054bbf14a96bf6ac60d73fee7e01"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C670/user-actions-before-r2.md",
+      "sha256": "72fcc7ae3195f6344cd2d8872dbb9edab8865103be3c400f14b8c75523d796e6"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C670/revision1-closure.json",
+  "closure_sha256": "4b0a0f8d7f507a2f324e6d68c3a15cbee886cddae358d7306702bb0b600f7531",
+  "report_body_sha256": {
+    "3012": "88879be5be73b544af1b34cd2b87b5ae3aac7a28975f7bea691a55ad9857c96a"
+  },
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "829020a35e4b61b98c04797934f84f97f025e6d36f6f3cb62c131fd549a68c4d",
+    "AUTONOMOUS_RE_LOOP.md": "38f226479ecf1a5c0e1a8e8e43f11f2fd44e31021380a8cf381252cace11a4fc",
+    "reviews/workflow-status.json": "352e826e95df09d4bc67326a30fd4d7a2ed45fe72d2971bae0fabb7ead60c04e",
+    "reviews/transitions/RE-C669-to-RE-C670.json": "1d9b154ffaf816d71487c6922f37df302908e9bdfbfeebdfd2cd6a85aba8db1f",
+    "runs/re-3013-audit/review-assignment.md": "5744c571464051fa27a9d3ee4be9042c0951099aaa1605d620bf60ff946debbc",
+    "evidence/rl5-c670-return-3012-20261224.json": "93ad7af0351f21724fb9f5daa8e43e7e4a88ff54b9ba66cbf119a37d379b4ea0"
+  },
+  "review_pending_at_inspection": false,
+  "reporting_at_inspection": null,
+  "recovery": "Four exact r1 preimages. Reuse identical archives only. Keep every byte after the active REPORTS header and all accounting. Resolve the omitted review marker with the existing verified dispatch; default owns STATE and workflow status. Complete this revision only; never activate it as a cycle close or run a reporter."
+}

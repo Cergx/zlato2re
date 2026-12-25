@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3012,
+  "preserved_iterations": [
+    3012
+  ],
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "closed_cycle": null,
+  "next_cycle": "RE-C670",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "transition_id": "RE-C670-r1-to-r2",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "superseded_review_baseline": 3011,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3012
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3013,
+  "review_due_after_iteration": 3018,
+  "counted_iterations": 1,
+  "cycle_started_iterations": 1,
+  "iteration_range": [
+    3012,
+    3012
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 of nine remaining starts. One connected correction through both walking routes; review immediately on acceptance.",
+  "review_path": "reviews/review-RE-C670-r1.md",
+  "review_sha256": "4328edd8a61761fab47e425190274b6992225f9398a69a9f76a76fa49582dbec",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 2,
+    "review_budget": 6,
+    "review_baseline": 3012,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3012
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C670/revision1-closure.json",
+  "disposition_sha256": "4b0a0f8d7f507a2f324e6d68c3a15cbee886cddae358d7306702bb0b600f7531",
+  "recovery_path": "reviews/transitions/RE-C670-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "eb3e7e85d83a7934a50c6dc4f9add70bbbed11319b7a826a16f1873840a60d1d",
+  "next_plan_sha256": "cd7ae8d86c429f35754c78d2f01bf0f59f9781df6dbd704e4df20f8d4d56cd6c",
+  "global_plan_sha256": "cecf085b90b87dfb90ff6d9fa03cc0da331e15722d4cb8903d8cb863c74bf816",
+  "user_actions_sha256": "8d84215d846d3498d5f689359514a5b48df8a0767f4987ce2f667b1f413cdb2b",
+  "reports_sha256": "d48536b5837813dbaf47f97347bf938183eadc7d62204ee444218b5f514642a2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C670/task-plan-r1.md",
+      "sha256": "909fec2b5d676f39aeb63617f877b9276abbf4e80f769eb075af9a2a47930a47"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r2.md",
+      "sha256": "a1c8349e9c44b69b1f2fc498b5a242f94d2077d3d944f4bd8000d24f54049bc0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C670/revision1-closure.json",
+      "sha256": "4b0a0f8d7f507a2f324e6d68c3a15cbee886cddae358d7306702bb0b600f7531"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C670-r1.md",
+    "reviews/archive/RE-C670/task-plan-r1.md",
+    "reviews/archive/RE-C670/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C670/global-plan-before-r2.md",
+    "reviews/archive/RE-C670/user-actions-before-r2.md",
+    "reviews/archive/RE-C670/revision1-closure.json",
+    "reviews/transitions/RE-C670-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C670/revision-r1-to-r2.json",
+    "reviews/transitions/RE-C670-r1-to-r2.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "Town arrival, movement and Kotar progress survive; the selected priest does not. At identical feet on both routes the before-open and answered files are byte-identical. Repair closed selection in the common journey writer and readers, including held replacement and legacy entry-only loads. No grant for 568.",
+  "scope": [
+    "Calculated PORT_ONLY RL_5 seed 12345 walking without a purchase. Keep the two packaged town entries, feet, Restart origin, owner and progress distinct from selection.",
+    "One exact tagged speaker_close for priest 568 on 16/37. Keep ordinary and old documents entry-only. No new schema or claim of a reply reward.",
+    "Verify fresh and held before/answered replacement, dismissal refusal, strict tamper and recovery, immediate re-save, continued play and Restart, plus 36, 19 and 35."
+  ],
+  "status_at_inspection": {
+    "cycle_id": "RE-C670",
+    "revision": 1,
+    "N": 6,
+    "review_baseline": 3011,
+    "cycle_hard_max": 10,
+    "counted_iterations": 1,
+    "iteration_ids": [
+      3012
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "decision": "execute",
+    "next_iteration": 3013
+  },
+  "default_prerequisite": "At inspection the prior workflow status had no pending review or reporting. Default verifies bridge identity, role, usage, completion and result. If still absent, reconcile request-review as late for this exact dispatch, without redispatch. Verify the revision, align the sole STATE/NEXT, then revise. Do not activate, reset REPORTS, create reporting or begin in the review.",
+  "recommended_state_alignment": "Iteration: 3012\n- Current NEXT: RE-C670/G5 r2 revise_approach (reviews/review-RE-C670-r1.md). Baseline 3011, completed 3012 preserved, review baseline 3012, N=6. Calculated PORT_ONLY return, feet, reward and re-entry work. Both non-trade approaches lose the selected priest: identical before/after 568 saves. Preserve entry and Restart origin, add one validated closed selection to the journey codec, prove fresh and held same-feet replacement, re-save and continue. Review on acceptance or by 3018. Reserve 3013, unbegun, only after verified revision and authorization, ownership, STOP and status gates."
+}
