@@ -1,0 +1,18 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3013},
+ "cycle": "RE-C670",
+ "revision": 2,
+ "iteration": 3013,
+ "date": "2026-12-25",
+ "topic": "speaker_close correction: answered priest selection encoded in existing journey codec (16/37), restored on fresh/held load, stale marker cleared on travel/Restart; before-open vs dismiss vs answered distinguished",
+ "verdict": "COMPLETED per r1 review revise_approach (bridge 20261225T072324Z-d716d708). Independent audit reproduced: before-open and answered saves were byte-identical on schema 37 and direct 16, fresh/held load restored entry target. Correction: one optional top-level speaker_close {person_id L0.P741_priest1, target [289,59], reply 568} gated by boundary speaker_closed in the existing journey codec (no new schema; legacy closed documents without the field remain readable, 36 refuses the field); shared writer decision in walk_require_save_context and walk_save_journey_position (entry+no-close = ordinary save, speaker target requires exact _speaker_close/last_reply/closed_without_page + packaged bound priest, dismissed/inconsistent refuses without demotion); writer pre-refuses non-farewell commitments/owner rows and any script-person moves before file replacement; fresh/held load installs priest target, _speaker_close, last_reply=568, closed_view closed_without_page only after validation (speaker-less loads clear all three, install empty script ledger); stale marker cleared on travel_to, Restart, session snapshot rollback, panel load rollback keys and returned-journey load. Verified via real CLI both routes: before (closed, feet priest) vs answered (speaker_closed) differ only in selection; moved feet keep selection; dismiss and re-dismiss-after-close refuse; sentinel intact; fresh before=entry/no-close, fresh after=priest/568, resaves preserve boundary; held before->answered->before->answered and legacy-strip replacement correct; held blocked late refusal preserves selection and retry saves; Restart to (284,68)/(3354,643) and travel to interior clear selection; tamper copies refuse rc2 at specific gates (field removed, tag mismatch, null, reply 567/float/bool, extra keys, injection on 36). Adjacent: interior OK, trade speaker 35 OK, journey direct OK, codec OK, guardian 17 OK, genuine returned-journey 19 CLI resume OK (no speaker extension), panel c293 method skipped by Tk gate. Tests: return file 2 OK (119s). Reply 568 has no durable committed/owner/diary effect; none invented.",
+ "legs": [
+  "replay/placed_checkpoint.py: JOURNEY_SPEAKER_CLOSE + strict _journey_speaker_close_block validator; encode/read/decode/save journey codec boundary pairing",
+  "replay/placed_terminal.py: _journey_speaker_close shared writer decision, writer pre-checks, load install/clear, returned-journey stale clear",
+  "replay/placed_session.py: _speaker_close in transition snapshot, Restart/travel clear",
+  "replay/input_play.py: _speaker_close in panel load rollback keys",
+  "tests/test_journey_return_walk.py: r2 distinguishing legs for 37 and direct 16, held replacement, held late refusal, speaker tamper battery"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (RL_5, seed 12345); schemas 16/36/37 unchanged numbers, legacy documents readable as entry-only; 19/35/17 codecs untouched except stale-marker clears.",
+ "session": {"cli": "real placed_terminal subprocesses; probes under runs/re-3013/, audit inputs runs/re-c670-independent/ + runs/re-3013-audit/"}
+}

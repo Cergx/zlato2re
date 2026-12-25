@@ -2919,6 +2919,56 @@ JOURNEY_TOWN_ENTRY = {
     'source_level': 'l1_3', 'script_name': 'tg_exit_L1_2.scr',
     'target_level': 'L1_2'}
 JOURNEY_WALK_CONTINUATION = {'level': 'l1_2', 'target': [289, 59]}
+# RE-C670 r2 (3013): one bounded answered-selection extension of the
+# existing journey codec (no new schema). boundary "closed" (ordinary
+# and legacy documents) carries no speaker_close field and means
+# entry-only; boundary "speaker_closed" requires exactly this block
+# on the exact schema-16/37 town routes only.
+JOURNEY_SPEAKER_CLOSE = {'person_id': 'L0.P741_priest1',
+                         'target': [289, 59], 'reply': 568}
+JOURNEY_BOUNDARIES = ('closed', 'speaker_closed')
+_JOURNEY_SPEAKER_ROUTES = (
+    (JOURNEY_WALK_SCHEMA, JOURNEY_WALK_PROFILE, JOURNEY_WALK_DESTINATION),
+    (JOURNEY_RETURN_SCHEMA, JOURNEY_RETURN_PROFILE,
+     JOURNEY_RETURN_DESTINATION))
+
+
+def _journey_speaker_close_block(document, schema, profile, destination):
+    """Validate the boundary/speaker_close pairing of one journey doc.
+
+    Returns a normalized copy of the close block, or None for an
+    entry-only document. Exact keys and exact int types throughout:
+    bool/float/str coercions and one-sided tag/field changes refuse.
+    """
+    boundary = document.get('boundary')
+    if type(boundary) is not str or boundary not in JOURNEY_BOUNDARIES:
+        raise PlacedCheckpointError(
+            'checkpoint journey boundary is unsupported')
+    has_field = 'speaker_close' in document
+    if boundary == 'closed':
+        if has_field:
+            raise PlacedCheckpointError(
+                'entry-only journey checkpoint carries a speaker_close')
+        return None
+    if not has_field:
+        raise PlacedCheckpointError(
+            'speaker_closed journey checkpoint lacks its speaker_close')
+    if (schema, profile, destination) not in _JOURNEY_SPEAKER_ROUTES:
+        raise PlacedCheckpointError(
+            'speaker_close is unsupported on this journey route')
+    block = document['speaker_close']
+    _keys(block, ('person_id', 'target', 'reply'), 'speaker_close')
+    if block['person_id'] != JOURNEY_SPEAKER_CLOSE['person_id']:
+        raise PlacedCheckpointError('journey speaker_close person mismatch')
+    target = block['target']
+    if (not isinstance(target, list) or len(target) != 2
+            or any(type(v) is not int for v in target)
+            or target != JOURNEY_SPEAKER_CLOSE['target']):
+        raise PlacedCheckpointError('journey speaker_close target mismatch')
+    if type(block['reply']) is not int or block['reply'] != 568:
+        raise PlacedCheckpointError('journey speaker_close reply mismatch')
+    return {'person_id': JOURNEY_SPEAKER_CLOSE['person_id'],
+            'target': list(JOURNEY_SPEAKER_CLOSE['target']), 'reply': 568}
 
 
 def journey_trio(profile):
@@ -3228,11 +3278,17 @@ def encode_journey_walk_checkpoint(identity, committed, owner, walker, origin,
                                    requests, diary, script_owners=None,
                                    destination=JOURNEY_WALK_DESTINATION,
                                    schema=JOURNEY_WALK_SCHEMA,
-                                   profile=JOURNEY_WALK_PROFILE):
+                                   profile=JOURNEY_WALK_PROFILE,
+                                   speaker_close=None):
+    close_block = None
+    if speaker_close is not None:
+        close_block = _journey_speaker_close_block(
+            {'boundary': 'speaker_closed', 'speaker_close': speaker_close},
+            schema, profile, destination)
     document = {
         'schema': schema,
         'profile': profile,
-        'boundary': 'closed',
+        'boundary': 'speaker_closed' if close_block is not None else 'closed',
         'identity': _journey_identity_block(identity),
         'origin': _journey_walk_origin_block(origin),
         'committed': _owner_committed_block(committed),
@@ -3245,24 +3301,34 @@ def encode_journey_walk_checkpoint(identity, committed, owner, walker, origin,
         'diary': _farewell_diary_block(diary),
         'walker': _journey_walker_block(walker, destination),
     }
+    if close_block is not None:
+        document['speaker_close'] = close_block
     return json.dumps(document, sort_keys=True,
                       ensure_ascii=False).encode('utf-8')
+
+
+def _journey_document_keys(document):
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256', 'owner', 'script_owners', 'requests',
+                     'diary', 'walker')
+          + (('speaker_close',) if 'speaker_close' in document else ()),
+          'checkpoint')
 
 
 def read_journey_walk_identity(payload, schema=JOURNEY_WALK_SCHEMA,
                                profile=JOURNEY_WALK_PROFILE,
                                destination=JOURNEY_WALK_DESTINATION):
     document = _json_loads(payload)
-    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
-                     'committed', 'session', 'evaluation_sha256',
-                     'resource_sha256', 'owner', 'script_owners', 'requests',
-                     'diary', 'walker'), 'checkpoint')
+    _journey_document_keys(document)
     if (document['schema'] != schema
-            or document['profile'] != profile
-            or document['boundary'] != 'closed'):
+            or document['profile'] != profile):
         raise PlacedCheckpointError('checkpoint is not a journey walker document')
+    close_block = _journey_speaker_close_block(document, schema, profile,
+                                               destination)
     return {'identity': _journey_identity_block(document['identity']),
             'origin': _journey_walk_origin_block(document['origin']),
+            'speaker_close': close_block,
             'walker': _journey_walker_block(document['walker'], destination)}
 
 
@@ -3274,14 +3340,12 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
                                    schema=JOURNEY_WALK_SCHEMA,
                                    profile=JOURNEY_WALK_PROFILE):
     document = _json_loads(payload)
-    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'origin',
-                     'committed', 'session', 'evaluation_sha256',
-                     'resource_sha256', 'owner', 'script_owners', 'requests',
-                     'diary', 'walker'), 'checkpoint')
+    _journey_document_keys(document)
     if (document['schema'] != schema
-            or document['profile'] != profile
-            or document['boundary'] != 'closed'):
+            or document['profile'] != profile):
         raise PlacedCheckpointError('checkpoint is not a journey walker document')
+    close_block = _journey_speaker_close_block(document, schema, profile,
+                                               destination)
     if document['identity'] != _journey_identity_block(expected_identity):
         raise PlacedCheckpointError(
             'checkpoint journey identity does not match the reconstructed route')
@@ -3333,6 +3397,9 @@ def decode_journey_walk_checkpoint(payload, expected_identity,
     requests = _farewell_requests_block(document['requests'])
     diary = _decode_farewell_diary_block(document['diary'])
     walker = _journey_walker_block(document['walker'], destination)
+    # RE-C670 r2: the validated close rides separately from the entry
+    # identity/walker target; consumers install it only after success.
+    walker['speaker_close'] = close_block
     origin = _journey_walk_origin_block(document['origin'])
     return committed, owner, requests, diary, walker, origin
 
@@ -3468,13 +3535,14 @@ def save_journey_walk_checkpoint(path, identity, committed, owner, walker,
                                  requests, diary, script_owners=None,
                                  destination=JOURNEY_WALK_DESTINATION,
                                  schema=JOURNEY_WALK_SCHEMA,
-                                 profile=JOURNEY_WALK_PROFILE):
+                                 profile=JOURNEY_WALK_PROFILE,
+                                 speaker_close=None):
     path = resolve_path(path)
     payload = encode_journey_walk_checkpoint(
         identity, committed, owner, walker, origin, resource_blobs,
         session_values, evaluation_digest, items_pak, sdb_pak, requests,
         diary, script_owners=script_owners, destination=destination,
-        schema=schema, profile=profile)
+        schema=schema, profile=profile, speaker_close=speaker_close)
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-journey-walk-checkpoint-',

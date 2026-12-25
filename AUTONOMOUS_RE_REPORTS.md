@@ -19,3 +19,21 @@ Outcome: цепочка interior-resume → town arrival save → priest 568 →
 
 Evidence: `evidence/rl5-c670-return-3012-20261224.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3013, "iteration_id": "Iteration3013", "cycle_id": "RE-C670", "started_utc": "2026-12-25T07:33:32.120095+00:00"} -->
+
+<!-- re-report {"iteration": 3013, "iteration_id": "Iteration3013", "cycle_id": "RE-C670", "outcome": "completed", "body_sha256": "97fbd9d222c38b8047919dda1d3d00d9533b64e9ad570b6588e420950297d6cc"} -->
+# RE-C670 r2, старт 3013 — восстановление выбранного священника после ответа 568
+
+Outcome: корректирующая ревизия по ревью r1 (мост `20261225T072324Z-d716d708`) выполнена; before-open, dismissal и answered различаются и восстанавливаются.
+
+**Диагноз (независимый аудит):** before-open и answered сейвы были побайтово идентичны на schema 37 и direct 16; fresh/held load восстанавливал entry target. Ответ 568 durable-эффектов не имеет — только transient выбор священника.
+
+**Исправление:** одно опциональное поле `speaker_close` в существующем journey-кодеке (без новой схемы): `boundary:"speaker_closed"` требует ровно `{person_id L0.P741_priest1, target [289,59], reply 568}` на маршрутах 16/37; legacy `closed` без поля читается как entry-only, на 36 поле запрещено. Общее writer-решение в save-context и writer; dismiss/несогласованное состояние отказывает без понижения до entry. Load устанавливает священника только после валидации; stale marker чистится на travel/Restart/rollback.
+
+**Acceptance (свежие процессы, оба маршрута):** before vs answered различаются только выбором; moved feet сохраняют выбор; dismiss/re-dismiss отказывают; fresh before=entry, fresh after=priest/568; held замены в обе стороны + legacy strip; held blocked late-refusal сохраняет выбор, retry сохраняет; Restart/travel чистят выбор; tamper-копии отказывают rc2 по точным гейтам. Смежные: interior OK, trade35 OK, journey OK, codec OK, guardian OK, genuine 19 resume OK, panel c293 skip по гейту.
+
+Тесты: return-файл 2 OK (119 с).
+
+Evidence: `evidence/rl5-c670-speakerclose-3013-20261225.json`.
+<!-- /re-report -->

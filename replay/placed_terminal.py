@@ -3255,6 +3255,69 @@ class PlacedTerminalSession(PlacedSession):
             'the walk journey save requires the adopted entry or a current '
             'speaker target')
 
+    def _journey_speaker_close(self):
+        """Validated answered-priest selection for a town journey save.
+
+        One shared decision for the CLI save gate and every writer
+        (including the panel, which calls the writer directly): entry
+        target with no current close is an ordinary walking save;
+        a speaker target is a speaker save only with the exact
+        answered close, and any inconsistent or dismissed selection
+        refuses instead of silently demoting to the entry.
+        """
+        entry = dict(self.entry_point)
+        if entry not in (placed_checkpoint.JOURNEY_TOWN_ENTRY,
+                         placed_checkpoint.JOURNEY_RETURN_ENTRY):
+            if (entry == placed_checkpoint.JOURNEY_INTERIOR_ENTRY
+                    and tuple(self.target) != (entry['x'], entry['y'])):
+                raise PlacedSessionRefused(
+                    'the journey interior save requires the entry target; '
+                    'speaker selection is not represented there')
+            return None
+        want = placed_checkpoint.JOURNEY_SPEAKER_CLOSE
+        close = getattr(self, '_speaker_close', None)
+        if tuple(self.target) == (entry['x'], entry['y']):
+            if close is not None:
+                raise PlacedSessionRefused(
+                    'journey save selection is inconsistent: entry target '
+                    'with a stale speaker close; state unchanged')
+            return None
+        if tuple(self.target) != tuple(want['target']):
+            raise PlacedSessionRefused(
+                'the journey save requires the adopted entry or the '
+                'closed priest selection; state unchanged')
+        if close != (tuple(want['target']), want['reply']):
+            raise PlacedSessionRefused(
+                'journey save at the priest requires the answered close '
+                '(reply 568); dismissed or unanswered selection refused')
+        if self.last_reply != want['reply']:
+            raise PlacedSessionRefused(
+                'journey save selection is inconsistent: last reply is '
+                'not the answered priest reply; state unchanged')
+        if (self.closed_view or {}).get('kind') != 'closed_without_page':
+            raise PlacedSessionRefused(
+                'journey save selection is inconsistent: conversation '
+                'is not closed without a page; state unchanged')
+        from dialogue_entry import placed_person_entry
+        try:
+            record = placed_person_entry(
+                self.levels, self.scripts, 'l1_2',
+                position=tuple(want['target']))
+            rows = [row for row in self.speaker_rows()
+                    if tuple(row['position']) == tuple(want['target'])
+                    and row['person_id'] == want['person_id']]
+        except Exception as exc:
+            raise PlacedSessionRefused(
+                'journey priest selection source refused: %s' % exc) from exc
+        if (len(rows) != 1 or record.get('person_id') != want['person_id']
+                or record.get('dialogue_member')
+                != rows[0]['dialogue_member']):
+            raise PlacedSessionRefused(
+                'journey priest selection is not the packaged bound '
+                'speaker; state unchanged')
+        return {'person_id': want['person_id'],
+                'target': list(want['target']), 'reply': want['reply']}
+
     def walk_save_journey_position(self, target):
         """Save exact destination XY, carried progress and the l1_3 Restart origin."""
         if not getattr(self, 'walk_mode', False):
@@ -3281,6 +3344,27 @@ class PlacedTerminalSession(PlacedSession):
         if diary is None:
             raise PlacedSessionRefused(
                 'the journey save needs one installed calculated diary')
+        # RE-C670 r2 leg 5: refuse before replacing any file when the
+        # live state is not the exact state the journey reader pins;
+        # never drop script-person moves to fit the profile.
+        if dict(self.committed or {}) != dict(
+                placed_checkpoint.FAREWELL_COMMITTED):
+            raise PlacedSessionRefused(
+                'the journey save requires the exact earned farewell '
+                'commitments; state unchanged')
+        _owner_items = tuple(
+            (item.kind, item.item_reference, item.amount,
+             item.raw_flags, item.stack_limit)
+            for item in self.hero_owner.current_owner.items)
+        if _owner_items != placed_checkpoint.FAREWELL_ITEMS:
+            raise PlacedSessionRefused(
+                'the journey save requires the exact earned owner rows; '
+                'state unchanged')
+        if getattr(self, 'script_owners', None):
+            raise PlacedSessionRefused(
+                'the journey save cannot represent script-person item '
+                'moves; state unchanged')
+        speaker_close = self._journey_speaker_close()
         identity = dict(identity)
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(identity['target']),
@@ -3307,7 +3391,8 @@ class PlacedTerminalSession(PlacedSession):
                 requests=self.quest_requests, diary=diary,
                 destination=placed_checkpoint.JOURNEY_RETURN_DESTINATION,
                 schema=placed_checkpoint.JOURNEY_RETURN_SCHEMA,
-                profile=placed_checkpoint.JOURNEY_RETURN_PROFILE)
+                profile=placed_checkpoint.JOURNEY_RETURN_PROFILE,
+                speaker_close=speaker_close)
         if identity['entry_point'].get('name') == 'L1_2_1_e_L1_2':
             return placed_checkpoint.save_journey_walk_checkpoint(
                 target, identity, self.committed, self.hero_owner, walker,
@@ -3326,7 +3411,8 @@ class PlacedTerminalSession(PlacedSession):
             self.journey_walk_resource_blobs(identity), self.session_values(),
             evaluation_digest=self.owner_evaluation_digest(),
             items_pak=items, sdb_pak=sdb,
-            requests=self.quest_requests, diary=diary)
+            requests=self.quest_requests, diary=diary,
+            speaker_close=speaker_close)
 
     def walk_save_l10_5_position(self, target):
         """Save the closed P551 visit only on the exact authored l10_5 edge."""
@@ -4726,6 +4812,7 @@ class PlacedTerminalSession(PlacedSession):
             'area_key': stored_origin['area_key'],
             'seed': stored_origin['seed']}
         self._journey_origin_start = tuple(stored_origin['start'])
+        self._speaker_close = None
         return committed
 
     def _declared_origin_start(self, level):
@@ -4829,6 +4916,21 @@ class PlacedTerminalSession(PlacedSession):
         if tuple(walker['start']) != tuple(origin['start']):
             raise PlacedSessionRefused(
                 'checkpoint journey walker origin does not match this invocation')
+        _speaker_close = walker.get('speaker_close')
+        if _speaker_close is not None:
+            from dialogue_entry import placed_person_entry as _ppe
+            try:
+                _record = _ppe(
+                    self.levels, self.scripts,
+                    identity['level'].casefold(),
+                    position=tuple(_speaker_close['target']))
+            except Exception as exc:
+                raise PlacedSessionRefused(
+                    'checkpoint journey speaker source refused: %s'
+                    % exc) from exc
+            if _record.get('person_id') != _speaker_close['person_id']:
+                raise PlacedSessionRefused(
+                    'checkpoint journey speaker_close person mismatch')
         x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
         if at_destination:
@@ -4858,6 +4960,7 @@ class PlacedTerminalSession(PlacedSession):
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
         self.committed = committed
+        self.script_owners = {}
         self.quest_requests = list(requests)
         self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
         self.calculated_diary = diary
@@ -4868,6 +4971,7 @@ class PlacedTerminalSession(PlacedSession):
         self.resumed = True
         self.closed_view = None
         self.last_reply = None
+        self._speaker_close = None
         self.published = None
         self.last_clear_header = None
         self.trade_preview = None
@@ -4881,6 +4985,12 @@ class PlacedTerminalSession(PlacedSession):
             'area_key': stored_origin['area_key'],
             'seed': stored_origin['seed']}
         self._journey_origin_start = tuple(stored_origin['start'])
+        if _speaker_close is not None:
+            self.target = tuple(_speaker_close['target'])
+            self._speaker_close = (tuple(_speaker_close['target']),
+                                   _speaker_close['reply'])
+            self.last_reply = _speaker_close['reply']
+            self.closed_view = {'kind': 'closed_without_page'}
         return committed
 
     def walk_require_save_context(self):
@@ -4895,18 +5005,17 @@ class PlacedTerminalSession(PlacedSession):
         if (self.level.casefold() == 'l1_2'
                 and self.entry_point is not None
                 and self._checkpoint_profile(require_owner=True) == 'journey'):
-            # RE-C670 (3012): both evidenced town entries admit the
-            # journey save - at the entry target itself, or at a
-            # speaker whose conversation was closed there (never a
-            # merely dismissed or never-opened speaker).
+            # RE-C670 r2 (3013): both evidenced town entries admit the
+            # journey save through the one shared writer decision -
+            # entry target with no current close (ordinary walking
+            # save, even beside the priest), or the exact answered
+            # priest close encoded as speaker_close. A dismissed or
+            # inconsistent selection refuses here and in the writer.
             _entry = dict(self.entry_point)
             if _entry in (placed_checkpoint.JOURNEY_TOWN_ENTRY,
                           placed_checkpoint.JOURNEY_RETURN_ENTRY):
-                _close = getattr(self, '_speaker_close', None)
-                if (tuple(self.target) == (_entry['x'], _entry['y'])
-                        or (_close is not None
-                            and tuple(_close[0]) == tuple(self.target))):
-                    return None
+                self._journey_speaker_close()
+                return None
         if (self.level.casefold() == 'l1_2_1'
                 and tuple(self.target) == (64, 76)
                 and self.entry_point is not None

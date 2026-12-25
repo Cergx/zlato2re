@@ -14,6 +14,23 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 WALK_ARGS = ['--walk', '--level', 'l1_3', '--x', '284', '--y', '68']
 
 
+def _inspect_states(out):
+    """(target, person_id, last_reply, x, y) per inspect JSON line."""
+    states = []
+    for line in out.decode('utf-8', 'replace').splitlines():
+        if '{"identity"' in line:
+            try:
+                doc = json.loads(line[line.index('{"identity"'):])
+            except Exception:
+                continue
+            walker = doc.get('walker') or {}
+            states.append((tuple(doc['identity']['target']),
+                           doc['identity']['person_id'],
+                           doc.get('last_reply'), walker.get('x'),
+                           walker.get('y')))
+    return states
+
+
 def _run_child(argv, script_lines, timeout=600):
     script = ('\n'.join(script_lines) + '\n').encode('utf-8')
     return subprocess.run(
@@ -30,6 +47,8 @@ class JourneyReturnWalkTest(unittest.TestCase):
         moved_rel = (base / 'interior-moved.sav.json').as_posix()
         arrival_rel = (base / 'town-arrival.sav.json').as_posix()
         answered_rel = (base / 'priest-answered.sav.json').as_posix()
+        before_rel = (base / 'priest-before.sav.json').as_posix()
+        dismiss_rel = (base / 'dismiss37.sav.json').as_posix()
         resaved_rel = (base / 'answered-resaved.sav.json').as_posix()
         sentinel_rel = (base / 'sentinel.sav.json').as_posix()
         sentinel = b'SENTINEL-C670'
@@ -56,8 +75,12 @@ class JourneyReturnWalkTest(unittest.TestCase):
                  'save ' + arrival_rel,
                  'go L0.P741_priest1',
                  'inspect',
+                 'save ' + before_rel,
                  'open',
                  'save ' + sentinel_rel,
+                 'dismiss',
+                 'save ' + dismiss_rel,
+                 'open',
                  'choose 1',
                  'inspect',
                  'save ' + answered_rel,
@@ -73,16 +96,42 @@ class JourneyReturnWalkTest(unittest.TestCase):
             self.assertIn(b'Choice 1 -> reply 568.', cout)
             self.assertTrue((ROOT / arrival_rel).exists())
             self.assertTrue((ROOT / answered_rel).exists())
+            self.assertFalse((ROOT / dismiss_rel).exists())
+            self.assertIn(b'requires the answered close', cout)
+            # RE-C670 r2: before-open and answered differ only in the
+            # tagged selection; entry, feet, origin and progress agree.
+            before = json.loads(
+                (ROOT / before_rel).read_text(encoding='utf-8'))
+            self.assertEqual(before['boundary'], 'closed')
+            self.assertNotIn('speaker_close', before)
+            self.assertEqual(
+                (before['walker']['x'], before['walker']['y']),
+                (3402, 589))
+            states = _inspect_states(cout)
+            self.assertIn(((101, 68), None, None, 3402, 589), states)
+            self.assertIn(((289, 59), None, 568, 3402, 589), states)
             answered = json.loads(
                 (ROOT / answered_rel).read_text(encoding='utf-8'))
             self.assertEqual(answered['schema'], 37)
+            self.assertEqual(answered['boundary'], 'speaker_closed')
+            self.assertEqual(answered['speaker_close'], {
+                'person_id': 'L0.P741_priest1', 'target': [289, 59],
+                'reply': 568})
             self.assertEqual(answered['identity']['target'], [101, 68])
+            self.assertEqual(answered['walker']['target'], [101, 68])
             self.assertEqual(
                 (answered['walker']['x'], answered['walker']['y']),
                 (3402, 589))
+            _b, _a = copy.deepcopy(before), copy.deepcopy(answered)
+            for _d in (_b, _a):
+                _d.pop('boundary')
+                _d.pop('speaker_close', None)
+            self.assertEqual(_b, _a)
             arrival = json.loads(
                 (ROOT / arrival_rel).read_text(encoding='utf-8'))
             self.assertEqual(arrival['schema'], 37)
+            self.assertEqual(arrival['boundary'], 'closed')
+            self.assertNotIn('speaker_close', arrival)
             self.assertEqual(
                 (arrival['walker']['x'], arrival['walker']['y']),
                 (1218, 616))
@@ -112,6 +161,14 @@ class JourneyReturnWalkTest(unittest.TestCase):
             self.assertIn(b'kind=18 reference=812 amount=1000', rout)
             self.assertIn(b'kind=25 reference=1019 amount=1', rout)
             self.assertIn(b'root key=482', rout)
+            # Fresh resume restores the answered priest selection
+            # without opening a page or replaying reply 568.
+            self.assertEqual(_inspect_states(rout)[0],
+                             ((289, 59), None, 568, 3402, 589))
+            _resaved = json.loads(
+                (ROOT / resaved_rel).read_text(encoding='utf-8'))
+            self.assertEqual(_resaved['boundary'], 'speaker_closed')
+            self.assertEqual(_resaved['speaker_close']['reply'], 568)
             back = _run_child(
                 ['--walk', '--resume-checkpoint', resaved_rel],
                 ['exit-go tg_exit_L1_2_1.scr', 'map', 'quit'])
@@ -121,16 +178,24 @@ class JourneyReturnWalkTest(unittest.TestCase):
             # Held loads A(arrival) -> B(answered) -> A with real maps.
             held = _run_child(
                 ['--walk', '--resume-checkpoint', arrival_rel],
-                ['map', 'load ' + answered_rel, 'map',
-                 'load ' + arrival_rel, 'map', 'quit'])
+                ['inspect', 'map', 'load ' + answered_rel, 'inspect', 'map',
+                 'load ' + before_rel, 'inspect', 'map',
+                 'load ' + answered_rel, 'inspect', 'map', 'quit'])
             self.assertEqual(held.returncode, 0, held.stderr[-2000:])
-            self.assertEqual(held.stdout.count(b'Resumed committed'), 2)
-            self.assertEqual(held.stdout.count(b'center=1218,616'), 2)
-            self.assertEqual(held.stdout.count(b'center=3402,589'), 1)
+            self.assertEqual(held.stdout.count(b'Resumed committed'), 3)
+            self.assertEqual(held.stdout.count(b'center=1218,616'), 1)
+            self.assertEqual(held.stdout.count(b'center=3402,589'), 3)
+            # Held loads replace the selection marker both ways at the
+            # same feet; no stale close survives an entry-only load.
+            self.assertEqual(_inspect_states(held.stdout), [
+                ((101, 68), None, None, 1218, 616),
+                ((289, 59), None, 568, 3402, 589),
+                ((101, 68), None, None, 3402, 589),
+                ((289, 59), None, 568, 3402, 589)])
 
             # Tamper battery on copies of the answered document.
-            def refused(name, mutate):
-                forged = copy.deepcopy(answered)
+            def refused(name, mutate, source=None):
+                forged = copy.deepcopy(answered if source is None else source)
                 mutate(forged)
                 rel = (base / ('tamper-%s.sav.json' % name)).as_posix()
                 (ROOT / rel).write_text(
@@ -163,6 +228,48 @@ class JourneyReturnWalkTest(unittest.TestCase):
                 d['walker']['x'] = 3306
                 d['walker']['y'] = 499
             refused('blocked-xy', blocked)
+
+            # Held late refusal preserves the whole prior selection;
+            # a valid load and save then continue from it.
+            blocked_rel = (base / 'tamper-blocked-xy.sav.json').as_posix()
+            held_late = _run_child(
+                ['--walk', '--resume-checkpoint', answered_rel],
+                ['inspect', 'load ' + blocked_rel, 'inspect',
+                 'load ' + answered_rel, 'inspect',
+                 'save ' + (base / 'held-retry.sav.json').as_posix(),
+                 'quit'])
+            self.assertEqual(held_late.returncode, 0,
+                             held_late.stderr[-2000:])
+            self.assertIn(b'blocked or outside the frame; state unchanged',
+                          held_late.stdout)
+            _priest = ((289, 59), None, 568, 3402, 589)
+            self.assertEqual(_inspect_states(held_late.stdout),
+                             [_priest, _priest, _priest])
+            _retry = json.loads(
+                (ROOT / (base / 'held-retry.sav.json').as_posix()
+                 ).read_text(encoding='utf-8'))
+            self.assertEqual(_retry['boundary'], 'speaker_closed')
+
+            proc = refused('close-field-removed',
+                           lambda d: d.pop('speaker_close'))
+            self.assertIn(b'lacks its speaker_close', proc.stderr)
+            proc = refused('close-tag-closed',
+                           lambda d: d.update({'boundary': 'closed'}))
+            self.assertIn(b'carries a speaker_close', proc.stderr)
+            proc = refused('close-reply-float',
+                           lambda d: d['speaker_close'].update(
+                               {'reply': 568.0}))
+            self.assertIn(b'reply mismatch', proc.stderr)
+            interior = json.loads(
+                (ROOT / moved_rel).read_text(encoding='utf-8'))
+
+            def inject36(d):
+                d['boundary'] = 'speaker_closed'
+                d['speaker_close'] = {
+                    'person_id': 'L0.P741_priest1', 'target': [289, 59],
+                    'reply': 568}
+            proc = refused('close-injected-36', inject36, source=interior)
+            self.assertIn(b'unsupported on this journey route', proc.stderr)
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
@@ -171,6 +278,7 @@ class JourneyReturnWalkTest(unittest.TestCase):
                                   dir=str(ROOT / 'runs'))
         base = Path(tmpdir).relative_to(ROOT)
         direct_rel = (base / 'direct-answered.sav.json').as_posix()
+        direct_before_rel = (base / 'direct-before.sav.json').as_posix()
         dismiss_rel = (base / 'dismiss-save.sav.json').as_posix()
         try:
             # Uninterrupted earned walk: town entry (309,51); dismissing
@@ -180,6 +288,7 @@ class JourneyReturnWalkTest(unittest.TestCase):
                 ['open', 'choose 1', 'choose 1', 'choose 1',
                  'exit-go tg_exit_L1_2.scr',
                  'go L0.P741_priest1',
+                 'save ' + direct_before_rel,
                  'open', 'dismiss',
                  'save ' + dismiss_rel,
                  'open', 'choose 1',
@@ -188,12 +297,25 @@ class JourneyReturnWalkTest(unittest.TestCase):
             dout = direct.stdout
             self.assertEqual(direct.returncode, 0, direct.stderr[-2000:])
             self.assertFalse((ROOT / dismiss_rel).exists())
-            self.assertIn(b'nearest is L0.P741_priest1', dout)
+            self.assertIn(b'requires the answered close', dout)
             self.assertIn(b'Choice 1 -> reply 568.', dout)
             self.assertTrue((ROOT / direct_rel).exists())
+            before16 = json.loads(
+                (ROOT / direct_before_rel).read_text(encoding='utf-8'))
+            self.assertEqual(before16['boundary'], 'closed')
+            self.assertNotIn('speaker_close', before16)
             doc = json.loads((ROOT / direct_rel).read_text(encoding='utf-8'))
             self.assertEqual(doc['schema'], 16)
+            self.assertEqual(doc['boundary'], 'speaker_closed')
+            self.assertEqual(doc['speaker_close'], {
+                'person_id': 'L0.P741_priest1', 'target': [289, 59],
+                'reply': 568})
             self.assertEqual(doc['identity']['target'], [309, 51])
+            _b, _a = copy.deepcopy(before16), copy.deepcopy(doc)
+            for _d in (_b, _a):
+                _d.pop('boundary')
+                _d.pop('speaker_close', None)
+            self.assertEqual(_b, _a)
             # The genuine direct document resumes fresh.
             resumed = _run_child(
                 ['--walk', '--resume-checkpoint', direct_rel],
@@ -201,6 +323,8 @@ class JourneyReturnWalkTest(unittest.TestCase):
             self.assertEqual(resumed.returncode, 0, resumed.stderr[-2000:])
             self.assertIn(b'"level": "l1_2"', resumed.stdout)
             self.assertNotIn(b'Refused', resumed.stdout)
+            self.assertEqual(_inspect_states(resumed.stdout)[0],
+                             ((289, 59), None, 568, 3546, 481))
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 

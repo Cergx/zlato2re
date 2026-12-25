@@ -2775,6 +2775,7 @@ class PlacedSession:
         self.delivery = fresh.delivery
         self.view = fresh.view
         self.closed_view = fresh.closed_view
+        self._speaker_close = getattr(fresh, '_speaker_close', None)
         self.trade_preview = None
         self.trade_market = self.trade_market_initial
         self.trade_receipt = None
@@ -2889,6 +2890,7 @@ class PlacedSession:
         self.party = destination_party
         self.party_result = None
         self.closed_view = None
+        self._speaker_close = None
         self.trade_preview = None
         self.last_reply = None
         self.entry_point = {
@@ -2959,6 +2961,7 @@ class PlacedSession:
             'policy_state': self.policy_state,
             'policy_result': self.policy_result,
             'last_reply': self.last_reply,
+            '_speaker_close': getattr(self, '_speaker_close', None),
             'resumed': self.resumed,
         }
         if hasattr(self, 'calculated_quests'):
