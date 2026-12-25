@@ -1,3 +1,54 @@
+# 2026-12-26 - RE-C670/G5 closed PARTIAL at revision 5 (3012–3017)
+
+Return from L1_2_1 with Kotar’s reward, answer the priest without buying
+and resume. Keep a refused Load from replacing the open Journal or breaking
+the controls. Baseline 3011. R1–r4 each used one start; r5 used two of six
+after 3015. Six completed starts, no failures, interruptions or unfinished
+work. Four unused interval and ceiling starts. The interrupted review after
+3016 was execution-unverified. No r6; its five-report copy remains historical.
+The final archive reuses the identical r5 plan and includes all six reports.
+
+3012 made the earned town landing (1218,616) savable on schema 37. The
+original before/answered pairs still matched byte for byte: 2922 bytes on
+37 and 2909 on direct 16. Both loaded the entry. 3013 separated the
+answered close on those two profiles from entry-only files. At fixed
+feet only the boundary and speaker block change. The player resumes at
+the priest (289,59), last reply 568, no page, with entry (101,68) or
+(309,51) unchanged. Open and dismissed selections refuse. Legacy files
+stay entry-only. No reward from 568. Travel cleared the selection at
+(774,688), retaining 1000, one 1019, the two commitments, road then road_1
+and diary 482 → 483. Restart cleared progress at L1_3 (3354,643). The
+detailed travel trace used the original; the re-save test checked the map.
+
+3014 restored genuine guardian-return Save with its third commitment and
+staged doors from packaged defaults before collision. At (3486,1318) an
+open door_durazky allowed travel on foot; omission blocked that placement.
+3015 rejected unknown door names, malformed snapshots and unrepresentable
+writer deltas and included evaluator inputs in panel rollback. Its sorted
+mixed files were identical, and its evaluator simulation restored its own
+fields. Neither proves the stronger claim.
+
+3016 exercised the real panel Load after Journal publication, deferred
+old control retirement and restored the projections on refusal. 3017
+cleared a destroyed Inventory total, captured text edit state and restored
+window choices. The withdrawn Tk case checked the old Journal, list and
+total, surviving frame, actor choice, feet, level, source identity and
+directory. Retry displayed the quest and saved 19. Closing Inventory then
+loading the saved path worked. The fresh-inspected file with matching
+bytes was an earlier output. No play before retry, full rollback matrix
+or fresh continuation from the exact panel output observed. Exit choice
+and edit-state repair are structural here. Both mixed door orders refused
+fresh. Valid-first over omission left no saved delta. At fixed priest
+feet the re-saves went open → omitted → open; direct passage collision was
+a separate control. Calculated PORT_ONLY RL_5 seed 12345, not native saves.
+
+[Review](../reviews/review-RE-C670.md) · [Disposition](../reviews/archive/RE-C670/closure.json) · [Reports](../reviews/archive/RE-C670/iteration-reports.md).
+RE-C671/G5 r1 prepared at 3017, N=6: fresh graphical startup from the earned
+interior or return checkpoint, then play, save and reopen. Both graphical
+dispatch lists omit those profiles despite an existing Journey loader.
+Use the same validated route facts as direct 16, not another wire schema.
+No successor work before authorized resumption.
+
 # 2026-12-24 - RE-C669/G5 closed PARTIAL at revision 2 (3009–3011)
 
 Save inside L1_2_1 with Kotar’s reward, return to the priest and Restart

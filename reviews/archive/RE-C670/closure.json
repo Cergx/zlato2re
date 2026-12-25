@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "final_revision": 5,
+  "type": "investigation+corrective gameplay integration",
+  "global_milestone": "G5",
+  "baseline_iteration": 3011,
+  "review_baseline": 3015,
+  "iteration_range": [
+    3012,
+    3017
+  ],
+  "iterations": [
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017
+  ],
+  "counted_starts": 6,
+  "interval_N": 6,
+  "interval_used": 2,
+  "interval_surrendered": 4,
+  "ceiling_used": 6,
+  "ceiling_surrendered": 4,
+  "cycle_hard_max": 10,
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012,
+      3013,
+      3014,
+      3015,
+      3016,
+      3017
+    ]
+  },
+  "status": "partial",
+  "outcome": "Accept the r5 corrections and close partial. The player can save and resume the answered priest on both earned non-trade town entries. A late Inventory insert failure leaves the tested Journal, inventory listing and controls usable for retry. Retry saves the guardian return, and Load after closing Inventory works. Actual old-game play before retry and a fresh continuation of that exact panel output remain unobserved.",
+  "correction_accepted": true,
+  "limits": [
+    "Calculated PORT_ONLY walking, RL_5 seed 12345. No native save parity, new effect for reply 568, arbitrary route combinations or general rollback claim. Old entry-only documents cannot recover a missing selection. The captured trade, guardian and interior profiles retain their own limits.",
+    "Withdrawn Tk result parent-observed. One injected fault; no direct proof of in-flight projection, edit state, exit choice, populated detail or every backing field. The independent panel-style evaluator simulation repairs itself. The identical fresh-inspected 19 was an earlier path. Full travel inspection used the original answered 37; the re-save test pinned the destination map.",
+    "Both raw door orders tested fresh, valid-first from omitted held. Fixed-feet delta replacement observed via re-saves, not direct collision checks throughout. Passage collision and continued walking are separate controlled legs. Earlier sorted mixed files were identical."
+  ],
+  "review_path": "reviews/review-RE-C670.md",
+  "review_sha256": "04849efcb93e1ff810d6fa71552cf2f5efa823b0117f21b3f43f3783ced71a7c",
+  "revision_disposition": "reviews/archive/RE-C670/revision4-closure.json",
+  "task_plan_sha256": "093138d0b6ec1faf4ad9882627c2a566e876cab91b06fe56b72bc6c99ff93245",
+  "reports_sha256": "2ddb21e0ea6d352f1934ea0cf0060bf71035fb11aa586822af213e7eb631fe1b",
+  "evidence": [
+    "evidence/rl5-c670-return-3012-20261224.json",
+    "evidence/rl5-c670-speakerclose-3013-20261225.json",
+    "evidence/rl5-c670-r3-3014-20261225.json",
+    "evidence/rl5-c670-r4-3015-20261225.json",
+    "evidence/rl5-c670-r5-3016-20261225.json",
+    "evidence/rl5-c670-r5fix-3017-20261225.json"
+  ],
+  "recovery": "20261225T084314Z-bfb4a451 execution-unverified; no r6. Preserved draft and before-r6 files, reused identical r5 plan, archived the full live reports instead of the five-report prefix.",
+  "next_cycle": "RE-C671",
+  "reporter_required": true,
+  "project_complete": false
+}
