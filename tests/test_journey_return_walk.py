@@ -325,6 +325,139 @@ class JourneyReturnWalkTest(unittest.TestCase):
             self.assertNotIn(b'Refused', resumed.stdout)
             self.assertEqual(_inspect_states(resumed.stdout)[0],
                              ((289, 59), None, 568, 3546, 481))
+            # Held 16 replacement at fixed feet, both directions.
+            held16_before = (base / 'held16-before.sav.json').as_posix()
+            held = _run_child(
+                ['--walk', '--resume-checkpoint', direct_before_rel],
+                ['inspect', 'load ' + direct_rel, 'inspect',
+                 'load ' + direct_before_rel, 'inspect',
+                 'save ' + held16_before, 'quit'])
+            self.assertEqual(held.returncode, 0, held.stderr[-2000:])
+            self.assertEqual(_inspect_states(held.stdout), [
+                ((309, 51), None, None, 3546, 481),
+                ((289, 59), None, 568, 3546, 481),
+                ((309, 51), None, None, 3546, 481)])
+            _h16 = json.loads(
+                (ROOT / held16_before).read_text(encoding='utf-8'))
+            self.assertEqual(_h16['boundary'], 'closed')
+            self.assertNotIn('speaker_close', _h16)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+    def test_returned19_writer_and_door_staging(self):
+        """RE-C670 r3: genuine 19 saves through the shared writer; held
+        Load stages the saved door state before collision checks."""
+        import placed_terminal as pt
+
+        c296 = ('runs/c255-acq-20261118T163802Z-22420-771800/'
+                'save-shots/c296-returned.journey')
+        self.assertTrue((ROOT / c296).exists(), c296)
+        tmpdir = tempfile.mkdtemp(prefix='journey-r3-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        new19_rel = (base / 'returned19-new.sav.json').as_posix()
+        open_rel = (base / 'door-open37.sav.json').as_posix()
+        closed_rel = (base / 'door-closed37.sav.json').as_posix()
+        try:
+            # Real session startup for the genuine returned document,
+            # then the panel's actual writer call.
+            session = pt.PlacedTerminalSession('l1_2', (312, 302))
+            session.walk_adopt_journey_entry(c296)
+            session.walk_enable()
+            session.walk_load_returned_journey_position(c296)
+            self.assertEqual(session.committed.get(
+                'CryindgGuard_povtor'), 3.0)
+            size = session.walk_save_journey_position(new19_rel)
+            self.assertEqual(size, (ROOT / new19_rel).stat().st_size)
+            doc19 = json.loads((ROOT / new19_rel).read_text(encoding='utf-8'))
+            self.assertEqual(doc19['schema'], 19)
+            self.assertEqual(
+                doc19['identity']['entry_point']['name'], 'L1_2_e_L1_1')
+            self.assertEqual(
+                (doc19['walker']['x'], doc19['walker']['y']), (3750, 2722))
+            self.assertEqual(doc19['origin']['start'], [3354, 643])
+            self.assertNotIn('speaker_close', doc19)
+            good_bytes = (ROOT / new19_rel).read_bytes()
+            # Unsupported/missing route facts refuse without replacing.
+            session.script_owners = {'L0.P741_priest1': {'QST_1_0_51': 1}}
+            with self.assertRaises(Exception):
+                session.walk_save_journey_position(new19_rel)
+            session.script_owners = {}
+            self.assertEqual((ROOT / new19_rel).read_bytes(), good_bytes)
+            saved_committed = dict(session.committed)
+            session.committed = {
+                k: v for k, v in saved_committed.items()
+                if k != 'CryindgGuard_povtor'}
+            with self.assertRaises(Exception):
+                session.walk_save_journey_position(new19_rel)
+            session.committed = saved_committed
+            self.assertEqual((ROOT / new19_rel).read_bytes(), good_bytes)
+            session.walk_save_journey_position(new19_rel)
+            del session
+
+            # Fresh CLI resume of the rewritten 19 document.
+            fresh19 = _run_child(
+                ['--walk', '--resume-checkpoint', new19_rel],
+                ['inspect', 'quit'])
+            self.assertEqual(fresh19.returncode, 0, fresh19.stderr[-2000:])
+            self.assertEqual(_inspect_states(fresh19.stdout)[0],
+                             ((312, 302), None, None, 3750, 2722))
+
+            # Door pair from the real writer with a controlled door
+            # setup (door_durazky opened in-session, feet placed in
+            # its passage cell (290,146)); one-fact closed variant.
+            s37 = pt.PlacedTerminalSession('l1_2', (101, 68))
+            s37.walk_adopt_journey_entry('runs/re-3013/after37.sav.json')
+            s37.walk_enable()
+            s37.walk_load_journey_position('runs/re-3013/after37.sav.json')
+            self.assertEqual(
+                s37.walk_scene.door_layer.doors['door_durazky']['state'], 0)
+            s37.walk_scene.door_layer.set_state('door_durazky', 1)
+            s37.walker.x, s37.walker.y = 3486, 1318
+            self.assertFalse(s37.walker.blocked(3486, 1318))
+            s37.walk_save_journey_position(open_rel)
+            del s37
+            odoc = json.loads((ROOT / open_rel).read_text(encoding='utf-8'))
+            self.assertEqual(odoc['walker'].get('doors'),
+                             {'door_durazky': 1})
+            cdoc = copy.deepcopy(odoc)
+            cdoc['walker'].pop('doors', None)
+            (ROOT / closed_rel).write_text(
+                json.dumps(cdoc, sort_keys=True), encoding='utf-8')
+
+            # Fresh: open passage loads and walks; closed variant rc2.
+            fresh_open = _run_child(
+                ['--walk', '--resume-checkpoint', open_rel],
+                ['inspect', 'walk 1 0 1', 'inspect', 'quit'])
+            self.assertEqual(fresh_open.returncode, 0,
+                             fresh_open.stderr[-2000:])
+            self.assertEqual(_inspect_states(fresh_open.stdout), [
+                ((289, 59), None, 568, 3486, 1318),
+                ((289, 59), None, 568, 3498, 1318)])
+            fresh_closed = _run_child(
+                ['--walk', '--resume-checkpoint', closed_rel],
+                ['inspect', 'quit'])
+            self.assertEqual(fresh_closed.returncode, 2)
+            self.assertNotIn(b'Walker:', fresh_closed.stdout)
+
+            # Held: closed live scene -> open doc loads (staged doors);
+            # closed variant then refuses preserving the whole state.
+            held2 = _run_child(
+                ['--walk', '--resume-checkpoint', 'runs/re-3013/after37.sav.json'],
+                ['inspect', 'load ' + open_rel, 'inspect',
+                 'walk 1 0 1', 'inspect',
+                 'load ' + closed_rel, 'inspect',
+                 'walk 1 0 1', 'inspect', 'quit'])
+            self.assertEqual(held2.returncode, 0, held2.stderr[-2000:])
+            self.assertIn(
+                b'blocked or outside the frame; state unchanged',
+                held2.stdout)
+            self.assertEqual(_inspect_states(held2.stdout), [
+                ((289, 59), None, 568, 3402, 589),
+                ((289, 59), None, 568, 3486, 1318),
+                ((289, 59), None, 568, 3498, 1318),
+                ((289, 59), None, 568, 3498, 1318),
+                ((289, 59), None, 568, 3510, 1318)])
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 

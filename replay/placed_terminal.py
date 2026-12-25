@@ -3344,14 +3344,19 @@ class PlacedTerminalSession(PlacedSession):
         if diary is None:
             raise PlacedSessionRefused(
                 'the journey save needs one installed calculated diary')
-        # RE-C670 r2 leg 5: refuse before replacing any file when the
-        # live state is not the exact state the journey reader pins;
-        # never drop script-person moves to fit the profile.
-        if dict(self.committed or {}) != dict(
-                placed_checkpoint.FAREWELL_COMMITTED):
+        # RE-C670 r2 leg 5 / r3 leg 1: refuse before replacing any
+        # file when the live state is not the exact state the journey
+        # reader pins for this reconstructed route; never drop
+        # script-person moves to fit the profile. The genuine schema
+        # 19 return requires its own three-key commitments including
+        # CryindgGuard_povtor; town/interior routes keep farewell.
+        _expected_committed = (
+            placed_checkpoint.RETURNED_JOURNEY_COMMITTED if returned_entry
+            else placed_checkpoint.FAREWELL_COMMITTED)
+        if dict(self.committed or {}) != dict(_expected_committed):
             raise PlacedSessionRefused(
-                'the journey save requires the exact earned farewell '
-                'commitments; state unchanged')
+                'the journey save requires the exact earned commitments '
+                'for this route; state unchanged')
         _owner_items = tuple(
             (item.kind, item.item_reference, item.amount,
              item.raw_flags, item.stack_limit)
@@ -4763,11 +4768,11 @@ class PlacedTerminalSession(PlacedSession):
                 'checkpoint returned journey walker origin does not match this invocation')
         x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
-        if at_destination:
-            scene = self.walk_scene
-        else:
-            scene = load_scene(self.levels, identity['level'].casefold(),
-                               self.levels, self.scripts, None)
+        # RE-C670 r3 leg 2: staged private destination scene with the
+        # complete saved door delta applied once before collision.
+        scene = load_scene(self.levels, identity['level'].casefold(),
+                           self.levels, self.scripts, None)
+        self._apply_walker_doors(walker, scene)
         prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
@@ -4785,7 +4790,6 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
-        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
@@ -4933,11 +4937,13 @@ class PlacedTerminalSession(PlacedSession):
                     'checkpoint journey speaker_close person mismatch')
         x, y = placed_checkpoint.canonical_walker_xy(walker)
         from scene_render import Player as _Player, load_scene
-        if at_destination:
-            scene = self.walk_scene
-        else:
-            scene = load_scene(self.levels, identity['level'].casefold(),
-                               self.levels, self.scripts, None)
+        # RE-C670 r3 leg 2: stage a private destination scene from
+        # packaged defaults and apply the complete saved door delta
+        # there once, before collision is tested. Absent doors mean
+        # defaults, never the previous live door state.
+        scene = load_scene(self.levels, identity['level'].casefold(),
+                           self.levels, self.scripts, None)
+        self._apply_walker_doors(walker, scene)
         prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
@@ -4955,7 +4961,6 @@ class PlacedTerminalSession(PlacedSession):
         self.entry_point = dict(identity['entry_point'])
         self.walk_scene = scene
         self.walker = prepared
-        self._apply_walker_doors(walker)
         self.walk_origin_scene = origin_scene
         self.walk_start = tuple(origin['start'])
         self.hero_owner = owner
@@ -4965,8 +4970,6 @@ class PlacedTerminalSession(PlacedSession):
         self.calculated_quests = QuestRegistrations(tuple(diary.roots), ())
         self.calculated_diary = diary
         self.calculated_diary_rows = rows
-        self.walker = prepared
-        self._apply_walker_doors(walker)
         self.checkpoint_path = path
         self.resumed = True
         self.closed_view = None
@@ -6408,11 +6411,12 @@ class PlacedTerminalSession(PlacedSession):
                 if r['state'] is not None and initial.get(d) != r['state']}
         return {'doors': snap} if snap else {}
 
-    def _apply_walker_doors(self, walker):
+    def _apply_walker_doors(self, walker, scene=None):
         doors = walker.get('doors') if isinstance(walker, dict) else None
         if not doors:
             return
-        layer = getattr(self.walk_scene, 'door_layer', None)
+        layer = getattr(scene if scene is not None else self.walk_scene,
+                        'door_layer', None)
         if layer is None:
             return
         for door, state in doors.items():

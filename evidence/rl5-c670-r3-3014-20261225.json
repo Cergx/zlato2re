@@ -1,0 +1,15 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3014},
+ "cycle": "RE-C670",
+ "revision": 3,
+ "iteration": 3014,
+ "date": "2026-12-25",
+ "topic": "r3 corrections: shared writer selects route commitments by reconstructed entry (genuine schema19 saves), held journey Load stages private destination scene with complete saved door state before collision",
+ "verdict": "COMPLETED per r2 review revise_approach (bridge 20261225T075001Z-96c5f3a1). Defect 1: 3013 writer pre-check demanded FAREWELL_COMMITTED before the schema19 branch, rejecting genuine guardian returns. Fixed by selecting expected commitments from the reconstructed entry (returned -> RETURNED_JOURNEY_COMMITTED with CryindgGuard_povtor=3.0; town/interior -> farewell), keeping exact owner rows and script-owner refusal. Verified through the real session/panel writer on the genuine C296 document: new schema19 file (entry L1_2_e_L1_1 312,302, feet 3750,2722, origin 3354,643, three flags, no speaker_close); script-owner and missing-flag overwrites refuse leaving first file and live state intact, restore saves again; extra guardian flag on town journey refused; fresh CLI resume of rewritten 19 OK. Defect 2: held journey/returned Load reused the live scene and overlaid door deltas after collision. Fixed by staging a private destination scene from packaged defaults, applying the complete saved door delta once before Player collision, installing scene+walker together only on success (absent doors = defaults). Verified with door_durazky discriminator cell (290,146) px (3486,1318): real-writer open doc (controlled in-session door opening, labeled setup) loads fresh and held-over-closed and walks; one-fact closed variant refuses fresh rc2 and held with entire prior state preserved (selection, feet, walkability), retry continues. Tests: return file 3 OK (182s, incl. held16 replacement and r3 method), journey OK, interior OK, trade35 OK, codec OK. Panel c293 remains gate-skipped (honest limitation, real-session writer exercised instead).",
+ "legs": [
+  "replay/placed_terminal.py: route-selected writer commitments; _apply_walker_doors(walker, scene); staged private destination scene in walk_load_journey_position and walk_load_returned_journey_position, post-install applies removed",
+  "tests/test_journey_return_walk.py: held16 replacement leg; test_returned19_writer_and_door_staging (genuine C296 writer/refusals, door pair fresh+held discrimination)"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (RL_5, seed 12345); no wire-format change in r3; schemas 16/19/36/37 documents unchanged in shape.",
+ "session": {"cli": "real placed_terminal subprocesses + in-process real PlacedTerminalSession writer calls; probes under runs/re-3014/"}
+}

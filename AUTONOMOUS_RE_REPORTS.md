@@ -37,3 +37,19 @@ Outcome: корректирующая ревизия по ревью r1 (мос�
 
 Evidence: `evidence/rl5-c670-speakerclose-3013-20261225.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3014, "iteration_id": "Iteration3014", "cycle_id": "RE-C670", "started_utc": "2026-12-25T07:59:00.963819+00:00"} -->
+
+<!-- re-report {"iteration": 3014, "iteration_id": "Iteration3014", "cycle_id": "RE-C670", "outcome": "completed", "body_sha256": "b184e85517fb03a80cac4488a4694fdaade5e582fa9490c52a777abc8b71eb7b"} -->
+# RE-C670 r3, старт 3014 — schema 19 writer и staged door state при held Load
+
+Outcome: оба дефекта ревью r2 исправлены; цикл готов к финальной приёмке.
+
+**Дефект 1 (writer):** 3013 pre-check требовал farewell commitments до ветки schema 19, отклоняя genuine guardian returns. Теперь ожидаемые commitments выбираются по реконструированному entry (returned → `RETURNED_JOURNEY_COMMITTED` с `CryindgGuard_povtor=3.0`). Проверено настоящим session-writer (тот же вызов, что у панели) на genuine C296: новый schema-19 файл корректен; script-owner и missing-flag overwrite отказывают без замены файла; лишний флаг на town journey отказывает; fresh resume OK.
+
+**Дефект 2 (held Load):** загрузка переиспользовала живую сцену и накладывала door delta после collision. Теперь строится приватная destination-сцена из packaged defaults, complete saved door delta применяется один раз до проверки XY; сцена и walker устанавливаются вместе только при успехе (absent doors = defaults). Discriminator `door_durazky` клетка (290,146): open-документ от настоящего writer грузится fresh и held-over-closed и идёт; closed-вариант (один факт) отказывает fresh rc2 и held с полным сохранением состояния.
+
+Тесты: return-файл 3 OK (182 с); journey/interior/trade35/codec OK; panel c293 честный skip по гейту (writer упражнён через настоящую сессию).
+
+Evidence: `evidence/rl5-c670-r3-3014-20261225.json`.
+<!-- /re-report -->
