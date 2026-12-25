@@ -89,3 +89,24 @@ Outcome: поздний отказ panel Load больше не оставляе
 
 Evidence: `evidence/rl5-c670-r5-3016-20261225.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3017, "iteration_id": "Iteration3017", "cycle_id": "RE-C670", "started_utc": "2026-12-25T08:47:11.940522+00:00"} -->
+
+<!-- re-report {"iteration": 3017, "iteration_id": "Iteration3017", "cycle_id": "RE-C670", "outcome": "completed", "body_sha256": "b0dcb99136836a2a79f5fc0c2b9062fda6ad27a02cbebfa2c3961e1bcaabc397"} -->
+# RE-C670 r5, старт 3017 — completion defects из review r5
+
+Outcome: три дефекта публикации из review r5 исправлены в рамках r5; финальная приёмка ожидает verified dispatch после quota.
+
+**Блокер (честно):** dispatch финального ревью `20261225T084314Z-bfb4a451` умер на provider quota (`retry-after=2026-12-25T12:15:37Z`) после записи `reviews/review-RE-C670-r5.md` и before-r6 архивов, без transition. Receipt execution-unverified — transition из него не применяется. Правки ниже реализуют дефекты из того review внутри r5 legs 2–3.
+
+**Дефекты:**
+1. `close_journey_inventory` не чистил `inventory_total` — snapshot 3016 падал `cget` на уничтоженном виджете при любом следующем prepare. Фикс: очистка при close + `winfo_exists` guard у всех captures/restores.
+2. Refresh actor/exit чистит `window.journey_actor_choice/journey_exit_choice` при miss, rollback их не восстанавливал. Snapshot теперь захватывает оба атрибута окна (с существованием) и восстанавливает.
+3. Text restore читал state в момент abort (Journal временно editable). Capture хранит `(text,state)` на момент snapshot.
+
+**Door leg 3:** writer-produced delta при фиксированных priest feet; open→omitted→open at identical feet с re-saves; valid-first mixed отказ из omitted состояния не течёт (re-save без doors).
+
+Panel-тест расширен: выбранный актор переживает отказ; close Inventory → Load успешен. Тесты: panel OK 10,8 с (opt-ins, withdrawn); return-файл 4 OK (187 с).
+
+Evidence: `evidence/rl5-c670-r5fix-3017-20261225.json`.
+<!-- /re-report -->

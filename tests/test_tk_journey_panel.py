@@ -13054,6 +13054,29 @@ class TestTkJourneyPanel(unittest.TestCase):
             find_text(panel, 'Inventory').invoke()
             panel.update()
             _inventory_window(panel).withdraw()
+            def _pick_actor():
+                def find(widget):
+                    for child in widget.winfo_children():
+                        if child.winfo_class() == 'TCombobox':
+                            values = [str(v) for v in child['values']]
+                            if any('P1_Kotar' in v for v in values):
+                                return child
+                        found = find(child)
+                        if found is not None:
+                            return found
+                    return None
+                combo = find(panel)
+                self.assertIsNotNone(combo)
+                values = [str(v) for v in combo['values']]
+                combo.current(
+                    next(i for i, v in enumerate(values)
+                         if 'P1_Kotar' in v))
+                combo.event_generate('<<ComboboxSelected>>')
+                panel.update()
+            _pick_actor()
+            panel.update()
+            _actor_before = getattr(panel, 'journey_actor_choice', None)
+            self.assertIsNotNone(_actor_before)
             find_text(panel, 'Journal').invoke()
             panel.update()
             _journal_window(panel).withdraw()
@@ -13105,6 +13128,8 @@ class TestTkJourneyPanel(unittest.TestCase):
             self.assertEqual(session.source_snapshot['identity'],
                              source_before)
             self.assertEqual(session._save_dir, save_dir_before)
+            self.assertEqual(getattr(panel, 'journey_actor_choice', None),
+                             _actor_before)
             # Retry publishes the candidate, then the real writer saves.
             find_text(panel, 'Load journey').invoke()
             panel.update()
@@ -13121,6 +13146,16 @@ class TestTkJourneyPanel(unittest.TestCase):
             with open(saved_path, encoding='utf-8') as stream:
                 saved = json.load(stream)
             self.assertEqual(saved['schema'], 19)
+            # Closing Inventory clears its total label reference; the
+            # next prepare must not read the destroyed widget.
+            _inv_window = _inventory_window(panel)
+            _close_button = find_text(_inv_window, 'Close inventory')
+            self.assertIsNotNone(_close_button)
+            _close_button.invoke()
+            panel.update()
+            find_text(panel, 'Load journey').invoke()
+            panel.update()
+            self.assertIn('Journey loaded from', _journey_status(panel))
             panel.destroy()
             root.destroy()
 

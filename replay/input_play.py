@@ -8367,16 +8367,24 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # choices frame alive until every fallible refresh succeeds,
         # so a late refusal cannot strand the new Journal over the
         # old session or leave controls pointing at a destroyed frame.
-        def _capture_text(widget):
+        def _alive(widget):
             if widget is None:
+                return False
+            try:
+                return bool(widget.winfo_exists())
+            except Exception:
+                return False
+
+        def _capture_text(widget):
+            if not _alive(widget):
                 return None
             try:
-                return widget.get('1.0', 'end-1c')
+                return (widget.get('1.0', 'end-1c'), widget.cget('state'))
             except Exception:
                 return None
 
         def _capture_list(widget):
-            if widget is None:
+            if not _alive(widget):
                 return None
             try:
                 return (tuple(widget.get(0, 'end')),
@@ -8384,20 +8392,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             except Exception:
                 return None
 
-        def _restore_text(widget, text):
-            if widget is None or text is None:
+        def _restore_text(widget, captured):
+            if not _alive(widget) or captured is None:
                 return
-            try:
-                state = widget.cget('state')
-            except Exception:
-                state = 'normal'
+            text, state = captured
             widget.configure(state='normal')
             widget.delete('1.0', 'end')
             widget.insert('1.0', text)
             widget.configure(state=state)
 
         def _restore_list(widget, captured):
-            if widget is None or captured is None:
+            if not _alive(widget) or captured is None:
                 return
             items, selection = captured
             widget.delete(0, 'end')
@@ -8407,7 +8412,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 widget.selection_set(tuple(selection))
 
         _total_widget = panel.get('inventory_total')
+        _window_choices = {}
+        for _attr in ('journey_actor_choice', 'journey_exit_choice'):
+            _window_choices[_attr] = (
+                (True, getattr(panel['window'], _attr))
+                if hasattr(panel['window'], _attr) else (False, None))
         snapshot = {
+            'window_choices': _window_choices,
             'choices': panel.get('choices'),
             'journal_text': _capture_text(panel.get('journal_body')),
             'journal_signature': panel.get('journal_signature'),
@@ -8419,7 +8430,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 panel.get('inventory_detail')),
             'inventory_total_text': (
                 _total_widget.cget('text')
-                if _total_widget is not None else None),
+                if _alive(_total_widget) else None),
             'inventory_rows': panel.get('inventory_rows'),
             'inventory_signature': panel.get('inventory_signature'),
             'inventory_error': panel.get('inventory_error'),
@@ -8499,6 +8510,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             panel['recipient_signature'] = snapshot['recipient_signature']
             panel['recipient_error'] = snapshot['recipient_error']
             panel['choices'] = snapshot['choices']
+            for _attr, (_existed, _value) in (
+                    snapshot['window_choices'].items()):
+                if _existed:
+                    setattr(panel['window'], _attr, _value)
+                elif hasattr(panel['window'], _attr):
+                    delattr(panel['window'], _attr)
 
         try:
             panel['marker_level'] = session.level
@@ -9157,6 +9174,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         journey_panel['inventory_window'] = None
         journey_panel['inventory_list'] = None
         journey_panel['inventory_detail'] = None
+        journey_panel['inventory_total'] = None
         journey_panel['inventory_signature'] = None
         journey_panel['inventory_rows'] = ()
         journey_panel['inventory_selector_var'] = None

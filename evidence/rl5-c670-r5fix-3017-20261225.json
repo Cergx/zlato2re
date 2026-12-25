@@ -1,0 +1,16 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3017},
+ "cycle": "RE-C670",
+ "revision": 5,
+ "iteration": 3017,
+ "date": "2026-12-25",
+ "topic": "r5 completion fixes from the r5 review file: dangling inventory_total capture crash, window actor/exit choice restore, text-state capture; fixed-feet door discriminators",
+ "verdict": "COMPLETED under r5 (disclosed: the r5 acceptance dispatch 20261225T084314Z-bfb4a451 died on provider quota after writing reviews/review-RE-C670-r5.md and before-r6 archives, execution-unverified, retry-after 2026-12-25T12:15:37Z; no transition applied from it. Fixes implement that review's three code defects within r5 legs 2-3). Defect 1: close_journey_inventory never cleared inventory_total, so the r5 snapshot cget('text') on the destroyed label crashed every later prepare; fixed by clearing the reference on close and guarding all captures/restores with winfo_exists. Defect 2: actor/exit refresh clears window.journey_actor_choice/journey_exit_choice on a miss while rollback restored only dict/combo; snapshot now captures both window attributes (with existence) and restores them. Defect 3: text restore read widget state at abort (Journal may be temporarily editable); capture now stores (text,state) at snapshot time and restores that exact state. Door leg3 completed: writer-produced delta doc at fixed priest feet; open->omitted->open held sequence at identical feet with re-saves proving delta returns/gone; valid-first mixed refusal from the omitted state leaks nothing (re-save has no doors). Panel regression extended: actor chosen before the fault survives refusal; closing Inventory then Load succeeds (no destroyed-widget read). Tests: panel late-refusal method OK 10.8s with TK opt-ins (withdrawn windows), return file 4 OK (187s).",
+ "legs": [
+  "replay/input_play.py: close_journey_inventory clears inventory_total; alive-guarded captures; (text,state) capture; window actor/exit choice snapshot+restore",
+  "tests/test_tk_journey_panel.py: actor-choice survival + close-inventory-then-Load legs in the r5 panel method",
+  "tests/test_journey_return_walk.py: fixed-feet delta/omitted sequence + valid-first leak check from omitted state"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (RL_5, seed 12345); no wire-format change. Final acceptance still requires a verified strategist dispatch after provider quota retry-after 2026-12-25T12:15:37Z; the unverified r5 review receipt must not be applied as a transition.",
+ "session": {"cli": "real CLI subprocesses + real withdrawn Tk panel via gated harness; logs under runs/re-3017/"}
+}

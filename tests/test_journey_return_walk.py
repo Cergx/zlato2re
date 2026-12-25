@@ -415,6 +415,8 @@ class JourneyReturnWalkTest(unittest.TestCase):
             default_rel = (base / 'door-default37.sav.json').as_posix()
             s37.walk_save_journey_position(default_rel)
             s37.walk_scene.door_layer.set_state('door_durazky', 1)
+            delta_rel = (base / 'door-delta37.sav.json').as_posix()
+            s37.walk_save_journey_position(delta_rel)
             s37.walker.x, s37.walker.y = 3486, 1318
             self.assertFalse(s37.walker.blocked(3486, 1318))
             # RE-C670 r4: an unrepresentable live door refuses the
@@ -556,6 +558,56 @@ class JourneyReturnWalkTest(unittest.TestCase):
                 {'door_durazky': 1})
             self.assertNotIn(
                 'doors', json.loads((ROOT / _seq_default).read_text(
+                    encoding='utf-8'))['walker'])
+            # Fixed safe feet (priest): delta -> omitted -> delta in
+            # one held session, re-saves prove the delta returns/gone
+            # without feet moving; valid-first mixed refusal from the
+            # omitted state leaks nothing into the live layer.
+            _fx1 = (base / 'fixed-delta1.sav.json').as_posix()
+            _fx2 = (base / 'fixed-default.sav.json').as_posix()
+            _fx3 = (base / 'fixed-delta2.sav.json').as_posix()
+            fixed = _run_child(
+                ['--walk', '--resume-checkpoint', delta_rel],
+                ['inspect', 'save ' + _fx1,
+                 'load ' + default_rel, 'inspect',
+                 'save ' + _fx2,
+                 'load ' + delta_rel, 'inspect',
+                 'save ' + _fx3, 'quit'])
+            self.assertEqual(fixed.returncode, 0, fixed.stderr[-2000:])
+            _priest_state = ((289, 59), None, 568, 3402, 589)
+            self.assertEqual(_inspect_states(fixed.stdout),
+                             [_priest_state, _priest_state, _priest_state])
+            self.assertEqual(
+                json.loads((ROOT / _fx1).read_text(
+                    encoding='utf-8'))['walker'].get('doors'),
+                {'door_durazky': 1})
+            self.assertNotIn(
+                'doors', json.loads((ROOT / _fx2).read_text(
+                    encoding='utf-8'))['walker'])
+            self.assertEqual(
+                json.loads((ROOT / _fx3).read_text(
+                    encoding='utf-8'))['walker'].get('doors'),
+                {'door_durazky': 1})
+            _mixed_fixed = copy.deepcopy(
+                json.loads((ROOT / delta_rel).read_text(encoding='utf-8')))
+            _mixed_fixed['walker']['doors'] = {
+                'door_durazky': 1, 'bogus_z9': 1}
+            _mixed_fixed_rel = (
+                base / 'door-mixed-fixed.sav.json').as_posix()
+            (ROOT / _mixed_fixed_rel).write_text(
+                json.dumps(_mixed_fixed, ensure_ascii=False),
+                encoding='utf-8')
+            _fx_leak = (base / 'fixed-leak-check.sav.json').as_posix()
+            leak = _run_child(
+                ['--walk', '--resume-checkpoint', default_rel],
+                ['inspect', 'load ' + _mixed_fixed_rel, 'inspect',
+                 'save ' + _fx_leak, 'quit'])
+            self.assertEqual(leak.returncode, 0, leak.stderr[-2000:])
+            self.assertIn(b'unknown door', leak.stdout)
+            self.assertEqual(_inspect_states(leak.stdout),
+                             [_priest_state, _priest_state])
+            self.assertNotIn(
+                'doors', json.loads((ROOT / _fx_leak).read_text(
                     encoding='utf-8'))['walker'])
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
