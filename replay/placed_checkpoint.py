@@ -131,11 +131,15 @@ def _walker_lattice(walker):
     lattice = walker.get('lattice')
     if lattice not in (None, 'cell'):
         raise PlacedCheckpointError('walker lattice is unsupported')
-    doors = walker.get('doors')
-    if doors is not None:
+    # RE-C670 r4 leg 1: a present doors delta must be a nonempty map
+    # of nonempty string names to exact int 0/1. Explicit null (or any
+    # non-map) refuses here instead of normalizing to omission; only
+    # an absent key means packaged defaults.
+    if 'doors' in walker:
+        doors = walker['doors']
         if not isinstance(doors, dict) or not doors or any(
                 not isinstance(k, str) or not k
-                or not isinstance(v, int) or isinstance(v, bool)
+                or type(v) is not int
                 or v not in (0, 1) for k, v in doors.items()):
             raise PlacedCheckpointError('walker doors snapshot is unsupported')
     return lattice

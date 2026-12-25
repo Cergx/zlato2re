@@ -53,3 +53,21 @@ Outcome: оба дефекта ревью r2 исправлены; цикл го
 
 Evidence: `evidence/rl5-c670-r3-3014-20261225.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 3015, "iteration_id": "Iteration3015", "cycle_id": "RE-C670", "started_utc": "2026-12-25T08:17:33.637014+00:00"} -->
+
+<!-- re-report {"iteration": 3015, "iteration_id": "Iteration3015", "cycle_id": "RE-C670", "outcome": "completed", "body_sha256": "4eda73159854a2a2434b9731bfe11ec232b44ec2f0e372689d6dea9f18d0139f"} -->
+# RE-C670 r4, старт 3015 — строгая привязка дверей и полный откат panel Load
+
+Outcome: оба дефекта ревью r3 исправлены.
+
+**Двери (leg 1):** кодек отказывает любому присутствующему не-map/пустому `doors` (включая явный `null`) и значениям не exact int 0/1; journey/returned staging применяет двери строго по приватной destination-сцене (неизвестное имя отказывает по имени до collision/install); writer отказывает непредставимой live door delta до замены файла. Смешанный unknown+valid в обоих порядках, unknown-only, null/bool/2/float/empty — все отказывают по своим гейтам fresh rc2 и held с сохранением состояния; omission валидна.
+
+**Panel rollback (leg 2):** ключи отката `journey_load` теперь включают `_save_dir/source_snapshot/rows/counts/session`. На настоящей L1_3 сессии источник переключается 52ab…→a52e… во время production load; контролируемый отказ preparation после switch восстанавливает все пять полей точно; retry сохраняет switch, writer пишет schema 19, fresh resume OK. GUI-метод остаётся gate-skipped (честное ограничение, без visual claim).
+
+Walking help исправлен: различает stored position/answered selection и entry-only.
+
+Тесты: return-файл 4 OK (165 с); codec/journey/interior/guardian/trade35 OK.
+
+Evidence: `evidence/rl5-c670-r4-3015-20261225.json`.
+<!-- /re-report -->

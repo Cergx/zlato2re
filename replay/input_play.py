@@ -11277,6 +11277,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'calculated_diary_rows', 'checkpoint_path', 'resumed', 'view',
                 'closed_view', 'presentation', 'delivery', 'last_reply',
                 '_speaker_close',
+                '_save_dir', 'source_snapshot', 'rows', 'counts', 'session',
                 'last_clear_header', 'published', 'trade_preview',
                 'party', 'party_result', 'policy_state', 'policy_result',
                 'invocation_identity', '_journey_origin_start')

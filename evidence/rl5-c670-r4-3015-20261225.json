@@ -1,0 +1,17 @@
+{
+ "state_integrity": {"recorded_at_iteration": 3015},
+ "cycle": "RE-C670",
+ "revision": 4,
+ "iteration": 3015,
+ "date": "2026-12-25",
+ "topic": "r4 corrections: strict saved-door binding (unknown/null/wrong-type refuses, writer representability), panel rollback covers checkpoint-source evaluator inputs, walking help corrected",
+ "verdict": "COMPLETED per r3 review revise_approach (bridge 20261225T080857Z-dbbbea98). Leg1: codec _walker_lattice now refuses any present non-map/empty doors delta (explicit null included) with exact int 0/1 values; journey+returned staging applies doors strict against the private destination layer (unknown name or missing layer refuses by name before collision/install); writer refuses unrepresentable live door deltas before replacing a file. Verified: mixed unknown+valid (both orders) and unknown-only refuse at the unknown-door gate fresh rc2 and held with state preserved; null/bool/2/float/empty refuse at the codec gate; omission succeeds as defaults; bogus live door writer refusal leaves sentinel intact, restore saves. Leg2: panel journey_load rollback keys now include _save_dir/source_snapshot/rows/counts/session. Verified with a real L1_3 session: checkpoint source switches 52ab4d39->a52e2e80 during the production returned load, controlled preparation failure then panel-style rollback restores all five evaluator fields exactly, retry persists the switch, real writer saves schema19, fresh resume OK. Panel GUI method remains gate-skipped (honest limitation; production load/prepare/rollback mechanism exercised in-process, no visual claim). Walking help now distinguishes stored position/answered selection from entry-only loads. Tests: return file 4 OK (165s); codec/journey/interior/guardian/trade35 OK.",
+ "legs": [
+  "replay/placed_checkpoint.py: present-doors strict validation in _walker_lattice (null/non-map/empty/wrong-type refuse)",
+  "replay/placed_terminal.py: strict _apply_walker_doors at journey/returned staging, writer door representability check, walking help correction",
+  "replay/input_play.py: evaluator source fields in journey_load rollback keys",
+  "tests/test_journey_return_walk.py: r4 door battery + writer sentinel leg; panel source-switch rollback method"
+ ],
+ "boundary": "PORT_ONLY calculated walking checkpoint (RL_5, seed 12345); no wire-format change; non-strict door application preserved for other profiles (no new late failures).",
+ "session": {"cli": "real placed_terminal subprocesses + in-process real sessions; probes under runs/re-3015/"}
+}

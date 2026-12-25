@@ -2071,8 +2071,12 @@ class PlacedTerminalSession(PlacedSession):
               'Zemfira companion boundary within reach, the earned journey '
               'interior entry, or the reached palace '
               'cave with the ordered P251 requests, and load re-enters a '
-              'resumed journey at its packaged entry with no page (a companion '
-              'document keeps the live walker and opens no page); restart returns to the declared start without opening a page.', file=stream)
+              'resumed journey at its stored walker position with no page: '
+              'an entry-only document restores the entry target, while a '
+              'speaker_closed journey document also restores the answered '
+              'priest selection (target and reply 568) without opening a '
+              'page (a companion document keeps the live walker and opens '
+              'no page); restart returns to the declared start without opening a page.', file=stream)
 
     # -- loop --------------------------------------------------------------
     # -- opt-in PORT_ONLY walking mode ------------------------------------
@@ -3374,6 +3378,17 @@ class PlacedTerminalSession(PlacedSession):
         identity['entry_point'] = dict(self.entry_point)
         walker = {'level': self.level, 'target': list(identity['target']),
                   'start': list(self.walk_start), 'x': x, 'y': y, 'step': 12, 'lattice': 'cell', **self._walker_doors_field()}
+        # RE-C670 r4 leg 1: refuse before replacing any file when the
+        # live door delta names no packaged destination door.
+        _saved_doors = walker.get('doors')
+        if _saved_doors:
+            _unknown = sorted(set(_saved_doors)
+                              - set(self._door_initial_states()))
+            if _unknown:
+                raise PlacedSessionRefused(
+                    'the journey save door state is not representable '
+                    'for this level: %s; state unchanged'
+                    % (', '.join(_unknown),))
         items, sdb = self._owner_paks()
         if returned_entry:
             return placed_checkpoint.save_returned_journey_walk_checkpoint(
@@ -4772,7 +4787,7 @@ class PlacedTerminalSession(PlacedSession):
         # complete saved door delta applied once before collision.
         scene = load_scene(self.levels, identity['level'].casefold(),
                            self.levels, self.scripts, None)
-        self._apply_walker_doors(walker, scene)
+        self._apply_walker_doors(walker, scene, strict=True)
         prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
@@ -4943,7 +4958,7 @@ class PlacedTerminalSession(PlacedSession):
         # defaults, never the previous live door state.
         scene = load_scene(self.levels, identity['level'].casefold(),
                            self.levels, self.scripts, None)
-        self._apply_walker_doors(walker, scene)
+        self._apply_walker_doors(walker, scene, strict=True)
         prepared = _Player(scene, x, y, native=True)
         if prepared.blocked(x, y):
             raise PlacedSessionRefused(
@@ -6411,17 +6426,25 @@ class PlacedTerminalSession(PlacedSession):
                 if r['state'] is not None and initial.get(d) != r['state']}
         return {'doors': snap} if snap else {}
 
-    def _apply_walker_doors(self, walker, scene=None):
+    def _apply_walker_doors(self, walker, scene=None, strict=False):
         doors = walker.get('doors') if isinstance(walker, dict) else None
         if not doors:
             return
         layer = getattr(scene if scene is not None else self.walk_scene,
                         'door_layer', None)
         if layer is None:
+            if strict:
+                raise PlacedSessionRefused(
+                    'checkpoint door state has no destination door layer')
             return
         for door, state in doors.items():
             if door in layer.doors:
                 layer.set_state(door, state)
+            elif strict:
+                # RE-C670 r4 leg 1: an unbound saved door fact refuses
+                # instead of vanishing silently on re-save.
+                raise PlacedSessionRefused(
+                    'checkpoint door state names unknown door %r' % (door,))
 
     def _door_trigger_domains(self):
         """Active TDSC mask pixels per real door object of this level."""

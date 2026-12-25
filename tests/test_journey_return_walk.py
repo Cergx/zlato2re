@@ -415,6 +415,16 @@ class JourneyReturnWalkTest(unittest.TestCase):
             s37.walk_scene.door_layer.set_state('door_durazky', 1)
             s37.walker.x, s37.walker.y = 3486, 1318
             self.assertFalse(s37.walker.blocked(3486, 1318))
+            # RE-C670 r4: an unrepresentable live door refuses the
+            # writer before any good file is replaced.
+            sentinel_rel = (base / 'writer-sentinel.sav.json').as_posix()
+            (ROOT / sentinel_rel).write_bytes(b'GOOD-R4')
+            s37.walk_scene.door_layer.doors['bogus_z9'] = {
+                'state': 1, 'cg': set()}
+            with self.assertRaises(Exception):
+                s37.walk_save_journey_position(sentinel_rel)
+            self.assertEqual((ROOT / sentinel_rel).read_bytes(), b'GOOD-R4')
+            del s37.walk_scene.door_layer.doors['bogus_z9']
             s37.walk_save_journey_position(open_rel)
             del s37
             odoc = json.loads((ROOT / open_rel).read_text(encoding='utf-8'))
@@ -458,6 +468,107 @@ class JourneyReturnWalkTest(unittest.TestCase):
                 ((289, 59), None, 568, 3498, 1318),
                 ((289, 59), None, 568, 3498, 1318),
                 ((289, 59), None, 568, 3510, 1318)])
+
+            # RE-C670 r4 leg 1: unknown/null door facts refuse at
+            # their specific gates; omission remains valid defaults.
+            def door_refused(name, doors):
+                forged = json.loads((ROOT / open_rel).read_text(
+                    encoding='utf-8'))
+                forged['walker']['doors'] = doors
+                rel = (base / ('door-%s.sav.json' % name)).as_posix()
+                (ROOT / rel).write_text(
+                    json.dumps(forged, sort_keys=True), encoding='utf-8')
+                proc = _run_child(
+                    ['--walk', '--resume-checkpoint', rel],
+                    ['inspect', 'quit'])
+                self.assertEqual(proc.returncode, 2, (name, proc.stderr))
+                self.assertNotIn(b'Walker:', proc.stdout)
+                return proc, rel
+
+            for _name, _doors in (
+                    ('mixed-bogus-first', {'bogus_z9': 1,
+                                           'door_durazky': 1}),
+                    ('mixed-valid-first', {'door_durazky': 1,
+                                           'bogus_z9': 1}),
+                    ('unknown-only', {'bogus_z9': 1})):
+                proc, _rel = door_refused(_name, _doors)
+                self.assertIn(b'unknown door', proc.stderr)
+            proc, _rel = door_refused('doors-null', None)
+            self.assertIn(b'walker doors snapshot is unsupported',
+                          proc.stderr)
+            proc, _rel = door_refused('doors-bool', {'door_durazky': True})
+            self.assertIn(b'walker doors snapshot is unsupported',
+                          proc.stderr)
+            # Held mixed refusal preserves the whole live state.
+            _mixed_rel = (base / 'door-mixed-valid-first.sav.json').as_posix()
+            held_mixed = _run_child(
+                ['--walk', '--resume-checkpoint', open_rel],
+                ['inspect', 'load ' + _mixed_rel, 'inspect', 'quit'])
+            self.assertEqual(held_mixed.returncode, 0,
+                             held_mixed.stderr[-2000:])
+            self.assertIn(b'unknown door', held_mixed.stdout)
+            self.assertEqual(_inspect_states(held_mixed.stdout), [
+                ((289, 59), None, 568, 3486, 1318),
+                ((289, 59), None, 568, 3486, 1318)])
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+    def test_panel_source_switch_rollback(self):
+        """RE-C670 r4 leg 2: a failed panel preparation after a
+        successful checkpoint-source switch restores the previous
+        evaluator inputs (real session, production load/writer)."""
+        import placed_checkpoint as pc
+        import placed_terminal as pt
+
+        c296 = ('runs/c255-acq-20261118T163802Z-22420-771800/'
+                'save-shots/c296-returned.journey')
+        self.assertTrue((ROOT / c296).exists(), c296)
+        tmpdir = tempfile.mkdtemp(prefix='journey-r4-panel-',
+                                  dir=str(ROOT / 'runs'))
+        base = Path(tmpdir).relative_to(ROOT)
+        retry_rel = (base / 'panel-retry19.sav.json').as_posix()
+        try:
+            payload19 = pc.read_payload(c296)
+            panel = pt.PlacedTerminalSession('l1_3', (284, 68))
+            panel.walk_enable()
+            eval_fields = ('_save_dir', 'source_snapshot', 'rows',
+                           'counts', 'session')
+            before_eval = {k: copy.deepcopy(getattr(panel, k, None))
+                           for k in eval_fields}
+            before_identity = panel.source_snapshot['identity']
+            switched_identity = None
+            with self.assertRaises(RuntimeError):
+                with panel._checkpoint_source(payload19):
+                    # Production decorated reader via its public load.
+                    panel.walk_load_returned_journey_position(
+                        c296, payload=payload19)
+                    switched_identity = panel.source_snapshot['identity']
+                    raise RuntimeError('controlled prepare failure')
+            self.assertIsNotNone(switched_identity)
+            self.assertNotEqual(switched_identity, before_identity)
+            # Panel rollback now carries the evaluator fields (r4).
+            for key in eval_fields:
+                setattr(panel, key, before_eval[key])
+            self.assertEqual(panel.source_snapshot['identity'],
+                             before_identity)
+            for key in eval_fields:
+                self.assertEqual(getattr(panel, key), before_eval[key])
+            # Retry from the legal origin: switch persists, the real
+            # writer saves, and a fresh process resumes the copy.
+            with panel._checkpoint_source(payload19):
+                panel.walk_load_returned_journey_position(
+                    c296, payload=payload19)
+            self.assertEqual((panel.level, tuple(panel.target)),
+                             ('l1_2', (312, 302)))
+            panel.walk_save_journey_position(retry_rel)
+            doc = json.loads((ROOT / retry_rel).read_text(encoding='utf-8'))
+            self.assertEqual(doc['schema'], 19)
+            fresh = _run_child(
+                ['--walk', '--resume-checkpoint', retry_rel],
+                ['inspect', 'quit'])
+            self.assertEqual(fresh.returncode, 0, fresh.stderr[-2000:])
+            self.assertEqual(_inspect_states(fresh.stdout)[0],
+                             ((312, 302), None, None, 3750, 2722))
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
