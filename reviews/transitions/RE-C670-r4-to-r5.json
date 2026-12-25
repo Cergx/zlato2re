@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3015,
+  "preserved_iterations": [
+    3012,
+    3013,
+    3014,
+    3015
+  ],
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "closed_cycle": null,
+  "next_cycle": "RE-C670",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "transition_id": "RE-C670-r4-to-r5",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "superseded_review_baseline": 3014,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3015
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3016,
+  "review_due_after_iteration": 3021,
+  "counted_iterations": 4,
+  "cycle_started_iterations": 4,
+  "iteration_range": [
+    3012,
+    3015
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012,
+      3013,
+      3014,
+      3015
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=min(6,10−4). One correction through real panel refusal and retry, not six tasks. Review on acceptance. At 3021 close honestly.",
+  "review_path": "reviews/review-RE-C670-r4.md",
+  "review_sha256": "c88e6fa20a95e409e3ce3a400d26c40c6286751f1eab7e83b35c1c48b9603af6",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 5,
+    "review_budget": 6,
+    "review_baseline": 3015,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3012,
+      3013,
+      3014,
+      3015
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C670/revision4-closure.json",
+  "disposition_sha256": "f5242a9a65776f6bd08768025ec1378ac80e5fbb53251cb0fd6b3a24c4e9c662",
+  "recovery_path": "reviews/transitions/RE-C670-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "ad23d5a5d3c0705a364a7dc72e055f20c277dd3203df512589695c64703c4bb4",
+  "next_plan_sha256": "093138d0b6ec1faf4ad9882627c2a566e876cab91b06fe56b72bc6c99ff93245",
+  "reports_sha256": "61d5409f6d658b0fb3716cf0d1f0fd484c317e962ce2168959c4fc13e3029f91",
+  "global_plan_sha256": "be3bc2a3132423d8ab9cd170845b0a6f739a30913ad4836c2ca0d729f7d3045f",
+  "user_actions_sha256": "c69bd21b8da2b942dcd4a25226083f1c53cd2b00599d15cea85584cbddec208a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C670/task-plan-r4.md",
+      "sha256": "0e134842934270b6412d01ac14b4d488e70c3a121006aca4e80414c4d94ae76e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r5.md",
+      "sha256": "71271e59fff2762cf7e11cf433930c52676f7c98bf042f8b0f1b38da320fd469"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C670/revision4-closure.json",
+      "sha256": "f5242a9a65776f6bd08768025ec1378ac80e5fbb53251cb0fd6b3a24c4e9c662"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C670-r4.md",
+    "reviews/archive/RE-C670/task-plan-r4.md",
+    "reviews/archive/RE-C670/iteration-reports-before-r5.md",
+    "reviews/archive/RE-C670/global-plan-before-r5.md",
+    "reviews/archive/RE-C670/user-actions-before-r5.md",
+    "reviews/archive/RE-C670/revision4-closure.json",
+    "reviews/transitions/RE-C670-r4-to-r5.pre-revision.json",
+    "reviews/archive/RE-C670/revision-r4-to-r5.json",
+    "reviews/transitions/RE-C670-r4-to-r5.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "Accept the stricter door checks, evaluator keys and walking help. Keep RE-C670 open: after a late display failure Load can restore the old session while the open Journal shows the rejected journey and choices points at a destroyed frame. The 3015 driver restores its own fields, not the panel. Repair the actual transaction through retry and continued play.",
+  "scope": [
+    "Same calculated PORT_ONLY RL_5 seed 12345 journey. Preserve 16/37 answered selection, entry, feet/doors, Restart origin, owner and ordered progress independently. No new schema. Consider common in-memory 16/37 state at the next new combination.",
+    "Make the actual Load transaction preserve the old open Journal, Inventory, live controls and session on post-switch display failure. Observe a late fault, old play, retry, real Save, fresh resume and continued play. Gate skips are not visual proof.",
+    "Resolve the mixed-door ordering and fixed-feet replacement checks in the same pass; retain route, malformed document, collision, re-save and Restart controls."
+  ],
+  "status_at_inspection": {
+    "cycle_id": "RE-C670",
+    "revision": 4,
+    "N": 6,
+    "review_baseline": 3014,
+    "cycle_hard_max": 10,
+    "counted_iterations": 4,
+    "iteration_ids": [
+      3012,
+      3013,
+      3014,
+      3015
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 6,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "review": null,
+    "decision": "execute",
+    "next_iteration": 3016
+  },
+  "default_prerequisite": "Review and reporting were null at inspection. Default verifies the existing dispatch and reconciles the missing request-review marker if still absent, without redispatch. Verify-revision, align the sole STATE/NEXT, then revise. No activate, reset, reporter or begin in this review.",
+  "recommended_state_alignment": "Iteration: 3015\n- Current NEXT: RE-C670/G5 r5 revise_approach (reviews/review-RE-C670-r4.md). Baseline 3011, completed 3012–3015 preserved (4/10), review baseline 3015, N=6. PORT_ONLY answered priest on 16/37, genuine 19 writer, strict door checks and evaluator keys accepted. 3015 manually restored fields, not the widget transaction; mixed files had identical order. Fix late Load refusal leaving the rejected diary and dead controls; prove real rollback, both door orders, fixed-feet replacement, retry, re-save and continuation. Review on acceptance or close by 3021. Reserve 3016 unbegun pending verified revision, authorization, ownership, STOP and status checks."
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3015,
+  "preserved_iterations": [
+    3012,
+    3013,
+    3014,
+    3015
+  ],
+  "kind": "plan_revision_closure",
+  "status": "superseded",
+  "transition_id": "RE-C670-r4-to-r5",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "superseded_review_baseline": 3014,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3015
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3016,
+  "review_due_after_iteration": 3021,
+  "counted_iterations": 4,
+  "cycle_started_iterations": 4,
+  "iteration_range": [
+    3012,
+    3015
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012,
+      3013,
+      3014,
+      3015
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=min(6,10−4). One correction through real panel refusal and retry, not six tasks. Review on acceptance. At 3021 close honestly.",
+  "review_path": "reviews/review-RE-C670-r4.md",
+  "review_sha256": "c88e6fa20a95e409e3ce3a400d26c40c6286751f1eab7e83b35c1c48b9603af6",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "outcome": "Accept the stricter door checks, evaluator keys and walking help. Keep RE-C670 open: after a late display failure Load can restore the old session while the open Journal shows the rejected journey and choices points at a destroyed frame. The 3015 driver restores its own fields, not the panel. Repair the actual transaction through retry and continued play.",
+  "archives": {
+    "task_plan": {
+      "path": "reviews/archive/RE-C670/task-plan-r4.md",
+      "sha256": "0e134842934270b6412d01ac14b4d488e70c3a121006aca4e80414c4d94ae76e"
+    },
+    "reports": {
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r5.md",
+      "sha256": "71271e59fff2762cf7e11cf433930c52676f7c98bf042f8b0f1b38da320fd469"
+    },
+    "global_plan_before": {
+      "path": "reviews/archive/RE-C670/global-plan-before-r5.md",
+      "sha256": "8860521bb9284b2465f2da4ce83ede45deb7ef664a1eca76a000ebc4c9d47ba8"
+    },
+    "user_actions_before": {
+      "path": "reviews/archive/RE-C670/user-actions-before-r5.md",
+      "sha256": "92bf1b54f29b5f320f7931c1370f340f881f73ec08b68b8bb4f7dc4894824267"
+    }
+  }
+}

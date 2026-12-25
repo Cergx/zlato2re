@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3015,
+  "preserved_iterations": [
+    3012,
+    3013,
+    3014,
+    3015
+  ],
+  "kind": "pre_revision_recovery",
+  "from_revision": 4,
+  "to_revision": 5,
+  "N": 6,
+  "first_unused_iteration": 3016,
+  "review_path": "reviews/review-RE-C670-r4.md",
+  "review_sha256": "c88e6fa20a95e409e3ce3a400d26c40c6286751f1eab7e83b35c1c48b9603af6",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C670/task-plan-r4.md",
+      "sha256": "0e134842934270b6412d01ac14b4d488e70c3a121006aca4e80414c4d94ae76e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r5.md",
+      "sha256": "71271e59fff2762cf7e11cf433930c52676f7c98bf042f8b0f1b38da320fd469"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C670/global-plan-before-r5.md",
+      "sha256": "8860521bb9284b2465f2da4ce83ede45deb7ef664a1eca76a000ebc4c9d47ba8"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C670/user-actions-before-r5.md",
+      "sha256": "92bf1b54f29b5f320f7931c1370f340f881f73ec08b68b8bb4f7dc4894824267"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C670/revision4-closure.json",
+  "closure_sha256": "f5242a9a65776f6bd08768025ec1378ac80e5fbb53251cb0fd6b3a24c4e9c662",
+  "report_body_sha256": {
+    "3012": "88879be5be73b544af1b34cd2b87b5ae3aac7a28975f7bea691a55ad9857c96a",
+    "3013": "97fbd9d222c38b8047919dda1d3d00d9533b64e9ad570b6588e420950297d6cc",
+    "3014": "b184e85517fb03a80cac4488a4694fdaade5e582fa9490c52a777abc8b71eb7b",
+    "3015": "4eda73159854a2a2434b9731bfe11ec232b44ec2f0e372689d6dea9f18d0139f"
+  },
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "f77b39795e27ee6ef1bcb051cca9be3c2fb1543ed153704439be96ba4d126b46",
+    "AUTONOMOUS_RE_LOOP.md": "38f226479ecf1a5c0e1a8e8e43f11f2fd44e31021380a8cf381252cace11a4fc",
+    "reviews/workflow-status.json": "8eae223f945ed20e335ca5e1335b3bdb32e0ac77f17a579c86199b26d164767b",
+    "reviews/transitions/RE-C670-r3-to-r4.json": "23ed8f7e2986dba47b7713d0eac074a330bd54cd7526b0536f86522e78596d81",
+    "runs/re-3015/final-review-assignment.md": "c7ff4ae9e306ccdb06649fca2adb9aab66469a6d416b116aec0aff17c8fa08f5",
+    "evidence/rl5-c670-r3-3014-20261225.json": "d9e52c8723aaea64f5b43797fb0e9575de135bdaa616f4d095dd03ff8e0bac05",
+    "evidence/rl5-c670-r4-3015-20261225.json": "db0ab523eac8e3bf3e584692a845aa60d8b7c0202ba5015c2b4bb57a095c78c9",
+    "evidence/rl5-c670-return-3012-20261224.json": "93ad7af0351f21724fb9f5daa8e43e7e4a88ff54b9ba66cbf119a37d379b4ea0",
+    "evidence/rl5-c670-speakerclose-3013-20261225.json": "1777ae1f791da629383543f15381f315449022d5604d3e8fb03aabbb4bb6b1c2"
+  },
+  "review_pending_at_inspection": false,
+  "reporting_at_inspection": null,
+  "recovery": "Four verified originals. Reuse identical archives only. Finish this same revision. Preserve every start, outcome and body verbatim; change only the REPORTS metadata line. Default associates the verified dispatch if needed, verifies, aligns STATE and applies revise. No reset, activation, reporting or begin in this review."
+}
