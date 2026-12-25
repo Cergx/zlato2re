@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3014,
+  "preserved_iterations": [
+    3012,
+    3013,
+    3014
+  ],
+  "kind": "pre_revision_recovery",
+  "from_revision": 3,
+  "to_revision": 4,
+  "N": 6,
+  "first_unused_iteration": 3015,
+  "review_path": "reviews/review-RE-C670-r3.md",
+  "review_sha256": "2355cd9c84cfb2e025397e014ac5582b1554786fb094f2bfae387a0d0f27fb97",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C670/task-plan-r3.md",
+      "sha256": "3131dd2b7a4c9e1262281851a5c2c7ce21ea997c471541eef9ca9fad9249377a"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r4.md",
+      "sha256": "7bc630e3bbeb2ad925f84db12cc7d06791054ee6cfa629eafec3e0816f78d0cf"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C670/global-plan-before-r4.md",
+      "sha256": "d873193cabb51ef01342310adf22e7828fbde9e564dc3b188f0ceebff2466702"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C670/user-actions-before-r4.md",
+      "sha256": "099274c1c1fc44b65ee091f4ec9d5a5f234e15a56d1eb9248ce44148ea7522ea"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C670/revision3-closure.json",
+  "closure_sha256": "37247d866c3f24bd11727bef29da36f15e2295cdcb483cfd39f726d5d7cd9acf",
+  "report_body_sha256": {
+    "3012": "88879be5be73b544af1b34cd2b87b5ae3aac7a28975f7bea691a55ad9857c96a",
+    "3013": "97fbd9d222c38b8047919dda1d3d00d9533b64e9ad570b6588e420950297d6cc",
+    "3014": "b184e85517fb03a80cac4488a4694fdaade5e582fa9490c52a777abc8b71eb7b"
+  },
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "abc63b069e28cf555b3e01ea67e6ab7653cd7fa1ad27877c6d60d69657d6a886",
+    "AUTONOMOUS_RE_LOOP.md": "38f226479ecf1a5c0e1a8e8e43f11f2fd44e31021380a8cf381252cace11a4fc",
+    "reviews/workflow-status.json": "3b5e7761db21447ce81ef24e158456d3efcf18cc302069157941eaa356d59c7e",
+    "reviews/transitions/RE-C670-r2-to-r3.json": "a17f796eb4361bb09436940587e0504024fce6ebdb3c41ac9528b6f44ed1222d",
+    "runs/re-3014/final-review-assignment.md": "9166d69ff3c95623fc2034cc0988774110ded62c1f38a542d5a3b0f3505463dc",
+    "evidence/rl5-c670-r3-3014-20261225.json": "d9e52c8723aaea64f5b43797fb0e9575de135bdaa616f4d095dd03ff8e0bac05",
+    "evidence/rl5-c670-speakerclose-3013-20261225.json": "1777ae1f791da629383543f15381f315449022d5604d3e8fb03aabbb4bb6b1c2",
+    "evidence/rl5-c670-return-3012-20261224.json": "93ad7af0351f21724fb9f5daa8e43e7e4a88ff54b9ba66cbf119a37d379b4ea0"
+  },
+  "review_pending_at_inspection": false,
+  "reporting_at_inspection": null,
+  "recovery": "Verified four originals. Reuse identical archives only. Preserve every start and report including original CRLF after the first line. Finish this same revision, do not reset. Default associates the existing verified dispatch if needed, aligns STATE and applies revise; no activation, reporting or successor start."
+}

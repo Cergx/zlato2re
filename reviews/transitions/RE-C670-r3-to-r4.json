@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C670",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "baseline_iteration": 3011,
+  "review_baseline": 3014,
+  "preserved_iterations": [
+    3012,
+    3013,
+    3014
+  ],
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "closed_cycle": null,
+  "next_cycle": "RE-C670",
+  "cycle_type": "investigation+corrective gameplay integration",
+  "transition_id": "RE-C670-r3-to-r4",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "superseded_review_baseline": 3013,
+  "superseded_review_budget": 6,
+  "superseded_interval_iterations": [
+    3014
+  ],
+  "global_milestone": "G5",
+  "review_budget": 6,
+  "next_iteration": 3015,
+  "review_due_after_iteration": 3020,
+  "counted_iterations": 3,
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    3012,
+    3014
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "report_outcomes": {
+    "completed": [
+      3012,
+      3013,
+      3014
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "budget_reason": "Ordinary N=6 of seven remaining. Correct the same journey transaction and verify the consumer in one pass. Review immediately on acceptance.",
+  "review_path": "reviews/review-RE-C670-r3.md",
+  "review_sha256": "2355cd9c84cfb2e025397e014ac5582b1554786fb094f2bfae387a0d0f27fb97",
+  "reports_reset": false,
+  "activation_required": false,
+  "reporter_required": false,
+  "authorized": {
+    "revision": 4,
+    "review_budget": 6,
+    "review_baseline": 3014,
+    "cycle_hard_max": 10,
+    "starts_preserved": [
+      3012,
+      3013,
+      3014
+    ]
+  },
+  "disposition_path": "reviews/archive/RE-C670/revision3-closure.json",
+  "disposition_sha256": "37247d866c3f24bd11727bef29da36f15e2295cdcb483cfd39f726d5d7cd9acf",
+  "recovery_path": "reviews/transitions/RE-C670-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "3597ceeeb34a49fb95e66ad7cf496255bc230217a681af6229c8e112615c3baf",
+  "next_plan_sha256": "0e134842934270b6412d01ac14b4d488e70c3a121006aca4e80414c4d94ae76e",
+  "reports_sha256": "92bbef5da0837b043209ef3744f586cdbf46e53bf145f326fbb7d36cfcd55db0",
+  "global_plan_sha256": "8860521bb9284b2465f2da4ce83ede45deb7ef664a1eca76a000ebc4c9d47ba8",
+  "user_actions_sha256": "92bf1b54f29b5f320f7931c1370f340f881f73ec08b68b8bb4f7dc4894824267",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C670/task-plan-r3.md",
+      "sha256": "3131dd2b7a4c9e1262281851a5c2c7ce21ea997c471541eef9ca9fad9249377a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C670/iteration-reports-before-r4.md",
+      "sha256": "7bc630e3bbeb2ad925f84db12cc7d06791054ee6cfa629eafec3e0816f78d0cf"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C670/revision3-closure.json",
+      "sha256": "37247d866c3f24bd11727bef29da36f15e2295cdcb483cfd39f726d5d7cd9acf"
+    }
+  ],
+  "owner_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "reviews/review-RE-C670-r3.md",
+    "reviews/archive/RE-C670/task-plan-r3.md",
+    "reviews/archive/RE-C670/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C670/global-plan-before-r4.md",
+    "reviews/archive/RE-C670/user-actions-before-r4.md",
+    "reviews/archive/RE-C670/revision3-closure.json",
+    "reviews/transitions/RE-C670-r3-to-r4.pre-revision.json",
+    "reviews/archive/RE-C670/revision-r3-to-r4.json",
+    "reviews/transitions/RE-C670-r3-to-r4.json"
+  ],
+  "closed_cycle_reporter_input_paths": [],
+  "verdict": "Accept the genuine 19 writer and saved-door-before-collision fixes on valid inputs. Keep the cycle open: unknown door names are skipped and a null snapshot is normalized away; panel preparation refusal after a source switch does not restore the evaluation inputs. Correct the same Load transaction through retry, re-save and continued play. A gated Tk skip is not the blocker.",
+  "scope": [
+    "Calculated PORT_ONLY walking RL_5 seed 12345. Preserve direct and return selection, route-specific progress, independently admitted origin, owner and ordered progress. Carry the common-state decision for the next new combination; no schema per combination.",
+    "Bind the entire saved door delta to the private destination or refuse before publication. Test unknown alongside a real open door in either order, null versus omission at safe feet and open/default/open collision and re-save.",
+    "Restore the evaluator as well as the scene if panel preparation refuses after a real source switch. Retry and prove re-save, fresh continuation and Restart in the intended consumers; record any gate skip honestly."
+  ],
+  "status_at_inspection": {
+    "cycle_id": "RE-C670",
+    "revision": 3,
+    "N": 6,
+    "review_baseline": 3013,
+    "cycle_hard_max": 10,
+    "counted_iterations": 3,
+    "iteration_ids": [
+      3012,
+      3013,
+      3014
+    ],
+    "starts_since_review": 1,
+    "remaining_in_cycle": 7,
+    "unreported_highwater": [],
+    "unfinished": [],
+    "reporting": null,
+    "review": null,
+    "decision": "execute",
+    "next_iteration": 3015
+  },
+  "default_prerequisite": "Review and reporting were null at inspection. Default verifies this dispatch, associates the omitted request-review if still absent, without redispatch, verifies the revision, aligns the sole STATE/NEXT and uses revise. No activate, reset, reporter or begin in this review.",
+  "recommended_state_alignment": "Iteration: 3014\n- Current NEXT: RE-C670/G5 r4 revise_approach (reviews/review-RE-C670-r3.md). Baseline 3011, completed 3012–3014 preserved (3/10), review baseline 3014, N=6. PORT_ONLY answered priest on 16/37, genuine 19 writer and staged collision accepted for valid files. Finish the same Load: reject unknown/null door state, roll back source inputs on failed panel preparation, prove replacement, retry, re-save and continuation. Review on acceptance or by 3020. Reserve 3015 unbegun pending verified revision, authorization, ownership, STOP and status checks."
+}
